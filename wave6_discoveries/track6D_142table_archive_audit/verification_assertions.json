@@ -1,0 +1,67 @@
+{
+  "all_pass": true,
+  "passed": 12,
+  "total": 12,
+  "checks": [
+    {
+      "check": "archive_142_xml_coverage",
+      "pass": true,
+      "detail": "142 / 142 official VOParquet XML headers cached"
+    },
+    {
+      "check": "new01_malformed_xml_3_crashes",
+      "pass": true,
+      "detail": "Exact 3 astropy.io.votable crashes: ['Extra-galactic__GravLensInputList.xml', 'Non-single_stars__NssAccelerationAstro.xml', 'Non-single_stars__NssAccelerationAstroSupp.xml']"
+    },
+    {
+      "check": "new02_ap_emission_mm_typo",
+      "pass": true,
+      "detail": "t2_*_uncertainty unit='mm' vs t1/t3='nm'; empirical medians phot: t1=0.00779, t2=0.00766, t3=0.00792 (ratio=0.984)"
+    },
+    {
+      "check": "new03_vari_microlensing_all_1360",
+      "pass": true,
+      "detail": "All 1,360 rows verified offline: te bound=True, tmax/t0 unbound=True, med(t0-p2)=5197.500000 d (exact<1e-3: 15.0%), med(t0-p1)=5197.499997 d (44.9%)"
+    },
+    {
+      "check": "new04a_resolved_pair_orbit_j2017_5",
+      "pass": true,
+      "detail": "21 pairs J2017.5 med=20.25 mas vs J2010.0 med=159.49 mas"
+    },
+    {
+      "check": "new04b_rv_constrained_dual_timesys_bug",
+      "pass": true,
+      "detail": "Single (N=387): med|dphi| J2017.5=0.0084 vs J2010.0=0.2473; Multiple (N=111): 0.0028 vs 0.2699"
+    },
+    {
+      "check": "new04c_gbot_isotime_and_full_jd",
+      "pass": true,
+      "detail": "obs_time_iso unit=\"?ISOTime'\" (VOUnit crash=True), all 6,226 obs_time_jd in [2456854.6011, 2458795.6164] bound to 2455197.5"
+    },
+    {
+      "check": "new05_all_source_rvs_sig_kms",
+      "pass": true,
+      "detail": "unit='km.s**-1', ucd='stat.snr', empirical med=1.1801 (N=38,692,178 archive-wide)"
+    },
+    {
+      "check": "new06_vari_agn_slopes_mag_offline",
+      "pass": true,
+      "detail": "linear_trend & max_slope unit='mag' on 1,966,371 AGNs; archive lt=[-0.00235,0.00252], ms=[0.00174,23.365]"
+    },
+    {
+      "check": "new07_timesys_semantics_offline",
+      "pass": true,
+      "detail": "GumSn (N=4862): epoch in [-20.0,106.0] d; SsoObs epoch-epoch_utc med=88.90 s; ScanLaw bjd-jd in [-362.9,362.9] s"
+    },
+    {
+      "check": "dr3_dr4_allsky_uniformity_and_g13_step",
+      "pass": true,
+      "detail": "12/12 hp0 (max share=9.1%, Dec<0=53.4%), N_unique=5691 (0 overlaps); G<13 (N=1282): 6.99x, DR4>0.15=46.3% -> G in [13,14) (N=745): 3.33x, DR4>0.15=15.2%"
+    },
+    {
+      "check": "clean_honest_nulls",
+      "pass": true,
+      "detail": "AllSourcePhotometry.correlation_metric_diag_dist max=89.9998 deg (CLEAN); VariCepheid.orbit_tp [967.1,2147.7] d (CLEAN J2010.0)"
+    }
+  ]
+}
