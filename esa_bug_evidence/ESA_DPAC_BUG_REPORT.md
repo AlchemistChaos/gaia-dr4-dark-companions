@@ -1,18 +1,18 @@
 # Technical Metadata Disclosure to ESA Gaia DPAC: Three Machine-Readable Schema Defects in Gaia DR4 Orbital Tables (VOParquet XML & TAP Data Model)
 
-- **Prepared:** `2026-12-19 UTC` (Gaia DR4 Public Release Verification — Pre-Submission Package; NOT yet transmitted externally)
+- **Prepared:** `2026-12-19 UTC` (`v1.0.1` — Disclosed to ESA Gaia Helpdesk `2026-12-19`; frozen Zenodo archive `doi:10.5281/zenodo.25403308`)
 - **Severity:** **High (Silent Systematic Phase Error of `+2,739.375 d` in IVOA-Compliant Parsers; Unit Mismatch in Upstream TAP/Data Model)**
 - **Affected Gaia DR4 Products:**
   - **Primary Defect (`t_periastron*` `<TIMESYS>` contradiction):** `NssTwoBodyOrbit`, `NssTwoBodyOrbitSupp`, `RvsTwoBodyOrbit`, `BhTwoBodyOrbit`, `NssMultipleOrbits`, `NssMultipleOrbitsSupp`, and `RvCombinedOrbitalSolutions` (**`6,595,803` primary orbital solutions** + `2,626+` secondary orbits).
   - **Secondary Defect A (`eclipse_time_*` missing `ref=`):** `NssTwoBodyOrbit` (**`1,188,430` populated rows**) and `NssTwoBodyOrbitSupp` (identical XML defect; `0` populated rows).
   - **Secondary Defect B (`arg_periastron2*` velocity unit `km/s` on degree values):** Upstream Gaia DR4 Data Model / TAP schema **and** VOParquet XML for `NssMultipleOrbits` & `NssMultipleOrbitsSupp` (**`2,623` populated rows**).
 - **Status vs. ESA Gaia DR4 Known Issues (`cosmos.esa.int`):** Verified unreported as of `2026-12-18 UTC`.
-- **Included Reproducer & Proof Bundle (`outputs/esa_bug_report/`):**
-  - `reproduce_dr4_tperi_bug.py` (standalone Python reproducer; zero non-standard repo dependencies; verifies live ESA CDN77 footers + 8 orbits in ~40 s)
+- **Included Reproducer & Proof Bundle (`esa_bug_evidence/`):**
+  - `reproduce_dr4_tperi_bug.py` (standalone Python reproducer; zero non-standard repo dependencies; verifies live ESA CDN77 footers + 8 orbits)
   - `esa_voparquet_xml_extract.txt` (verbatim `IVOA.VOTable-Parquet.content` v1.0 extracts)
   - `repro_results.json` (structured 8-orbit + 3 cross-table empirical verification JSON)
   - `tperi_bug_proof.png` & `gate4_t_periastron_proof.png` (independent phase-folded empirical proofs)
-  - `MANIFEST_SHA256.txt` (cryptographic `shasum -a 256` manifest)
+  - `MANIFEST_SHA256.txt` (at release root; cryptographic `shasum -a 256` manifest)
 
 ---
 
@@ -29,7 +29,7 @@ The defects documented here are **machine-readable metadata mismatches** in ESA'
    - In `NssTwoBodyOrbit` (`1,188,430` populated rows; `0` populated rows in `NssTwoBodyOrbitSupp`), both eclipse-epoch columns carry `unit="d" ucd="time.crossing"` with **`ref` omitted**, leaving `<TIMESYS timeorigin="2455197.5"/>` as the sole `<TIMESYS>` declared in the file, even though their numerical values are referenced to **`J2017.5`** (`96.45%` positive; proven tied to `t_periastron` with `median(|Δφ|) = 0.000000` across `1,143,300` near-circular eclipsing binaries).
 3. **Secondary Defect B (Upstream Data Model + TAP + VOParquet) — `arg_periastron2` & `arg_periastron2_error` Declare `km/s` Instead of `deg`:**
    - Both the **upstream Gaia DR4 TAP / Data Model schema** (`unit='km / s'`, verified on ARI Heidelberg TAP and ASI/SSDC Gaia DR4 Data Model) and the **VOParquet XML headers** (`unit="km.s**-1"`) declare velocity units on `arg_periastron2` and `arg_periastron2_error` across `NssMultipleOrbits` (`2,586` populated rows) and `NssMultipleOrbitsSupp` (`37` populated rows; **`2,623` total**), despite storing angles in **degrees** (`[0.0000, 359.7444]`). Smoking gun: in both tables, `max(arg_periastron2_error) = 572,957,786,112.0` $\equiv 10^{10}\,\mathrm{rad} \times (180/\pi)\,\mathrm{deg}$.
-4. **Community Schema Advisories (Section 6):** We append two brief non-bug schema notes that may assist DR4 users: (i) `EpochAstrometryGoldenSample` omits `<TIMESYS>` entirely on `obs_time_tcb` (`unit="ns"` since J2010.0), and (ii) `ipd_gof_harmonic_amplitude` exhibits a **`~41.5×` median upward scale shift** from DR3 to DR4 (`45.7%` of clean `RUWE < 1.2` DR4 stars exceed the classic DR3 `0.15` blend threshold).
+4. **Community Schema Advisories (Section 6):** We append two brief non-bug schema notes that may assist DR4 users: (i) `EpochAstrometryGoldenSample` omits `<TIMESYS>` entirely on `obs_time_tcb` (`unit="ns"` since J2010.0), and (ii) following ESA's documented DR3 G-band-flux bug fix, DR4 `ipd_gof_harmonic_amplitude` shifts upward relative to DR3 even on mutually clean single stars (`2.10×–6.07×` across `N = 5,164` `RUWE < 1.2` stars; `41.45×` specifically on our `N = 345` `RUWE > 1.4` binary outlier sample), so legacy DR3 `> 0.15` blend cuts should not be ported blindly to DR4.
 
 *(Note: `<VOTABLE version="1.5" xmlns="http://www.ivoa.net/xml/VOTable/v1.3">` is intentional per the IVOA VOTable 1.5 specification and is NOT flagged as a defect.)*
 
@@ -96,7 +96,7 @@ All values below are verified directly against full Gaia DR4 orbital tables (wit
 
 Three completely independent codebases evaluated published DR4 orbital elements directly against live ESA CDN77 `RvsEpochParametersSingle` (and `EpochAstrometryGoldenSample`) epochs with zero free orbital shape parameters:
 
-### 3.1 Standalone Reproducer (`outputs/esa_bug_report/reproduce_dr4_tperi_bug.py`, 8 Orbits + 3 Cross-Table Checks)
+### 3.1 Standalone Reproducer (`esa_bug_evidence/reproduce_dr4_tperi_bug.py`, 8 Orbits + 3 Cross-Table Checks)
 
 Evaluating 8 high-S/N orbits spanning `P = 1.88 d` to `4,400 d` (`BhTwoBodyOrbit` + `NssTwoBodyOrbit`; visualized in `tperi_bug_proof.png`):
 
@@ -188,9 +188,9 @@ This defect originates **upstream in the Gaia DR4 Data Model / TAP metadata**, p
 ## 6. Brief Community Schema Advisories (Distinct from the Three Formal Metadata Bugs)
 
 1. **`EpochAstrometryGoldenSample` Omits `<TIMESYS>` in VOParquet XML:** Its `IVOA.VOTable-Parquet.content` header declares no `<TIMESYS>` element at all; `obs_time_tcb` (`unit="ns"`, `arraysize="*"`, `ucd="time.epoch"`) and `obs_time_bary_corr` (`unit="ns"`) carry `ref=None`, leaving their `J2010.0` (`JD 2455197.5`) origin undocumented in the XML header. Adding `<TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>` and `ref="ref_JD_BARYCENTRIC"` would make epoch-astrometry files self-describing under VOParquet v1.0.
-2. **Verified `~41.5×` DR3 $\to$ DR4 Scale Shift in `ipd_gof_harmonic_amplitude` (Community Warning):** Users porting Gaia DR3 binary/blend cuts (`ipd_gof_harmonic_amplitude > 0.15`) directly to Gaia DR4 should be aware that DR4 `ipd_gof_harmonic_amplitude` values are substantially larger and uncorrelated with DR3 on identical stars:
-   - Across `N = 345` matched stars (`344` with DR3 `> 0`) in `data/unmodeled_ruwe_rv_outliers.parquet`: DR3 median `0.0220` (`p10–p90 = 0.0070–0.0738`) vs DR4 median `1.0629` (`p10–p90 = 0.3310–2.0987`), pairwise median ratio **`41.45×`** (`IQR: 18.8×–88.2×`; `41.7×` / ratio of medians `48.3×`; Spearman `ρ = -0.0727`).
-   - Across `N = 680` clean single-like DR4 stars (`RUWE < 1.2`) in `data/gaia_source_priority_join.parquet`: DR4 median `ipd_gof_harmonic_amplitude = 0.1314`, and **`45.7%` exceed the classic DR3 `0.15` cut**. A brief note in Gaia DR4 documentation clarifying the DR3 $\to$ DR4 redefinition/rescaling of `ipd_gof_harmonic_amplitude` would prevent widespread community false-blend flags.
+2. **DR3 $\to$ DR4 Upward Shift in `ipd_gof_harmonic_amplitude` (Community Threshold Warning):** ESA's Gaia DR4 documentation notes that Gaia DR3/FPR `ipd_gof_harmonic_amplitude` contained a bug (computed from IPD G-band flux rather than IPD GoF) that was corrected in Gaia DR4 (where clean single stars have geometric mean `~0.066`). Users porting legacy Gaia DR3 binary/blend cuts (`ipd_gof_harmonic_amplitude > 0.15`) directly to Gaia DR4 should recalibrate their thresholds:
+   - Across `N = 5,164` **mutually clean stars (`RUWE < 1.2` in both DR3 and DR4)** sampled across magnitude bins: pairwise median DR4/DR3 ratio increases monotonically with brightness from `2.10×` ($G \in [19.5, 22)$) to `3.58×` ($G \in [16, 18)$), `4.69×` ($G \in [7, 13]$, flipping `0.0% → 10.7%` above `0.15`), and **`6.07×`** ($G < 10$), with `2.0% → 17.1%` all-sky exceeding `0.15`.
+   - Across our separate **`RUWE > 1.4` binary/RV outlier sample** (`N = 345` matched stars, `RUWE ∈ [1.404, 27.374]`, median `2.87`): DR3 median `0.0220` vs DR4 median `1.0629` (pairwise median ratio **`41.45×`**, Spearman `ρ = -0.0727`); and across `N = 680` `RUWE < 1.2` stars in our priority RV table, `45.7%` exceed `0.15`. Porting DR3's `0.15` cut unchanged therefore triggers widespread false-blend rejections in DR4.
 
 ---
 
@@ -210,10 +210,10 @@ This defect originates **upstream in the Gaia DR4 Data Model / TAP metadata**, p
 
 ## 8. Reproduction Instructions
 
-To reproduce the primary XML contradiction and 8-orbit empirical verification live against ESA CDN77 (~40 s, standard scientific Python only: `numpy`, `scipy`, `pyarrow`, `requests`, `matplotlib`):
+To reproduce the primary XML contradiction and 8-orbit empirical verification live against ESA CDN77 (standard scientific Python only: `numpy`, `scipy`, `pyarrow`, `requests`, `matplotlib`; outputs are written to `./repro_live_output/` so frozen release checksums remain untouched):
 
 ```bash
-python3 outputs/esa_bug_report/reproduce_dr4_tperi_bug.py
+python3 esa_bug_evidence/reproduce_dr4_tperi_bug.py
 ```
 
-All files in `outputs/esa_bug_report/` are cryptographically indexed in `outputs/esa_bug_report/MANIFEST_SHA256.txt`.
+All frozen release files are cryptographically indexed in `MANIFEST_SHA256.txt` and verified offline in `< 5 s` via `python3 verify_release_offline.py`.

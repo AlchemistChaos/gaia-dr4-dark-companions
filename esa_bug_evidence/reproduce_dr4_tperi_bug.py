@@ -28,6 +28,7 @@ Dependencies:
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import io
 import json
@@ -51,7 +52,7 @@ from scipy.optimize import minimize_scalar
 # CONSTANTS & ENDPOINTS
 # =============================================================================
 
-TIMEOUT = (8, 18)  # strict (connect, read) seconds on every HTTP call
+TIMEOUT = (10, 90)  # strict (connect, read) seconds on every HTTP call (accommodates low-bandwidth links)
 CDN_BASE = "https://cdn.gea.esac.esa.int/"
 S3_LIST_URL = "https://gaia-dr4.eu-1.cdn77-storage.com/"
 RVS_SINGLE_PREFIX = "Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/"
@@ -60,10 +61,19 @@ JD_J2010_0 = 2455197.5       # Documented TIMESYS timeorigin (J2010.0 TCB)
 JD_J2017_5 = 2457936.875     # True DR4 orbital reference epoch (J2017.5 TCB)
 EXACT_OFFSET_DAYS = JD_J2017_5 - JD_J2010_0  # 2739.375 == 7.5 * 365.25 exactly
 
-OUT_DIR = Path(__file__).resolve().parent
-REPO_ROOT = OUT_DIR.parents[3]
-DATA_DIR = REPO_ROOT / "data"
-TILES_CSV = DATA_DIR / "schemas" / "dza_healpix_tiles.csv"
+SCRIPT_DIR = Path(__file__).resolve().parent
+
+
+def _find_optional_data_dir() -> Optional[Path]:
+    for cand in (SCRIPT_DIR, *SCRIPT_DIR.parents):
+        d = cand / "data"
+        if (d / "bh_two_body_orbit.parquet").is_file():
+            return d
+    return None
+
+
+DATA_DIR: Optional[Path] = _find_optional_data_dir()
+TILES_CSV: Optional[Path] = (DATA_DIR / "schemas" / "dza_healpix_tiles.csv") if DATA_DIR else None
 
 # Representative live ESA CDN77 VOParquet shards for verbatim XML audit
 LIVE_XML_TARGETS: List[Tuple[str, str]] = [
@@ -131,9 +141,9 @@ def _source_id_to_hpx_quad(source_id: int) -> str:
 
 
 def resolve_region(source_id: int, product_prefix: str = RVS_SINGLE_PREFIX) -> str:
-    """Resolve `region=...` partition name from local HEALPix table or live S3 prefix."""
+    """Resolve `region=...` partition name from local HEALPix table or live S3 CommonPrefixes."""
     global _tiles_df
-    if TILES_CSV.is_file():
+    if TILES_CSV is not None and TILES_CSV.is_file():
         with _tiles_lock:
             if _tiles_df is None:
                 _tiles_df = pd.read_csv(TILES_CSV)
@@ -141,21 +151,35 @@ def resolve_region(source_id: int, product_prefix: str = RVS_SINGLE_PREFIX) -> s
         if len(m) > 0:
             return str(m.iloc[0]["region"])
 
-    # Standalone fallback (works without any local files!)
+    # Standalone S3 CommonPrefixes fallback (works with zero local files; ignores echoed top-level <Prefix>)
     quad = _source_id_to_hpx_quad(source_id)
-    r = _get_session().get(
-        S3_LIST_URL,
-        params={"prefix": f"{product_prefix.rstrip('/')}/region={quad[:3]}", "delimiter": "/"},
-        timeout=TIMEOUT,
-    )
-    r.raise_for_status()
-    root = ET.fromstring(r.text)
-    for el in root.iter():
-        if el.tag.endswith("Prefix") and el.text and "region=" in el.text:
-            reg = "region=" + el.text.rstrip("/").split("region=")[-1]
-            if quad.startswith(reg.replace("region=", "")):
-                return reg
-    raise LookupError(f"Could not resolve HEALPix region for source_id={source_id}")
+    ns = {"s3": "http://s3.amazonaws.com/doc/2006-03-01/"}
+    best_reg: Optional[str] = None
+    for k in (2, 1):
+        prefix_query = f"{product_prefix.rstrip('/')}/region={quad[:k]}"
+        token: Optional[str] = None
+        for _ in range(5):
+            params: Dict[str, Any] = {"list-type": "2", "prefix": prefix_query, "delimiter": "/", "max-keys": 500}
+            if token:
+                params["continuation-token"] = token
+            r = _get_session().get(S3_LIST_URL, params=params, timeout=TIMEOUT)
+            r.raise_for_status()
+            root = ET.fromstring(r.text)
+            for cp in root.findall("s3:CommonPrefixes", ns):
+                p_el = cp.find("s3:Prefix", ns)
+                if p_el is not None and p_el.text and "region=" in p_el.text:
+                    reg = "region=" + p_el.text.rstrip("/").split("region=")[-1]
+                    suffix = reg.replace("region=", "")
+                    if quad.startswith(suffix) and (best_reg is None or len(suffix) > len(best_reg.replace("region=", ""))):
+                        best_reg = reg
+            trunc = root.find("s3:IsTruncated", ns)
+            if trunc is not None and trunc.text == "true":
+                token = root.find("s3:NextContinuationToken", ns).text
+            else:
+                break
+        if best_reg is not None:
+            return best_reg
+    raise LookupError(f"Could not resolve HEALPix region for source_id={source_id} (quad={quad})")
 
 
 def list_shards(product_prefix: str, region: str) -> List[str]:
@@ -495,28 +519,29 @@ def audit_voparquet_xml() -> Tuple[Dict[str, Any], str]:
             assert ot_meta["ref"] == "ref_JD_BARYCENTRIC"
             assert ot_meta["resolved_timesys"]["timeorigin"] == "2455197.5"
 
-    # Also inspect local canonical data/*.parquet files
-    for fname in ("bh_two_body_orbit.parquet", "nss_two_body_orbit.parquet", "rvs_two_body_orbit.parquet"):
-        p = DATA_DIR / fname
-        if p.is_file():
-            pf = pq.ParquetFile(p)
-            meta = pf.schema_arrow.metadata or {}
-            keys = [k.decode("utf-8", errors="replace") for k in meta.keys()]
-            entry: Dict[str, Any] = {"path": str(p), "metadata_keys": keys, "has_voparquet_xml": False}
-            if b"IVOA.VOTable-Parquet.content" in meta:
-                b_xml = meta[b"IVOA.VOTable-Parquet.content"]
-                sha = hashlib.sha256(b_xml).hexdigest()
-                entry["has_voparquet_xml"] = True
-                entry["xml_sha256"] = sha
-                if fname == "bh_two_body_orbit.parquet":
-                    live_sha = xml_report["live_cdn77"]["BhTwoBodyOrbit"]["xml_sha256"]
-                    entry["matches_live_cdn77_xml_byte_for_byte"] = (sha == live_sha)
-                    assert sha == live_sha, "Local bh_two_body_orbit XML differs from live CDN77!"
-                    text_blocks.append("--- [LOCAL VERIFICATION] data/bh_two_body_orbit.parquet ---")
-                    text_blocks.append(f"Local XML SHA-256: {sha}")
-                    text_blocks.append(f"Matches Live CDN77 BhTwoBodyOrbit.parquet XML byte-for-byte: True")
-                    text_blocks.append("")
-            xml_report["local_parquet_check"][fname] = entry
+    # Also inspect local canonical data/*.parquet files if running inside a full workspace
+    if DATA_DIR is not None:
+        for fname in ("bh_two_body_orbit.parquet", "nss_two_body_orbit.parquet", "rvs_two_body_orbit.parquet"):
+            p = DATA_DIR / fname
+            if p.is_file():
+                pf = pq.ParquetFile(p)
+                meta = pf.schema_arrow.metadata or {}
+                keys = [k.decode("utf-8", errors="replace") for k in meta.keys()]
+                entry: Dict[str, Any] = {"path": f"data/{fname}", "metadata_keys": keys, "has_voparquet_xml": False}
+                if b"IVOA.VOTable-Parquet.content" in meta:
+                    b_xml = meta[b"IVOA.VOTable-Parquet.content"]
+                    sha = hashlib.sha256(b_xml).hexdigest()
+                    entry["has_voparquet_xml"] = True
+                    entry["xml_sha256"] = sha
+                    if fname == "bh_two_body_orbit.parquet":
+                        live_sha = xml_report["live_cdn77"]["BhTwoBodyOrbit"]["xml_sha256"]
+                        entry["matches_live_cdn77_xml_byte_for_byte"] = (sha == live_sha)
+                        assert sha == live_sha, "Local bh_two_body_orbit XML differs from live CDN77!"
+                        text_blocks.append("--- [LOCAL VERIFICATION] data/bh_two_body_orbit.parquet ---")
+                        text_blocks.append(f"Local XML SHA-256: {sha}")
+                        text_blocks.append(f"Matches Live CDN77 BhTwoBodyOrbit.parquet XML byte-for-byte: True")
+                        text_blocks.append("")
+                xml_report["local_parquet_check"][fname] = entry
 
     return xml_report, "\n".join(text_blocks) + "\n"
 
@@ -532,12 +557,13 @@ def load_orbit_row(table: str, source_id: int) -> Dict[str, float]:
         "eccentricity", "arg_periastron", "semi_amplitude_primary", "center_of_mass_velocity",
     ]
     local_map = {
-        "bh_two_body_orbit": (DATA_DIR / "bh_two_body_orbit.parquet", cols_base + ["significance", "solution_type"]),
-        "nss_two_body_orbit": (DATA_DIR / "nss_two_body_orbit.parquet", cols_base + ["significance", "solution_type", "rv_n_good_obs_primary"]),
-        "rvs_two_body_orbit": (DATA_DIR / "rvs_two_body_orbit.parquet", cols_base + ["rv_nb_combined_transits"]),
+        "bh_two_body_orbit": ("bh_two_body_orbit.parquet", cols_base + ["significance", "solution_type"]),
+        "nss_two_body_orbit": ("nss_two_body_orbit.parquet", cols_base + ["significance", "solution_type", "rv_n_good_obs_primary"]),
+        "rvs_two_body_orbit": ("rvs_two_body_orbit.parquet", cols_base + ["rv_nb_combined_transits"]),
     }
-    path, cols = local_map[table]
-    if path.is_file():
+    fname, cols = local_map[table]
+    path = (DATA_DIR / fname) if DATA_DIR is not None else None
+    if path is not None and path.is_file():
         df = pd.read_parquet(path, columns=cols, filters=[("source_id", "==", int(source_id))])
         if table == "nss_two_body_orbit":
             df = df[df["solution_type"].isin(["SB1", "AstroSpectroSB1"]) & df["semi_amplitude_primary"].notna()]
@@ -783,7 +809,7 @@ def make_proof_figure(
         )
 
         # Compact non-colliding panel title
-        tbl_short = "BhTwoBodyOrbit" if r["table"] == "bh_two_body_orbit" else f"NssTwoBody ({r['solution_type']})"
+        tbl_short = "BhTwoBodyOrbit" if r["table"] == "bh_two_body_orbit" else f"NssTwoBodyOrbit ({r['solution_type']})"
         ax.set_title(
             f"{tag} {r['label']}  [DR4 {sid}]  (N = {r['n_rvs_clean']})\n"
             f"{tbl_short} | P = {P:.3f} d, e = {e:.3f}, K₁ = {K1:.1f} km/s",
@@ -826,8 +852,8 @@ def make_proof_figure(
     )
 
     fig.suptitle(
-        "ESA Gaia DR4 VOParquet Metadata Bug: `t_periastron` Tagged as JD 2455197.5 (J2010.0) Instead of J2017.5 (JD 2457936.875)",
-        fontsize=10.8, fontweight="bold", y=0.978,
+        "ESA Gaia DR4 VOParquet Metadata Bug: t_periastron Tagged as JD 2455197.5 (J2010.0) Instead of J2017.5 (JD 2457936.875)",
+        fontsize=10.6, fontweight="bold", y=0.978,
     )
     fig.text(
         0.5, 0.014,
@@ -856,22 +882,43 @@ def sha256_file(path: Path) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Standalone live reproducer for the ESA Gaia DR4 VOParquet t_periastron +2739.375 d <TIMESYS> defect."
+    )
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=Path.cwd() / "repro_live_output",
+        help="Directory to write live reproducer outputs (defaults to ./repro_live_output to avoid modifying frozen release checksums).",
+    )
+    parser.add_argument(
+        "--xml-only",
+        action="store_true",
+        help="Audit live ESA CDN77 VOParquet XML headers only (<3 s, <1 MB) without fetching ~150 MB of RvsEpochParametersSingle row groups.",
+    )
+    args = parser.parse_args()
+    out_dir: Path = args.out_dir.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
     t_start = time.time()
     print("=" * 88)
-    print("ESA GAIA DR4 VOParquet `t_periastron` XML METADATA BUG — STANDALONE REPRODUCER")
+    print("ESA GAIA DR4 VOParquet t_periastron XML METADATA BUG — STANDALONE REPRODUCER")
     print("=" * 88)
 
     # 1. Extract & verify verbatim VOParquet XML from live ESA CDN77 + local canonical Parquet
     t0 = time.time()
     print("\n[1/4] Auditing live ESA CDN77 VOParquet XML headers (`IVOA.VOTable-Parquet.content`)...")
     xml_report, xml_text = audit_voparquet_xml()
-    xml_out = OUT_DIR / "esa_voparquet_xml_extract.txt"
+    xml_out = out_dir / "esa_voparquet_xml_extract.txt"
     xml_out.write_text(xml_text, encoding="utf-8")
     for lbl, info in xml_report["live_cdn77"].items():
         fld = "obs_time_rv" if lbl == "RvsEpochParametersSingle" else "t_periastron"
         ts = info["audited_fields"][fld]["resolved_timesys"]
         print(f"  OK {lbl:26s} | {fld:12s} -> ref={info['audited_fields'][fld]['ref']} (timeorigin={ts['timeorigin']} {ts['timescale']}) | xml_sha256={info['xml_sha256'][:12]}...")
     print(f"  Saved verbatim XML extract -> {xml_out} ({time.time() - t0:.2f}s)")
+    if args.xml_only:
+        print(f"\nXML-ONLY LIVE CHECK PASSED cleanly in {time.time() - t_start:.2f}s.")
+        return
 
     # 2. Load orbital parameters + fetch live RvsEpochParametersSingle via pure-requests CDN77 HTTP Range
     t1 = time.time()
@@ -892,11 +939,50 @@ def main() -> None:
     print(hdr)
     print("-" * len(hdr))
 
+    # Pre-fetch standalone orbital rows in parallel if local data/ is absent (cuts standalone runtime ~4x!)
+    prefetched_orbits: Dict[Tuple[str, int], Dict[str, float]] = {}
+    if DATA_DIR is None:
+        all_specs = list(PRIMARY_ORBITS) + list(BONUS_TABLE_CROSSCHECKS)
+        bh_sids = sorted({int(s["source_id"]) for s in all_specs if s["table"] == "bh_two_body_orbit"})
+        nss_sids = sorted({int(s["source_id"]) for s in all_specs if s["table"] == "nss_two_body_orbit"})
+        rvs_sids = sorted({int(s["source_id"]) for s in all_specs if s["table"] == "rvs_two_body_orbit"})
+        cols_base = [
+            "source_id", "period", "period_error", "t_periastron", "t_periastron_error",
+            "eccentricity", "arg_periastron", "semi_amplitude_primary", "center_of_mass_velocity",
+        ]
+        if bh_sids:
+            url_bh = CDN_BASE + "Gaia/gdr4/Performance_verification/BhTwoBodyOrbit/data/BhTwoBodyOrbit.parquet"
+            cols_bh = cols_base + ["significance", "solution_type"]
+            df_bh = pq.ParquetFile(HttpRangeFile(url_bh, timeout=TIMEOUT)).read(columns=cols_bh).to_pandas()
+            for sid in bh_sids:
+                row = df_bh[df_bh["source_id"] == sid].iloc[0]
+                prefetched_orbits[("bh_two_body_orbit", sid)] = {
+                    c: (float(row[c]) if pd.notna(row[c]) else float("nan")) for c in cols_bh if c not in ("source_id", "solution_type")
+                }
+        if nss_sids:
+            cols_nss = cols_base + ["significance", "solution_type", "rv_n_good_obs_primary"]
+            dfs_n, _ = fetch_product_rows_parallel("Gaia/gdr4/Non-single_stars/NssTwoBodyOrbit/data/", nss_sids, cols_nss)
+            for sid in nss_sids:
+                df = dfs_n[sid]
+                df = df[df["solution_type"].isin(["SB1", "AstroSpectroSB1"]) & df["semi_amplitude_primary"].notna()]
+                row = df.iloc[0]
+                prefetched_orbits[("nss_two_body_orbit", sid)] = {
+                    c: (float(row[c]) if pd.notna(row[c]) else float("nan")) for c in cols_nss if c not in ("source_id", "solution_type")
+                }
+        if rvs_sids:
+            cols_rvs = cols_base + ["rv_nb_combined_transits"]
+            dfs_r, _ = fetch_product_rows_parallel("Gaia/gdr4/Spectroscopy/RvsTwoBodyOrbit/data/", rvs_sids, cols_rvs)
+            for sid in rvs_sids:
+                row = dfs_r[sid].iloc[0]
+                prefetched_orbits[("rvs_two_body_orbit", sid)] = {
+                    c: (float(row[c]) if pd.notna(row[c]) else float("nan")) for c in cols_rvs if c not in ("source_id", "solution_type")
+                }
+
     primary_results: List[Dict[str, Any]] = []
     plot_bundles: Dict[int, Dict[str, np.ndarray]] = {}
     for spec in PRIMARY_ORBITS:
         sid = int(spec["source_id"])
-        orb = load_orbit_row(spec["table"], sid)
+        orb = prefetched_orbits.get((spec["table"], sid)) or load_orbit_row(spec["table"], sid)
         rec, bundle = evaluate_orbit(spec, orb, rv_by_sid[sid], shard_by_sid.get(sid, ""))
         primary_results.append(rec)
         plot_bundles[sid] = bundle
@@ -945,7 +1031,7 @@ def main() -> None:
     print("\n  Bonus cross-table verification (RvsTwoBodyOrbit & NssTwoBodyOrbit, zero extra network I/O):")
     for spec in BONUS_TABLE_CROSSCHECKS:
         sid = int(spec["source_id"])
-        orb = load_orbit_row(spec["table"], sid)
+        orb = prefetched_orbits.get((spec["table"], sid)) or load_orbit_row(spec["table"], sid)
         rec, _ = evaluate_orbit(spec, orb, rv_by_sid[sid], shard_by_sid.get(sid, ""))
         bonus_results.append(rec)
         print(
@@ -963,7 +1049,7 @@ def main() -> None:
 
     # 4. Generate publication figure + structured JSON + SHA-256 checksums
     print("\n[4/4] Writing publication figure, structured JSON results, and SHA-256 digests...")
-    fig_out = OUT_DIR / "tperi_bug_proof.png"
+    fig_out = out_dir / "tperi_bug_proof.png"
     make_proof_figure(primary_results, plot_bundles, combined, fig_out)
 
     results_payload = {
@@ -981,7 +1067,7 @@ def main() -> None:
         "primary_8_orbits": primary_results,
         "bonus_cross_table_checks": bonus_results,
     }
-    json_out = OUT_DIR / "repro_results.json"
+    json_out = out_dir / "repro_results.json"
     json_out.write_text(json.dumps(results_payload, indent=2) + "\n", encoding="utf-8")
 
     # Cryptographic SHA-256 digests
@@ -991,11 +1077,10 @@ def main() -> None:
         xml_out,
         json_out,
         fig_out,
-        DATA_DIR / "bh_two_body_orbit.parquet",
     ]
     for p in digest_targets:
         if p.is_file():
-            print(f"  {sha256_file(p)}  {p}")
+            print(f"  {sha256_file(p)}  {p.name}")
 
     print(f"\nALL CHECKS PASSED cleanly in {time.time() - t_start:.2f}s.")
 

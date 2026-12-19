@@ -7,13 +7,21 @@ Fixes two bugs caught by Wave 3 Blind Referees #1 & #2 in Wave 2 recompute_all8_
 Also adopts Referee #2's revised primary-mass consensus (472003196296355712: M1=1.50±0.25 Msun excluding
 VMICRO_WARN ASPCAP logg; 1398283438516900096: M1=0.97±0.06 Msun across 4 agreeing clocks).
 """
-import json, math, os
+import argparse, json, math, os
+from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = "/Users/chaos/Github/research/abalone-ermine-22bb44b8"
-OUT = f"{ROOT}/code/agy_beta/wave4_fixes"
-os.makedirs(OUT, exist_ok=True)
+BASE = Path(__file__).resolve().parents[1]
+RAW_DIR = BASE / "raw_finalists"
+POST_DIR = BASE / "posteriors_and_chains"
+
+parser = argparse.ArgumentParser(description="Recompute ZP+A_G corrected M2 sensitivity matrix across all 8 finalists.")
+parser.add_argument("--out-dir", type=Path, default=Path.cwd() / "repro_m2_output",
+                    help="Output directory (defaults to ./repro_m2_output to preserve frozen release checksums).")
+args = parser.parse_args()
+OUT = args.out_dir.resolve()
+OUT.mkdir(parents=True, exist_ok=True)
 
 def solve_m2_vec(C_arr, m1_arr):
     m2 = np.maximum(C_arr, (C_arr * m1_arr**2)**(1.0/3.0)) + 0.5 * C_arr
@@ -38,10 +46,10 @@ def q50(x):
     a, b, c = np.percentile(x, [16, 50, 84])
     return round(float(b), 3), round(float(b - a), 3), round(float(c - b), 3)
 
-with open(f"{ROOT}/code/agy_beta/orbits/final8_mcmc_posteriors.json") as f:
+with open(POST_DIR / "final8_mcmc_posteriors.json") as f:
     r1_list = {r["source_id"]: r for r in json.load(f)}
-gs8 = pd.read_parquet(f"{ROOT}/code/agy_alpha/wave2_data/gaia_source.parquet").set_index("source_id")
-gam_npz = np.load(f"{ROOT}/code/agy_beta/wave2/gamma_454ly/5788346533133183744_mcmc_chains.npz")
+gs8 = pd.read_parquet(RAW_DIR / "final8_gaia_source_dr4.parquet").set_index("source_id")
+gam_npz = np.load(POST_DIR / "5788346533133183744_mcmc_chains.npz")
 
 rng = np.random.default_rng(20261219)
 N = 40000
@@ -148,7 +156,7 @@ for sid, priors in M1_GRID.items():
             "l_MS_zp_ag": round(l_ms, 4), "l_trip_zp_ag": round(l_trp, 5),
         })
 
-with open(f"{OUT}/all8_m2_sensitivity_matrix_v2.json", "w") as f:
+with open(OUT / "all8_m2_sensitivity_matrix_v2.json", "w") as f:
     json.dump(results, f, indent=2)
-pd.DataFrame(results).to_parquet(f"{OUT}/all8_m2_sensitivity_matrix_v2.parquet", index=False)
+pd.DataFrame(results).to_parquet(OUT / "all8_m2_sensitivity_matrix_v2.parquet", index=False)
 print(f"\nSaved {len(results)} corrected rows to {OUT}/all8_m2_sensitivity_matrix_v2.{{json,parquet}}")

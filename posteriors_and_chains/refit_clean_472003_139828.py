@@ -12,7 +12,8 @@ Fixes ALL defects caught by Wave 3 Blind Referees #1 & #2:
        - 1398283438516900096: M1 = 0.97 ± 0.06 Msun (4-clock consensus -> M2 = 0.97 ± 0.06 Msun OPC Rescue Benchmark)
 100% offline reproducible from local SSD Parquets (zero network calls).
 """
-import os, sys, json, time, math
+import argparse, os, sys, json, time, math
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
@@ -21,10 +22,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = "/Users/chaos/Github/research/abalone-ermine-22bb44b8"
-OUT = f"{ROOT}/code/agy_beta/wave4_fixes"
-PLOT_DIR = f"{OUT}/plots"
-os.makedirs(PLOT_DIR, exist_ok=True)
+BASE = Path(__file__).resolve().parents[1]
+RAW_DIR = BASE / "raw_finalists"
 TREF_BJD = 2457936.875  # Exact Gaia DR4 J2017.5 TCB
 
 def solve_kepler_vec(M, e):
@@ -60,7 +59,7 @@ def q50(x):
     return round(float(b), 4), round(float(b - a), 4), round(float(c - b), 4)
 
 def load_strict_astrometry(sid):
-    ea_raw = pd.read_parquet(f"{ROOT}/code/agy_beta/orbits/elite18_cache/{sid}/epoch_astro_full.parquet")
+    ea_raw = pd.read_parquet(RAW_DIR / f"{sid}_epoch_astro_full.parquet")
     ts, ws, wes, psis, pfs = [], [], [], [], []
     for _, r in ea_raw.iterrows():
         if r.get("multipeak") == True or r.get("blended") == True:
@@ -87,20 +86,20 @@ def load_strict_astrometry(sid):
 def load_clean_rvs(sid, include_lamost=True):
     rows = []
     # 1. Gaia DR4 RVS
-    df = pd.read_parquet(f"{ROOT}/code/agy_beta/orbits/elite18_cache/{sid}/rvs_single.parquet")
+    df = pd.read_parquet(RAW_DIR / f"{sid}_rvs_single.parquet")
     df = df[df["radial_velocity"].notna() & (df["radial_velocity"].abs() < 400) & (df["radial_velocity_error"].fillna(999) < 30)]
     for _, r in df.iterrows():
         rows.append({"bjd": 2455197.5 + float(r["obs_time_rv"]), "rv": float(r["radial_velocity"]),
                      "err": max(0.3, float(r["radial_velocity_error"])), "survey": "Gaia_DR4"})
     # 2. APOGEE DR17 apStar visits
-    ap = pd.read_parquet(f"{ROOT}/code/agy_beta/orbits/final9_apstar_visits.parquet")
+    ap = pd.read_parquet(RAW_DIR / "final9_apstar_visits.parquet")
     sub = ap[ap["gaia_source_id"] == sid]
     for _, r in sub.iterrows():
         rows.append({"bjd": float(r["jd"]), "rv": float(r["vrad"]),
                      "err": max(0.1, float(r["vrad_err"])), "survey": "APOGEE_DR17"})
     # 3. Clean LAMOST MRS (ONLY for 472003196296355712; EXCLUDED for 1398283438516900096 per Referee #1!)
     if include_lamost:
-        gnd = pd.read_parquet(f"{ROOT}/code/agy_beta/orbits/stage1_grand_ground_rvs.parquet")
+        gnd = pd.read_parquet(RAW_DIR / "stage1_grand_ground_rvs.parquet")
         sub_g = gnd[(gnd["source_id"] == sid) & (gnd["survey"] == "LAMOST_MRS")]
         for _, r in sub_g.iterrows():
             rows.append({"bjd": float(r["bjd_tcb"]), "rv": float(r["rv_kms"]),
@@ -117,8 +116,8 @@ def load_clean_rvs(sid, include_lamost=True):
     return {"df": df_out, "t": df_out["bjd"].values, "v": df_out["rv"].values, "ve": df_out["err"].values,
             "X_off": X_off, "P_off": P_off, "ext_survs": ext_survs}
 
-gs8 = pd.read_parquet(f"{ROOT}/code/agy_alpha/wave2_data/gaia_source.parquet").set_index("source_id")
-o_main = pd.read_parquet(f"{ROOT}/data/nss_two_body_orbit.parquet")
+gs8 = pd.read_parquet(RAW_DIR / "final8_gaia_source_dr4.parquet").set_index("source_id")
+o_main = pd.read_parquet(RAW_DIR / "final8_nss_two_body_orbit.parquet")
 
 def run_clean_refit(sid, title_tag, include_lamost, m1_mu, m1_sd, out_png, out_npz):
     t0 = time.time()
@@ -487,17 +486,24 @@ def run_clean_refit(sid, title_tag, include_lamost, m1_mu, m1_sd, out_png, out_n
     return res
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Clean ZP+A_G Joint Astrometric+RV MCMC refit for 472003196296355712 & 1398283438516900096.")
+    parser.add_argument("--out-dir", type=Path, default=Path.cwd() / "repro_mcmc_output",
+                        help="Output directory (defaults to ./repro_mcmc_output to preserve frozen release checksums).")
+    args = parser.parse_args()
+    out_dir = args.out_dir.resolve()
+    plot_dir = out_dir / "plots"
+    plot_dir.mkdir(parents=True, exist_ok=True)
     out_all = {}
     out_all["472003196296355712"] = run_clean_refit(
         472003196296355712, "Heavy NS Candidate (ZP+A_G Fixed)", True, 1.50, 0.25,
-        f"{PLOT_DIR}/472003196296355712_joint_mcmc_v2_zp.png",
-        f"{OUT}/472003196296355712_chains_v2_zp.npz",
+        str(plot_dir / "472003196296355712_joint_mcmc_v2_zp.png"),
+        str(out_dir / "472003196296355712_chains_v2_zp.npz"),
     )
     out_all["1398283438516900096"] = run_clean_refit(
         1398283438516900096, "OPC Rescue Benchmark (Pure N=45 DR4+APOGEE)", False, 0.97, 0.06,
-        f"{PLOT_DIR}/1398283438516900096_joint_mcmc_v2_zp_pure45.png",
-        f"{OUT}/1398283438516900096_chains_v2_zp_pure45.npz",
+        str(plot_dir / "1398283438516900096_joint_mcmc_v2_zp_pure45.png"),
+        str(out_dir / "1398283438516900096_chains_v2_zp_pure45.npz"),
     )
-    with open(f"{OUT}/clean_refit_summary_v2.json", "w") as f:
+    with open(out_dir / "clean_refit_summary_v2.json", "w") as f:
         json.dump(out_all, f, indent=2)
-    print(f"\nSaved {OUT}/clean_refit_summary_v2.json cleanly!")
+    print(f"\nSaved {out_dir / 'clean_refit_summary_v2.json'} cleanly!")

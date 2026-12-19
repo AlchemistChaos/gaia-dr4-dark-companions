@@ -255,7 +255,7 @@
     },
     "local_parquet_check": {
       "bh_two_body_orbit.parquet": {
-        "path": "/Users/chaos/Github/research/abalone-ermine-22bb44b8/data/bh_two_body_orbit.parquet",
+        "path": "data/bh_two_body_orbit.parquet",
         "metadata_keys": [
           "parquet.avro.schema",
           "writer.model.name",
@@ -267,12 +267,12 @@
         "matches_live_cdn77_xml_byte_for_byte": true
       },
       "nss_two_body_orbit.parquet": {
-        "path": "/Users/chaos/Github/research/abalone-ermine-22bb44b8/data/nss_two_body_orbit.parquet",
+        "path": "data/nss_two_body_orbit.parquet",
         "metadata_keys": [],
         "has_voparquet_xml": false
       },
       "rvs_two_body_orbit.parquet": {
-        "path": "/Users/chaos/Github/research/abalone-ermine-22bb44b8/data/rvs_two_body_orbit.parquet",
+        "path": "data/rvs_two_body_orbit.parquet",
         "metadata_keys": [],
         "has_voparquet_xml": false
       }

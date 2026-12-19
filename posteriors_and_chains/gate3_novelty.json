@@ -3,7 +3,7 @@
     "generated_utc": "2026-12-18T22:31:23.113761+00:00",
     "elapsed_sec": 418.85,
     "target_count": 8,
-    "firewall_csv": "/Users/chaos/Github/research/abalone-ermine-22bb44b8/code/agy_gamma/known_compact_objects.csv",
+    "firewall_csv": "firewall/known_compact_objects.csv",
     "firewall_rows_checked": 23929
   },
   "summary_table": [

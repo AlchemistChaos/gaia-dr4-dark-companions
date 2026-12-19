@@ -136,8 +136,8 @@
       "l_ms_corr": 0.4159,
       "l_trip_corr": 0.03114
     },
-    "plot": "/Users/chaos/Github/research/abalone-ermine-22bb44b8/code/agy_beta/wave4_fixes/plots/472003196296355712_joint_mcmc_v2_zp.png",
-    "chains": "/Users/chaos/Github/research/abalone-ermine-22bb44b8/code/agy_beta/wave4_fixes/472003196296355712_chains_v2_zp.npz",
+    "plot": "posteriors_and_chains/plots/472003196296355712_joint_mcmc_v2_zp.png",
+    "chains": "posteriors_and_chains/472003196296355712_chains_v2_zp.npz",
     "sec": 111.1
   },
   "1398283438516900096": {
@@ -276,8 +276,8 @@
       "l_ms_corr": 0.0158,
       "l_trip_corr": 0.00052
     },
-    "plot": "/Users/chaos/Github/research/abalone-ermine-22bb44b8/code/agy_beta/wave4_fixes/plots/1398283438516900096_joint_mcmc_v2_zp_pure45.png",
-    "chains": "/Users/chaos/Github/research/abalone-ermine-22bb44b8/code/agy_beta/wave4_fixes/1398283438516900096_chains_v2_zp_pure45.npz",
+    "plot": "posteriors_and_chains/plots/1398283438516900096_joint_mcmc_v2_zp_pure45.png",
+    "chains": "posteriors_and_chains/1398283438516900096_chains_v2_zp_pure45.npz",
     "sec": 57.2
   }
 }
