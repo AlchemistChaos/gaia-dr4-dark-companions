@@ -1,0 +1,650 @@
+{
+  "metadata": {
+    "title": "ESA Gaia DR4 VOParquet t_periastron XML Metadata Zero-Point Bug Reproducer",
+    "generated_utc": "2026-12-18T22:04:26Z",
+    "runtime_seconds": 40.52,
+    "documented_timesys_jd": 2455197.5,
+    "true_reference_epoch_jd": 2457936.875,
+    "exact_offset_days": 2739.375,
+    "cdn_base": "https://cdn.gea.esac.esa.int/"
+  },
+  "voparquet_xml_audit": {
+    "live_cdn77": {
+      "BhTwoBodyOrbit": {
+        "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Performance_verification/BhTwoBodyOrbit/data/BhTwoBodyOrbit.parquet",
+        "voparquet_version": "1.0",
+        "xml_bytes_len": 21087,
+        "xml_sha256": "75c6ad65d568b7b556407ca0fd08a36d9818da6fcbd59c08bdd4615cf34a2c7a",
+        "coosys": [
+          {
+            "ID": "ref_ICRS",
+            "epoch": "2017.5",
+            "system": "ICRS",
+            "refposition": "BARYCENTER"
+          }
+        ],
+        "timesys": {
+          "ref_JD_BARYCENTRIC": {
+            "ID": "ref_JD_BARYCENTRIC",
+            "timeorigin": "2455197.5",
+            "timescale": "TCB",
+            "refposition": "BARYCENTER"
+          }
+        },
+        "audited_fields": {
+          "t_periastron": {
+            "datatype": "double",
+            "unit": "d",
+            "ucd": "time.epoch",
+            "ref": "ref_JD_BARYCENTRIC",
+            "resolved_timesys": {
+              "ID": "ref_JD_BARYCENTRIC",
+              "timeorigin": "2455197.5",
+              "timescale": "TCB",
+              "refposition": "BARYCENTER"
+            }
+          }
+        }
+      },
+      "NssTwoBodyOrbit": {
+        "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssTwoBodyOrbit/data/region=000/sector_001/NssTwoBodyOrbit_000_001_001.parquet",
+        "voparquet_version": "1.0",
+        "xml_bytes_len": 30484,
+        "xml_sha256": "3db157d03f40851a0ba45999789826a8d5d86c4f09e9833c9fbff6dcd7956ec0",
+        "coosys": [
+          {
+            "ID": "ref_ICRS",
+            "epoch": "2017.5",
+            "system": "ICRS",
+            "refposition": "BARYCENTER"
+          }
+        ],
+        "timesys": {
+          "ref_JD_BARYCENTRIC": {
+            "ID": "ref_JD_BARYCENTRIC",
+            "timeorigin": "2455197.5",
+            "timescale": "TCB",
+            "refposition": "BARYCENTER"
+          }
+        },
+        "audited_fields": {
+          "t_periastron": {
+            "datatype": "double",
+            "unit": "d",
+            "ucd": "time.epoch",
+            "ref": "ref_JD_BARYCENTRIC",
+            "resolved_timesys": {
+              "ID": "ref_JD_BARYCENTRIC",
+              "timeorigin": "2455197.5",
+              "timescale": "TCB",
+              "refposition": "BARYCENTER"
+            }
+          },
+          "eclipse_time_primary": {
+            "datatype": "double",
+            "unit": "d",
+            "ucd": "time.crossing",
+            "ref": null,
+            "resolved_timesys": null
+          },
+          "eclipse_time_secondary": {
+            "datatype": "double",
+            "unit": "d",
+            "ucd": "time.crossing",
+            "ref": null,
+            "resolved_timesys": null
+          }
+        }
+      },
+      "NssTwoBodyOrbitSupp": {
+        "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssTwoBodyOrbitSupp/data/region=000/sector_001/NssTwoBodyOrbitSupp_000_001_001.parquet",
+        "voparquet_version": "1.0",
+        "xml_bytes_len": 30425,
+        "xml_sha256": "f0cc64033ec18a8b348f0ffd4a0cc85282e63ae22e21166f0395dd15f26b8e53",
+        "coosys": [
+          {
+            "ID": "ref_ICRS",
+            "epoch": "2017.5",
+            "system": "ICRS",
+            "refposition": "BARYCENTER"
+          }
+        ],
+        "timesys": {
+          "ref_JD_BARYCENTRIC": {
+            "ID": "ref_JD_BARYCENTRIC",
+            "timeorigin": "2455197.5",
+            "timescale": "TCB",
+            "refposition": "BARYCENTER"
+          }
+        },
+        "audited_fields": {
+          "t_periastron": {
+            "datatype": "double",
+            "unit": "d",
+            "ucd": "time.epoch",
+            "ref": "ref_JD_BARYCENTRIC",
+            "resolved_timesys": {
+              "ID": "ref_JD_BARYCENTRIC",
+              "timeorigin": "2455197.5",
+              "timescale": "TCB",
+              "refposition": "BARYCENTER"
+            }
+          },
+          "eclipse_time_primary": {
+            "datatype": "double",
+            "unit": "d",
+            "ucd": "time.crossing",
+            "ref": null,
+            "resolved_timesys": null
+          },
+          "eclipse_time_secondary": {
+            "datatype": "double",
+            "unit": "d",
+            "ucd": "time.crossing",
+            "ref": null,
+            "resolved_timesys": null
+          }
+        }
+      },
+      "NssMultipleOrbits": {
+        "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssMultipleOrbits/data/region=000/sector_001/NssMultipleOrbits_000_001_001.parquet",
+        "voparquet_version": "1.0",
+        "xml_bytes_len": 33707,
+        "xml_sha256": "5d14117d6bcf6deebe51384cdff84070b73f11d380807b2faa06425121e5ea22",
+        "coosys": [
+          {
+            "ID": "ref_ICRS",
+            "epoch": "2017.5",
+            "system": "ICRS",
+            "refposition": "BARYCENTER"
+          }
+        ],
+        "timesys": {
+          "ref_JD_BARYCENTRIC": {
+            "ID": "ref_JD_BARYCENTRIC",
+            "timeorigin": "2455197.5",
+            "timescale": "TCB",
+            "refposition": "BARYCENTER"
+          }
+        },
+        "audited_fields": {
+          "t_periastron": {
+            "datatype": "double",
+            "unit": "d",
+            "ucd": "time.epoch",
+            "ref": "ref_JD_BARYCENTRIC",
+            "resolved_timesys": {
+              "ID": "ref_JD_BARYCENTRIC",
+              "timeorigin": "2455197.5",
+              "timescale": "TCB",
+              "refposition": "BARYCENTER"
+            }
+          },
+          "t_periastron2": {
+            "datatype": "double",
+            "unit": "d",
+            "ucd": "time.epoch",
+            "ref": "ref_JD_BARYCENTRIC",
+            "resolved_timesys": {
+              "ID": "ref_JD_BARYCENTRIC",
+              "timeorigin": "2455197.5",
+              "timescale": "TCB",
+              "refposition": "BARYCENTER"
+            }
+          }
+        }
+      },
+      "RvsTwoBodyOrbit": {
+        "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsTwoBodyOrbit/data/region=000/sector_001/RvsTwoBodyOrbit_000_001_001.parquet",
+        "voparquet_version": "1.0",
+        "xml_bytes_len": 7414,
+        "xml_sha256": "38a30fd6464a68b8d46ff3b03f75d8e30e9cee7a9ed28a8665ca1f0024a129c8",
+        "coosys": [],
+        "timesys": {
+          "ref_JD_BARYCENTRIC": {
+            "ID": "ref_JD_BARYCENTRIC",
+            "timeorigin": "2455197.5",
+            "timescale": "TCB",
+            "refposition": "BARYCENTER"
+          }
+        },
+        "audited_fields": {
+          "t_periastron": {
+            "datatype": "double",
+            "unit": "d",
+            "ucd": "time.epoch",
+            "ref": "ref_JD_BARYCENTRIC",
+            "resolved_timesys": {
+              "ID": "ref_JD_BARYCENTRIC",
+              "timeorigin": "2455197.5",
+              "timescale": "TCB",
+              "refposition": "BARYCENTER"
+            }
+          }
+        }
+      },
+      "RvsEpochParametersSingle": {
+        "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/region=000/sector_001/RvsEpochParametersSingle_000_001_001.parquet",
+        "voparquet_version": "1.0",
+        "xml_bytes_len": 10029,
+        "xml_sha256": "62397c0378d4f69abd1689bae5b21a9496136697cc902b731e917e26d7fd42ee",
+        "coosys": [],
+        "timesys": {
+          "ref_JD_BARYCENTRIC": {
+            "ID": "ref_JD_BARYCENTRIC",
+            "timeorigin": "2455197.5",
+            "timescale": "TCB",
+            "refposition": "BARYCENTER"
+          }
+        },
+        "audited_fields": {
+          "obs_time_rv": {
+            "datatype": "double",
+            "unit": "d",
+            "ucd": "time.epoch",
+            "ref": "ref_JD_BARYCENTRIC",
+            "resolved_timesys": {
+              "ID": "ref_JD_BARYCENTRIC",
+              "timeorigin": "2455197.5",
+              "timescale": "TCB",
+              "refposition": "BARYCENTER"
+            }
+          }
+        }
+      }
+    },
+    "local_parquet_check": {
+      "bh_two_body_orbit.parquet": {
+        "path": "/Users/chaos/Github/research/abalone-ermine-22bb44b8/data/bh_two_body_orbit.parquet",
+        "metadata_keys": [
+          "parquet.avro.schema",
+          "writer.model.name",
+          "IVOA.VOTable-Parquet.version",
+          "IVOA.VOTable-Parquet.content"
+        ],
+        "has_voparquet_xml": true,
+        "xml_sha256": "75c6ad65d568b7b556407ca0fd08a36d9818da6fcbd59c08bdd4615cf34a2c7a",
+        "matches_live_cdn77_xml_byte_for_byte": true
+      },
+      "nss_two_body_orbit.parquet": {
+        "path": "/Users/chaos/Github/research/abalone-ermine-22bb44b8/data/nss_two_body_orbit.parquet",
+        "metadata_keys": [],
+        "has_voparquet_xml": false
+      },
+      "rvs_two_body_orbit.parquet": {
+        "path": "/Users/chaos/Github/research/abalone-ermine-22bb44b8/data/rvs_two_body_orbit.parquet",
+        "metadata_keys": [],
+        "has_voparquet_xml": false
+      }
+    }
+  },
+  "combined_summary": {
+    "n_independent_orbits": 8,
+    "exact_offset_j2017_5_minus_j2010_0_d": 2739.375,
+    "weighted_mean_delta_t0_d": 2739.375053,
+    "weighted_mean_sigma_d": 0.00336,
+    "residual_from_exact_d": 5.3e-05,
+    "z_score_vs_exact": 0.016,
+    "chi2_consistency_with_exact_2739_375": 1.572,
+    "dof_consistency": 8,
+    "max_abs_z_single_orbit": 0.887,
+    "total_delta_chi2": 2322574.79,
+    "sub_0_01d_precision_proven": true
+  },
+  "primary_8_orbits": [
+    {
+      "source_id": 6081751760764752640,
+      "label": "Gaia-BH4",
+      "table": "bh_two_body_orbit",
+      "solution_type": "AstroSpectroSB1 (PV)",
+      "rvs_shard_url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/region=A2030/sector_001/RvsEpochParametersSingle_A2030_001_001.parquet",
+      "n_rvs_total": 54,
+      "n_rvs_clean": 34,
+      "obs_time_rv_min_d": 2029.489,
+      "obs_time_rv_max_d": 3475.1856,
+      "obs_epoch_yr_min": 2015.556,
+      "obs_epoch_yr_max": 2019.515,
+      "period_d": 1.8777949251220063,
+      "t_periastron_catalog_d": -0.2447697839655587,
+      "eccentricity": 0.0313735619631315,
+      "arg_periastron_deg": 232.386359478117,
+      "semi_amplitude_kms": 318.0643365349591,
+      "gamma_kms": -6.537668491953767,
+      "phase_shift_2739_frac": 0.825436,
+      "rms_documented_2455197_5_kms": 228.0759,
+      "rms_true_2457936_875_kms": 22.9909,
+      "chi2_documented_2455197_5": 24506.32,
+      "chi2_true_2457936_875": 192.69,
+      "chi2_red_documented_2455197_5": 720.774,
+      "chi2_red_true_2457936_875": 5.667,
+      "delta_chi2_improvement": 24313.63,
+      "delta_t0_best_d": 2739.375055,
+      "delta_t0_sigma_formal_d": 0.001806,
+      "delta_t0_sigma_eff_d": 0.004364,
+      "delta_t0_minus_2739_375_d": 5.5e-05,
+      "z_score_vs_2739_375": 0.012
+    },
+    {
+      "source_id": 552611967772800,
+      "label": "SB1 P=4.14d",
+      "table": "nss_two_body_orbit",
+      "solution_type": "SB1",
+      "rvs_shard_url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/region=000/sector_001/RvsEpochParametersSingle_000_001_001.parquet",
+      "n_rvs_total": 53,
+      "n_rvs_clean": 53,
+      "obs_time_rv_min_d": 1709.1951,
+      "obs_time_rv_max_d": 3552.2908,
+      "obs_epoch_yr_min": 2014.68,
+      "obs_epoch_yr_max": 2019.726,
+      "period_d": 4.139559031586546,
+      "t_periastron_catalog_d": 0.6316860705281382,
+      "eccentricity": 0.01149040241039066,
+      "arg_periastron_deg": 330.0016322673089,
+      "semi_amplitude_kms": 44.03882571127786,
+      "gamma_kms": -5.7982197366445245,
+      "phase_shift_2739_frac": 0.755269,
+      "rms_documented_2455197_5_kms": 41.3365,
+      "rms_true_2457936_875_kms": 3.1864,
+      "chi2_documented_2455197_5": 15633.63,
+      "chi2_true_2457936_875": 104.46,
+      "chi2_red_documented_2455197_5": 294.974,
+      "chi2_red_true_2457936_875": 1.971,
+      "delta_chi2_improvement": 15529.17,
+      "delta_t0_best_d": 2739.375017,
+      "delta_t0_sigma_formal_d": 0.007691,
+      "delta_t0_sigma_eff_d": 0.010901,
+      "delta_t0_minus_2739_375_d": 1.7e-05,
+      "z_score_vs_2739_375": 0.002
+    },
+    {
+      "source_id": 4974665563019499264,
+      "label": "SB1 P=22.1d",
+      "table": "nss_two_body_orbit",
+      "solution_type": "SB1",
+      "rvs_shard_url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/region=8220/sector_001/RvsEpochParametersSingle_8220_001_001.parquet",
+      "n_rvs_total": 60,
+      "n_rvs_clean": 51,
+      "obs_time_rv_min_d": 1749.5509,
+      "obs_time_rv_max_d": 3546.0785,
+      "obs_epoch_yr_min": 2014.79,
+      "obs_epoch_yr_max": 2019.709,
+      "period_d": 22.142066283967118,
+      "t_periastron_catalog_d": -6.9851627726353955,
+      "eccentricity": 0.3460655096281004,
+      "arg_periastron_deg": 7.1620636273494345,
+      "semi_amplitude_kms": 22.503593543219782,
+      "gamma_kms": -2.331926567813966,
+      "phase_shift_2739_frac": 0.718128,
+      "rms_documented_2455197_5_kms": 24.9306,
+      "rms_true_2457936_875_kms": 0.1934,
+      "chi2_documented_2455197_5": 664546.12,
+      "chi2_true_2457936_875": 38.58,
+      "chi2_red_documented_2455197_5": 13030.316,
+      "chi2_red_true_2457936_875": 0.757,
+      "delta_chi2_improvement": 664507.54,
+      "delta_t0_best_d": 2739.375052,
+      "delta_t0_sigma_formal_d": 0.006062,
+      "delta_t0_sigma_eff_d": 0.006062,
+      "delta_t0_minus_2739_375_d": 5.2e-05,
+      "z_score_vs_2739_375": 0.009
+    },
+    {
+      "source_id": 453848476917961344,
+      "label": "AS-SB1 P=190d",
+      "table": "nss_two_body_orbit",
+      "solution_type": "AstroSpectroSB1",
+      "rvs_shard_url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/region=03021/sector_001/RvsEpochParametersSingle_03021_001_001.parquet",
+      "n_rvs_total": 40,
+      "n_rvs_clean": 39,
+      "obs_time_rv_min_d": 1831.0715,
+      "obs_time_rv_max_d": 3654.1198,
+      "obs_epoch_yr_min": 2015.013,
+      "obs_epoch_yr_max": 2020.004,
+      "period_d": 189.55663475640682,
+      "t_periastron_catalog_d": -15.639359924761187,
+      "eccentricity": 0.021798323571249598,
+      "arg_periastron_deg": 11.862749172229709,
+      "semi_amplitude_kms": 26.99570007638978,
+      "gamma_kms": -22.667655397670043,
+      "phase_shift_2739_frac": 0.451486,
+      "rms_documented_2455197_5_kms": 32.551,
+      "rms_true_2457936_875_kms": 1.2103,
+      "chi2_documented_2455197_5": 32501.14,
+      "chi2_true_2457936_875": 37.79,
+      "chi2_red_documented_2455197_5": 833.362,
+      "chi2_red_true_2457936_875": 0.969,
+      "delta_chi2_improvement": 32463.35,
+      "delta_t0_best_d": 2739.367481,
+      "delta_t0_sigma_formal_d": 0.263455,
+      "delta_t0_sigma_eff_d": 0.263455,
+      "delta_t0_minus_2739_375_d": -0.007519,
+      "z_score_vs_2739_375": -0.029
+    },
+    {
+      "source_id": 6425795958477665280,
+      "label": "AS-SB1 P=726d",
+      "table": "nss_two_body_orbit",
+      "solution_type": "AstroSpectroSB1",
+      "rvs_shard_url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/region=B021/sector_001/RvsEpochParametersSingle_B021_001_001.parquet",
+      "n_rvs_total": 81,
+      "n_rvs_clean": 72,
+      "obs_time_rv_min_d": 1797.033,
+      "obs_time_rv_max_d": 3639.0774,
+      "obs_epoch_yr_min": 2014.92,
+      "obs_epoch_yr_max": 2019.963,
+      "period_d": 726.2302487850634,
+      "t_periastron_catalog_d": -360.0455611343945,
+      "eccentricity": 0.7925430255529365,
+      "arg_periastron_deg": 147.8127793459462,
+      "semi_amplitude_kms": 28.571766546220594,
+      "gamma_kms": 10.928931106700105,
+      "phase_shift_2739_frac": 0.772048,
+      "rms_documented_2455197_5_kms": 23.8631,
+      "rms_true_2457936_875_kms": 0.2506,
+      "chi2_documented_2455197_5": 1564564.51,
+      "chi2_true_2457936_875": 145.76,
+      "chi2_red_documented_2455197_5": 21730.063,
+      "chi2_red_true_2457936_875": 2.024,
+      "delta_chi2_improvement": 1564418.75,
+      "delta_t0_best_d": 2739.375555,
+      "delta_t0_sigma_formal_d": 0.033334,
+      "delta_t0_sigma_eff_d": 0.047761,
+      "delta_t0_minus_2739_375_d": 0.000555,
+      "z_score_vs_2739_375": 0.012
+    },
+    {
+      "source_id": 66627828480768,
+      "label": "AS-SB1 P=944d",
+      "table": "nss_two_body_orbit",
+      "solution_type": "AstroSpectroSB1",
+      "rvs_shard_url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/region=000/sector_001/RvsEpochParametersSingle_000_001_001.parquet",
+      "n_rvs_total": 45,
+      "n_rvs_clean": 41,
+      "obs_time_rv_min_d": 1871.017,
+      "obs_time_rv_max_d": 3666.9233,
+      "obs_epoch_yr_min": 2015.123,
+      "obs_epoch_yr_max": 2020.039,
+      "period_d": 943.9179465979323,
+      "t_periastron_catalog_d": -47.02386123367193,
+      "eccentricity": 0.03412250075191847,
+      "arg_periastron_deg": 285.7333061701035,
+      "semi_amplitude_kms": 5.508390522500914,
+      "gamma_kms": 40.18765521873123,
+      "phase_shift_2739_frac": 0.902133,
+      "rms_documented_2455197_5_kms": 2.5132,
+      "rms_true_2457936_875_kms": 0.3642,
+      "chi2_documented_2455197_5": 1427.2,
+      "chi2_true_2457936_875": 28.88,
+      "chi2_red_documented_2455197_5": 34.81,
+      "chi2_red_true_2457936_875": 0.704,
+      "delta_chi2_improvement": 1398.32,
+      "delta_t0_best_d": 2738.570525,
+      "delta_t0_sigma_formal_d": 2.378446,
+      "delta_t0_sigma_eff_d": 2.378446,
+      "delta_t0_minus_2739_375_d": -0.804475,
+      "z_score_vs_2739_375": -0.338
+    },
+    {
+      "source_id": 472003196296355712,
+      "label": "AS-SB1 P=2583d",
+      "table": "nss_two_body_orbit",
+      "solution_type": "AstroSpectroSB1",
+      "rvs_shard_url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/region=0310/sector_001/RvsEpochParametersSingle_0310_001_002.parquet",
+      "n_rvs_total": 50,
+      "n_rvs_clean": 45,
+      "obs_time_rv_min_d": 1847.1557,
+      "obs_time_rv_max_d": 3577.3583,
+      "obs_epoch_yr_min": 2015.057,
+      "obs_epoch_yr_max": 2019.794,
+      "period_d": 2583.1393792544736,
+      "t_periastron_catalog_d": 727.3694496109192,
+      "eccentricity": 0.20186166597894795,
+      "arg_periastron_deg": 175.38209593726447,
+      "semi_amplitude_kms": 13.242235175665414,
+      "gamma_kms": 8.134896207003932,
+      "phase_shift_2739_frac": 0.060483,
+      "rms_documented_2455197_5_kms": 3.829,
+      "rms_true_2457936_875_kms": 1.5463,
+      "chi2_documented_2455197_5": 373.19,
+      "chi2_true_2457936_875": 43.05,
+      "chi2_red_documented_2455197_5": 8.293,
+      "chi2_red_true_2457936_875": 0.957,
+      "delta_chi2_improvement": 330.14,
+      "delta_t0_best_d": 2746.266302,
+      "delta_t0_sigma_formal_d": 7.769447,
+      "delta_t0_sigma_eff_d": 7.769447,
+      "delta_t0_minus_2739_375_d": 6.891302,
+      "z_score_vs_2739_375": 0.887
+    },
+    {
+      "source_id": 4318465066420528000,
+      "label": "Gaia-BH3",
+      "table": "bh_two_body_orbit",
+      "solution_type": "AstroSpectroSB1 (PV)",
+      "rvs_shard_url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/region=713313/sector_001/RvsEpochParametersSingle_713313_001_001.parquet",
+      "n_rvs_total": 17,
+      "n_rvs_clean": 17,
+      "obs_time_rv_min_d": 1812.5962,
+      "obs_time_rv_max_d": 3603.0962,
+      "obs_epoch_yr_min": 2014.963,
+      "obs_epoch_yr_max": 2019.865,
+      "period_d": 4399.626539833355,
+      "t_periastron_catalog_d": 240.85834506816275,
+      "eccentricity": 0.7392530387003367,
+      "arg_periastron_deg": 78.11577268733323,
+      "semi_amplitude_kms": 55.93801224231238,
+      "gamma_kms": -356.9513256753929,
+      "phase_shift_2739_frac": 0.622638,
+      "rms_documented_2455197_5_kms": 47.2685,
+      "rms_true_2457936_875_kms": 1.6135,
+      "chi2_documented_2455197_5": 19633.01,
+      "chi2_true_2457936_875": 19.12,
+      "chi2_red_documented_2455197_5": 1154.883,
+      "chi2_red_true_2457936_875": 1.125,
+      "delta_chi2_improvement": 19613.89,
+      "delta_t0_best_d": 2745.925868,
+      "delta_t0_sigma_formal_d": 7.495523,
+      "delta_t0_sigma_eff_d": 8.00323,
+      "delta_t0_minus_2739_375_d": 6.550868,
+      "z_score_vs_2739_375": 0.819
+    }
+  ],
+  "bonus_cross_table_checks": [
+    {
+      "source_id": 4318465066420528000,
+      "label": "Gaia-BH3 (NssTwoBodyOrbit)",
+      "table": "nss_two_body_orbit",
+      "solution_type": "AstroSpectroSB1",
+      "rvs_shard_url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/region=713313/sector_001/RvsEpochParametersSingle_713313_001_001.parquet",
+      "n_rvs_total": 17,
+      "n_rvs_clean": 17,
+      "obs_time_rv_min_d": 1812.5962,
+      "obs_time_rv_max_d": 3603.0962,
+      "obs_epoch_yr_min": 2014.963,
+      "obs_epoch_yr_max": 2019.865,
+      "period_d": 4142.853400251992,
+      "t_periastron_catalog_d": 241.43842835142507,
+      "eccentricity": 0.7260316996036409,
+      "arg_periastron_deg": 78.04668210846218,
+      "semi_amplitude_kms": 56.76002553234868,
+      "gamma_kms": -356.97659408900125,
+      "phase_shift_2739_frac": 0.661229,
+      "rms_documented_2455197_5_kms": 47.6246,
+      "rms_true_2457936_875_kms": 1.518,
+      "chi2_documented_2455197_5": 20371.5,
+      "chi2_true_2457936_875": 15.96,
+      "chi2_red_documented_2455197_5": 1198.324,
+      "chi2_red_true_2457936_875": 0.939,
+      "delta_chi2_improvement": 20355.54,
+      "delta_t0_best_d": 2738.953002,
+      "delta_t0_sigma_formal_d": 6.265768,
+      "delta_t0_sigma_eff_d": 6.265768,
+      "delta_t0_minus_2739_375_d": -0.421998,
+      "z_score_vs_2739_375": -0.067
+    },
+    {
+      "source_id": 4318465066420528000,
+      "label": "Gaia-BH3 (RvsTwoBodyOrbit)",
+      "table": "rvs_two_body_orbit",
+      "solution_type": "RvsTwoBodyOrbit (LIA)",
+      "rvs_shard_url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/region=713313/sector_001/RvsEpochParametersSingle_713313_001_001.parquet",
+      "n_rvs_total": 17,
+      "n_rvs_clean": 17,
+      "obs_time_rv_min_d": 1812.5962,
+      "obs_time_rv_max_d": 3603.0962,
+      "obs_epoch_yr_min": 2014.963,
+      "obs_epoch_yr_max": 2019.865,
+      "period_d": 4194.7128508714295,
+      "t_periastron_catalog_d": 240.40335807249335,
+      "eccentricity": 0.7261804199280615,
+      "arg_periastron_deg": 77.77133174343761,
+      "semi_amplitude_kms": 56.59021759033203,
+      "gamma_kms": -357.1026916503906,
+      "phase_shift_2739_frac": 0.653054,
+      "rms_documented_2455197_5_kms": 47.6299,
+      "rms_true_2457936_875_kms": 1.5071,
+      "chi2_documented_2455197_5": 20256.26,
+      "chi2_true_2457936_875": 15.79,
+      "chi2_red_documented_2455197_5": 1191.545,
+      "chi2_red_true_2457936_875": 0.929,
+      "delta_chi2_improvement": 20240.47,
+      "delta_t0_best_d": 2741.151888,
+      "delta_t0_sigma_formal_d": 6.370053,
+      "delta_t0_sigma_eff_d": 6.370053,
+      "delta_t0_minus_2739_375_d": 1.776888,
+      "z_score_vs_2739_375": 0.279
+    },
+    {
+      "source_id": 66627828480768,
+      "label": "66627828480768 (RvsTwoBodyOrbit)",
+      "table": "rvs_two_body_orbit",
+      "solution_type": "RvsTwoBodyOrbit (LIA)",
+      "rvs_shard_url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/region=000/sector_001/RvsEpochParametersSingle_000_001_001.parquet",
+      "n_rvs_total": 45,
+      "n_rvs_clean": 41,
+      "obs_time_rv_min_d": 1871.017,
+      "obs_time_rv_max_d": 3666.9233,
+      "obs_epoch_yr_min": 2015.123,
+      "obs_epoch_yr_max": 2020.039,
+      "period_d": 932.8986685839956,
+      "t_periastron_catalog_d": -378.2853718148692,
+      "eccentricity": 0.04707387589833408,
+      "arg_periastron_deg": 157.17328999229318,
+      "semi_amplitude_kms": 5.026371955871582,
+      "gamma_kms": 40.02382278442383,
+      "phase_shift_2739_frac": 0.936412,
+      "rms_documented_2455197_5_kms": 1.4984,
+      "rms_true_2457936_875_kms": 0.5902,
+      "chi2_documented_2455197_5": 499.68,
+      "chi2_true_2457936_875": 77.08,
+      "chi2_red_documented_2455197_5": 12.187,
+      "chi2_red_true_2457936_875": 1.88,
+      "delta_chi2_improvement": 422.6,
+      "delta_t0_best_d": 2745.846721,
+      "delta_t0_sigma_formal_d": 2.560906,
+      "delta_t0_sigma_eff_d": 3.404915,
+      "delta_t0_minus_2739_375_d": 6.471721,
+      "z_score_vs_2739_375": 1.901
+    }
+  ]
+}

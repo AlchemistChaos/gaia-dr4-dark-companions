@@ -1,0 +1,669 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="bh_two_body_orbit">
+      <DESCRIPTION>
+        This table gives detailed information on all the dormant black holes and candidates
+        presented in the Gaia DR4 performance verification paper `Gaia Data Release 4: Dormant Black Holes Discovered in Binaries'.
+      </DESCRIPTION>
+      <FIELD name="gaia_black_hole_candidate_id"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Gaia black-hole candidate identifier including a running number
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gaia_black_hole_name"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Gaia black-hole candidate name
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="confidence_level"
+             datatype="int"
+             ucd="meta.code">
+        <DESCRIPTION>
+          Confidence level for the black-hole nature of the dark component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="refute_reason"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Reason for considering a candidate as false (refuted)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source Identifier (DR4)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="special_solution_flag"
+             datatype="boolean"
+             ucd="meta.code">
+        <DESCRIPTION>
+          Special improved solution or original NSS solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="solution_type"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.note">
+        <DESCRIPTION>
+          NSS model adopted
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="subtype"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.note">
+        <DESCRIPTION>
+          NSS model sub-type
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bit_index"
+             datatype="long"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Boolean mask for the fields in the correlation matrix
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obj_func_value"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Value of the objective function at the solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gof"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          Goodness of fit in the Hipparcos sense
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="significance"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          The significance of the solution (i.e. how worth keeping a model is)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="correlations"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Vector form of the upper triangle of the correlation matrix (column-major ordered)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra"
+             datatype="double"
+             ucd="pos.eq.ra;meta.main"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Right ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.ra"
+             utype="stc:AstroCoords.Position3D.Error3.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of right ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec"
+             datatype="double"
+             ucd="pos.eq.dec;meta.main"
+             utype="stc:AstroCoords.Position3D.Value3.C2"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.dec"
+             utype="stc:AstroCoords.Position3D.Error3.C2"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax"
+             datatype="double"
+             ucd="pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_error"
+             datatype="float"
+             ucd="stat.error;pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra"
+             datatype="double"
+             ucd="pos.pm;pos.eq.ra"
+             utype="stc:AstroCoords.Velocity3D.Value3.C1"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in right ascension direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.ra"
+             utype="stc:AstroCoords.Velocity3D.Error3.C1"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error of proper motion in right ascension direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec"
+             datatype="double"
+             ucd="pos.pm;pos.eq.dec"
+             utype="stc:AstroCoords.Velocity3D.Value3.C2"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in declination direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.dec"
+             utype="stc:AstroCoords.Velocity3D.Error3.C2"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error of proper motion in declination direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="period"
+             datatype="double"
+             ucd="time.period"
+             unit="d">
+        <DESCRIPTION>
+          Orbital Period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="period_error"
+             datatype="float"
+             ucd="stat.error;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Standard error of Orbital Period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_periastron"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_periastron_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Standard error of Periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="eccentricity"
+             datatype="double"
+             ucd="src.orbital.eccentricity">
+        <DESCRIPTION>
+          Eccentricity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="eccentricity_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.eccentricity">
+        <DESCRIPTION>
+          Standard error of eccentricity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inclination"
+             datatype="double"
+             ucd="src.orbital.inclination"
+             unit="deg">
+        <DESCRIPTION>
+          Orbital inclination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inclination_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.inclination"
+             unit="deg">
+        <DESCRIPTION>
+          Standard error of Orbital inclination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arg_periastron"
+             datatype="double"
+             ucd="src.orbital.periastron"
+             unit="deg">
+        <DESCRIPTION>
+          Argument of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arg_periastron_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.periastron"
+             unit="deg">
+        <DESCRIPTION>
+          Standard error of Argument of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pos_ascending_node"
+             datatype="double"
+             ucd="pos.posAng;src.orbital.node"
+             unit="deg">
+        <DESCRIPTION>
+          Position angle of the ascending node
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pos_ascending_node_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.node"
+             unit="deg">
+        <DESCRIPTION>
+          Standard error of the ascending node
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis"
+             datatype="double"
+             ucd="src.orbital;phys.angSize.smajAxis"
+             unit="mas">
+        <DESCRIPTION>
+          Angular semi-major axis of the photocentre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis_error"
+             datatype="float"
+             ucd="stat.error;phys.angSize.smajAxis"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of angular semi-major axis of the photocentre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="center_of_mass_velocity"
+             datatype="double"
+             ucd="spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          The velocity of the centre of mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="center_of_mass_velocity_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error of the velocity of the centre of mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_amplitude_primary"
+             datatype="double"
+             ucd="spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Semi-amplitude of the radial velocity curve for first component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_amplitude_primary_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error of semi-amplitude of the primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_jitter"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="mas">
+        <DESCRIPTION>
+          Astrometric jitter term
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tuwe_uncertainty_rescaled"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Have the transit-binned uncertainties been multiplied by the TUWE?
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tuwe"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Transit unit-weight error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_used"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Availability and use of radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_used_in_astrometry"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;em.opt.I"
+             utype="stc:AstroCoords.Velocity3D.Value3.C3"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Assumed radial velocity of the source used in the astrometric solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_function_astro"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          The astrometric mass function of the solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_function_astro_upper"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          The astrometric mass function of the solution; upper confidence limit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_function_astro_lower"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          The astrometric mass function of the solution; lower confidence limit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_function_spectro"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          The spectroscopic mass function of the solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_function_spectro_upper"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          The spectroscopic mass function of the solution; upper confidence limit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_function_spectro_lower"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          The spectroscopic mass function of the solution; lower confidence limit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m1"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Primary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m1_lower"
+             datatype="float"
+             ucd="phys.mass;stat.value"
+             unit="solMass">
+        <DESCRIPTION>
+          Lower confidence level (16th percentile) of the primary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m1_upper"
+             datatype="float"
+             ucd="phys.mass;stat.value"
+             unit="solMass">
+        <DESCRIPTION>
+          Upper confidence level (84th percentile) of the primary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m2"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Secondary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m2_lower"
+             datatype="float"
+             ucd="phys.mass;stat.value"
+             unit="solMass">
+        <DESCRIPTION>
+          Lower confidence level (16th percentile) of the secondary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m2_upper"
+             datatype="float"
+             ucd="phys.mass;stat.value"
+             unit="solMass">
+        <DESCRIPTION>
+          Upper confidence level (84th percentile) of the secondary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fluxratio"
+             datatype="float"
+             ucd="phys.luminosity;arith.ratio">
+        <DESCRIPTION>
+          Flux ratio of the secondary to the primary in the G-band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fluxratio_lower"
+             datatype="float"
+             ucd="stat.value;phys.luminosity;arith.ratio">
+        <DESCRIPTION>
+          Lower value of the flux ratio
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fluxratio_upper"
+             datatype="float"
+             ucd="stat.value;phys.luminosity;arith.ratio">
+        <DESCRIPTION>
+          Upper value of the flux ratio
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="combination_method"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code">
+        <DESCRIPTION>
+          Combination of NSS solutions used for mass determination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m1_ref"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Reference for the primary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m2_ref"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.ref">
+        <DESCRIPTION>
+          Reference for the secondary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_mean_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          G-band mean magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_rp"
+             datatype="float"
+             ucd="phot.color;em.opt.B;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          BP-RP colour
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ag"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abp"
+             datatype="float"
+             ucd="phys.absorption;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arp"
+             datatype="float"
+             ucd="phys.absorption;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a0_ref"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.ref">
+        <DESCRIPTION>
+          Reference for the extinction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abs_g_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute G magnitude (possibly reddened)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abs_g_mag_dereddened"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          De-reddened absolute G magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_rp_dereddened"
+             datatype="float"
+             ucd="phot.color;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          De-reddened  BP-RP colour
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tentative_parallax_bias"
+             datatype="double"
+             ucd="stat.error.sys;pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Parallax bias correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="notes"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Miscellaneous notes and information
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

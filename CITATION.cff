@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this dataset, verification code, or ESA Gaia DR4 schema disclosure, please cite this release."
+title: "Gaia DR4 Multi-Survey Dark Compact-Object Search & Upstream ESA VOParquet/TAP Metadata Disclosure (v1.0)"
+type: dataset
+version: "1.0.0"
+doi: "10.5281/zenodo.25403308"
+date-released: "2026-12-19"
+license: CC-BY-4.0
+authors:
+  - family-names: "Baig"
+    given-names: "River"
+    orcid: "https://orcid.org/0009-0007-9272-9577"
+    affiliation: "Independent Researcher"
+    alias: "AlchemistChaos"
+keywords:
+  - "Gaia DR4"
+  - "astrometry"
+  - "compact objects"
+  - "neutron stars"
+  - "white dwarfs"
+  - "VOParquet"
+  - "IVOA"
+  - "binary stars"
+abstract: >-
+  Frozen, 100% offline-reproducible verification archive from a multi-survey
+  Gaia DR4 compact-object search and metadata audit. Includes (1) triple-blind
+  proof and standalone reproducer of three unreported ESA Gaia DR4 orbital
+  metadata defects (6,595,803-row t_periastron* +2,739.375-day VOParquet XML
+  <TIMESYS> offset, 1,188,430-row eclipse_time_* missing ref=, and 2,623-row
+  upstream TAP/VOParquet arg_periastron2 km/s unit defect), (2) observer
+  follow-up packets and ephemerides for two unpublished compact-object
+  candidates (Gaia DR4 472003196296355712 edge-on heavy neutron-star candidate
+  and Gaia DR4 5788346533133183744 454-ly ultra-eccentric compact-remnant
+  binary), (3) an OrbitalPeriodConstrained pipeline-rescue benchmark
+  (1398283438516900096), (4) a 23,930-row known-compact-object novelty
+  firewall, and (5) an offline interactive HTML proof explorer.

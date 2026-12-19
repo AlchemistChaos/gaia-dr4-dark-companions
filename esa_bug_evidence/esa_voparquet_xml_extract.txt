@@ -1,0 +1,257 @@
+================================================================================
+VERBATIM ESA GAIA DR4 VOPARQUET XML METADATA EXTRACT (`IVOA.VOTable-Parquet.content`)
+Extracted UTC: 2026-12-18T22:03:45Z
+================================================================================
+
+BUG SUMMARY:
+  Every Gaia DR4 orbital-solution VOParquet table declares:
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+  and tags `t_periastron` (plus `t_periastron2` in NssMultipleOrbits) with `ref="ref_JD_BARYCENTRIC"`
+  (JD 2455197.5 = J2010.0 TCB) — IDENTICAL to `obs_time_rv` in `RvsEpochParametersSingle`.
+  Note: `eclipse_time_primary` and `eclipse_time_secondary` in NssTwoBodyOrbit/Supp omit `ref`
+  entirely while `ref_JD_BARYCENTRIC` (2455197.5) is the sole TIMESYS in the file.
+  Empirically, `obs_time_rv` IS relative to JD 2455197.5 (J2010.0), whereas `t_periastron`
+  (and `eclipse_time_*`) are relative to J2017.5 = JD 2457936.875 TCB (offset = +2739.375 d exact).
+
+--- [BhTwoBodyOrbit] LIVE ESA CDN77 ---
+URL: https://cdn.gea.esac.esa.int/Gaia/gdr4/Performance_verification/BhTwoBodyOrbit/data/BhTwoBodyOrbit.parquet
+Parquet Metadata Key: IVOA.VOTable-Parquet.content (v1.0)
+Full XML Length: 21087 bytes | SHA-256: 75c6ad65d568b7b556407ca0fd08a36d9818da6fcbd59c08bdd4615cf34a2c7a
+
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+<TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+<TABLE name="bh_two_body_orbit">
+      <DESCRIPTION>
+        This table gives detailed information on all the dormant black holes and candidates
+        presented in the Gaia DR4 performance verification paper `Gaia Data Release 4: Dormant Black Holes Discovered in Binaries'.
+      </DESCRIPTION>
+<FIELD name="t_periastron"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+<FIELD name="t_periastron_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Standard error of Periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+
+--- [NssTwoBodyOrbit] LIVE ESA CDN77 ---
+URL: https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssTwoBodyOrbit/data/region=000/sector_001/NssTwoBodyOrbit_000_001_001.parquet
+Parquet Metadata Key: IVOA.VOTable-Parquet.content (v1.0)
+Full XML Length: 30484 bytes | SHA-256: 3db157d03f40851a0ba45999789826a8d5d86c4f09e9833c9fbff6dcd7956ec0
+
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+<TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+<TABLE name="nss_two_body_orbit">
+      <DESCRIPTION>
+        This table contains non-single-star orbital models for sources compatible with an orbital two-body solution. This covers astrometric binaries, spectroscopic binaries, eclipsing binaries and certain combinations thereof.
+      </DESCRIPTION>
+<FIELD name="t_periastron"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+<FIELD name="t_periastron_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Standard error of Periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+<FIELD name="eclipse_time_primary"
+             datatype="double"
+             ucd="time.crossing"
+             unit="d">
+        <DESCRIPTION>
+          Time of mid-eclipse of the primary by the secondary
+        </DESCRIPTION>
+      </FIELD>
+<FIELD name="eclipse_time_secondary"
+             datatype="double"
+             ucd="time.crossing"
+             unit="d">
+        <DESCRIPTION>
+          Time of mid-eclipse of the secondary by the primary
+        </DESCRIPTION>
+      </FIELD>
+
+--- [NssTwoBodyOrbitSupp] LIVE ESA CDN77 ---
+URL: https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssTwoBodyOrbitSupp/data/region=000/sector_001/NssTwoBodyOrbitSupp_000_001_001.parquet
+Parquet Metadata Key: IVOA.VOTable-Parquet.content (v1.0)
+Full XML Length: 30425 bytes | SHA-256: f0cc64033ec18a8b348f0ffd4a0cc85282e63ae22e21166f0395dd15f26b8e53
+
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+<TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+<TABLE name="nss_two_body_orbit_supp">
+      <DESCRIPTION>
+        This table contains supplementary sources having an orbital two-body solution, that were detected as missing from the main catalogue table for these items.
+      </DESCRIPTION>
+<FIELD name="t_periastron"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+<FIELD name="t_periastron_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Standard error of Periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+<FIELD name="eclipse_time_primary"
+             datatype="double"
+             ucd="time.crossing"
+             unit="d">
+        <DESCRIPTION>
+          Time of mid-eclipse of the primary by the secondary
+        </DESCRIPTION>
+      </FIELD>
+<FIELD name="eclipse_time_secondary"
+             datatype="double"
+             ucd="time.crossing"
+             unit="d">
+        <DESCRIPTION>
+          Time of mid-eclipse of the secondary by the primary
+        </DESCRIPTION>
+      </FIELD>
+
+--- [NssMultipleOrbits] LIVE ESA CDN77 ---
+URL: https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssMultipleOrbits/data/region=000/sector_001/NssMultipleOrbits_000_001_001.parquet
+Parquet Metadata Key: IVOA.VOTable-Parquet.content (v1.0)
+Full XML Length: 33707 bytes | SHA-256: 5d14117d6bcf6deebe51384cdff84070b73f11d380807b2faa06425121e5ea22
+
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+<TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+<TABLE name="nss_multiple_orbits">
+      <DESCRIPTION>
+        This table contains non-single-star orbital models for sources compatible with solutions having more than two bodies.
+      </DESCRIPTION>
+<FIELD name="t_periastron"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Epoch of periastron passage for the first orbit.
+        </DESCRIPTION>
+      </FIELD>
+<FIELD name="t_periastron_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Standard error of Epoch of periastron passage for the first orbit.
+        </DESCRIPTION>
+      </FIELD>
+<FIELD name="t_periastron2"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Epoch of periastron passage for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+<FIELD name="t_periastron2_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Standard error of Epoch of periastron passage for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+
+--- [RvsTwoBodyOrbit] LIVE ESA CDN77 ---
+URL: https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsTwoBodyOrbit/data/region=000/sector_001/RvsTwoBodyOrbit_000_001_001.parquet
+Parquet Metadata Key: IVOA.VOTable-Parquet.content (v1.0)
+Full XML Length: 7414 bytes | SHA-256: 38a30fd6464a68b8d46ff3b03f75d8e30e9cee7a9ed28a8665ca1f0024a129c8
+
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+<TABLE name="rvs_two_body_orbit">
+      <DESCRIPTION>
+        This table stores the binary solutions derived from the analysis performed by the Line Integral Analysis (LIA) modules.
+      </DESCRIPTION>
+<FIELD name="t_periastron"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+<FIELD name="t_periastron_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Standard error on periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+
+--- [RvsEpochParametersSingle] LIVE ESA CDN77 ---
+URL: https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/region=000/sector_001/RvsEpochParametersSingle_000_001_001.parquet
+Parquet Metadata Key: IVOA.VOTable-Parquet.content (v1.0)
+Full XML Length: 10029 bytes | SHA-256: 62397c0378d4f69abd1689bae5b21a9496136697cc902b731e917e26d7fd42ee
+
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+<TABLE name="rvs_epoch_parameters_single">
+      <DESCRIPTION>
+        This table contains epoch-level RVS data, hosting transit-level information for radial velocity, spectral line broadening, and Grvs magnitudes. It applies to single-lined sources, i.e. sources whose RVS spectra show a single set of spectral lines, consistent with a single stellar component, and for which a unique radial velocity can be measured.
+      </DESCRIPTION>
+<FIELD name="obs_time_rv"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Observing time
+        </DESCRIPTION>
+      </FIELD>
+
+--- [LOCAL VERIFICATION] data/bh_two_body_orbit.parquet ---
+Local XML SHA-256: 75c6ad65d568b7b556407ca0fd08a36d9818da6fcbd59c08bdd4615cf34a2c7a
+Matches Live CDN77 BhTwoBodyOrbit.parquet XML byte-for-byte: True
+

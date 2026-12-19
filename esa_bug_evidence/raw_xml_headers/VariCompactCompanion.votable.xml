@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="vari_compact_companion">
+      <DESCRIPTION>
+        This table describes the compact companion candidates.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="period"
+             datatype="double"
+             ucd="time.period"
+             unit="d">
+        <DESCRIPTION>
+          Orbital period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="period_error"
+             datatype="float"
+             ucd="stat.error;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Orbital period error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t0_g"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          G-band reference time
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t0_g_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          G-band reference time error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t0_bp"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          BP-band reference time
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t0_bp_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          BP-band reference time error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t0_rp"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          RP-band reference time
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t0_rp_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          RP-band reference time error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="harmonic_model_params_g"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.Fourier"
+             unit="mag">
+        <DESCRIPTION>
+          G-band harmonics
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="harmonic_model_params_g_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.Fourier"
+             unit="mag">
+        <DESCRIPTION>
+          G-band harmonics errors
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="harmonic_model_params_bp"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.Fourier"
+             unit="mag">
+        <DESCRIPTION>
+          BP-band harmonics
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="harmonic_model_params_bp_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.Fourier"
+             unit="mag">
+        <DESCRIPTION>
+          BP-band harmonics errors
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="harmonic_model_params_rp"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.Fourier"
+             unit="mag">
+        <DESCRIPTION>
+          RP-band harmonics
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="harmonic_model_params_rp_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.Fourier"
+             unit="mag">
+        <DESCRIPTION>
+          RP-band harmonics errors
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_mean_g"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Harmonics model mean G-band magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_mean_g_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Harmonics model mean G-band magnitude error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_mean_bp"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Harmonics model mean BP-band magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_mean_bp_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Harmonics model mean BP-band magnitude error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_mean_rp"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Harmonics model mean RP-band magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_mean_rp_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Harmonics model mean RP-band magnitude error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mod_min_mass_ratio"
+             datatype="float"
+             ucd="phys.mass;arith.ratio">
+        <DESCRIPTION>
+          Modified minimum mass ratio
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mod_min_mass_ratio_one_sigma"
+             datatype="float"
+             ucd="phys.mass;arith.ratio">
+        <DESCRIPTION>
+          15.9th percentile modified minimum mass ratio
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mod_min_mass_ratio_three_sigma"
+             datatype="float"
+             ucd="phys.mass;arith.ratio">
+        <DESCRIPTION>
+          0.135th percentile modified minimum mass ratio
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alpha"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          alpha ellipsoidal coefficient
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

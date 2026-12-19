@@ -1,0 +1,211 @@
+{
+  "checked_utc": "2026-12-18T23:35:24.085218+00:00",
+  "skydex_llms_status": {
+    "http": 200,
+    "bytes": 510670
+  },
+  "skydex_sitemap_status": {
+    "http": 200,
+    "bytes": 311201
+  },
+  "askully_status": {
+    "http": 200,
+    "bytes": 2343
+  },
+  "targets": {
+    "5788346533133183744": {
+      "zenodo": {
+        "5788346533133183744": {
+          "http": 200,
+          "total": 0,
+          "records": []
+        },
+        "TYC 9420-878-1": {
+          "http": 200,
+          "total": 0,
+          "records": []
+        },
+        "TIC 357160039": {
+          "http": 200,
+          "total": 0,
+          "records": []
+        },
+        "12045067-7857229": {
+          "http": 200,
+          "total": 0,
+          "records": []
+        }
+      },
+      "arxiv": {
+        "5788346533133183744": {
+          "http": 200,
+          "entries": 0
+        },
+        "TYC 9420-878-1": {
+          "http": 200,
+          "entries": 0
+        },
+        "TIC 357160039": {
+          "http": 200,
+          "entries": 0
+        },
+        "12045067-7857229": {
+          "http": 200,
+          "entries": 0
+        }
+      },
+      "skydex_matches": [],
+      "askully_matches": []
+    },
+    "472003196296355712": {
+      "zenodo": {
+        "472003196296355712": {
+          "http": 200,
+          "total": 0,
+          "records": []
+        },
+        "04253116+6036061": {
+          "http": 200,
+          "total": 0,
+          "records": []
+        },
+        "TIC 148288037": {
+          "http": 200,
+          "total": 0,
+          "records": []
+        }
+      },
+      "arxiv": {
+        "472003196296355712": {
+          "http": 200,
+          "entries": 0
+        },
+        "04253116+6036061": {
+          "http": 200,
+          "entries": 0
+        },
+        "TIC 148288037": {
+          "http": 200,
+          "entries": 0
+        }
+      },
+      "skydex_matches": [],
+      "askully_matches": []
+    },
+    "1398283438516900096": {
+      "zenodo": {
+        "1398283438516900096": {
+          "http": 200,
+          "total": 0,
+          "records": []
+        },
+        "TYC 3490-96-1": {
+          "http": 200,
+          "total": 0,
+          "records": []
+        },
+        "TIC 157350488": {
+          "http": 200,
+          "total": 0,
+          "records": []
+        }
+      },
+      "arxiv": {
+        "1398283438516900096": {
+          "http": 200,
+          "entries": 0
+        },
+        "TYC 3490-96-1": {
+          "http": 200,
+          "entries": 0
+        },
+        "TIC 157350488": {
+          "http": 200,
+          "entries": 0
+        }
+      },
+      "skydex_matches": [],
+      "askully_matches": []
+    },
+    "4059904358752983296": {
+      "zenodo": {
+        "4059904358752983296": {
+          "http": 200,
+          "total": 0,
+          "records": []
+        },
+        "J172802.63-275634.5": {
+          "http": 200,
+          "total": 0,
+          "records": []
+        },
+        "TIC 89348569": {
+          "http": 200,
+          "total": 0,
+          "records": []
+        }
+      },
+      "arxiv": {
+        "4059904358752983296": {
+          "http": 200,
+          "entries": 0
+        },
+        "J172802.63-275634.5": {
+          "http": 200,
+          "entries": 0
+        },
+        "TIC 89348569": {
+          "http": 200,
+          "entries": 0
+        }
+      },
+      "skydex_matches": [],
+      "askully_matches": []
+    },
+    "2077614911039516928_POSITIVE_CONTROL": {
+      "zenodo": {
+        "2077614911039516928": {
+          "http": 200,
+          "total": 1,
+          "records": [
+            {
+              "doi": "10.5281/zenodo.25165491",
+              "title": "A New Neutron Star Candidate Orbits the Kepler Giant KIC 6448982",
+              "created": "2026-12-13T19:57:45.202286+00:00"
+            }
+          ]
+        },
+        "KIC 6448982": {
+          "http": 200,
+          "total": 2,
+          "records": [
+            {
+              "doi": "10.5281/zenodo.25165491",
+              "title": "A New Neutron Star Candidate Orbits the Kepler Giant KIC 6448982",
+              "created": "2026-12-13T19:57:45.202286+00:00"
+            },
+            {
+              "doi": "10.5281/zenodo.25166012",
+              "title": "Research note: A Third Neutron Star Candidate Orbits TYC 3236-180-1",
+              "created": "2026-12-13T20:23:43.718721+00:00"
+            }
+          ]
+        }
+      },
+      "arxiv": {
+        "2077614911039516928": {
+          "http": 200,
+          "entries": 0
+        },
+        "KIC 6448982": {
+          "http": 200,
+          "entries": 0
+        }
+      },
+      "skydex_matches": [
+        "KIC 6448982"
+      ],
+      "askully_matches": []
+    }
+  }
+}

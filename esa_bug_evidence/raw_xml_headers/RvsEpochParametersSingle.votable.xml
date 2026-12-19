@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="rvs_epoch_parameters_single">
+      <DESCRIPTION>
+        This table contains epoch-level RVS data, hosting transit-level information for radial velocity, spectral line broadening, and Grvs magnitudes. It applies to single-lined sources, i.e. sources whose RVS spectra show a single set of spectral lines, consistent with a single stellar component, and for which a unique radial velocity can be measured.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="transit_id"
+             datatype="long"
+             ucd="meta.id.assoc">
+        <DESCRIPTION>
+          transit identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_validity_flag"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Radial velocity validity flag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_invalid_reason"
+             datatype="long"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          The reason why the radial velocity is set as invalid
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_validity_flag"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Spectral line broadening validity flag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_invalid_reason"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          The reason why the spectral line broadening is set as invalid
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_validity_flag"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Grvs validity flag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_invalid_reason"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          The reason why the Grvs is set as invalid
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="emission_lines"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag for emission lines
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_assumed_sb2"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag for transits of stars assumed SB2
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity in the barycentric frame
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Error on the radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_status"
+             datatype="long"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Status of the radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rad_vel_bary_corr"
+             datatype="float"
+             ucd="spect.dopplerVeloc;arith.diff"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Barycentric correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_time_bary_corr"
+             datatype="long"
+             ucd="time.epoch;arith.diff"
+             unit="ns">
+        <DESCRIPTION>
+          Barycentric correction of observing time
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_time_rv"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Observing time
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="raw_radial_velocity_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          The uncertainty provided by the model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_mc_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          MonteCarlo error on spectroscopic radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="els_probability"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability of having emission lines
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_outlier_probability"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability for radial velocity to be an outlier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_outlier_condition"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Condition for radial velocity to be an outlier in the time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="outlier_status"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Outlier status of this transit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad"
+             datatype="float"
+             ucd="spect.line.broad;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Spectral line broadening
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_error"
+             datatype="float"
+             ucd="stat.error;spect.line.broad;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Uncertainty on the spectral line broadening
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.I"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Total flux of the system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.I"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Error on the total flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.I"
+             unit="mag">
+        <DESCRIPTION>
+          Grvs magnitude of the system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt.I"
+             unit="mag">
+        <DESCRIPTION>
+          Grvs magnitude error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_zero_point"
+             datatype="float"
+             ucd="arith.zp;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Grvs zero point for this transit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="expected_sig_to_noise"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          The signal to noise expected
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_systematic_corr"
+             datatype="float"
+             ucd="spect.dopplerVeloc;arith.diff"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          The correction applied to the radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

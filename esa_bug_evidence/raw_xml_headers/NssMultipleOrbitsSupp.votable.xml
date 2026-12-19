@@ -1,0 +1,1022 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="nss_multiple_orbits_supp">
+      <DESCRIPTION>
+        This table contains supplementary sources with solutions having more than two bodies, that were detected as missing from the main catalogue table for these items.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="solution_type"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.note">
+        <DESCRIPTION>
+          NSS model adopted, see on-line documentation for details
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="subtype"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.note">
+        <DESCRIPTION>
+          NSS model sub-type. Bit index as text
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bit_index"
+             datatype="long"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Boolean mask for the fields in the correlation matrix
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="correlations"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Vector form of the upper triangle of the correlation matrix
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obj_func_value"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          value of the objective function at the solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gof"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          goodness of fit in the Hipparcos sense
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="significance"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          The significance of the solution (i.e. how worth keeping a model is)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="efficiency"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Efficiency of the solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bic"
+             datatype="float"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Bayesian Information Criterion
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags"
+             datatype="long"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Quality flag for the achieved NSS solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_used"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Availability and use of radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_jitter"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="mas">
+        <DESCRIPTION>
+          Uncorrelated astrometric jitter term
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_jitter_error"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="mas">
+        <DESCRIPTION>
+          Astrometric jitter standard error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_n_obs_al"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total astrometric CCD observations in AL considered
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_n_good_obs_al"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total astrometric CCD observations in AL actually used
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_n_obs_primary"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total number of radial velocities considered for the primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_n_good_obs_primary"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total number of radial velocities actually used for the primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_n_obs_secondary"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total number of radial velocities considered for the secondary in the case of SB2
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_n_good_obs_secondary"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total number of radial velocities actually used for the secondary in the case of SB2
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra"
+             datatype="double"
+             ucd="pos.eq.ra;meta.main"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Right ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.ra"
+             utype="stc:AstroCoords.Position3D.Error3.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of right ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec"
+             datatype="double"
+             ucd="pos.eq.dec;meta.main"
+             utype="stc:AstroCoords.Position3D.Value3.C2"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.dec"
+             utype="stc:AstroCoords.Position3D.Error3.C2"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax"
+             datatype="double"
+             ucd="pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_error"
+             datatype="float"
+             ucd="stat.error;pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra"
+             datatype="double"
+             ucd="pos.pm;pos.eq.ra"
+             utype="stc:AstroCoords.Velocity3D.Value3.C1"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in right ascension direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.ra"
+             utype="stc:AstroCoords.Velocity3D.Error3.C1"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error of proper motion in right ascension direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec"
+             datatype="double"
+             ucd="pos.pm;pos.eq.dec"
+             utype="stc:AstroCoords.Velocity3D.Value3.C2"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in declination direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.dec"
+             utype="stc:AstroCoords.Velocity3D.Error3.C2"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error of proper motion in declination direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a_thiele_innes"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Thiele-Innes element A for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a_thiele_innes_error"
+             datatype="float"
+             ucd="stat.error;phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of Thiele-Innes element A for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="b_thiele_innes"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Thiele-Innes element B for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="b_thiele_innes_error"
+             datatype="float"
+             ucd="stat.error;phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of Thiele-Innes element B for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f_thiele_innes"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Thiele-Innes element F for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f_thiele_innes_error"
+             datatype="float"
+             ucd="stat.error;phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of Thiele-Innes element F for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_thiele_innes"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Thiele-Innes element G for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_thiele_innes_error"
+             datatype="float"
+             ucd="stat.error;phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of Thiele-Innes element G for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="period"
+             datatype="double"
+             ucd="time.period"
+             unit="d">
+        <DESCRIPTION>
+          Orbital period for the first orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="period_error"
+             datatype="float"
+             ucd="stat.error;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Standard error of Orbital period for the first orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_periastron"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Epoch of periastron passage for the first orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_periastron_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Standard error of Epoch of periastron passage for the first orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arg_periastron"
+             datatype="double"
+             ucd="src.orbital.periastron"
+             unit="deg">
+        <DESCRIPTION>
+          Argument of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arg_periastron_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.periastron"
+             unit="deg">
+        <DESCRIPTION>
+          Standard error of Argument of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="eccentricity"
+             datatype="double"
+             ucd="src.orbital.eccentricity">
+        <DESCRIPTION>
+          Orbital eccentricity for the first orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="eccentricity_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.eccentricity">
+        <DESCRIPTION>
+          Standard error of Orbital eccentricity for the first orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inclination"
+             datatype="double"
+             ucd="src.orbital.inclination"
+             unit="deg">
+        <DESCRIPTION>
+          Orbital inclination for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inclination_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.inclination"
+             unit="deg">
+        <DESCRIPTION>
+          Standard error of Orbital inclination for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis"
+             datatype="double"
+             ucd="src.orbital;phys.angSize.smajAxis"
+             unit="mas">
+        <DESCRIPTION>
+          Angular semi-major axis of the photocentre for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis_error"
+             datatype="float"
+             ucd="stat.error;phys.angSize.smajAxis"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of Angular semi-major axis of the photocentre for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pos_ascending_node"
+             datatype="double"
+             ucd="pos.posAng;src.orbital.node"
+             unit="deg">
+        <DESCRIPTION>
+          Position angle of the ascending node for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pos_ascending_node_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.node"
+             unit="deg">
+        <DESCRIPTION>
+          Standard error of the ascending node for the first orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_amplitude_primary"
+             datatype="double"
+             ucd="spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          The semiamplitude of the radial velocity curve for first component of the inner system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_amplitude_primary_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error of the semiamplitude of the radial velocity curve for first component of the inner system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_amplitude_secondary"
+             datatype="double"
+             ucd="spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          The semiamplitude of the radial velocity curve for second component of the inner system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_amplitude_secondary_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error of the semiamplitude of the radial velocity curve for second component of the inner system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tuwe"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Transit unit-weight error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tuwe_uncertainty_rescaled"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Have the transit-binned uncertainties been multiplied by the TUWE?
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a_thiele_innes2"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Thiele-Innes element A for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a_thiele_innes2_error"
+             datatype="float"
+             ucd="stat.error;phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of Thiele-Innes element A for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="b_thiele_innes2"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Thiele-Innes element B for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="b_thiele_innes2_error"
+             datatype="float"
+             ucd="stat.error;phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of Thiele-Innes element B for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f_thiele_innes2"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Thiele-Innes element F for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f_thiele_innes2_error"
+             datatype="float"
+             ucd="stat.error;phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of Thiele-Innes element F for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_thiele_innes2"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Thiele-Innes element G for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_thiele_innes2_error"
+             datatype="float"
+             ucd="stat.error;phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of Thiele-Innes element G for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="period2"
+             datatype="double"
+             ucd="time.period"
+             unit="d">
+        <DESCRIPTION>
+          Orbital period for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="period2_error"
+             datatype="float"
+             ucd="stat.error;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Standard error of Orbital period for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_periastron2"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Epoch of periastron passage for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_periastron2_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Standard error of Epoch of periastron passage for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arg_periastron2"
+             datatype="double"
+             ucd="src.orbital.periastron"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Argument of periastron of the outer system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arg_periastron2_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.periastron"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error of Argument of periastron of the outer system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="eccentricity2"
+             datatype="double"
+             ucd="src.orbital.eccentricity">
+        <DESCRIPTION>
+          Orbital eccentricity for the second orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="eccentricity2_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.eccentricity">
+        <DESCRIPTION>
+          Standard error of Orbital eccentricity for the first orbit.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inclination2"
+             datatype="double"
+             ucd="src.orbital.inclination"
+             unit="deg">
+        <DESCRIPTION>
+          Orbital inclination for the second orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inclination2_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.inclination"
+             unit="deg">
+        <DESCRIPTION>
+          Standard error of Orbital inclination or the second orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis2"
+             datatype="double"
+             ucd="src.orbital;phys.angSize.smajAxis"
+             unit="mas">
+        <DESCRIPTION>
+          Angular semi-major axis of the photocentre for the second orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis2_error"
+             datatype="float"
+             ucd="stat.error;phys.angSize.smajAxis"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of Angular semi-major axis of the photocentre for the second orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pos_ascending_node2"
+             datatype="double"
+             ucd="src.orbital.node"
+             unit="deg">
+        <DESCRIPTION>
+          Position angle of the ascending node for the second orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pos_ascending_node2_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.node"
+             unit="deg">
+        <DESCRIPTION>
+          Standard error of the ascending node for the second orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_amplitude_primary2"
+             datatype="double"
+             ucd="spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          The semiamplitude of the radial velocity curve of the outer system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_amplitude_primary2_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error of the radial velocity curve of the outer system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_ra"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_ra_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error of Acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_dec"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Acceleration in DEC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_dec_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error of Acceleration in DEC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_ra"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Time derivative of the accel. in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_ra_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Standard error of Time derivative of the acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_dec"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Time derivative of the accel. in DEC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_dec_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Standard error of Time derivative of the acceleration in DEC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="center_of_mass_velocity"
+             datatype="double"
+             ucd="spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          The velocity of the centre of mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="center_of_mass_velocity_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error of the velocity of the centre of mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="first_derivative_velocity"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="km.s**-1.d**-1">
+        <DESCRIPTION>
+          First order derivative of the velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="first_derivative_velocity_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="km.s**-1.d**-1">
+        <DESCRIPTION>
+          Standard error of First order derivative of the velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="second_derivative_velocity"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="km.s**-1.d**-2">
+        <DESCRIPTION>
+          Second order derivative of the velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="second_derivative_velocity_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="km.s**-1.d**-2">
+        <DESCRIPTION>
+          Standard error of Second order derivative of the velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="third_derivative_velocity"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="km.s**-1.d**-3">
+        <DESCRIPTION>
+          Third order derivative of the velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="third_derivative_velocity_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="km.s**-1.d**-3">
+        <DESCRIPTION>
+          Standard error of Third order derivative of the velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fourth_derivative_velocity"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="km.s**-1.d**-4">
+        <DESCRIPTION>
+          Fourth order derivative of the velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fourth_derivative_velocity_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="km.s**-1.d**-4">
+        <DESCRIPTION>
+          Standard error of Fourth order derivative of the velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="velocity_scan_angle_sine1"
+             datatype="double"
+             ucd="stat.fit.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Fitted sine value of the radial velocity scan angle model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="velocity_scan_angle_sine1_error"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error of fitted sine value of the RV scan angle model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="velocity_scan_angle_cosine1"
+             datatype="double"
+             ucd="stat.fit.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Fitted cosine value of the radial velocity scan angle model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="velocity_scan_angle_cosine1_error"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error of fitted cosine value of the RV scan angle model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="velocity_scan_angle_sine2"
+             datatype="double"
+             ucd="stat.fit.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Fitted sine value of the radial velocity double scan angle model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="velocity_scan_angle_sine2_error"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error of fitted sine value of the RV double scan angle model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="velocity_scan_angle_cosine2"
+             datatype="double"
+             ucd="stat.fit.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Fitted cosine value of the radial velocity double scan angle model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="velocity_scan_angle_cosine2_error"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error of fitted cosine value of the RV double scan angle model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="degree_of_trend"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          the degree of the trend
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="largest_gap_in_phase"
+             datatype="double"
+             ucd="time.phase">
+        <DESCRIPTION>
+          the width of the largest gap in the phase
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="conf_spectro_period"
+             datatype="double"
+             arraysize="*"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          the confidence of the spectro period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f_statistics"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          An F-statistic between the solution chi-square and the variance of Vrads
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_function"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          The mass function of the SB1 solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sb2_orth_corr_coeff"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          The orthogonal correlation coefficient V2 vs V1
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_sucessive_empty_bins"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Split Vrads into bins and count the number of empty bins
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_edge_observations"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          The number of observations at the edge
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_significant_periods"
+             datatype="int"
+             arraysize="*"
+             ucd="meta.number">
+        <DESCRIPTION>
+          The number of significant peaks in the peridogram
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="highest_peaks_ratio"
+             datatype="float"
+             arraysize="*"
+             ucd="time.period;arith.ratio">
+        <DESCRIPTION>
+          The ratio of two highest significant peaks in the peridogram
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bootstrap_probability"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability of the first period being robust to a bootstrap procedure
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bootstrap_probability2"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability of the second period being robust to a bootstrap procedure
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

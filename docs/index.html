@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaia DR4 Hidden Dark Companions — Triple-Blind Audit & Interactive Explorer</title>
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --paper: #ffffff;
+    --paper-alt: #f3f1ec;
+    --ink: #17191c;
+    --ink-2: #3d434d;
+    --muted: #66707f;
+    --rule: #e2dfd8;
+    --rule-strong: #cfc9bd;
+    --accent: #0f4c81;
+    --accent-soft: #e8f1fa;
+    --emerald: #0d7a52;
+    --emerald-soft: #e6f6ef;
+    --rose: #b8293d;
+    --rose-soft: #fcebef;
+    --amber: #9a5b08;
+    --amber-soft: #fef4e4;
+    --slate: #475569;
+    --slate-soft: #eef2f6;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, Cambria, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --shadow: 0 1px 2px rgba(20, 24, 31, 0.04), 0 6px 20px rgba(20, 24, 31, 0.04);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, .mono { font-family: var(--mono); font-size: 0.9em; }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(248, 247, 244, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .topbar-inner {
+    max-width: 1200px; margin: 0 auto; padding: 11px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink);
+  }
+  .brand-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 500; }
+  .nav-links a { color: var(--ink-2); }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px 72px; }
+
+  /* Editorial Masthead */
+  .masthead {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 36px 38px 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 26px;
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 5px 11px; border-radius: 999px; margin-bottom: 14px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.6vw, 40px);
+    line-height: 1.15; font-weight: 700; letter-spacing: -0.015em;
+    margin: 0 0 12px; color: var(--ink);
+  }
+  .deck {
+    font-size: 16.5px; color: var(--ink-2); max-width: 920px; margin: 0 0 22px; line-height: 1.58;
+  }
+  .verdict-banner {
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center;
+    background: var(--paper-alt); border: 1px solid var(--rule-strong);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 20px;
+    font-size: 14px; color: var(--ink);
+  }
+  .verdict-banner strong { color: var(--accent); }
+  .meta-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+    padding-top: 18px; border-top: 1px solid var(--rule);
+  }
+  .meta-stat { display: flex; flex-direction: column; }
+  .meta-stat .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 600; }
+  .meta-stat .val { font-size: 17px; font-weight: 700; font-family: var(--mono); color: var(--ink); margin-top: 2px; }
+  .meta-stat .sub { font-size: 12px; color: var(--muted); }
+
+  /* Hero Cards */
+  .hero-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 36px;
+  }
+  @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero-card {
+    background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius);
+    padding: 22px 22px 20px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-top: 4px solid var(--accent);
+  }
+  .hero-card.emerald { border-top-color: var(--emerald); }
+  .hero-card.indigo { border-top-color: #2b4c9b; }
+  .pill {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+  }
+  .pill.blue { background: var(--accent-soft); color: var(--accent); }
+  .pill.emerald { background: var(--emerald-soft); color: var(--emerald); }
+  .pill.rose { background: var(--rose-soft); color: var(--rose); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .pill.slate { background: var(--slate-soft); color: var(--slate); }
+
+  .hero-card h2 {
+    font-family: var(--serif); font-size: 20px; line-height: 1.25; margin: 10px 0 6px;
+  }
+  .hero-card .sid-tag {
+    font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 12px;
+  }
+  .hero-metrics {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 14px;
+    background: var(--paper-alt); border-radius: 8px; padding: 10px 12px;
+  }
+  .hero-metrics .hm-l { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: block; }
+  .hero-metrics .hm-v { font-size: 14px; font-weight: 700; font-family: var(--mono); color: var(--ink); }
+  .hero-card p { font-size: 13.5px; color: var(--ink-2); margin: 0 0 12px; }
+  .hero-card .followup-box {
+    font-size: 12.5px; background: #f8fafc; border: 1px solid var(--rule); border-radius: 8px;
+    padding: 9px 11px; color: var(--ink); margin-top: auto;
+  }
+  .hero-card .followup-box strong { color: var(--accent); }
+
+  /* Section Modules */
+  .module {
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 16px;
+    padding: 28px 30px; box-shadow: var(--shadow); margin-bottom: 30px;
+  }
+  .module-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--rule); margin-bottom: 20px;
+  }
+  .module-num {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--accent);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .module-header h2 {
+    font-family: var(--serif); font-size: 24px; margin: 4px 0 6px; line-height: 1.22;
+  }
+  .module-header .sub { font-size: 14px; color: var(--ink-2); max-width: 780px; margin: 0; }
+
+  /* Controls & Interactive Buttons */
+  .controls-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: var(--paper-alt); border: 1px solid var(--rule); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 18px;
+  }
+  .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ctrl-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-right: 4px; }
+  .btn {
+    appearance: none; border: 1px solid var(--rule-strong); background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+    padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.14s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.danger.active { background: var(--rose); border-color: var(--rose); color: #fff; }
+  .btn.good.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .btn.warn.active { background: var(--amber); border-color: var(--amber); color: #fff; }
+
+  .slider-wrap {
+    display: flex; align-items: center; gap: 12px; flex: 1; min-width: 240px;
+  }
+  input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+
+  /* KPI Strip inside Modules */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--paper-alt); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 13px;
+  }
+  .kpi .k-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+  .kpi .k-val { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+  .kpi .k-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kpi.rose { background: var(--rose-soft); border-color: #f3c6ce; }
+  .kpi.rose .k-val { color: var(--rose); }
+  .kpi.emerald { background: var(--emerald-soft); border-color: #b7e4d0; }
+  .kpi.emerald .k-val { color: var(--emerald); }
+  .kpi.amber { background: var(--amber-soft); border-color: #f4d8a8; }
+  .kpi.amber .k-val { color: var(--amber); }
+
+  /* Chart Layouts */
+  .chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .chart-grid-2 { grid-template-columns: 1fr; } }
+  .chart-card {
+    background: #fcfcfb; border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px;
+  }
+  .chart-title {
+    font-size: 13px; font-weight: 700; color: var(--ink); margin: 0 0 4px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .chart-cap { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+  svg.plot { width: 100%; height: auto; display: block; overflow: visible; }
+  .note-box {
+    margin-top: 14px; padding: 12px 15px; border-radius: 9px;
+    background: var(--paper-alt); border: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-2);
+  }
+  .note-box.rose { background: var(--rose-soft); border-color: #f3c6ce; color: #6e1522; }
+  .note-box.emerald { background: var(--emerald-soft); border-color: #b7e4d0; color: #0a4d34; }
+  .note-box.amber { background: var(--amber-soft); border-color: #f4d8a8; color: #6b3f05; }
+
+  /* Collapsible XML Proof */
+  details.xml-box {
+    margin-top: 16px; border: 1px solid var(--rule); border-radius: 10px; background: #faf9f6; padding: 10px 14px;
+  }
+  details.xml-box summary {
+    cursor: pointer; font-weight: 700; font-size: 13px; color: var(--accent); user-select: none;
+  }
+  pre.xml-code {
+    margin: 12px 0 4px; padding: 12px 14px; border-radius: 8px;
+    background: #171b21; color: #e6edf3; font-family: var(--mono); font-size: 12px;
+    overflow-x: auto; line-height: 1.5;
+  }
+  .xml-hl-bad { color: #ff8c94; font-weight: 700; }
+  .xml-hl-good { color: #7ee787; font-weight: 700; }
+
+  /* Murder Board Table */
+  .search-input {
+    border: 1px solid var(--rule-strong); border-radius: 7px; padding: 6px 11px;
+    font-family: var(--sans); font-size: 13px; min-width: 210px; background: var(--paper);
+  }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; }
+  table.mb-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.mb-table th {
+    text-align: left; background: var(--paper-alt); color: var(--muted);
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 10px 12px; border-bottom: 1px solid var(--rule-strong);
+  }
+  table.mb-table td {
+    padding: 11px 12px; border-bottom: 1px solid var(--rule); vertical-align: top;
+  }
+  table.mb-table tr.main-row { cursor: pointer; transition: background 0.12s; }
+  table.mb-table tr.main-row:hover { background: #f9fafc; }
+  table.mb-table tr.detail-row { display: none; background: #fbfaf7; }
+  table.mb-table tr.detail-row.open { display: table-row; }
+  .detail-inner { padding: 4px 6px; font-size: 13px; color: var(--ink-2); }
+  .detail-inner strong { color: var(--ink); }
+
+  /* Hall of Self-Corrections */
+  .corr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-top: 18px; }
+  .corr-card {
+    background: #fcfcfb; border: 1px solid var(--rule); border-left: 4px solid var(--amber);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .corr-card.retract { border-left-color: var(--rose); }
+  .corr-card.scoop { border-left-color: var(--emerald); }
+  .corr-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+  .corr-card h3 { font-size: 14.5px; margin: 4px 0 6px; line-height: 1.3; color: var(--ink); }
+  .corr-card p { font-size: 13px; margin: 0; color: var(--ink-2); }
+
+  /* Footer */
+  .footer {
+    margin-top: 32px; padding: 20px 24px; background: var(--paper); border: 1px solid var(--rule);
+    border-radius: 12px; font-size: 12.5px; color: var(--muted);
+  }
+  .footer code { color: var(--ink); word-break: break-all; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-dot"></span> Gaia DR4 Dark Companion Hunt · Wave 4 Peer-Reviewed Proof</div>
+    <div class="nav-links">
+      <a href="#verdict">Verdict</a>
+      <a href="#mod1">1. ESA +2,739.375d Bug</a>
+      <a href="#mod2">2. 5788346533133183744 SED</a>
+      <a href="#mod3">3. 472003196296355712 K35 &amp; M₁→M₂</a>
+      <a href="#mod4">4. Murder Board &amp; Self-Corrections</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- MASTHEAD & EXECUTIVE VERDICT BANNER -->
+  <header id="verdict" class="masthead">
+    <div class="kicker">Wave 3 3-Referee Blind Peer Review Cleared · Zero External CDNs · 100% Real Cached Gaia DR4 Data</div>
+    <h1>Hidden Dark Companions &amp; Upstream Metadata Bugs in ESA Gaia DR4</h1>
+    <p class="deck">
+      A multi-agent, triple-blind audit of 16-day-old ESA Gaia DR4 data (released 2026-12-02) vetted by three independent blind referees and a live Zenodo/Skydex positive-control novelty gate. Rather than hyping unconfirmed black holes, our adversarial Murder Squad killed 5 of 8 finalists, retracted two of our own intermediate findings, uncovered three unreported upstream ESA DR4 metadata bugs affecting <strong>6,595,803 orbits</strong>, and isolated <strong>two genuinely unpublished, telescope-ready dark compact-object candidates</strong>.
+    </p>
+    <div class="verdict-banner">
+      <div><strong>HONEST SCIENTIFIC VERDICT:</strong> Zero confirmed new black holes without ground spectroscopy — instead we deliver <strong>(1) Tier-0 ESA DPAC Disclosure</strong> (<code>+2,739.375 d</code> VOParquet XML bug across 6.60M orbits + <code>1.19M</code> untagged eclipse times + upstream TAP/XML <code>arg_periastron2 km/s</code> bug + <code>41.7×</code> DR3→DR4 <code>ipd_ha</code> scale-shift advisory), <strong>(2) Target #1 <code>472003196296355712</code></strong> (unpublished edge-on heavy NS candidate, <code>M₂ = 1.75–2.05 M☉</code>, <code>l₉₅ ≤ 3.1%</code>), and <strong>(3) Target #2 <code>5788346533133183744</code></strong> (unpublished 454-ly bright solar-twin compact-remnant binary, <code>e = 0.847</code>, <code>M₂ = 1.19–1.27 M☉</code>, all MS &amp; MS+MS triples killed at <code>6.1σ–17.8σ</code>).</div>
+    </div>
+    <div class="meta-strip">
+      <div class="meta-stat"><span class="label">Cryptographic Locks</span><span class="val">7/7 · 203/203</span><span class="sub">Bit-for-bit SHA-256 verified</span></div>
+      <div class="meta-stat"><span class="label">Novelty Firewall</span><span class="val">23,930 rows</span><span class="sub">22,465 DR4 IDs + Mathur Dec 13</span></div>
+      <div class="meta-stat"><span class="label">ESA Bug Scope</span><span class="val">6,595,803</span><span class="sub">Orbits across 7 DR4 tables</span></div>
+      <div class="meta-stat"><span class="label">Peer Review</span><span class="val">3/3 Blind</span><span class="sub">All Wave 3 revisions applied</span></div>
+      <div class="meta-stat"><span class="label">Spend / Disk</span><span class="val">$0.00 · 2.3 GB</span><span class="sub">100% free astronomy APIs</span></div>
+    </div>
+  </header>
+
+  <!-- THREE EXECUTIVE HERO CARDS -->
+  <section class="hero-grid">
+    <article class="hero-card">
+      <div>
+        <span class="pill blue">Tier-0 · Unreported on ESA Known Issues</span>
+        <h2>T0-01: Upstream ESA Gaia DR4 Metadata Bugs</h2>
+        <div class="sid-tag">7 Official Orbital Tables · Triple-Blind Proven</div>
+        <div class="hero-metrics">
+          <div><span class="hm-l">t_periastron* Offset</span><span class="hm-v">+2,739.375 d</span></div>
+          <div><span class="hm-l">Primary Orbits</span><span class="hm-v">6,595,803</span></div>
+          <div><span class="hm-l">Untagged Eclipse Times</span><span class="hm-v">1,188,430</span></div>
+          <div><span class="hm-l">arg_peri2 Unit Bug</span><span class="hm-v">km/s (deg!)</span></div>
+        </div>
+        <p>
+          All 7 ESA DR4 orbital VOParquet tables (including PV <code>BhTwoBodyOrbit</code>) bind <code>t_periastron*</code> to <code>timeorigin="2455197.5"</code> (J2010.0) despite storing true <strong>J2017.5</strong> (<code>2457936.875</code>) days (<code>99.9994%</code> inside <code>±P/2</code>; empirical RV residual <code>−38.6 s</code>). Plus <code>1,188,430</code> untagged <code>eclipse_time_*</code> rows in <code>NssTwoBodyOrbit</code> (<code>0</code> in <code>_supp</code>, <code>med|Δφ|=0.00000</code>), upstream TAP/XML <code>arg_periastron2</code> declared in <code>km/s</code>, and a <strong><code>41.7×</code> DR3→DR4 <code>ipd_ha</code> scale shift</strong> (<code>45.7%</code> of clean <code>RUWE&lt;1.2</code> stars exceed <code>0.15</code>).
+        </p>
+      </div>
+      <div class="followup-box"><strong>Action:</strong> Ready for diplomatic ESA DPAC Helpdesk &amp; RNAAS/community advisory (zero outreach before Wave 5 approval).</div>
+    </article>
+
+    <article class="hero-card emerald">
+      <div>
+        <span class="pill emerald">Target #1 · 0 Hits Zenodo/Skydex/arXiv</span>
+        <h2>Edge-On Heavy Neutron Star Candidate</h2>
+        <div class="sid-tag">Gaia DR4 472003196296355712 · 2M04253116+6036061</div>
+        <div class="hero-metrics">
+          <div><span class="hm-l">Revised M₂ (M₁-gated)</span><span class="hm-v">1.75–2.05 M☉</span></div>
+          <div><span class="hm-l">Physical Flux Limit</span><span class="hm-v">l₉₅ ≤ 3.1%</span></div>
+          <div><span class="hm-l">Orbit / Inclination</span><span class="hm-v">7.0 yr · 88.7°</span></div>
+          <div><span class="hm-l">K35 Leakage Proof</span><span class="hm-v">9.60 → 1.15</span></div>
+        </div>
+        <p>
+          Unpublished <code>G=12.64</code> giant (<code>d_ZP=1.63 kpc</code>) with 50 DR4 + 3 APOGEE + 1 LAMOST RVs locked to <code>χ²ν=0.99</code> and K35 scan-angle alarm proven to be pure orbital leakage (<code>ΔBIC=+6,192</code>). Downgraded from "mass-gap BH" after Referee #2 caught an APOGEE <code>v_micro=0.3035 km/s</code> ASPCAP failure; clean clocks give <code>M₁=1.25–1.75 → M₂=1.75–2.05 M☉</code> (mass gap <code>~2.4 M☉</code> only if optical <code>Fe I/Fe II</code> restores <code>logg≥2.75</code>).
+        </p>
+      </div>
+      <div class="followup-box"><strong>Decisive Test:</strong> One <code>R ≥ 40,000</code> optical spectrum (<code>380–700 nm, SNR ≥ 80</code>) settles <code>logg/M₁</code>, tests <code>Ce/Ba/C/N</code>, and hunts veiled <code>0.85+0.85 K+K</code> / <code>WD+K</code> triples (which evade <code>u</code>/UVOT!).</div>
+    </article>
+
+    <article class="hero-card indigo">
+      <div>
+        <span class="pill emerald">Target #2 · 0 Hits Zenodo/Skydex/arXiv</span>
+        <h2>454-ly Bright Solar-Twin Compact Remnant</h2>
+        <div class="sid-tag">Gaia DR4 5788346533133183744 · TYC 9420-878-1</div>
+        <div class="hero-metrics">
+          <div><span class="hm-l">Mass (under l = 0)</span><span class="hm-v">1.19–1.27 M☉</span></div>
+          <div><span class="hm-l">Orbit / Distance</span><span class="hm-v">e = 0.847 · 454 ly</span></div>
+          <div><span class="hm-l">MS &amp; MS+MS Triples</span><span class="hm-v">KILLED 6–18σ</span></div>
+          <div><span class="hm-l">2029.2 RV Plunge</span><span class="hm-v">~5.8 km/s</span></div>
+        </div>
+        <p>
+          Bright (<code>G=10.37</code>) ZAMS solar twin (<code>R=0.95 R☉</code>, <code>P_rot=3.67 d</code>; prior DR3 Class III orbit disclosed). Referee #2 proved 10-band IR SED (<code>6.1–11.8σ</code>) + photocenter dilution (<code>12.1–17.8σ</code>) <strong>already kill all MS &amp; MS+MS triples</strong>. 5 AGIS-rejected transits validate the plunge to <code>0.03–0.21 mas</code>; strict-AGIS bootstrap tail (<code>23% &gt; 1.38 M☉</code>) &amp; <code>l=0</code> conditionality disclosed. Every surviving model is a compact remnant: single WD, double CO WD, or <code>WD+M-dwarf</code>.
+        </p>
+      </div>
+      <div class="followup-box"><strong>Decisive Tests:</strong> <strong>VLT/SPHERE-GRAVITY <code>63 mas</code> NIR AO</strong> (kills M-dwarf in <code>K</code>), <strong>1-orbit HST FUV</strong> (hot WD at <code>17–18.4 AB</code>), &amp; <strong><code>~5.8 km/s</code> RVs across <code>2029.2</code> periastron</strong>.</div>
+    </article>
+  </section>
+
+  <!-- MODULE 1: INTERACTIVE ESA +2,739.375-DAY BUG PHASE-FOLD TOGGLE -->
+  <section id="mod1" class="module">
+    <div class="module-header">
+      <div>
+        <div class="module-num">Interactive Proof Module 01 · Tier-0 ESA DPAC Bug T0-01</div>
+        <h2>ESA Gaia DR4 VOParquet <code>+2,739.375</code>-Day Epoch Bug: Live Phase-Fold Toggle</h2>
+        <p class="sub">
+          Toggle between ESA's verbatim VOParquet XML header (<code>timeorigin="2455197.5"</code>, J2010.0) and the true numerical zero-point (<strong>J2017.5 = JD 2457936.875</strong>) on real cached Gaia DR4 radial velocities and Gaia BH1 along-scan (AL) astrometry — computed live with a zero-free-parameter Newton–Raphson Kepler solver.
+        </p>
+      </div>
+      <span class="pill blue">Zero Free Parameters</span>
+    </div>
+
+    <div class="controls-bar">
+      <div class="ctrl-group" id="m1-stars"></div>
+      <div class="ctrl-group" style="margin-left:auto;">
+        <span class="ctrl-label">Epoch Mode:</span>
+        <button class="btn danger" id="btn-m1-broken" type="button">Broken XML: J2010.0 (Δt = 0 d)</button>
+        <button class="btn good active" id="btn-m1-fixed" type="button">Fixed True DR4: J2017.5 (+2,739.375 d)</button>
+      </div>
+    </div>
+
+    <div class="controls-bar" style="padding:9px 14px;">
+      <div class="slider-wrap">
+        <span class="ctrl-label">Scrub Δt (days):</span>
+        <input type="range" id="m1-dt-slider" min="0" max="3000" step="0.125" value="2739.375">
+        <span class="mono" id="m1-dt-readout" style="min-width:130px;text-align:right;font-weight:700;">+2,739.375 d</span>
+      </div>
+      <div class="ctrl-group">
+        <button class="btn" type="button" data-snap="0">J2010.0 (XML)</button>
+        <button class="btn" type="button" data-snap="1826.25">DR1 (J2015.0)</button>
+        <button class="btn" type="button" data-snap="2191.5">DR3 (J2016.0)</button>
+        <button class="btn" type="button" data-snap="2739.375">DR4 (J2017.5)</button>
+      </div>
+    </div>
+
+    <div class="kpi-row" id="m1-kpis"></div>
+
+    <div class="chart-grid-2" id="m1-charts">
+      <div class="chart-card">
+        <div class="chart-title">
+          <span id="m1-rv-title">Radial Velocity Phase Fold</span>
+          <span class="mono" style="font-size:11.5px;color:var(--muted);" id="m1-rv-meta"></span>
+        </div>
+        <p class="chart-cap" id="m1-rv-cap"></p>
+        <svg id="svg-m1-rv" class="plot" viewBox="0 0 560 320"></svg>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">
+          <span id="m1-right-title">RV Residuals / Independent AL Astrometry</span>
+          <span class="mono" style="font-size:11.5px;color:var(--muted);" id="m1-right-meta"></span>
+        </div>
+        <p class="chart-cap" id="m1-right-cap"></p>
+        <svg id="svg-m1-right" class="plot" viewBox="0 0 560 320"></svg>
+      </div>
+    </div>
+
+    <div class="note-box" id="m1-star-note"></div>
+
+    <details class="xml-box">
+      <summary>Inspect Verbatim ESA Gaia DR4 VOParquet XML Contradiction &amp; Companion Bugs (MD5-Verified Shards)</summary>
+      <pre class="xml-code">&lt;!-- Present verbatim inside BhTwoBodyOrbit, NssTwoBodyOrbit, NssTwoBodyOrbitSupp,
+     NssMultipleOrbits, NssMultipleOrbitsSupp, RvsTwoBodyOrbit, RvCombinedOrbitalSolutions --&gt;
+<span class="xml-hl-good">&lt;COOSYS ID="ref_ICRS" epoch="2017.5" system="ICRS" refposition="BARYCENTER"/&gt;</span>
+<span class="xml-hl-bad">&lt;TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/&gt;</span>
+
+&lt;!-- BUG #1 (6,595,803 primary orbits): t_periastron bound to J2010.0 despite storing J2017.5 (+2,739.375 d) --&gt;
+&lt;FIELD name="t_periastron" datatype="double" ucd="time.epoch" unit="d" <span class="xml-hl-bad">ref="ref_JD_BARYCENTRIC"</span>&gt;
+  &lt;DESCRIPTION&gt;Periastron epoch&lt;/DESCRIPTION&gt;
+&lt;/FIELD&gt;
+
+&lt;!-- BUG #2 (1,188,430 populated EBs in NssTwoBodyOrbit; 0 in _supp): omits ref=, stores J2017.5 days (med|Δφ|=0.00000) --&gt;
+&lt;FIELD name="eclipse_time_primary" datatype="double" ucd="time.crossing" unit="d" <span class="xml-hl-bad">[ref OMITTED!]</span>/&gt;
+
+&lt;!-- BUG #3 (Upstream Gaia DR4 Data Model &amp; TAP + XML, 2,623 rows): degrees labeled km/s (max_err = 1e10 rad in deg!) --&gt;
+&lt;FIELD name="arg_periastron2" datatype="double" ucd="src.orbital.periastron" <span class="xml-hl-bad">unit="km.s**-1"</span>/&gt;</pre>
+    </details>
+  </section>
+
+  <!-- MODULE 2: INTERACTIVE 5788346533133183744 10-BAND SED + PHOTOCENTER IMPOSTOR KILLER -->
+  <section id="mod2" class="module">
+    <div class="module-header">
+      <div>
+        <div class="module-num">Interactive Proof Module 02 · Target #2 (454 ly Bright Solar Twin)</div>
+        <h2><code>5788346533133183744</code>: 10-Band IR SED &amp; Photocenter Impostor Killer</h2>
+        <p class="sub">
+          Wave 2 astrometry left a <code>0.60+0.60 M☉</code> M/K-dwarf inner binary open below <code>l₉₅ = 15.2%</code>. Wave 3 Referee #2 proved that two real local diagnostics — <strong>10-band <code>APASS+Gaia+2MASS+AllWISE</code> IR excess</strong> AND <strong>self-consistent photocenter dilution</strong> — already kill EVERY MS &amp; MS+MS inner triple at <code>6.1σ–17.8σ</code>. Toggle scenarios below to see the IR explosion and the astrometric ceiling.
+        </p>
+      </div>
+      <span class="pill emerald">All MS+MS Triples Dead</span>
+    </div>
+
+    <div class="controls-bar">
+      <div class="ctrl-group" id="m2-scenarios"></div>
+    </div>
+
+    <div class="kpi-row" id="m2-kpis"></div>
+
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-title">
+          <span>10-Band Optical–NIR–MIR SED &amp; Residuals (0.44 → 4.6 μm)</span>
+          <span class="mono" style="font-size:11.5px;color:var(--muted);">Real APASS + Gaia + 2MASS + AllWISE</span>
+        </div>
+        <p class="chart-cap">Top: observed magnitudes vs selected composite model. Bottom: Obs − Model residuals (positive bar = model injects excessive IR light).</p>
+        <svg id="svg-m2-sed" class="plot" viewBox="0 0 560 340"></svg>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">
+          <span>Self-Consistent Photocenter Orbit Ceiling a₀(m, m)</span>
+          <span class="mono" style="font-size:11.5px;color:var(--muted);">Observed a₀ = 2.573 ± 0.028 AU</span>
+        </div>
+        <p class="chart-cap">Maximum photocenter semimajor axis of ANY equal-mass MS+MS binary (for M₁ = 0.91, 0.98, 1.05 M☉). Even the global peak falls −12.1σ to −16.4σ short!</p>
+        <svg id="svg-m2-phot" class="plot" viewBox="0 0 560 340"></svg>
+      </div>
+    </div>
+
+    <div class="note-box" id="m2-note"></div>
+  </section>
+
+  <!-- MODULE 3: INTERACTIVE 472003196296355712 ORBIT, K35 LEAKAGE & M1->M2 SLIDER -->
+  <section id="mod3" class="module">
+    <div class="module-header">
+      <div>
+        <div class="module-num">Interactive Proof Module 03 · Target #1 (Edge-On Heavy NS Candidate)</div>
+        <h2><code>472003196296355712</code>: Orbit, K35 Leakage Proof &amp; <code>M₁ → M₂</code> Mass Explorer</h2>
+        <p class="sub">
+          Inspect all <strong>54 real radial velocities</strong> (50 Gaia DR4 + 3 APOGEE DR17 + 1 LAMOST MRS), the 300-trial <strong>K35 orbital-leakage proof</strong> (<code>sp_sig35 = 9.60 → 1.15</code>), and scrub the primary giant's mass <code>M₁</code> across every spectroscopic clock — including the corrupted APOGEE <code>v_micro = 0.3035 km/s</code> outlier that Referee #2 caught.
+        </p>
+      </div>
+      <span class="pill emerald">l₉₅ ≤ 3.1% · K35 Cleared</span>
+    </div>
+
+    <div class="controls-bar">
+      <div class="slider-wrap">
+        <span class="ctrl-label">Primary Giant Mass M₁:</span>
+        <input type="range" id="m3-m1-slider" min="1.00" max="2.60" step="0.01" value="1.50">
+        <span class="mono" id="m3-m1-readout" style="min-width:90px;text-align:right;font-weight:700;">1.50 M☉</span>
+      </div>
+      <div class="ctrl-group" id="m3-presets"></div>
+    </div>
+
+    <div class="kpi-row" id="m3-kpis"></div>
+
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-title">
+          <span>54 Real Radial Velocities (Gaia DR4 + APOGEE + LAMOST)</span>
+          <span class="mono" style="font-size:11.5px;color:var(--muted);">P = 7.0 yr · e = 0.20 · i = 88.7°</span>
+        </div>
+        <p class="chart-cap">Real epoch RVs spanning 2014–2021 locked cleanly to DPAC's joint solution (χ²ν = 0.99); APOGEE &amp; LAMOST independently extend baseline.</p>
+        <svg id="svg-m3-rv" class="plot" viewBox="0 0 560 320"></svg>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">
+          <span>K35 Orbital-Leakage Proof (300 Real Monte Carlo Trials)</span>
+          <span class="mono" style="font-size:11.5px;color:var(--muted);">sp_sig35: 9.60 → 1.15 · ΔBIC = +6,192</span>
+        </div>
+        <p class="chart-cap">Pre-fit vs post-Keplerian scan-angle significance. Real data (gold star) sits squarely inside clean synthetic orbits and far from pure K35 blends (0% pass).</p>
+        <svg id="svg-m3-k35" class="plot" viewBox="0 0 560 320"></svg>
+      </div>
+    </div>
+
+    <div class="note-box" id="m3-clock-note"></div>
+  </section>
+
+  <!-- MODULE 4: FILTERABLE ALL-9 MURDER BOARD SCORECARD & HALL OF SELF-CORRECTIONS -->
+  <section id="mod4" class="module">
+    <div class="module-header">
+      <div>
+        <div class="module-num">Interactive Proof Module 04 · Adversarial Vetting &amp; Scientific Honesty</div>
+        <h2>All-9 Wave 2/3 Murder Board Scorecard &amp; Hall of Self-Corrections</h2>
+        <p class="sub">
+          Click any row to expand its full multi-wavelength forensic record (novelty, K35, RVS, TESS with Referee #2 neighbor caveats, SED/X-ray/radio, and binding Wave 3 ruling). Below the scorecard, our Hall of Self-Corrections transparently documents every retraction and code bug caught during Wave 3 peer review.
+        </p>
+      </div>
+      <span class="pill rose">5 of 8 Finalists Killed</span>
+    </div>
+
+    <div class="controls-bar">
+      <div class="ctrl-group" id="m4-filters">
+        <button class="btn active" data-cat="all" type="button">All (9)</button>
+        <button class="btn" data-cat="target" type="button">Wave 4 Targets (2)</button>
+        <button class="btn" data-cat="benchmark" type="button">Benchmark (1)</button>
+        <button class="btn" data-cat="killed_triple" type="button">Killed Triples (3)</button>
+        <button class="btn" data-cat="prior_disclosure" type="button">Prior Disclosure (1)</button>
+        <button class="btn" data-cat="hold" type="button">Hold / Watchlist (2)</button>
+      </div>
+      <input class="search-input" id="m4-search" type="text" placeholder="Filter by Gaia ID, alias, or keyword..." style="margin-left:auto;">
+    </div>
+
+    <div class="table-wrap">
+      <table class="mb-table">
+        <thead>
+          <tr>
+            <th>Gaia DR4 source_id / Alias</th>
+            <th>Wave 3 Binding Ruling</th>
+            <th>Orbit &amp; Mass Summary</th>
+            <th>Novelty Status</th>
+          </tr>
+        </thead>
+        <tbody id="m4-tbody"></tbody>
+      </table>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:21px;margin:28px 0 6px;">Hall of Self-Corrections &amp; Wave 3 Retractions</h3>
+    <p style="font-size:13.5px;color:var(--ink-2);margin:0;">
+      Credible science requires killing your own favorite hypotheses the moment the evidence turns against them. Every error below was caught by our blind Wave 3 referees and permanently corrected across all Wave 4 deliverables:
+    </p>
+    <div class="corr-grid" id="m4-corr-grid"></div>
+  </section>
+
+  <!-- CRYPTOGRAPHIC PROVENANCE FOOTER -->
+  <footer class="footer">
+    <strong>Cryptographic Provenance &amp; Reproducibility Certification (Wave 4 · AGY-Gamma):</strong><br>
+    Generated 100% offline from local SSD caches (<code>code/agy_gamma/build_interactive_html.py</code>; <code>$0.00</code> paid API spend; <code>2.3 GB</code> workspace disk; zero external scripts, fonts, or CDNs).<br>
+    Unified Novelty Firewall (<code>code/agy_gamma/known_compact_objects.csv</code>, <code>23,930</code> unique rows / <code>22,465</code> DR4 IDs incl. Varun Mathur's Dec 13 Zenodo/Skydex disclosures <code>2077614911039516928</code> &amp; <code>1921926469721826560</code>): <code>SHA-256 = b9545f1727dc3ab9f56b987a11e88a1c9ed9b34fd8e8622d227ce5e9980b2175</code>.<br>
+    All 7 Wave 2 blind lock files (<code>7/7</code>) and all <code>203/203</code> backing SHA-256 digests independently certified bit-for-bit by Wave 3 Referee #3. Zero external outreach performed.
+  </footer>
+
+</main>
+
+<script id="embedded-data" type="application/json">{"module1":{"offset_exact_d":2739.375,"stars":[{"id":"bh1","name":"Gaia BH1 (RV + AL Astrometry)","source_id":"4373465352415301632","table":"Performance_verification / BhTwoBodyOrbit","note":"ESA's flagship black hole benchmark \u2014 BOTH 19 clean RVs AND 64 along-scan (AL) astrometric transits shatter under literal XML J2010.0 and lock dead-on at J2017.5 (+2,739.375 d).","P":185.4246044954436,"e":0.4322754365332305,"tp_cat":9.594135429692594,"omega_deg":15.441297988540095,"K1":65.41724774895576,"gamma":48.35341918773716,"rvs":[{"t":1905.6119,"rv":10.818,"err":6.389},{"t":1927.6859,"rv":32.273,"err":15.079},{"t":2126.6631,"rv":25.053,"err":6.62},{"t":2251.6727,"rv":63.878,"err":12.142},{"t":2302.407,"rv":42.699,"err":9.102},{"t":2413.0837,"rv":24.677,"err":5.702},{"t":2413.2599,"rv":42.894,"err":9.358},{"t":2490.7774,"rv":-4.531,"err":8.544},{"t":2490.9536,"rv":19.941,"err":5.68},{"t":2491.0276,"rv":22.994,"err":8.45},{"t":2665.7505,"rv":26.419,"err":6.033},{"t":2665.8245,"rv":14.579,"err":7.29},{"t":2675.7561,"rv":13.605,"err":5.44},{"t":2774.6047,"rv":49.886,"err":6.636},{"t":2774.6787,"rv":51.888,"err":10.658},{"t":2826.8321,"rv":17.181,"err":7.38},{"t":2826.9061,"rv":8.271,"err":9.988},{"t":2952.0869,"rv":89.801,"err":14.318},{"t":3149.723,"rv":39.724,"err":7.339}],"al":{"n_transits":64,"A":0.17853,"B":2.58045,"F":1.50904,"G":-0.57724,"chi2_A":36193.8,"rms_A_mas":1.5862,"chi2_B":18.4,"rms_B_mas":0.0357,"points":[{"t":1752.116,"s":-0.71658,"c":0.6975,"w_obs":1.526,"err":0.0671,"res_A":-0.8438,"res_B":0.0054},{"t":1875.946,"s":-0.80165,"c":-0.5978,"w_obs":1.8667,"err":0.0691,"res_A":2.3401,"res_B":-0.0059},{"t":1905.611,"s":0.7014,"c":-0.71276,"w_obs":-2.7517,"err":0.0689,"res_A":-1.3005,"res_B":-0.0983},{"t":1905.685,"s":0.70084,"c":-0.71332,"w_obs":-2.6623,"err":0.0711,"res_A":-1.2088,"res_B":-0.0126},{"t":1927.611,"s":-0.45671,"c":-0.88961,"w_obs":2.1555,"err":0.0662,"res_A":0.4114,"res_B":0.0069},{"t":1927.685,"s":-0.45911,"c":-0.88838,"w_obs":2.1326,"err":0.0691,"res_A":0.3783,"res_B":-0.0243},{"t":2074.929,"s":-0.61814,"c":0.78607,"w_obs":2.5578,"err":0.0643,"res_A":0.9985,"res_B":-0.0585},{"t":2075.003,"s":-0.61788,"c":0.78627,"w_obs":2.5607,"err":0.0659,"res_A":0.9967,"res_B":-0.0542},{"t":2107.734,"s":0.55634,"c":0.83095,"w_obs":-2.3947,"err":0.0654,"res_A":0.0023,"res_B":0.0009},{"t":2107.91,"s":0.54906,"c":0.83579,"w_obs":-2.3736,"err":0.0649,"res_A":0.0011,"res_B":0.0009},{"t":2126.662,"s":-0.64473,"c":0.76441,"w_obs":1.0879,"err":0.0648,"res_A":-1.37,"res_B":0.0332},{"t":2126.736,"s":-0.64824,"c":0.76144,"w_obs":1.0707,"err":0.0663,"res_A":-1.4037,"res_B":0.0066},{"t":2251.672,"s":-0.78304,"c":-0.62197,"w_obs":1.944,"err":0.0664,"res_A":2.2751,"res_B":-0.1008},{"t":2285.402,"s":0.7265,"c":-0.68716,"w_obs":-2.4557,"err":0.0674,"res_A":-0.0178,"res_B":0.0538},{"t":2285.476,"s":0.72458,"c":-0.68919,"w_obs":-2.5275,"err":0.0647,"res_A":-0.0918,"res_B":-0.0279},{"t":2302.23,"s":-0.24419,"c":-0.96973,"w_obs":1.5747,"err":0.0682,"res_A":0.8273,"res_B":0.0223},{"t":2302.406,"s":-0.2526,"c":-0.96757,"w_obs":1.6315,"err":0.0668,"res_A":0.8474,"res_B":0.0499},{"t":2400.505,"s":0.08569,"c":0.99632,"w_obs":1.2114,"err":0.0681,"res_A":2.5906,"res_B":0.0234},{"t":2400.579,"s":0.08997,"c":0.99594,"w_obs":1.1677,"err":0.0683,"res_A":2.5451,"res_B":-0.0179},{"t":2400.755,"s":0.10014,"c":0.99497,"w_obs":1.2383,"err":0.0706,"res_A":2.611,"res_B":0.0587},{"t":2400.829,"s":0.10446,"c":0.99453,"w_obs":1.1912,"err":0.067,"res_A":2.5617,"res_B":0.0143},{"t":2413.009,"s":0.78787,"c":0.61584,"w_obs":-0.635,"err":0.0691,"res_A":-0.4526,"res_B":-0.0434},{"t":2413.083,"s":0.79033,"c":0.61269,"w_obs":-0.6171,"err":0.0688,"res_A":-0.4422,"res_B":-0.0118},{"t":2413.259,"s":0.796,"c":0.60529,"w_obs":-0.6359,"err":0.071,"res_A":-0.4787,"res_B":0.0015},{"t":2450.977,"s":-0.67761,"c":0.73542,"w_obs":2.7353,"err":0.0653,"res_A":0.173,"res_B":-0.021},{"t":2490.527,"s":0.1935,"c":0.9811,"w_obs":-1.4714,"err":0.0647,"res_A":-0.6245,"res_B":-0.0185},{"t":2490.777,"s":0.17614,"c":0.98436,"w_obs":-1.4282,"err":0.0665,"res_A":-0.6557,"res_B":-0.0228},{"t":2490.953,"s":0.16381,"c":0.98649,"w_obs":-1.3662,"err":0.0655,"res_A":-0.6467,"res_B":0.0056},{"t":2491.027,"s":0.15863,"c":0.98734,"w_obs":-1.4165,"err":0.0678,"res_A":-0.7192,"res_B":-0.0587},{"t":2498.457,"s":-0.3739,"c":0.92747,"w_obs":0.0567,"err":0.0671,"res_A":-1.5822,"res_B":-0.0136},{"t":2498.531,"s":-0.37882,"c":0.92547,"w_obs":0.1361,"err":0.0672,"res_A":-1.5247,"res_B":0.0529},{"t":2498.707,"s":-0.39055,"c":0.92058,"w_obs":0.1722,"err":0.0648,"res_A":-1.541,"res_B":0.0582},{"t":2498.781,"s":-0.39542,"c":0.9185,"w_obs":0.1079,"err":0.0682,"res_A":-1.627,"res_B":-0.0188},{"t":2498.957,"s":-0.40703,"c":0.91341,"w_obs":0.1036,"err":0.0669,"res_A":-1.6832,"res_B":-0.0535},{"t":2578.556,"s":-0.6273,"c":-0.77877,"w_obs":-0.9857,"err":0.0664,"res_A":-2.5552,"res_B":-0.0156},{"t":2578.732,"s":-0.61762,"c":-0.78648,"w_obs":-0.9455,"err":0.0643,"res_A":-2.5102,"res_B":0.0238},{"t":2578.806,"s":-0.61353,"c":-0.78967,"w_obs":-0.9825,"err":0.0667,"res_A":-2.5452,"res_B":-0.0136},{"t":2578.982,"s":-0.60367,"c":-0.79724,"w_obs":-1.0109,"err":0.0653,"res_A":-2.5689,"res_B":-0.0425},{"t":2590.989,"s":0.2258,"c":-0.97417,"w_obs":-1.4921,"err":0.0664,"res_A":-2.8325,"res_B":0.0046},{"t":2627.353,"s":-0.7465,"c":-0.66539,"w_obs":2.152,"err":0.0657,"res_A":2.3801,"res_B":0.038},{"t":2665.75,"s":0.69992,"c":-0.71422,"w_obs":-2.0403,"err":0.065,"res_A":1.1531,"res_B":0.0232},{"t":2665.824,"s":0.6967,"c":-0.71736,"w_obs":-2.0485,"err":0.0666,"res_A":1.137,"res_B":-0.001},{"t":2675.579,"s":0.10183,"c":-0.9948,"w_obs":0.4718,"err":0.0648,"res_A":1.5158,"res_B":-0.0422},{"t":2675.755,"s":0.09077,"c":-0.99587,"w_obs":0.5887,"err":0.0666,"res_A":1.5846,"res_B":0.0329},{"t":2675.829,"s":0.08611,"c":-0.99629,"w_obs":0.5467,"err":0.068,"res_A":1.5223,"res_B":-0.0266},{"t":2774.604,"s":-0.20811,"c":0.97811,"w_obs":1.4803,"err":0.0659,"res_A":2.0558,"res_B":0.0463},{"t":2774.678,"s":-0.20486,"c":0.97879,"w_obs":1.3892,"err":0.0663,"res_A":1.9646,"res_B":-0.045},{"t":2793.605,"s":0.80007,"c":0.5999,"w_obs":-1.3424,"err":0.0662,"res_A":-1.5731,"res_B":-0.0388},{"t":2826.831,"s":-0.71121,"c":0.70298,"w_obs":2.8206,"err":0.0657,"res_A":-0.6318,"res_B":0.0181},{"t":2826.905,"s":-0.71248,"c":0.70169,"w_obs":2.7674,"err":0.0663,"res_A":-0.6911,"res_B":-0.0383},{"t":2951.91,"s":-0.76115,"c":-0.64858,"w_obs":-0.6986,"err":0.0676,"res_A":-1.6975,"res_B":0.0169},{"t":2952.086,"s":-0.7542,"c":-0.65665,"w_obs":-0.6789,"err":0.0653,"res_A":-1.6677,"res_B":0.0347},{"t":3003.152,"s":-0.68645,"c":-0.72717,"w_obs":2.0183,"err":0.0667,"res_A":2.2825,"res_B":-0.0533},{"t":3149.722,"s":-0.39916,"c":0.91688,"w_obs":1.7238,"err":0.0676,"res_A":1.4723,"res_B":0.0172},{"t":3173.643,"s":0.76714,"c":0.64147,"w_obs":-1.7346,"err":0.0666,"res_A":-1.8668,"res_B":-0.0221},{"t":3326.709,"s":-0.80097,"c":-0.59871,"w_obs":-0.3387,"err":0.0665,"res_A":-0.7823,"res_B":0.0345},{"t":3326.885,"s":-0.79582,"c":-0.60554,"w_obs":-0.3601,"err":0.065,"res_A":-0.788,"res_B":0.0108},{"t":3352.382,"s":0.63499,"c":-0.77252,"w_obs":-2.5175,"err":0.0653,"res_A":-1.6808,"res_B":0.0056},{"t":3378.7,"s":-0.59537,"c":-0.80345,"w_obs":1.8611,"err":0.066,"res_A":2.4271,"res_B":-0.0218},{"t":3512.601,"s":0.79762,"c":0.60316,"w_obs":0.381,"err":0.0649,"res_A":1.3674,"res_B":0.0355},{"t":3512.675,"s":0.7956,"c":0.60582,"w_obs":0.3174,"err":0.0664,"res_A":1.2942,"res_B":-0.0269},{"t":3539.463,"s":-0.64047,"c":0.76798,"w_obs":2.5709,"err":0.0667,"res_A":0.4216,"res_B":0.0016},{"t":3565.929,"s":0.5876,"c":0.80915,"w_obs":-1.8806,"err":0.0658,"res_A":-1.764,"res_B":0.0344},{"t":3566.003,"s":0.58902,"c":0.80812,"w_obs":-1.9141,"err":0.0664,"res_A":-1.7854,"res_B":0.0089}]}},{"id":"bh3","name":"Gaia BH3 (P = 4,400 d Non-Modular Anchor)","source_id":"4318465066420528000","table":"Performance_verification / BhTwoBodyOrbit","note":"Because P = 4,399.6 d > 2,739.375 d, Gaia BH3 breaks all integer-period aliases: literal XML J2010.0 misses the entire 2018 periastron plunge by 7.5 years!","P":4399.626539833355,"e":0.7392530387003367,"tp_cat":240.85834506816275,"omega_deg":78.11577268733323,"K1":55.93801224231238,"gamma":-356.9513256753929,"rvs":[{"t":1812.5962,"rv":-338.625,"err":1.419},{"t":1812.6702,"rv":-341.081,"err":1.7},{"t":1895.3567,"rv":-338.732,"err":1.41},{"t":1895.4307,"rv":-340.635,"err":1.43},{"t":1932.5912,"rv":-335.28,"err":2.198},{"t":2084.0088,"rv":-330.883,"err":1.241},{"t":2349.6774,"rv":-320.109,"err":1.606},{"t":2483.2222,"rv":-319.089,"err":1.866},{"t":2512.7071,"rv":-315.105,"err":1.12},{"t":2630.2547,"rv":-305.825,"err":1.529},{"t":2862.6426,"rv":-290.285,"err":1.416},{"t":2888.5623,"rv":-294.931,"err":1.528},{"t":2888.6363,"rv":-294.668,"err":1.752},{"t":3210.951,"rv":-404.704,"err":1.141},{"t":3416.3344,"rv":-399.654,"err":1.207},{"t":3436.1606,"rv":-398.966,"err":1.095},{"t":3603.0962,"rv":-393.593,"err":2.003}],"al":null},{"id":"bh2","name":"Gaia BH2 (P = 1,277 d Red Giant BH)","source_id":"5870569352746779008","table":"Performance_verification / BhTwoBodyOrbit","note":"3.5-year red-giant black hole orbit: literal XML J2010.0 yields RMS = 14.66 km/s (chi2 = 1,879), while J2017.5 drops to RMS = 1.33 km/s (chi2 = 24.6, chi2_nu = 1.12).","P":1276.854336727877,"e":0.5174358316025345,"tp_cat":-499.1595089125029,"omega_deg":130.53944832042586,"K1":25.21363905050304,"gamma":-4.278823887264876,"rvs":[{"t":2158.1133,"rv":1.543,"err":1.477},{"t":2259.726,"rv":-35.006,"err":1.369},{"t":2485.3988,"rv":-17.729,"err":1.621},{"t":2485.4728,"rv":-16.355,"err":2.149},{"t":2532.4007,"rv":-11.808,"err":1.275},{"t":2608.8356,"rv":-8.983,"err":0.962},{"t":2608.9096,"rv":-9.297,"err":1.274},{"t":2696.8285,"rv":-3.555,"err":1.229},{"t":2697.0787,"rv":-4.859,"err":1.28},{"t":2698.6537,"rv":-2.463,"err":1.013},{"t":2699.8305,"rv":-4.325,"err":1.534},{"t":2700.3308,"rv":-2.138,"err":1.106},{"t":2700.581,"rv":-5.206,"err":1.214},{"t":2700.8312,"rv":-4.814,"err":1.194},{"t":2701.0813,"rv":-5.511,"err":1.369},{"t":2754.5678,"rv":0.296,"err":1.077},{"t":2856.0645,"rv":4.32,"err":1.455},{"t":2906.9233,"rv":3.827,"err":4.538},{"t":3072.6271,"rv":6.15,"err":1.177},{"t":3072.9513,"rv":9.578,"err":1.147},{"t":3088.3847,"rv":10.489,"err":1.593},{"t":3389.682,"rv":7.874,"err":2.027}],"al":null},{"id":"nss505","name":"CU4 NssTwoBodyOrbit ASB1 (110 RVs)","source_id":"481825515922831616","table":"Non-single_stars / NssTwoBodyOrbit","note":"110 high-SNR DR4 RVs: literal XML J2010.0 gives chi2 = 160,647 (RMS = 19.41 km/s); J2017.5 collapses to chi2 = 94.6 (RMS = 0.50 km/s, chi2_nu = 0.86, \u0394\u03c7\u00b2 = +160,552!).","P":504.74200652286015,"e":0.3769999089465106,"tp_cat":-231.3979731131057,"omega_deg":315.0705480565889,"K1":16.203589294125468,"gamma":13.139038677181963,"rvs":[{"t":1705.8891,"rv":10.034,"err":0.864},{"t":1782.9779,"rv":3.915,"err":0.443},{"t":1848.341,"rv":1.561,"err":0.501},{"t":1915.854,"rv":3.466,"err":0.489},{"t":2003.0144,"rv":28.57,"err":0.794},{"t":2003.0884,"rv":29.026,"err":0.622},{"t":2003.2646,"rv":29.761,"err":0.641},{"t":2003.3386,"rv":28.968,"err":0.645},{"t":2009.7687,"rv":31.064,"err":0.537},{"t":2010.0189,"rv":31.268,"err":0.531},{"t":2010.2691,"rv":31.573,"err":0.527},{"t":2010.3431,"rv":31.671,"err":0.527},{"t":2010.5192,"rv":30.288,"err":0.549},{"t":2010.5932,"rv":32.127,"err":0.528},{"t":2062.7593,"rv":29.775,"err":0.736},{"t":2161.1926,"rv":15.113,"err":0.551},{"t":2161.2666,"rv":14.745,"err":0.478},{"t":2167.2702,"rv":14.68,"err":0.446},{"t":2212.8756,"rv":8.82,"err":0.475},{"t":2226.6288,"rv":7.927,"err":0.508},{"t":2295.8955,"rv":2.82,"err":0.545},{"t":2320.8216,"rv":2.473,"err":0.507},{"t":2320.8956,"rv":2.884,"err":0.521},{"t":2380.3883,"rv":1.563,"err":0.48},{"t":2380.5645,"rv":1.088,"err":0.549},{"t":2380.6385,"rv":1.622,"err":0.574},{"t":2396.5728,"rv":1.145,"err":0.448},{"t":2396.6468,"rv":1.663,"err":0.491},{"t":2473.2891,"rv":14.757,"err":0.562},{"t":2473.3631,"rv":15.05,"err":0.618},{"t":2494.0393,"rv":22.997,"err":0.484},{"t":2538.9807,"rv":33.066,"err":0.563},{"t":2539.0547,"rv":33.767,"err":0.471},{"t":2539.2308,"rv":33.458,"err":0.51},{"t":2539.3048,"rv":33.553,"err":0.525},{"t":2539.555,"rv":33.739,"err":0.528},{"t":2541.8065,"rv":33.217,"err":0.427},{"t":2542.0566,"rv":33.472,"err":0.482},{"t":2542.2328,"rv":32.6,"err":0.558},{"t":2605.0481,"rv":23.14,"err":0.486},{"t":2640.2657,"rv":17.956,"err":0.478},{"t":2676.9225,"rv":14.319,"err":0.493},{"t":2697.9278,"rv":11.706,"err":0.459},{"t":2698.0018,"rv":12.202,"err":0.478},{"t":2757.7456,"rv":6.547,"err":0.456},{"t":2757.9218,"rv":5.433,"err":0.485},{"t":2779.4287,"rv":5.052,"err":0.579},{"t":2779.5027,"rv":4.225,"err":0.457},{"t":2816.2387,"rv":3.022,"err":0.429},{"t":2852.1367,"rv":1.007,"err":0.487},{"t":2852.2107,"rv":1.811,"err":0.468},{"t":2869.2136,"rv":1.697,"err":0.414},{"t":2915.0748,"rv":2.624,"err":0.55},{"t":2915.3249,"rv":2.008,"err":0.44},{"t":2915.3989,"rv":2.487,"err":0.397},{"t":2915.6491,"rv":2.196,"err":0.432},{"t":2918.1507,"rv":3.08,"err":0.518},{"t":2918.3268,"rv":3.362,"err":0.555},{"t":2918.4009,"rv":2.485,"err":0.409},{"t":2918.577,"rv":3.317,"err":0.511},{"t":2963.0157,"rv":10.395,"err":0.496},{"t":2963.0897,"rv":10.185,"err":0.789},{"t":3016.7389,"rv":30.411,"err":0.513},{"t":3059.9699,"rv":32.523,"err":0.491},{"t":3074.977,"rv":30.07,"err":0.511},{"t":3075.051,"rv":30.607,"err":0.65},{"t":3075.2272,"rv":30.398,"err":0.45},{"t":3075.3012,"rv":29.977,"err":0.564},{"t":3134.9716,"rv":19.36,"err":0.466},{"t":3135.0456,"rv":19.45,"err":0.527},{"t":3244.2549,"rv":8.246,"err":0.484},{"t":3289.8611,"rv":3.939,"err":0.442},{"t":3289.9351,"rv":3.819,"err":0.437},{"t":3296.3647,"rv":4.013,"err":0.552},{"t":3393.3605,"rv":2.048,"err":0.612},{"t":3445.8464,"rv":4.92,"err":0.548},{"t":3446.0967,"rv":4.945,"err":0.496},{"t":3446.3468,"rv":5.494,"err":0.455},{"t":3446.5229,"rv":5.008,"err":0.539},{"t":3446.5969,"rv":5.167,"err":0.659},{"t":3446.7731,"rv":5.571,"err":0.446},{"t":3446.8471,"rv":5.887,"err":0.502},{"t":3447.0233,"rv":5.603,"err":0.468},{"t":3447.2734,"rv":5.082,"err":0.961},{"t":3451.7762,"rv":5.468,"err":0.472},{"t":3452.0264,"rv":5.596,"err":0.472},{"t":3452.1003,"rv":7.682,"err":0.748},{"t":3452.2766,"rv":5.894,"err":0.671},{"t":3452.3505,"rv":6.963,"err":0.6},{"t":3452.5267,"rv":7.042,"err":0.63},{"t":3452.6007,"rv":7.094,"err":0.646},{"t":3452.7768,"rv":6.471,"err":0.589},{"t":3452.8509,"rv":6.629,"err":0.514},{"t":3453.101,"rv":6.207,"err":0.516},{"t":3524.9443,"rv":31.41,"err":0.424},{"t":3549.9848,"rv":32.86,"err":0.583},{"t":3550.0588,"rv":33.115,"err":0.512},{"t":3580.6135,"rv":30.154,"err":0.541},{"t":3631.1213,"rv":20.473,"err":0.641},{"t":3631.3714,"rv":21.362,"err":0.614},{"t":3631.4455,"rv":20.294,"err":0.514},{"t":3631.6216,"rv":19.663,"err":0.565},{"t":3631.6956,"rv":20.922,"err":0.49},{"t":3631.9458,"rv":20.474,"err":0.497},{"t":3637.4496,"rv":19.476,"err":0.466},{"t":3637.6997,"rv":19.465,"err":0.451},{"t":3637.8759,"rv":20.833,"err":0.576},{"t":3637.9499,"rv":19.435,"err":0.41},{"t":3638.2001,"rv":20.746,"err":0.732},{"t":3638.3762,"rv":18.982,"err":0.476}],"al":null}],"summary_stats":{"total_orbits_7tables":6595803,"nss_main_frac_halfP":0.999994,"eclipse_rows_nss":1188430,"arg_peri2_rows":2623,"alpha_14orbit_dchi2":3166037.0,"gamma_12orbit_dchi2":1028823.6,"gamma_cu4_dt_sec_resid":-38.6}},"module2":{"source_id":"5788346533133183744","name":"TYC 9420-878-1","dist_ly":454,"a0_obs_au":2.5734,"a0_obs_err_au":0.028,"scenarios":[{"key":"single_wd","label":"Single Ultra-Massive WD (1.20 M\u2609)","status":"SURVIVES","dchi2":0.0,"sigma_sed":0.0,"l_G_pct":0.0,"l_Ks_pct":0.0,"l_W2_pct":0.0,"phot_sigma":"0.0\u03c3 (exact a\u2080 = 2.573 AU)","note":"Spotless 10-band optical\u2013IR fit (\u03c7\u00b2 = 3.83/10) matching a ZAMS solar-twin G0V primary (R = 0.95 R\u2609, Teff = 6039 K). Surviving channels are all compact remnants; HST FUV tests a hot young O-Ne WD (FUV ~ 17.0\u201318.4 if t_cool = 150\u2013400 Myr).","bands":[{"band":"B","lam_um":0.44,"obs":11.09,"err":0.063,"mod":11.045,"resid":0.045,"comp_pct":0.0},{"band":"BP","lam_um":0.511,"obs":10.645,"err":0.021,"mod":10.655,"resid":-0.01,"comp_pct":0.0},{"band":"V","lam_um":0.55,"obs":10.442,"err":0.026,"mod":10.44,"resid":0.002,"comp_pct":0.0},{"band":"G","lam_um":0.622,"obs":10.369,"err":0.021,"mod":10.369,"resid":0.0,"comp_pct":0.0},{"band":"RP","lam_um":0.777,"obs":9.931,"err":0.021,"mod":9.934,"resid":-0.003,"comp_pct":0.0},{"band":"J","lam_um":1.235,"obs":9.491,"err":0.028,"mod":9.488,"resid":0.003,"comp_pct":0.0},{"band":"H","lam_um":1.662,"obs":9.245,"err":0.029,"mod":9.255,"resid":-0.01,"comp_pct":0.0},{"band":"Ks","lam_um":2.159,"obs":9.185,"err":0.026,"mod":9.188,"resid":-0.003,"comp_pct":0.0},{"band":"W1","lam_um":3.353,"obs":9.124,"err":0.028,"mod":9.135,"resid":-0.011,"comp_pct":0.0},{"band":"W2","lam_um":4.603,"obs":9.149,"err":0.025,"mod":9.145,"resid":0.004,"comp_pct":0.0}]},{"key":"ms_060","label":"0.60 + 0.60 M0V+M0V Triple","status":"KILLED","dchi2":40.46,"sigma_sed":6.4,"l_G_pct":9.9,"l_Ks_pct":58.2,"l_W2_pct":69.0,"phot_sigma":"\u221214.3\u03c3 (a\u2080,max = 2.18 AU)","note":"OBLITERATED by both 2MASS/WISE IR excess (+6.4\u03c3; injects 58% Ks and 69% W2 light!) AND self-consistent photocenter dilution (\u221214.3\u03c3 short of a\u2080 = 2.573 AU). Previously left open by optical l\u2089\u2085 = 15.2%, now mathematically dead.","bands":[{"band":"B","lam_um":0.44,"obs":11.09,"err":0.063,"mod":11.113,"resid":-0.023,"comp_pct":3.1},{"band":"BP","lam_um":0.511,"obs":10.645,"err":0.021,"mod":10.688,"resid":-0.043,"comp_pct":6.4},{"band":"V","lam_um":0.55,"obs":10.442,"err":0.026,"mod":10.474,"resid":-0.032,"comp_pct":6.3},{"band":"G","lam_um":0.622,"obs":10.369,"err":0.021,"mod":10.369,"resid":0.0,"comp_pct":9.7},{"band":"RP","lam_um":0.777,"obs":9.931,"err":0.021,"mod":9.87,"resid":0.061,"comp_pct":16.4},{"band":"J","lam_um":1.235,"obs":9.491,"err":0.028,"mod":9.32,"resid":0.171,"comp_pct":28.0},{"band":"H","lam_um":1.662,"obs":9.245,"err":0.029,"mod":8.986,"resid":0.259,"comp_pct":40.5},{"band":"Ks","lam_um":2.159,"obs":9.185,"err":0.026,"mod":8.894,"resid":0.291,"comp_pct":43.8},{"band":"W1","lam_um":3.353,"obs":9.124,"err":0.028,"mod":8.826,"resid":0.298,"comp_pct":45.8},{"band":"W2","lam_um":4.603,"obs":9.149,"err":0.025,"mod":8.817,"resid":0.332,"comp_pct":48.4}]},{"key":"ms_072","label":"0.72 + 0.72 K4V+K4V (Free-l)","status":"KILLED","dchi2":139.2,"sigma_sed":11.8,"l_G_pct":40.6,"l_Ks_pct":211.6,"l_W2_pct":228.5,"phot_sigma":"\u221217.8\u03c3 (catastrophic dilution)","note":"Alpha's Free-l branch (M\u2082 = 1.44 M\u2609) requires two 0.72 M\u2609 K4 dwarfs pouring 212% Ks and 229% W2 light into the system \u2014 rejected at 11.8\u03c3 by 10-band SED even with zero Teff/radius priors (+7.7\u03c3) and >17\u03c3 by astrometry.","bands":[{"band":"B","lam_um":0.44,"obs":11.09,"err":0.063,"mod":11.198,"resid":-0.108,"comp_pct":16.9},{"band":"BP","lam_um":0.511,"obs":10.645,"err":0.021,"mod":10.72,"resid":-0.075,"comp_pct":26.8},{"band":"V","lam_um":0.55,"obs":10.442,"err":0.026,"mod":10.498,"resid":-0.056,"comp_pct":27.7},{"band":"G","lam_um":0.622,"obs":10.369,"err":0.021,"mod":10.369,"resid":0.0,"comp_pct":34.6},{"band":"RP","lam_um":0.777,"obs":9.931,"err":0.021,"mod":9.835,"resid":0.096,"comp_pct":47.4},{"band":"J","lam_um":1.235,"obs":9.491,"err":0.028,"mod":9.218,"resid":0.273,"comp_pct":72.6},{"band":"H","lam_um":1.662,"obs":9.245,"err":0.029,"mod":8.834,"resid":0.411,"comp_pct":98.3},{"band":"Ks","lam_um":2.159,"obs":9.185,"err":0.026,"mod":8.74,"resid":0.445,"comp_pct":103.4},{"band":"W1","lam_um":3.353,"obs":9.124,"err":0.028,"mod":8.677,"resid":0.447,"comp_pct":105.2},{"band":"W2","lam_um":4.603,"obs":9.149,"err":0.025,"mod":8.677,"resid":0.472,"comp_pct":107.2}]},{"key":"wd_m","label":"0.78 WD + 0.45 M2V Inner Triple","status":"SURVIVES","dchi2":0.21,"sigma_sed":0.5,"l_G_pct":1.2,"l_Ks_pct":7.9,"l_W2_pct":9.5,"phot_sigma":"0.0\u03c3 (matches a\u2080 = 2.573 AU)","note":"TRUE SURVIVING ALTERNATIVE: only 1.2% G-band and 7.9% Ks-band light (+0.5\u03c3 SED), cleanly explains e = 0.847 (r_p = 0.725 AU \u226a R_AGB) via von Zeipel\u2013Lidov\u2013Kozai dynamics. Decisively killed or detected by VLT/SPHERE-GRAVITY NIR AO at 63 mas apastron!","bands":[{"band":"B","lam_um":0.44,"obs":11.09,"err":0.063,"mod":11.058,"resid":0.032,"comp_pct":0.3},{"band":"BP","lam_um":0.511,"obs":10.645,"err":0.021,"mod":10.662,"resid":-0.017,"comp_pct":0.8},{"band":"V","lam_um":0.55,"obs":10.442,"err":0.026,"mod":10.449,"resid":-0.007,"comp_pct":0.7},{"band":"G","lam_um":0.622,"obs":10.369,"err":0.021,"mod":10.369,"resid":0.0,"comp_pct":1.5},{"band":"RP","lam_um":0.777,"obs":9.931,"err":0.021,"mod":9.915,"resid":0.017,"comp_pct":3.4},{"band":"J","lam_um":1.235,"obs":9.491,"err":0.028,"mod":9.437,"resid":0.054,"comp_pct":6.4},{"band":"H","lam_um":1.662,"obs":9.245,"err":0.029,"mod":9.176,"resid":0.069,"comp_pct":9.1},{"band":"Ks","lam_um":2.159,"obs":9.185,"err":0.026,"mod":9.096,"resid":0.089,"comp_pct":10.5},{"band":"W1","lam_um":3.353,"obs":9.124,"err":0.028,"mod":9.034,"resid":0.09,"comp_pct":11.4},{"band":"W2","lam_um":4.603,"obs":9.149,"err":0.025,"mod":9.034,"resid":0.115,"comp_pct":12.4}]},{"key":"dwd","label":"0.60 + 0.60 Double CO WD","status":"SURVIVES","dchi2":0.0,"sigma_sed":0.0,"l_G_pct":0.0,"l_Ks_pct":0.0,"l_W2_pct":0.0,"phot_sigma":"0.0\u03c3 (exact a\u2080 = 2.573 AU)","note":"100% photometrically and astrometrically indistinguishable from a single 1.20 M\u2609 WD today \u2014 and avoids the Super-AGB periastron crisis! Tested via HST FUV cooling temperature & multi-decade inner-triple perturbations.","bands":[{"band":"B","lam_um":0.44,"obs":11.09,"err":0.063,"mod":11.045,"resid":0.045,"comp_pct":0.0},{"band":"BP","lam_um":0.511,"obs":10.645,"err":0.021,"mod":10.655,"resid":-0.01,"comp_pct":0.0},{"band":"V","lam_um":0.55,"obs":10.442,"err":0.026,"mod":10.44,"resid":0.002,"comp_pct":0.0},{"band":"G","lam_um":0.622,"obs":10.369,"err":0.021,"mod":10.369,"resid":0.0,"comp_pct":0.0},{"band":"RP","lam_um":0.777,"obs":9.931,"err":0.021,"mod":9.934,"resid":-0.003,"comp_pct":0.0},{"band":"J","lam_um":1.235,"obs":9.491,"err":0.028,"mod":9.488,"resid":0.003,"comp_pct":0.0},{"band":"H","lam_um":1.662,"obs":9.245,"err":0.029,"mod":9.255,"resid":-0.01,"comp_pct":0.0},{"band":"Ks","lam_um":2.159,"obs":9.185,"err":0.026,"mod":9.188,"resid":-0.003,"comp_pct":0.0},{"band":"W1","lam_um":3.353,"obs":9.124,"err":0.028,"mod":9.135,"resid":-0.011,"comp_pct":0.0},{"band":"W2","lam_um":4.603,"obs":9.149,"err":0.025,"mod":9.145,"resid":0.004,"comp_pct":0.0}]}],"phot_curves":{"m1_091":[{"m":0.4,"m2":0.8,"a0":1.9444,"l_g_pct":1.99},{"m":0.41,"m2":0.82,"a0":1.9713,"l_g_pct":2.17},{"m":0.42,"m2":0.84,"a0":1.9969,"l_g_pct":2.37},{"m":0.43,"m2":0.86,"a0":2.0213,"l_g_pct":2.58},{"m":0.44,"m2":0.88,"a0":2.0444,"l_g_pct":2.82},{"m":0.45,"m2":0.9,"a0":2.0662,"l_g_pct":3.07},{"m":0.46,"m2":0.92,"a0":2.0866,"l_g_pct":3.35},{"m":0.47,"m2":0.94,"a0":2.1055,"l_g_pct":3.65},{"m":0.48,"m2":0.96,"a0":2.1229,"l_g_pct":3.98},{"m":0.49,"m2":0.98,"a0":2.1386,"l_g_pct":4.34},{"m":0.5,"m2":1.0,"a0":2.1527,"l_g_pct":4.74},{"m":0.51,"m2":1.02,"a0":2.1641,"l_g_pct":5.18},{"m":0.52,"m2":1.04,"a0":2.1735,"l_g_pct":5.67},{"m":0.53,"m2":1.06,"a0":2.1808,"l_g_pct":6.21},{"m":0.54,"m2":1.08,"a0":2.1857,"l_g_pct":6.8},{"m":0.55,"m2":1.1,"a0":2.1882,"l_g_pct":7.44},{"m":0.56,"m2":1.12,"a0":2.2043,"l_g_pct":7.73},{"m":0.57,"m2":1.14,"a0":2.2196,"l_g_pct":8.04},{"m":0.58,"m2":1.16,"a0":2.2341,"l_g_pct":8.35},{"m":0.59,"m2":1.18,"a0":2.2478,"l_g_pct":8.68},{"m":0.6,"m2":1.2,"a0":2.2607,"l_g_pct":9.02},{"m":0.61,"m2":1.22,"a0":2.2528,"l_g_pct":9.9},{"m":0.62,"m2":1.24,"a0":2.2418,"l_g_pct":10.85},{"m":0.63,"m2":1.26,"a0":2.2274,"l_g_pct":11.9},{"m":0.64,"m2":1.28,"a0":2.2095,"l_g_pct":13.04},{"m":0.65,"m2":1.3,"a0":2.1879,"l_g_pct":14.3},{"m":0.66,"m2":1.32,"a0":2.1655,"l_g_pct":15.6},{"m":0.67,"m2":1.34,"a0":2.1395,"l_g_pct":17.02},{"m":0.68,"m2":1.36,"a0":2.1097,"l_g_pct":18.56},{"m":0.69,"m2":1.38,"a0":2.0762,"l_g_pct":20.24},{"m":0.7,"m2":1.4,"a0":2.0387,"l_g_pct":22.08},{"m":0.71,"m2":1.42,"a0":1.9972,"l_g_pct":24.08},{"m":0.72,"m2":1.44,"a0":1.9517,"l_g_pct":26.27},{"m":0.73,"m2":1.46,"a0":1.9044,"l_g_pct":28.57},{"m":0.74,"m2":1.48,"a0":1.8533,"l_g_pct":31.08},{"m":0.75,"m2":1.5,"a0":1.7983,"l_g_pct":33.8},{"m":0.76,"m2":1.52,"a0":1.7394,"l_g_pct":36.76},{"m":0.77,"m2":1.54,"a0":1.6768,"l_g_pct":39.99},{"m":0.78,"m2":1.56,"a0":1.6105,"l_g_pct":43.49},{"m":0.79,"m2":1.58,"a0":1.5407,"l_g_pct":47.31},{"m":0.8,"m2":1.6,"a0":1.4675,"l_g_pct":51.46},{"m":0.81,"m2":1.62,"a0":1.405,"l_g_pct":55.29},{"m":0.82,"m2":1.64,"a0":1.3403,"l_g_pct":59.41},{"m":0.83,"m2":1.66,"a0":1.2734,"l_g_pct":63.83},{"m":0.84,"m2":1.68,"a0":1.2045,"l_g_pct":68.59},{"m":0.85,"m2":1.7,"a0":1.134,"l_g_pct":73.69},{"m":0.86,"m2":1.72,"a0":1.0618,"l_g_pct":79.18},{"m":0.87,"m2":1.74,"a0":0.9884,"l_g_pct":85.08},{"m":0.88,"m2":1.76,"a0":0.9138,"l_g_pct":91.42},{"m":0.89,"m2":1.78,"a0":0.8383,"l_g_pct":98.23},{"m":0.9,"m2":1.8,"a0":0.7622,"l_g_pct":105.54},{"m":0.91,"m2":1.82,"a0":0.6985,"l_g_pct":112.26},{"m":0.92,"m2":1.84,"a0":0.6345,"l_g_pct":119.41},{"m":0.93,"m2":1.86,"a0":0.5705,"l_g_pct":127.01},{"m":0.94,"m2":1.88,"a0":0.5065,"l_g_pct":135.09},{"m":0.95,"m2":1.9,"a0":0.4428,"l_g_pct":143.69},{"m":0.96,"m2":1.92,"a0":0.3794,"l_g_pct":152.84},{"m":0.97,"m2":1.94,"a0":0.3166,"l_g_pct":162.57},{"m":0.98,"m2":1.96,"a0":0.2543,"l_g_pct":172.91},{"m":0.99,"m2":1.98,"a0":0.1929,"l_g_pct":183.92},{"m":1.0,"m2":2.0,"a0":0.1323,"l_g_pct":195.63}],"m1_098":[{"m":0.4,"m2":0.8,"a0":1.8898,"l_g_pct":1.99},{"m":0.41,"m2":0.82,"a0":1.9162,"l_g_pct":2.17},{"m":0.42,"m2":0.84,"a0":1.9414,"l_g_pct":2.37},{"m":0.43,"m2":0.86,"a0":1.9654,"l_g_pct":2.58},{"m":0.44,"m2":0.88,"a0":1.9882,"l_g_pct":2.82},{"m":0.45,"m2":0.9,"a0":2.0096,"l_g_pct":3.07},{"m":0.46,"m2":0.92,"a0":2.0297,"l_g_pct":3.35},{"m":0.47,"m2":0.94,"a0":2.0482,"l_g_pct":3.65},{"m":0.48,"m2":0.96,"a0":2.0653,"l_g_pct":3.98},{"m":0.49,"m2":0.98,"a0":2.0807,"l_g_pct":4.34},{"m":0.5,"m2":1.0,"a0":2.0943,"l_g_pct":4.74},{"m":0.51,"m2":1.02,"a0":2.1054,"l_g_pct":5.18},{"m":0.52,"m2":1.04,"a0":2.1145,"l_g_pct":5.67},{"m":0.53,"m2":1.06,"a0":2.1213,"l_g_pct":6.21},{"m":0.54,"m2":1.08,"a0":2.1259,"l_g_pct":6.8},{"m":0.55,"m2":1.1,"a0":2.1281,"l_g_pct":7.44},{"m":0.56,"m2":1.12,"a0":2.1439,"l_g_pct":7.73},{"m":0.57,"m2":1.14,"a0":2.159,"l_g_pct":8.04},{"m":0.58,"m2":1.16,"a0":2.1733,"l_g_pct":8.35},{"m":0.59,"m2":1.18,"a0":2.1868,"l_g_pct":8.68},{"m":0.6,"m2":1.2,"a0":2.1995,"l_g_pct":9.02},{"m":0.61,"m2":1.22,"a0":2.1912,"l_g_pct":9.9},{"m":0.62,"m2":1.24,"a0":2.1798,"l_g_pct":10.85},{"m":0.63,"m2":1.26,"a0":2.165,"l_g_pct":11.9},{"m":0.64,"m2":1.28,"a0":2.1466,"l_g_pct":13.04},{"m":0.65,"m2":1.3,"a0":2.1246,"l_g_pct":14.3},{"m":0.66,"m2":1.32,"a0":2.1017,"l_g_pct":15.6},{"m":0.67,"m2":1.34,"a0":2.0751,"l_g_pct":17.02},{"m":0.68,"m2":1.36,"a0":2.0449,"l_g_pct":18.56},{"m":0.69,"m2":1.38,"a0":2.0108,"l_g_pct":20.24},{"m":0.7,"m2":1.4,"a0":1.9728,"l_g_pct":22.08},{"m":0.71,"m2":1.42,"a0":1.9307,"l_g_pct":24.08},{"m":0.72,"m2":1.44,"a0":1.8846,"l_g_pct":26.27},{"m":0.73,"m2":1.46,"a0":1.8367,"l_g_pct":28.57},{"m":0.74,"m2":1.48,"a0":1.7849,"l_g_pct":31.08},{"m":0.75,"m2":1.5,"a0":1.7292,"l_g_pct":33.8},{"m":0.76,"m2":1.52,"a0":1.6697,"l_g_pct":36.76},{"m":0.77,"m2":1.54,"a0":1.6064,"l_g_pct":39.99},{"m":0.78,"m2":1.56,"a0":1.5394,"l_g_pct":43.49},{"m":0.79,"m2":1.58,"a0":1.4689,"l_g_pct":47.31},{"m":0.8,"m2":1.6,"a0":1.395,"l_g_pct":51.46},{"m":0.81,"m2":1.62,"a0":1.3319,"l_g_pct":55.29},{"m":0.82,"m2":1.64,"a0":1.2665,"l_g_pct":59.41},{"m":0.83,"m2":1.66,"a0":1.199,"l_g_pct":63.83},{"m":0.84,"m2":1.68,"a0":1.1295,"l_g_pct":68.59},{"m":0.85,"m2":1.7,"a0":1.0583,"l_g_pct":73.69},{"m":0.86,"m2":1.72,"a0":0.9855,"l_g_pct":79.18},{"m":0.87,"m2":1.74,"a0":0.9114,"l_g_pct":85.08},{"m":0.88,"m2":1.76,"a0":0.8362,"l_g_pct":91.42},{"m":0.89,"m2":1.78,"a0":0.7601,"l_g_pct":98.23},{"m":0.9,"m2":1.8,"a0":0.6834,"l_g_pct":105.54},{"m":0.91,"m2":1.82,"a0":0.6192,"l_g_pct":112.26},{"m":0.92,"m2":1.84,"a0":0.5548,"l_g_pct":119.41},{"m":0.93,"m2":1.86,"a0":0.4902,"l_g_pct":127.01},{"m":0.94,"m2":1.88,"a0":0.4258,"l_g_pct":135.09},{"m":0.95,"m2":1.9,"a0":0.3616,"l_g_pct":143.69},{"m":0.96,"m2":1.92,"a0":0.2978,"l_g_pct":152.84},{"m":0.97,"m2":1.94,"a0":0.2345,"l_g_pct":162.57},{"m":0.98,"m2":1.96,"a0":0.1719,"l_g_pct":172.91},{"m":0.99,"m2":1.98,"a0":0.11,"l_g_pct":183.92},{"m":1.0,"m2":2.0,"a0":0.0491,"l_g_pct":195.63}],"m1_105":[{"m":0.4,"m2":0.8,"a0":1.8385,"l_g_pct":1.99},{"m":0.41,"m2":0.82,"a0":1.8645,"l_g_pct":2.17},{"m":0.42,"m2":0.84,"a0":1.8893,"l_g_pct":2.37},{"m":0.43,"m2":0.86,"a0":1.913,"l_g_pct":2.58},{"m":0.44,"m2":0.88,"a0":1.9353,"l_g_pct":2.82},{"m":0.45,"m2":0.9,"a0":1.9564,"l_g_pct":3.07},{"m":0.46,"m2":0.92,"a0":1.9761,"l_g_pct":3.35},{"m":0.47,"m2":0.94,"a0":1.9943,"l_g_pct":3.65},{"m":0.48,"m2":0.96,"a0":2.0109,"l_g_pct":3.98},{"m":0.49,"m2":0.98,"a0":2.026,"l_g_pct":4.34},{"m":0.5,"m2":1.0,"a0":2.0393,"l_g_pct":4.74},{"m":0.51,"m2":1.02,"a0":2.05,"l_g_pct":5.18},{"m":0.52,"m2":1.04,"a0":2.0587,"l_g_pct":5.67},{"m":0.53,"m2":1.06,"a0":2.0651,"l_g_pct":6.21},{"m":0.54,"m2":1.08,"a0":2.0693,"l_g_pct":6.8},{"m":0.55,"m2":1.1,"a0":2.0711,"l_g_pct":7.44},{"m":0.56,"m2":1.12,"a0":2.0867,"l_g_pct":7.73},{"m":0.57,"m2":1.14,"a0":2.1016,"l_g_pct":8.04},{"m":0.58,"m2":1.16,"a0":2.1156,"l_g_pct":8.35},{"m":0.59,"m2":1.18,"a0":2.1289,"l_g_pct":8.68},{"m":0.6,"m2":1.2,"a0":2.1414,"l_g_pct":9.02},{"m":0.61,"m2":1.22,"a0":2.1327,"l_g_pct":9.9},{"m":0.62,"m2":1.24,"a0":2.1208,"l_g_pct":10.85},{"m":0.63,"m2":1.26,"a0":2.1055,"l_g_pct":11.9},{"m":0.64,"m2":1.28,"a0":2.0867,"l_g_pct":13.04},{"m":0.65,"m2":1.3,"a0":2.0642,"l_g_pct":14.3},{"m":0.66,"m2":1.32,"a0":2.0408,"l_g_pct":15.6},{"m":0.67,"m2":1.34,"a0":2.0138,"l_g_pct":17.02},{"m":0.68,"m2":1.36,"a0":1.983,"l_g_pct":18.56},{"m":0.69,"m2":1.38,"a0":1.9483,"l_g_pct":20.24},{"m":0.7,"m2":1.4,"a0":1.9097,"l_g_pct":22.08},{"m":0.71,"m2":1.42,"a0":1.8671,"l_g_pct":24.08},{"m":0.72,"m2":1.44,"a0":1.8204,"l_g_pct":26.27},{"m":0.73,"m2":1.46,"a0":1.7719,"l_g_pct":28.57},{"m":0.74,"m2":1.48,"a0":1.7194,"l_g_pct":31.08},{"m":0.75,"m2":1.5,"a0":1.6631,"l_g_pct":33.8},{"m":0.76,"m2":1.52,"a0":1.6029,"l_g_pct":36.76},{"m":0.77,"m2":1.54,"a0":1.5389,"l_g_pct":39.99},{"m":0.78,"m2":1.56,"a0":1.4712,"l_g_pct":43.49},{"m":0.79,"m2":1.58,"a0":1.3999,"l_g_pct":47.31},{"m":0.8,"m2":1.6,"a0":1.3253,"l_g_pct":51.46},{"m":0.81,"m2":1.62,"a0":1.2615,"l_g_pct":55.29},{"m":0.82,"m2":1.64,"a0":1.1955,"l_g_pct":59.41},{"m":0.83,"m2":1.66,"a0":1.1273,"l_g_pct":63.83},{"m":0.84,"m2":1.68,"a0":1.0572,"l_g_pct":68.59},{"m":0.85,"m2":1.7,"a0":0.9854,"l_g_pct":73.69},{"m":0.86,"m2":1.72,"a0":0.912,"l_g_pct":79.18},{"m":0.87,"m2":1.74,"a0":0.8372,"l_g_pct":85.08},{"m":0.88,"m2":1.76,"a0":0.7614,"l_g_pct":91.42},{"m":0.89,"m2":1.78,"a0":0.6847,"l_g_pct":98.23},{"m":0.9,"m2":1.8,"a0":0.6073,"l_g_pct":105.54},{"m":0.91,"m2":1.82,"a0":0.5426,"l_g_pct":112.26},{"m":0.92,"m2":1.84,"a0":0.4777,"l_g_pct":119.41},{"m":0.93,"m2":1.86,"a0":0.4127,"l_g_pct":127.01},{"m":0.94,"m2":1.88,"a0":0.3478,"l_g_pct":135.09},{"m":0.95,"m2":1.9,"a0":0.2831,"l_g_pct":143.69},{"m":0.96,"m2":1.92,"a0":0.2188,"l_g_pct":152.84},{"m":0.97,"m2":1.94,"a0":0.1551,"l_g_pct":162.57},{"m":0.98,"m2":1.96,"a0":0.0921,"l_g_pct":172.91},{"m":0.99,"m2":1.98,"a0":0.0298,"l_g_pct":183.92},{"m":1.0,"m2":2.0,"a0":-0.0316,"l_g_pct":195.63}]}},"module3":{"source_id":"472003196296355712","name":"2M04253116+6036061","fM_msun":0.6,"inc_deg":88.68,"M_G0_giant_zp":0.54,"l95_nom_pct":3.14,"l95_plus058_pct":6.63,"orbit_curve":{"P":2583.14,"e":0.2019,"tp_j2010":3466.744,"omega_deg":175.382,"K1":13.279,"gamma":8.131,"chi2_54":47.7},"gaia_rvs":[{"t":1705.824,"rv":14.312,"err":3.584,"src":"Gaia DR4"},{"t":1847.156,"rv":15.798,"err":1.252,"src":"Gaia DR4"},{"t":1917.346,"rv":14.058,"err":1.3,"src":"Gaia DR4"},{"t":2009.851,"rv":22.06,"err":3.042,"src":"Gaia DR4"},{"t":2016.031,"rv":18.767,"err":1.414,"src":"Gaia DR4"},{"t":2016.105,"rv":21.474,"err":2.474,"src":"Gaia DR4"},{"t":2016.281,"rv":18.436,"err":1.291,"src":"Gaia DR4"},{"t":2016.355,"rv":17.249,"err":1.676,"src":"Gaia DR4"},{"t":2016.532,"rv":18.695,"err":1.396,"src":"Gaia DR4"},{"t":2016.606,"rv":20.027,"err":2.374,"src":"Gaia DR4"},{"t":2096.999,"rv":19.128,"err":1.323,"src":"Gaia DR4"},{"t":2116.324,"rv":20.633,"err":1.477,"src":"Gaia DR4"},{"t":2226.12,"rv":15.577,"err":1.896,"src":"Gaia DR4"},{"t":2299.066,"rv":17.742,"err":3.681,"src":"Gaia DR4"},{"t":2299.14,"rv":16.081,"err":1.845,"src":"Gaia DR4"},{"t":2315.572,"rv":20.032,"err":1.222,"src":"Gaia DR4"},{"t":2315.646,"rv":15.896,"err":2.914,"src":"Gaia DR4"},{"t":2383.148,"rv":15.437,"err":2.148,"src":"Gaia DR4"},{"t":2383.324,"rv":19.816,"err":1.461,"src":"Gaia DR4"},{"t":2402.082,"rv":16.214,"err":1.418,"src":"Gaia DR4"},{"t":2402.156,"rv":15.693,"err":1.52,"src":"Gaia DR4"},{"t":2491.293,"rv":18.31,"err":1.466,"src":"Gaia DR4"},{"t":2759.255,"rv":11.181,"err":1.447,"src":"Gaia DR4"},{"t":2759.431,"rv":14.458,"err":1.999,"src":"Gaia DR4"},{"t":2815.674,"rv":12.288,"err":2.345,"src":"Gaia DR4"},{"t":2855.386,"rv":11.255,"err":1.246,"src":"Gaia DR4"},{"t":2855.46,"rv":12.447,"err":1.059,"src":"Gaia DR4"},{"t":2865.465,"rv":10.016,"err":1.223,"src":"Gaia DR4"},{"t":3135.805,"rv":2.647,"err":1.234,"src":"Gaia DR4"},{"t":3235.676,"rv":-2.478,"err":1.558,"src":"Gaia DR4"},{"t":3236.176,"rv":-1.022,"err":1.448,"src":"Gaia DR4"},{"t":3236.25,"rv":-2.873,"err":1.296,"src":"Gaia DR4"},{"t":3236.501,"rv":-2.758,"err":1.082,"src":"Gaia DR4"},{"t":3236.751,"rv":-3.793,"err":1.345,"src":"Gaia DR4"},{"t":3237.001,"rv":-3.491,"err":1.196,"src":"Gaia DR4"},{"t":3237.251,"rv":-2.69,"err":0.962,"src":"Gaia DR4"},{"t":3237.501,"rv":-2.869,"err":1.157,"src":"Gaia DR4"},{"t":3237.677,"rv":-4.01,"err":1.421,"src":"Gaia DR4"},{"t":3237.928,"rv":-3.291,"err":1.328,"src":"Gaia DR4"},{"t":3238.002,"rv":-3.299,"err":1.248,"src":"Gaia DR4"},{"t":3238.178,"rv":-0.43,"err":1.708,"src":"Gaia DR4"},{"t":3288.852,"rv":-3.806,"err":1.423,"src":"Gaia DR4"},{"t":3289.102,"rv":-2.767,"err":1.174,"src":"Gaia DR4"},{"t":3289.176,"rv":-4.106,"err":1.087,"src":"Gaia DR4"},{"t":3293.929,"rv":-5.489,"err":1.234,"src":"Gaia DR4"},{"t":3294.105,"rv":-3.216,"err":1.484,"src":"Gaia DR4"},{"t":3550.745,"rv":-9.238,"err":1.933,"src":"Gaia DR4"},{"t":3550.819,"rv":-9.248,"err":1.225,"src":"Gaia DR4"},{"t":3577.284,"rv":-7.418,"err":1.184,"src":"Gaia DR4"},{"t":3577.358,"rv":-7.679,"err":2.144,"src":"Gaia DR4"}],"ground_rvs":[{"t":2127.362,"rv":18.481,"err":0.1,"src":"APOGEE DR17"},{"t":2131.376,"rv":18.51,"err":0.1,"src":"APOGEE DR17"},{"t":2153.313,"rv":18.699,"err":0.1,"src":"APOGEE DR17"},{"t":4366.0,"rv":15.52,"err":1.35,"src":"LAMOST MRS"}],"k35":{"real_pre_cat":9.6,"real_pre_al":9.83,"real_post_al":1.15,"real_dbic":6191.9,"groups":{"clean_orbit_exact_geom":{"n":100,"pre_p50":9.66,"post_p50":1.66,"dbic_p50":6420.6,"pts":[{"pre":9.46,"post":2.24,"dbic":6464.7},{"pre":9.91,"post":1.42,"dbic":6264.8},{"pre":9.37,"post":2.0,"dbic":6657.8},{"pre":9.55,"post":3.13,"dbic":6256.0},{"pre":9.77,"post":1.01,"dbic":6329.6},{"pre":9.51,"post":1.5,"dbic":6763.2},{"pre":10.02,"post":2.29,"dbic":6424.3},{"pre":9.66,"post":2.62,"dbic":6524.0},{"pre":9.56,"post":1.62,"dbic":6469.3},{"pre":9.99,"post":1.8,"dbic":6154.3},{"pre":9.33,"post":1.71,"dbic":6323.8},{"pre":9.97,"post":1.53,"dbic":6167.3},{"pre":9.84,"post":1.88,"dbic":6386.4},{"pre":9.66,"post":2.23,"dbic":6442.2},{"pre":9.95,"post":2.79,"dbic":6060.3},{"pre":9.4,"post":0.36,"dbic":6571.4},{"pre":9.65,"post":2.28,"dbic":6582.4},{"pre":9.5,"post":2.07,"dbic":6414.2},{"pre":9.27,"post":2.17,"dbic":6442.2},{"pre":9.68,"post":3.1,"dbic":6241.4},{"pre":9.61,"post":1.68,"dbic":6281.2},{"pre":9.56,"post":2.17,"dbic":6267.5},{"pre":9.38,"post":1.63,"dbic":6614.6},{"pre":9.22,"post":1.8,"dbic":6634.4},{"pre":9.63,"post":0.84,"dbic":6364.5},{"pre":9.4,"post":3.03,"dbic":6525.0},{"pre":9.53,"post":3.12,"dbic":6545.4},{"pre":9.63,"post":2.74,"dbic":6319.2},{"pre":9.85,"post":2.03,"dbic":6214.8},{"pre":9.62,"post":2.65,"dbic":6574.6},{"pre":9.66,"post":1.34,"dbic":6235.3},{"pre":9.68,"post":2.33,"dbic":6378.7},{"pre":9.67,"post":1.33,"dbic":6320.8},{"pre":10.14,"post":3.02,"dbic":6133.4},{"pre":9.7,"post":1.1,"dbic":6514.8},{"pre":9.31,"post":1.25,"dbic":6504.7},{"pre":9.54,"post":0.95,"dbic":6267.9},{"pre":9.56,"post":1.49,"dbic":6556.8},{"pre":9.39,"post":1.9,"dbic":6621.1},{"pre":9.68,"post":2.78,"dbic":6414.8},{"pre":9.81,"post":1.8,"dbic":6401.0},{"pre":9.71,"post":1.06,"dbic":6381.5},{"pre":9.61,"post":1.11,"dbic":6578.3},{"pre":9.81,"post":1.37,"dbic":6469.9},{"pre":9.88,"post":2.18,"dbic":6421.3},{"pre":9.59,"post":1.4,"dbic":6395.5},{"pre":9.76,"post":1.22,"dbic":6261.3},{"pre":9.7,"post":1.53,"dbic":6347.4},{"pre":9.68,"post":1.45,"dbic":6250.9},{"pre":9.91,"post":1.2,"dbic":6360.6},{"pre":9.73,"post":1.65,"dbic":6412.2},{"pre":9.82,"post":1.06,"dbic":6001.9},{"pre":9.72,"post":1.72,"dbic":6310.5},{"pre":9.23,"post":2.07,"dbic":6729.8},{"pre":10.05,"post":2.17,"dbic":6096.5},{"pre":9.99,"post":1.1,"dbic":6438.0},{"pre":10.05,"post":2.53,"dbic":6262.5},{"pre":9.53,"post":3.44,"dbic":6622.5},{"pre":9.84,"post":1.57,"dbic":6470.0},{"pre":9.49,"post":1.95,"dbic":6533.9},{"pre":9.48,"post":2.62,"dbic":6555.2},{"pre":9.67,"post":0.64,"dbic":6431.6},{"pre":9.48,"post":1.79,"dbic":6461.6},{"pre":9.66,"post":1.12,"dbic":6235.5},{"pre":9.66,"post":2.06,"dbic":6560.5},{"pre":9.44,"post":2.15,"dbic":6398.0},{"pre":9.95,"post":1.69,"dbic":6259.5},{"pre":9.77,"post":1.24,"dbic":6241.8},{"pre":9.66,"post":1.16,"dbic":6390.6},{"pre":9.62,"post":0.21,"dbic":6423.8},{"pre":9.6,"post":1.12,"dbic":6419.8},{"pre":9.17,"post":2.28,"dbic":6342.8},{"pre":9.62,"post":1.5,"dbic":6351.4},{"pre":10.23,"post":2.53,"dbic":6302.4},{"pre":9.94,"post":1.51,"dbic":6574.9},{"pre":9.79,"post":1.45,"dbic":6397.3},{"pre":9.85,"post":1.36,"dbic":6256.8},{"pre":9.13,"post":1.45,"dbic":6546.2},{"pre":9.16,"post":2.78,"dbic":6460.1},{"pre":9.85,"post":1.58,"dbic":6693.7},{"pre":9.58,"post":0.8,"dbic":6525.3},{"pre":9.5,"post":1.06,"dbic":6607.5},{"pre":9.66,"post":1.52,"dbic":6457.8},{"pre":9.56,"post":0.87,"dbic":6490.1},{"pre":9.79,"post":2.27,"dbic":6330.1},{"pre":9.74,"post":0.54,"dbic":6456.6},{"pre":9.72,"post":2.33,"dbic":6449.9},{"pre":9.78,"post":1.54,"dbic":6297.6},{"pre":9.8,"post":3.04,"dbic":6552.2},{"pre":10.09,"post":1.42,"dbic":6047.4},{"pre":9.3,"post":2.46,"dbic":6497.2},{"pre":9.55,"post":2.03,"dbic":6494.7},{"pre":9.5,"post":1.41,"dbic":6668.7},{"pre":9.84,"post":0.99,"dbic":6327.4},{"pre":9.53,"post":1.34,"dbic":6759.8},{"pre":10.23,"post":2.17,"dbic":5964.5},{"pre":9.98,"post":2.94,"dbic":6635.6},{"pre":9.49,"post":0.88,"dbic":6535.2},{"pre":9.55,"post":2.02,"dbic":6431.8},{"pre":9.61,"post":0.58,"dbic":6319.4}]},"clean_orbit_random_geom":{"n":100,"pre_p50":4.93,"post_p50":1.67,"dbic_p50":12991.0,"pts":[{"pre":3.62,"post":0.71,"dbic":9114.4},{"pre":3.09,"post":1.8,"dbic":4552.1},{"pre":4.29,"post":2.11,"dbic":17377.4},{"pre":4.35,"post":1.22,"dbic":24781.2},{"pre":4.0,"post":1.62,"dbic":6634.2},{"pre":7.21,"post":1.85,"dbic":7786.0},{"pre":4.9,"post":1.26,"dbic":9239.0},{"pre":6.35,"post":1.93,"dbic":22478.3},{"pre":7.66,"post":1.37,"dbic":14017.5},{"pre":6.4,"post":1.31,"dbic":19636.6},{"pre":6.45,"post":1.83,"dbic":7182.7},{"pre":4.16,"post":1.38,"dbic":9775.6},{"pre":4.19,"post":1.32,"dbic":30335.5},{"pre":4.59,"post":2.02,"dbic":21898.2},{"pre":4.62,"post":1.4,"dbic":24946.6},{"pre":5.2,"post":2.57,"dbic":10107.7},{"pre":3.36,"post":2.46,"dbic":7517.9},{"pre":4.79,"post":1.94,"dbic":12864.9},{"pre":4.79,"post":2.37,"dbic":14384.8},{"pre":7.08,"post":2.21,"dbic":7595.2},{"pre":8.51,"post":0.89,"dbic":12755.5},{"pre":4.01,"post":1.82,"dbic":16080.7},{"pre":4.01,"post":1.94,"dbic":19982.8},{"pre":3.36,"post":2.88,"dbic":7984.6},{"pre":4.23,"post":1.71,"dbic":15501.7},{"pre":3.53,"post":1.87,"dbic":19261.2},{"pre":5.39,"post":1.09,"dbic":7227.5},{"pre":9.46,"post":1.23,"dbic":5747.5},{"pre":7.75,"post":2.36,"dbic":21337.2},{"pre":7.35,"post":1.21,"dbic":15220.8},{"pre":9.17,"post":2.59,"dbic":15167.7},{"pre":6.91,"post":2.2,"dbic":12711.5},{"pre":5.63,"post":1.96,"dbic":11044.3},{"pre":8.3,"post":2.79,"dbic":11575.8},{"pre":10.42,"post":0.6,"dbic":5531.2},{"pre":8.17,"post":1.6,"dbic":7432.6},{"pre":4.11,"post":1.89,"dbic":7245.0},{"pre":9.0,"post":1.53,"dbic":7060.1},{"pre":4.03,"post":2.17,"dbic":16717.2},{"pre":4.45,"post":1.96,"dbic":27087.8},{"pre":3.43,"post":1.23,"dbic":9297.6},{"pre":5.38,"post":1.47,"dbic":13897.4},{"pre":3.65,"post":2.17,"dbic":19900.5},{"pre":7.86,"post":1.81,"dbic":13000.5},{"pre":6.84,"post":0.71,"dbic":11948.7},{"pre":1.55,"post":1.25,"dbic":6077.3},{"pre":3.78,"post":1.15,"dbic":14735.6},{"pre":3.6,"post":0.9,"dbic":13769.4},{"pre":4.95,"post":1.63,"dbic":8191.1},{"pre":4.58,"post":1.5,"dbic":26483.7},{"pre":3.5,"post":1.72,"dbic":13442.4},{"pre":4.17,"post":1.82,"dbic":5920.2},{"pre":3.41,"post":1.03,"dbic":13035.0},{"pre":8.93,"post":1.73,"dbic":10989.6},{"pre":8.1,"post":3.04,"dbic":12981.5},{"pre":4.35,"post":1.02,"dbic":15500.0},{"pre":5.41,"post":0.95,"dbic":23860.6},{"pre":4.2,"post":2.79,"dbic":26269.0},{"pre":6.1,"post":1.33,"dbic":11379.1},{"pre":1.88,"post":2.07,"dbic":7174.4},{"pre":7.69,"post":2.16,"dbic":7942.1},{"pre":7.36,"post":1.86,"dbic":20464.2},{"pre":6.63,"post":1.81,"dbic":15247.2},{"pre":5.95,"post":2.01,"dbic":18037.9},{"pre":3.27,"post":0.54,"dbic":14328.4},{"pre":6.17,"post":0.69,"dbic":14957.4},{"pre":4.26,"post":1.71,"dbic":7163.0},{"pre":4.45,"post":0.83,"dbic":15662.0},{"pre":9.57,"post":0.31,"dbic":5593.5},{"pre":6.81,"post":0.8,"dbic":14779.3},{"pre":6.44,"post":0.72,"dbic":13834.1},{"pre":9.04,"post":2.4,"dbic":8515.2},{"pre":4.02,"post":1.61,"dbic":12277.2},{"pre":9.97,"post":1.81,"dbic":8249.5},{"pre":8.23,"post":2.09,"dbic":10178.2},{"pre":4.73,"post":1.87,"dbic":16507.0},{"pre":6.54,"post":1.98,"dbic":20548.8},{"pre":9.53,"post":1.37,"dbic":15648.8},{"pre":8.26,"post":1.76,"dbic":11287.3},{"pre":6.86,"post":0.62,"dbic":13889.4},{"pre":4.29,"post":2.44,"dbic":11416.9},{"pre":4.43,"post":1.22,"dbic":17111.9},{"pre":5.25,"post":1.33,"dbic":10195.4},{"pre":5.23,"post":2.74,"dbic":22431.4},{"pre":4.7,"post":1.56,"dbic":11794.5},{"pre":2.63,"post":1.6,"dbic":10948.2},{"pre":3.63,"post":0.57,"dbic":9336.3},{"pre":7.47,"post":2.59,"dbic":18610.4},{"pre":3.84,"post":2.65,"dbic":12258.9},{"pre":3.15,"post":1.22,"dbic":17068.0},{"pre":8.98,"post":1.58,"dbic":13184.4},{"pre":4.67,"post":1.74,"dbic":6674.5},{"pre":6.2,"post":1.31,"dbic":29741.8},{"pre":2.55,"post":0.78,"dbic":4383.3},{"pre":3.99,"post":1.78,"dbic":11806.0},{"pre":9.52,"post":1.48,"dbic":14888.7},{"pre":4.14,"post":1.02,"dbic":25511.7},{"pre":7.5,"post":1.35,"dbic":11865.9},{"pre":5.8,"post":1.45,"dbic":14683.0},{"pre":3.86,"post":1.74,"dbic":5456.6}]},"pure_blend_k35":{"n":100,"pre_p50":41.28,"post_p50":8.58,"dbic_p50":-836.4,"pts":[{"pre":55.47,"post":4.77,"dbic":-632.4},{"pre":65.12,"post":10.83,"dbic":-1077.2},{"pre":32.5,"post":5.97,"dbic":-1226.6},{"pre":28.27,"post":3.65,"dbic":-183.7},{"pre":54.54,"post":13.07,"dbic":-634.2},{"pre":26.3,"post":11.87,"dbic":-735.8},{"pre":34.38,"post":9.2,"dbic":-1326.9},{"pre":57.58,"post":10.42,"dbic":-2454.4},{"pre":39.06,"post":10.15,"dbic":-1289.2},{"pre":64.93,"post":10.69,"dbic":-2818.8},{"pre":36.31,"post":7.21,"dbic":-1084.3},{"pre":64.99,"post":13.39,"dbic":-1280.2},{"pre":60.8,"post":11.68,"dbic":-1246.8},{"pre":43.76,"post":7.07,"dbic":-850.5},{"pre":25.53,"post":7.04,"dbic":-805.4},{"pre":66.67,"post":12.78,"dbic":-756.5},{"pre":46.54,"post":8.78,"dbic":-1027.2},{"pre":62.53,"post":9.18,"dbic":-1148.7},{"pre":39.17,"post":8.28,"dbic":-489.8},{"pre":74.86,"post":13.57,"dbic":-2786.8},{"pre":29.76,"post":6.78,"dbic":-341.5},{"pre":37.15,"post":9.51,"dbic":-2152.6},{"pre":47.34,"post":6.29,"dbic":-766.5},{"pre":40.14,"post":7.86,"dbic":-452.8},{"pre":44.62,"post":10.83,"dbic":-706.7},{"pre":39.79,"post":7.83,"dbic":-1019.1},{"pre":25.68,"post":9.39,"dbic":-699.9},{"pre":50.48,"post":6.71,"dbic":-466.2},{"pre":45.02,"post":10.27,"dbic":-1158.0},{"pre":24.25,"post":7.7,"dbic":-787.7},{"pre":48.78,"post":12.62,"dbic":-2007.7},{"pre":46.64,"post":10.13,"dbic":-1002.6},{"pre":57.38,"post":6.43,"dbic":-1279.6},{"pre":39.68,"post":8.03,"dbic":-674.9},{"pre":40.28,"post":8.62,"dbic":-800.2},{"pre":51.94,"post":8.85,"dbic":-864.6},{"pre":43.56,"post":15.34,"dbic":-873.1},{"pre":56.22,"post":10.0,"dbic":-1559.3},{"pre":39.25,"post":9.6,"dbic":-764.7},{"pre":22.35,"post":5.84,"dbic":-253.5},{"pre":42.42,"post":7.74,"dbic":-672.9},{"pre":40.44,"post":7.26,"dbic":-1092.4},{"pre":39.21,"post":9.27,"dbic":-2127.3},{"pre":66.04,"post":9.02,"dbic":-295.6},{"pre":36.28,"post":8.75,"dbic":-994.1},{"pre":33.86,"post":5.21,"dbic":-456.1},{"pre":61.34,"post":4.41,"dbic":-529.3},{"pre":58.54,"post":6.85,"dbic":-1655.5},{"pre":32.77,"post":6.59,"dbic":-358.5},{"pre":60.15,"post":7.18,"dbic":-780.3},{"pre":30.86,"post":8.94,"dbic":-882.8},{"pre":37.79,"post":8.64,"dbic":-1472.1},{"pre":27.34,"post":4.15,"dbic":-541.7},{"pre":65.46,"post":4.84,"dbic":-491.5},{"pre":29.02,"post":6.55,"dbic":-779.3},{"pre":33.49,"post":10.12,"dbic":-962.9},{"pre":23.18,"post":7.5,"dbic":-499.8},{"pre":36.48,"post":9.02,"dbic":-776.8},{"pre":41.77,"post":7.52,"dbic":-732.2},{"pre":62.12,"post":3.71,"dbic":-518.9},{"pre":40.5,"post":7.05,"dbic":-1495.4},{"pre":62.44,"post":11.51,"dbic":-1096.5},{"pre":29.39,"post":8.72,"dbic":-648.3},{"pre":43.59,"post":8.02,"dbic":-1231.9},{"pre":65.22,"post":8.78,"dbic":-2056.0},{"pre":32.6,"post":3.35,"dbic":-441.8},{"pre":52.39,"post":5.09,"dbic":-1168.4},{"pre":33.18,"post":6.35,"dbic":-627.3},{"pre":42.94,"post":14.42,"dbic":-1911.0},{"pre":67.25,"post":5.26,"dbic":-1017.3},{"pre":30.22,"post":9.97,"dbic":-1620.4},{"pre":46.8,"post":8.69,"dbic":-992.6},{"pre":40.78,"post":4.67,"dbic":-403.5},{"pre":40.58,"post":10.4,"dbic":-1752.3},{"pre":37.59,"post":8.54,"dbic":-1050.3},{"pre":60.1,"post":10.4,"dbic":-1413.1},{"pre":23.7,"post":4.76,"dbic":-277.8},{"pre":69.75,"post":4.5,"dbic":-713.9},{"pre":59.2,"post":7.09,"dbic":-842.1},{"pre":47.71,"post":10.29,"dbic":-731.1},{"pre":44.58,"post":8.49,"dbic":-1208.9},{"pre":28.47,"post":8.75,"dbic":-1166.9},{"pre":26.03,"post":7.02,"dbic":-71.3},{"pre":22.06,"post":6.25,"dbic":-450.3},{"pre":61.7,"post":11.16,"dbic":-444.5},{"pre":23.99,"post":6.49,"dbic":-739.2},{"pre":31.58,"post":8.46,"dbic":-913.9},{"pre":64.59,"post":11.07,"dbic":-2434.3},{"pre":55.94,"post":9.29,"dbic":-807.0},{"pre":55.83,"post":13.09,"dbic":-1336.1},{"pre":42.09,"post":9.26,"dbic":-1432.3},{"pre":31.37,"post":3.52,"dbic":-162.3},{"pre":49.67,"post":6.29,"dbic":-830.6},{"pre":48.41,"post":9.72,"dbic":-2088.0},{"pre":59.39,"post":10.7,"dbic":-1546.1},{"pre":36.78,"post":9.41,"dbic":-293.1},{"pre":40.31,"post":7.14,"dbic":-454.4},{"pre":36.17,"post":4.14,"dbic":-393.0},{"pre":24.34,"post":5.77,"dbic":-445.8},{"pre":40.67,"post":8.98,"dbic":-790.4}]}}},"m1_clocks":[{"id":"sh","label":"StarHorse EDR3","logg":2.43,"m1":1.24,"status":"clean","note":"Photometric+plx prior; yields M\u2082 = 1.74 M\u2609 (NS)."},{"id":"gspspec","label":"Gaia GSP-Spec / FLAME","logg":2.542,"m1":1.5,"status":"consensus","note":"Referee #2 consensus (clean RVS gravity + ZP-corrected R = 10.78 R\u2609); yields M\u2082 = 1.90 M\u2609 (heavy NS)."},{"id":"zgr","label":"Zhang-Green-Rix XP","logg":2.594,"m1":1.66,"status":"clean","note":"BP/RP spectroscopic stellar parameters; yields M\u2082 = 2.01 M\u2609 (heavy NS)."},{"id":"lamost","label":"LAMOST DR12 MRS","logg":2.669,"m1":1.98,"status":"clean","note":"Medium-res optical spectrum; yields M\u2082 = 2.18 M\u2609 (upper NS / gap edge)."},{"id":"apogee","label":"APOGEE DR17/19 [CORRUPTED]","logg":2.772,"m1":2.51,"status":"corrupted","note":"ASPCAP FAILED: v_micro slammed at 0.3035 km/s grid edge (DR19 r\u03c7\u00b2 = 37.0, Mg r\u03c7\u00b2 = 266.5, [Ti II/Ti I] = +0.245 dex = +3.5\u03c3 Saha imbalance) \u2014 fabricated high logg & [Ce/Fe] = +0.22!"}]},"module4":{"rows":[{"sid":"472003196296355712","alias":"2M04253116+6036061 / TIC 148288037","category":"target","status_badge":"TARGET #1 \u2014 HEAVY NS CANDIDATE","status_tone":"emerald","orbit":"AstroSpectroSB1 \u00b7 P = 6.86\u20137.07 yr \u00b7 e = 0.20 \u00b7 i = 88.7\u00b0","mass":"M\u2082 = 1.75\u20132.05 M\u2609 (M\u2081 = 1.25\u20131.75; gap 2.4 only if optical logg \u2265 2.75)","novelty":"100% CLEAR (0 hits: 23,930-row firewall, Zenodo, Skydex, Askully, arXiv)","key_evidence":"l\u2089\u2085 \u2264 3.1% (6.6% @ +0.058 ZP); 50 DR4 + 3 APOGEE + 1 LAMOST RVs lock (\u03c7\u00b2\u03bd = 0.99); K35 sp_sig35 = 9.60 \u2192 1.15 (\u0394BIC = +6,192); 0 eclipses (b = 2.77, P(b<1) = 5.1%); 0 X-ray/radio.","caveats":"Referee #2 proved APOGEE v_micro = 0.3035 km/s grid-edge failure corrupted logg & fabricated [Ce/Fe]=+0.22; Beta raw-plx l_dyn = \u22120.027 & missing-A_G l_trip = 25% retracted. 0.85+0.85 K+K (1.7%) & 0.95 WD + 0.85 K1V (0.85%) evade u/UVOT \u2192 R \u2265 40,000 optical spectroscopy (380\u2013700 nm) is decisive."},{"sid":"5788346533133183744","alias":"TYC 9420-878-1 / TIC 357160039 (454 ly)","category":"target","status_badge":"TARGET #2 \u2014 454-LY COMPACT REMNANT","status_tone":"emerald","orbit":"tbo_supp Orbital \u00b7 P = 6.91\u20136.95 yr \u00b7 e = 0.847 \u00b7 i \u2248 8\u00b0","mass":"M\u2082 = 1.19\u20131.27 M\u2609 (conditional on l = 0; ZAMS G0V host)","novelty":"100% CLEAR (0 hits: Zenodo/Skydex/Askully/arXiv/firewall; prior DR3 Class III orbit disclosed)","key_evidence":"Referee #2 proved 10-band IR SED (6.1\u201311.8\u03c3) + photocenter dilution (12.1\u201317.8\u03c3) ALREADY KILL ALL MS & MS+MS inner triples! 5 AGIS-rejected pre-periastron transits match to 0.03\u20130.21 mas; RV phase lock \u0394\u03c7\u00b2 = 49.6 (44.3 ex-1st RV); spotless TESS; 0 eRASS1 X-ray.","caveats":"Surviving compact-remnant alternatives: single 1.20\u20131.27 M\u2609 WD, 0.60+0.60 DWD, or 0.78\u20130.85 WD + 0.35\u20130.45 M-dwarf (explaining r_p = 0.725 AU \u226a R_AGB via ZLK/merger). Strict-AGIS bootstrap tail 23% > 1.38 M\u2609; follow-up: VLT/SPHERE 63 mas AO + HST FUV + ~5.8 km/s RVs in 2029.2."},{"sid":"1398283438516900096","alias":"TYC 3490-96-1 / TIC 157350488","category":"benchmark","status_badge":"BENCHMARK ONLY (OPC RESCUE)","status_tone":"slate","orbit":"Unmassed OPC 11.79 yr \u2192 Rescued circular 7.17 yr \u00b7 e < 0.03","mass":"M\u2081 = M\u2082 = 0.97 \u00b1 0.06 M\u2609 (4 clean clocks agree)","novelty":"CLEAR (0 hits Zenodo/Skydex/arXiv; DR3 Acceleration7 disclosed)","key_evidence":"Clean pure 37 DR4 + 8 APOGEE (N=45, zero dirty LAMOST) rescue yields a\u2080/a\u2081(ZP) = 1.010, l\u2089\u2085 = 2.3%, spotless 643 ppm TESS, direct unblended GALEX NUV = 18.70 (zero UV excess), 0 X-ray/radio.","caveats":"DEMOTED from discovery claim by Wave 3 Ruling: around a 61 L\u2609 giant, a 0.49+0.49 M+M pair has l_G = 0.076% (\u0394NUV = \u22120.0002 mag) and even a single Sun-like MS star has l_MS = 2% (< l\u2089\u2085 = 2.3%) \u2014 optically unfalsifiable."},{"sid":"453848476917961344","alias":"TIC 301568590 ('Fake 3.19 M\u2609 BH')","category":"killed_triple","status_badge":"HARD KILL \u2014 HIERARCHICAL TRIPLE","status_tone":"rose","orbit":"AstroSpectroSB1 \u00b7 P = 189.56 d \u00b7 e = 0.022 \u00b7 i = 47.2\u00b0","mass":"Apparent M\u2082 = 3.11\u20133.19 M\u2609 \u2192 Inner F0+F0 (~1.55+1.55 M\u2609)","novelty":"NOVEL_CLEAR (impostor kill)","key_evidence":"LEAD PROOF: Dynamical companion light in 3 independent analyses (Alpha free-l = 0.162 [+2.9\u03c3], ESA fluxratio = +0.132, Gamma ZP a\u2080/a\u2081 = 0.788 \u00b1 0.088 matching 1.55+1.55 pred 0.805) + Gate #2 75.0% triple mimicry (FAIL). CORROBORATION: TESS S18/58/85 5-yr coherent P_in = 0.554372 d contact binary (FAP = 7.6\u00d710\u207b\u00b3\u00b9\u2077, A\u2082 = 1,015 ppm).","caveats":"Referee #2 TESS Caveat incorporated: TESScut peak_amp sits at [4,4] (18.1\" offset) near 13.79\" Gaia neighbor 453848442558224384 (1.85% flux), so TESS is strong corroboration alongside ironclad dynamical light, not a standalone 100% blend-proof localization."},{"sid":"518251644656349056","alias":"TIC 373953065 ('2.66 M\u2609 OPC')","category":"killed_triple","status_badge":"HARD KILL \u2014 HIERARCHICAL TRIPLE","status_tone":"rose","orbit":"OPC + RvsTwoBody \u00b7 P = 10.21 yr \u00b7 e = 0.622 \u00b7 i = 45.1\u00b0","mass":"Apparent M\u2082 = 2.66\u20132.84 M\u2609 \u2192 Inner F5+F5 (~1.33+1.33 M\u2609)","novelty":"NOVEL_CLEAR (impostor kill)","key_evidence":"LEAD PROOF: 1\"-resolution isolated SDSS_u = \u22120.220 mag (\u22124.2\u03c3) UV excess (GSPC_u \u22120.168); 1.33+1.33 twin improves SED (\u0394\u03c7\u00b2 = \u22126.0), restores Teff to GSP-Spec, and predicts F_G = 0.0536 = EXACT Gaia fluxratio (+0.054) + Gate #2 22.5% mimicry (FAIL). CORROBORATION: TESS 4.7-yr coherent P = 1.08063 d (FAP = 1.3\u00d710\u207b\u00b9\u2074).","caveats":"Referee #2 TESS Caveat incorporated: S24 target pixel SNR = 1.31 with unresolved 9.25\" neighbor 518251648960322560 (6.93% flux, contratio_21 = 0.153) \u2014 kill stands strictly on 1\"-resolved SDSS_u + dynamical fluxratio + Gate #2."},{"sid":"5269662776107818496","alias":"TIC 306823215 (Triple Check)","category":"killed_triple","status_badge":"HARD KILL \u2014 DOUBLE-PROVEN TRIPLE","status_tone":"rose","orbit":"Outer OPC P = 9.37 yr + Inner SB1 P_in = 104.19 d","mass":"Inner K_in = 7.63 km/s (M_in,min = 0.26 M\u2609); outer < 2.5 M\u2609","novelty":"NOVEL_CLEAR (DR3 tbosb1 inner orbit confirmed in DR4 RVs)","key_evidence":"Double-proven compact hierarchical triple: Gaia DR3 I/357/tbosb1 (P = 104.124 d, K\u2081 = 7.14 km/s) independently rediscovered blind in 38 raw DR4 RVs (P_in = 104.187 d, K_in = 7.625 km/s, \u0394\u03c7\u00b2 = 503.1, p = 6.2\u00d710\u207b\u00b9\u2074) despite empty DR4 multiplicity tables!","caveats":"27-band southern SED rules out inner twins \u2265 1.50+1.50 M\u2609 at +7.7\u03c3; non-eclipsing in 4 TESS sectors + 5.4 yr Gaia EP (1.7 mmag RMS)."},{"sid":"2077614911039516928","alias":"KIC 6448982 / TIC 138429951","category":"prior_disclosure","status_badge":"HARD KILL \u2014 PRIOR DISCLOSURE (DEC 13)","status_tone":"amber","orbit":"Unmassed OPC P = 8.89 yr \u2192 Joint P = 6.86 yr \u00b7 e = 0.309","mass":"M\u2082 = 1.74 \u00b1 0.09 M\u2609 (Varun Mathur 2026-12-13)","novelty":"SCOOPED 5 DAYS PRIOR: Zenodo 10.5281/zenodo.25165491 & Skydex PR #1237","key_evidence":"Caught exclusively by AGY-Gamma's live Zenodo REST API + Skydex llms.txt audit (0 hits on arXiv, GAMS browse, and Google!). Physically clean Kepler giant (\u03c7\u00b2\u03bd = 1.00, APOGEE [C/N] = \u22120.381, clean K35 sig35 = 3.42), properly credited and ingested into known_compact_objects.csv.","caveats":"Demonstrates why direct pre-arXiv platform APIs (Zenodo, Skydex, Askully) are mandatory alongside arXiv and ADS."},{"sid":"671852560064157440","alias":"TYC 1370-1561-1 / TIC 62983780","category":"hold","status_badge":"HOLD / DEMOTED \u2014 TRIPLE + K35 RISK","status_tone":"amber","orbit":"Orbital + RvsTwoBody \u00b7 P = 6.18 yr \u00b7 e = 0.377 \u00b7 i = 83.6\u00b0","mass":"Apparent M\u2082 = 2.39 M\u2609 (high triple mimicry: 58.3% Gate #2)","novelty":"NOVEL_CLEAR","key_evidence":"After neutralizing a 5.48\" GALEX midpoint neighbor blend, unblended 1\" SDSS_u (\u22120.171 mag, \u22123.3\u03c3) + dynamical l = 0.108 / fluxratio = +0.077 (+2.3\u03c3) + LAMOST +249 K / +0.50 dex shift + ampl35 = 2.43\u00d7a\u2080 (ecl_lat = \u22121.35\u00b0, 3.85\" neighbor) + DPAC COMBINATION_REJECTED_BAD_F2.","caveats":"Zero eRASS1 X-rays (< 1.5\u00d710\u00b3\u00b9); held out of Wave 4 targets due to four convergent triple & astrometric contamination flags."},{"sid":"4059904358752983296","alias":"ASASSN-V J172802.63-275634.5 (VCC ELL)","category":"hold","status_badge":"HOLD / WATCHLIST \u2014 ALGOL RISK","status_tone":"amber","orbit":"No-NSS VCC ELL \u00b7 P = 15.6223 d \u00b7 K\u2081 = 73.1 km/s \u00b7 f(M) = 0.632","mass":"M\u2082 \u2265 1.65\u20131.84 M\u2609 (normal giant) or 1.60\u20131.78 (stripped donor)","novelty":"NOVEL_CLEAR (VSX 'ROT' at P/2 = 7.812 d)","key_evidence":"TESS S91\u201392 confirms pure ellipsoidal modulation (A\u2082 = 0.087, A\u2084/A\u2082 = 0.041, 0 eclipses) + 9 Gaia DR4 RVs lock to exact 90\u00b0 quadrature (|sin|/K = 0.998, \u0394\u03c7\u00b2 = 787); SMSS_u red-leak neutralized; B-stars \u2265 2.5 M\u2609 killed (+7.5\u201321\u03c3); 0 eRASS1 X-rays (< 6.6\u00d710\u00b3\u2070).","caveats":"Held as probable Roche-filling stripped-giant Algol: F0V companion improves SED (\u0394\u03c7\u00b2 = \u22125.03), RVS shows Ca II fill-in (0.66\u00d7, \u22124.95\u03c3) & Met-CCF broadening (+16.1\u03c3, vsini ~ 48 km/s), GSP-Spec/Phot disagree by >950 K, AL \u0394BIC = \u2212173.6 blend, Gate #2 100% Algol mimicry. Needs optical spectrum."}],"self_corrections":[{"tag":"HARD RETRACTION \u2192 NEW DISCOVERY","title":"Mode #1 ('95.89% ipd_ha > 0.15 K35 Blends') \u2192 41.7\u00d7 DR3\u2192DR4 Scale Shift","body":"Referee #1 proved Gaia DR4's ipd_gof_harmonic_amplitude is 41.7\u00d7 larger than DR3 on the exact same 345 stars (median 1.063 vs 0.022, Spearman \u03c1 = \u22120.073), and 45.7% of clean single-like DR4 stars (RUWE < 1.2) exceed 0.15! Retracted the invalid DR3 threshold port and published it as a critical community warning."},{"tag":"HARD RETRACTION & RE-ATTRIBUTION","title":"'5 Published Shahaf+ Refutations' \u2192 3 Unvetted DR4/GAMS-Browse False Positives","body":"Referee #3 proved 0/5 passed Shahaf+ (2026) quality cuts (all 4 GAMS DR4 stars had q_nss41_orbit_cuts = False), and 2/5 (3642246861031288448, 3453559666294122368) were not empirically refuted at all (only 2 epochs / unpropagated 4.7-cycle phase error). Retracted both completely; retained 5223559089623567616, 3664233928195372544, and 2141586593481942144 strictly as unvetted DR4/GAMS-browse false positives validating Shahaf+ cuts."},{"tag":"MASS DOWNGRADE","title":"472003196296355712: APOGEE ASPCAP Grid-Edge Failure (v_micro = 0.3035 km/s)","body":"Referee #2 caught FERRE slamming against v_micro = 0.30 km/s on a rotating giant (DR19 r\u03c7\u00b2 = 37.0, Mg r\u03c7\u00b2 = 266.5, +3.5\u03c3 Saha [Ti II/Ti I] = +0.245 dex), fabricating high logg = 2.772 and [Ce/Fe] = +0.22. Honestly downgraded flagship from '94% Mass-Gap BH' to M\u2081-gated Heavy Neutron Star (M\u2082 = 1.75\u20132.05 M\u2609) and excised the BH-progenitor wind-pollution defense."},{"tag":"CODE BUGS & TYPOS CAUGHT","title":"Beta ZP/Extinction Bugs, Alpha RV Typo & Gamma Lock Typo Fixed","body":"Referees #1 & #2 caught and patched: (1) Beta omitting DR4 parallax ZP (invalidating l_dyn = \u22120.027) and A_G = 1.13 extinction (2.23\u20132.8\u00d7 l_trip inflation) + 98.7% collinear XP F-dwarf test; (2) Alpha's '15\u201325 km/s' typo on 5788346533133183744 (true 2029.2 plunge is ~5.8 km/s) and dirty \u221210.02 km/s LAMOST outlier on 1398283438516900096; (3) Gamma's stale blind4_lock_gamma.md min/max table typo & TESS neighbor-blend caveats."},{"tag":"SCOOP PREVENTED","title":"Pre-arXiv Zenodo & Skydex Audit Caught Varun Mathur's Dec 13 KIC 6448982 Paper","body":"2077614911039516928 had zero hits on arXiv, GAMS, and Google \u2014 yet was deposited 5 days earlier on Zenodo (10.5281/zenodo.25165491) and Skydex PR #1237. Immediately killed as prior disclosure, credited to Mathur, and ingested (with TYC 3236-180-1 / 1921926469721826560) into our 23,930-row firewall; then cleared 472003196296355712 & 5788346533133183744 via live Zenodo+Skydex positive-control gate."},{"tag":"ANTI-HYPE DEMOTION","title":"1398283438516900096 Demoted to Pipeline-Rescue Benchmark","body":"Though cleanly rescued from an 11.79 yr OPC into a circular 7.17 yr orbit (M\u2081 = M\u2082 = 0.97 \u00b1 0.06 M\u2609), Referees #2 & #3 proved a 0.49+0.49 M+M pair (l_G = 0.076%) or single Sun-like star (l_MS = 2%) remains unfalsifiable around a 61 L\u2609 giant. Demoted strictly to methodology proof-of-concept."}]}}</script>
+<script>
+(function() {
+  "use strict";
+  const DATA = JSON.parse(document.getElementById("embedded-data").textContent);
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+    }
+    if (text !== undefined) node.textContent = String(text);
+    return node;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  // Exact Newton-Raphson Kepler solver in JS
+  function solveKepler(M, e) {
+    let Mw = ((M + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    let E = Mw + e * Math.sin(Mw) + 0.5 * e * e * Math.sin(2 * Mw);
+    for (let i = 0; i < 25; i++) {
+      const f = E - e * Math.sin(E) - Mw;
+      const fp = 1 - e * Math.cos(E);
+      const dE = -f / fp;
+      E += dE;
+      if (Math.abs(dE) < 1e-12) break;
+    }
+    return E;
+  }
+
+  function keplerRV(t_j2010, star, dt_shift) {
+    const tp = star.tp_cat + dt_shift;
+    const M = (2 * Math.PI / star.P) * (t_j2010 - tp);
+    const E = solveKepler(M, star.e);
+    const nu = 2 * Math.atan2(Math.sqrt(1 + star.e) * Math.sin(0.5 * E), Math.sqrt(1 - star.e) * Math.cos(0.5 * E));
+    const om = star.omega_deg * Math.PI / 180;
+    return star.gamma + star.K1 * (Math.cos(nu + om) + star.e * Math.cos(om));
+  }
+
+  function phaseOf(t_j2010, star, dt_shift) {
+    const tp = star.tp_cat + dt_shift;
+    let ph = ((t_j2010 - tp) / star.P) % 1;
+    if (ph < 0) ph += 1;
+    return ph;
+  }
+
+  // =========================================================================
+  // MODULE 1: ESA +2,739.375-DAY BUG PHASE-FOLD TOGGLE
+  // =========================================================================
+  const m1 = DATA.module1;
+  let m1StarIdx = 0;
+  let m1Dt = 2739.375;
+
+  const m1StarsWrap = document.getElementById("m1-stars");
+  m1.stars.forEach((st, idx) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn" + (idx === 0 ? " active" : "");
+    b.textContent = st.name;
+    b.addEventListener("click", () => {
+      m1StarIdx = idx;
+      [...m1StarsWrap.children].forEach((c, i) => c.classList.toggle("active", i === idx));
+      renderModule1();
+    });
+    m1StarsWrap.appendChild(b);
+  });
+
+  const m1Slider = document.getElementById("m1-dt-slider");
+  const m1Readout = document.getElementById("m1-dt-readout");
+  const btnBroken = document.getElementById("btn-m1-broken");
+  const btnFixed = document.getElementById("btn-m1-fixed");
+
+  function setM1Dt(val) {
+    m1Dt = val;
+    m1Slider.value = String(val);
+    m1Readout.textContent = (val >= 0 ? "+" : "") + val.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + " d";
+    btnBroken.classList.toggle("active", Math.abs(val) < 0.5);
+    btnFixed.classList.toggle("active", Math.abs(val - 2739.375) < 0.5);
+    renderModule1();
+  }
+  btnBroken.addEventListener("click", () => setM1Dt(0));
+  btnFixed.addEventListener("click", () => setM1Dt(2739.375));
+  m1Slider.addEventListener("input", () => setM1Dt(parseFloat(m1Slider.value)));
+  document.querySelectorAll("[data-snap]").forEach(btn => {
+    btn.addEventListener("click", () => setM1Dt(parseFloat(btn.getAttribute("data-snap"))));
+  });
+
+  function renderModule1() {
+    const st = m1.stars[m1StarIdx];
+    const isFixed = Math.abs(m1Dt - 2739.375) < 1.0;
+    const isBroken = Math.abs(m1Dt) < 1.0;
+
+    // Evaluate RV chi2 and RMS at current m1Dt AND at fixed J2017.5 & broken J2010.0
+    function evalStarRV(dt) {
+      let chi2 = 0, sq = 0;
+      const res = st.rvs.map(pt => {
+        const pred = keplerRV(pt.t, st, dt);
+        const r = pt.rv - pred;
+        chi2 += (r / pt.err) * (r / pt.err);
+        sq += r * r;
+        return { ...pt, pred, r, ph: phaseOf(pt.t, st, dt) };
+      });
+      return { chi2, rms: Math.sqrt(sq / Math.max(1, st.rvs.length)), pts: res };
+    }
+    const cur = evalStarRV(m1Dt);
+    const refA = evalStarRV(0);
+    const refB = evalStarRV(2739.375);
+
+    // KPIs
+    const kpiWrap = document.getElementById("m1-kpis");
+    const tone = cur.chi2 < refB.chi2 * 2.5 ? "emerald" : "rose";
+    const alBlock = st.al
+      ? `<div class="kpi ${tone}">
+           <div class="k-lbl">BH1 AL Astrometry (64 Transits)</div>
+           <div class="k-val">${isBroken ? st.al.rms_A_mas.toFixed(3) + " mas" : (isFixed ? st.al.rms_B_mas.toFixed(4) + " mas" : "Scrubbing")}</div>
+           <div class="k-sub">${isBroken ? "Broken χ²_AL = " + st.al.chi2_A.toLocaleString() : (isFixed ? "Fixed χ²_AL = " + st.al.chi2_B.toFixed(1) + " (Δχ² = +36,175!)" : "Snap to 0 or +2739.375 d")}</div>
+         </div>`
+      : `<div class="kpi">
+           <div class="k-lbl">Orbital Period / Eccentricity</div>
+           <div class="k-val">${st.P.toFixed(1)} d</div>
+           <div class="k-sub">e = ${st.e.toFixed(3)} · K₁ = ${st.K1.toFixed(1)} km/s</div>
+         </div>`;
+
+    kpiWrap.innerHTML = `
+      <div class="kpi ${tone}">
+        <div class="k-lbl">Current RV χ² (${st.rvs.length} Clean Epochs)</div>
+        <div class="k-val">${cur.chi2 >= 1000 ? Math.round(cur.chi2).toLocaleString() : cur.chi2.toFixed(1)}</div>
+        <div class="k-sub">χ²ν = ${(cur.chi2 / Math.max(1, st.rvs.length)).toFixed(2)} (0 free params)</div>
+      </div>
+      <div class="kpi ${tone}">
+        <div class="k-lbl">Current RV RMS</div>
+        <div class="k-val">${cur.rms.toFixed(2)} km/s</div>
+        <div class="k-sub">Broken: ${refA.rms.toFixed(2)} → Fixed: ${refB.rms.toFixed(2)} km/s</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Δχ² (Broken J2010 − Fixed J2017.5)</div>
+        <div class="k-val">+${Math.round(refA.chi2 - refB.chi2).toLocaleString()}</div>
+        <div class="k-sub">${(refA.chi2 / Math.max(0.1, refB.chi2)).toFixed(1)}× χ² collapse on this star</div>
+      </div>
+      ${alBlock}
+    `;
+
+    // Left SVG: RV vs Orbital Phase (or Time for long-period BH3!)
+    const useTimeAxis = st.P > 2500;
+    const svgRV = document.getElementById("svg-m1-rv");
+    clear(svgRV);
+    const W = 560, H = 320, pad = { l: 56, r: 20, t: 18, b: 44 };
+    const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+    document.getElementById("m1-rv-title").textContent = useTimeAxis
+      ? `${st.name} — Radial Velocity vs Time (BJD − 2455197.5)`
+      : `${st.name} — Phase-Folded Radial Velocity`;
+    document.getElementById("m1-rv-meta").textContent = `Gaia DR4 ${st.source_id}`;
+    document.getElementById("m1-rv-cap").textContent = useTimeAxis
+      ? "Solid curve = published BhTwoBodyOrbit elements evaluated at current Δt. Under literal XML J2010.0, periastron is misplaced by 7.5 years!"
+      : "Solid curve = published Keplerian model (0 free parameters) folded at current Δt; error bars = real Gaia DR4 RvsEpochParametersSingle.";
+
+    let xMin = 0, xMax = 1, curvePts = [];
+    if (useTimeAxis) {
+      const ts = st.rvs.map(d => d.t);
+      xMin = Math.min(...ts) - 180;
+      xMax = Math.max(...ts) + 180;
+      for (let i = 0; i <= 220; i++) {
+        const tx = xMin + (xMax - xMin) * (i / 220);
+        curvePts.push({ x: tx, y: keplerRV(tx, st, m1Dt) });
+      }
+    } else {
+      for (let i = 0; i <= 220; i++) {
+        const f = i / 220;
+        const tx = st.tp_cat + m1Dt + f * st.P;
+        curvePts.push({ x: f, y: keplerRV(tx, st, m1Dt) });
+      }
+    }
+    const allY = curvePts.map(d => d.y).concat(cur.pts.map(d => d.rv + d.err), cur.pts.map(d => d.rv - d.err));
+    const yLo = Math.min(...allY), yHi = Math.max(...allY);
+    const ySpan = Math.max(10, yHi - yLo);
+    const yMin = yLo - 0.1 * ySpan, yMax = yHi + 0.1 * ySpan;
+
+    const sx = x => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+    const sy = y => pad.t + (1 - (y - yMin) / (yMax - yMin)) * ph;
+
+    // Grid & axes
+    for (let i = 0; i <= 4; i++) {
+      const yv = yMin + (yMax - yMin) * (i / 4);
+      const yy = sy(yv);
+      svgRV.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: yy, y2: yy, stroke: "#e6e4de", "stroke-width": 1 }));
+      svgRV.appendChild(el("text", { x: pad.l - 8, y: yy + 4, "text-anchor": "end", "font-size": 11, fill: "#66707f", "font-family": "var(--mono)" }, yv.toFixed(0)));
+    }
+    for (let i = 0; i <= 4; i++) {
+      const xv = xMin + (xMax - xMin) * (i / 4);
+      const xx = sx(xv);
+      svgRV.appendChild(el("line", { x1: xx, x2: xx, y1: pad.t, y2: H - pad.b, stroke: "#efede8", "stroke-width": 1 }));
+      svgRV.appendChild(el("text", { x: xx, y: H - pad.b + 16, "text-anchor": "middle", "font-size": 11, fill: "#66707f", "font-family": "var(--mono)" }, useTimeAxis ? (2010 + xv / 365.25).toFixed(1) : xv.toFixed(2)));
+    }
+    svgRV.appendChild(el("rect", { x: pad.l, y: pad.t, width: pw, height: ph, fill: "none", stroke: "#cfc9bd", "stroke-width": 1 }));
+    svgRV.appendChild(el("text", { x: pad.l + pw / 2, y: H - 6, "text-anchor": "middle", "font-size": 11.5, fill: "#3d434d", "font-weight": 600 }, useTimeAxis ? "Observation Year (TCB)" : "Orbital Phase φ (0 = Periastron)"));
+    svgRV.appendChild(el("text", { x: 15, y: pad.t + ph / 2, "text-anchor": "middle", "font-size": 11.5, fill: "#3d434d", "font-weight": 600, transform: `rotate(-90 15 ${pad.t + ph / 2})` }, "Radial Velocity (km/s)"));
+
+    // Model curve
+    const pathD = curvePts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
+    svgRV.appendChild(el("path", { d: pathD, fill: "none", stroke: isFixed ? "#0d7a52" : (isBroken ? "#b8293d" : "#0f4c81"), "stroke-width": 2.4 }));
+
+    // Real RV data points + error bars + residual drop lines when broken
+    cur.pts.forEach(pt => {
+      const xx = sx(useTimeAxis ? pt.t : pt.ph);
+      const yy = sy(pt.rv);
+      const yPred = sy(pt.pred);
+      if (Math.abs(yy - yPred) > 4) {
+        svgRV.appendChild(el("line", { x1: xx, x2: xx, y1: yy, y2: yPred, stroke: "#b8293d", "stroke-width": 1, "stroke-dasharray": "2,2", opacity: 0.45 }));
+      }
+      svgRV.appendChild(el("line", { x1: xx, x2: xx, y1: sy(pt.rv - pt.err), y2: sy(pt.rv + pt.err), stroke: "#17191c", "stroke-width": 1.2, opacity: 0.7 }));
+      svgRV.appendChild(el("circle", { cx: xx, cy: yy, r: st.rvs.length > 60 ? 2.8 : 4, fill: "#17191c", stroke: "#ffffff", "stroke-width": 1 }));
+    });
+
+    // Right SVG: For BH1 show REAL 64-transit AL astrometry residuals! For other stars show RV residuals O-C!
+    const svgR = document.getElementById("svg-m1-right");
+    clear(svgR);
+    if (st.al) {
+      document.getElementById("m1-right-title").textContent = "Gaia BH1 Independent AL Astrometry (64 Real Transits)";
+      document.getElementById("m1-right-meta").textContent = isFixed ? "RMS = 0.036 mas (χ² = 18.4)" : (isBroken ? "RMS = 1.586 mas (χ² = 36,194)" : "Live 1D AL Orbit Model");
+      document.getElementById("m1-right-cap").textContent = "Observed 5p-subtracted along-scan orbital offset vs predicted AL orbital model (points collapse onto the 1:1 diagonal at Δt = +2,739.375 d!).";
+
+      // Compute predicted w_orb at current m1Dt for each of the 64 AL transits
+      const alPts = st.al.points.map(p => {
+        const M = (2 * Math.PI / st.P) * (p.t - (st.tp_cat + m1Dt));
+        const E = solveKepler(M, st.e);
+        const Xo = Math.cos(E) - st.e;
+        const Yo = Math.sqrt(1 - st.e * st.e) * Math.sin(E);
+        const wPred = (st.al.B * Xo + st.al.G * Yo) * p.s + (st.al.A * Xo + st.al.F * Yo) * p.c;
+        return { obs: p.w_obs, pred: wPred, err: p.err };
+      });
+      const lim = 3.6;
+      const sax = x => pad.l + ((x + lim) / (2 * lim)) * pw;
+      const say = y => pad.t + (1 - (y + lim) / (2 * lim)) * ph;
+
+      [-3, -1.5, 0, 1.5, 3].forEach(v => {
+        svgR.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: say(v), y2: say(v), stroke: v === 0 ? "#d6d2c8" : "#efede8", "stroke-width": 1 }));
+        svgR.appendChild(el("line", { x1: sax(v), x2: sax(v), y1: pad.t, y2: H - pad.b, stroke: v === 0 ? "#d6d2c8" : "#efede8", "stroke-width": 1 }));
+        svgR.appendChild(el("text", { x: pad.l - 8, y: say(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#66707f", "font-family": "var(--mono)" }, v.toFixed(1)));
+        svgR.appendChild(el("text", { x: sax(v), y: H - pad.b + 16, "text-anchor": "middle", "font-size": 11, fill: "#66707f", "font-family": "var(--mono)" }, v.toFixed(1)));
+      });
+      // 1:1 perfect agreement line
+      svgR.appendChild(el("line", { x1: sax(-lim), y1: say(-lim), x2: sax(lim), y2: say(lim), stroke: "#0d7a52", "stroke-width": 1.6, "stroke-dasharray": "5,4" }));
+      svgR.appendChild(el("rect", { x: pad.l, y: pad.t, width: pw, height: ph, fill: "none", stroke: "#cfc9bd" }));
+      svgR.appendChild(el("text", { x: pad.l + pw / 2, y: H - 6, "text-anchor": "middle", "font-size": 11.5, fill: "#3d434d", "font-weight": 600 }, "Predicted AL Orbital Signal w_orb(Δt) [mas]"));
+      svgR.appendChild(el("text", { x: 15, y: pad.t + ph / 2, "text-anchor": "middle", "font-size": 11.5, fill: "#3d434d", "font-weight": 600, transform: `rotate(-90 15 ${pad.t + ph / 2})` }, "Observed AL Orbital Signal [mas]"));
+
+      const col = isFixed ? "#0d7a52" : (isBroken ? "#b8293d" : "#0f4c81");
+      alPts.forEach(p => {
+        svgR.appendChild(el("circle", { cx: sax(p.pred), cy: say(p.obs), r: 3.6, fill: col, stroke: "#fff", "stroke-width": 0.9, opacity: 0.9 }));
+      });
+      svgR.appendChild(el("text", { x: pad.l + 10, y: pad.t + 18, "font-size": 11.5, "font-weight": 700, fill: col }, isFixed ? "Exact 1:1 lock: RMS = 0.036 mas!" : (isBroken ? "Catastrophic anti-phase scatter: RMS = 1.586 mas!" : "Adjusting orbital phase...")));
+    } else {
+      document.getElementById("m1-right-title").textContent = `${st.name} — O − C Radial Velocity Residuals`;
+      document.getElementById("m1-right-meta").textContent = `RMS = ${cur.rms.toFixed(2)} km/s`;
+      document.getElementById("m1-right-cap").textContent = "Observed minus Keplerian-predicted radial velocity at current Δt. True J2017.5 epoch collapses residuals flat onto 0 km/s.";
+
+      const maxR = Math.max(8, ...refA.pts.map(p => Math.abs(p.r) + p.err)) * 1.08;
+      const srx = x => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+      const sry = y => pad.t + (1 - (y + maxR) / (2 * maxR)) * ph;
+
+      [-maxR * 0.75, -maxR * 0.375, 0, maxR * 0.375, maxR * 0.75].forEach(v => {
+        svgR.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: sry(v), y2: sry(v), stroke: v === 0 ? "#0d7a52" : "#efede8", "stroke-width": v === 0 ? 1.5 : 1, "stroke-dasharray": v === 0 ? "5,4" : "" }));
+        svgR.appendChild(el("text", { x: pad.l - 8, y: sry(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#66707f", "font-family": "var(--mono)" }, v.toFixed(0)));
+      });
+      for (let i = 0; i <= 4; i++) {
+        const xv = xMin + (xMax - xMin) * (i / 4);
+        svgR.appendChild(el("text", { x: srx(xv), y: H - pad.b + 16, "text-anchor": "middle", "font-size": 11, fill: "#66707f", "font-family": "var(--mono)" }, useTimeAxis ? (2010 + xv / 365.25).toFixed(1) : xv.toFixed(2)));
+      }
+      svgR.appendChild(el("rect", { x: pad.l, y: pad.t, width: pw, height: ph, fill: "none", stroke: "#cfc9bd" }));
+      svgR.appendChild(el("text", { x: pad.l + pw / 2, y: H - 6, "text-anchor": "middle", "font-size": 11.5, fill: "#3d434d", "font-weight": 600 }, useTimeAxis ? "Observation Year (TCB)" : "Orbital Phase φ"));
+      svgR.appendChild(el("text", { x: 15, y: pad.t + ph / 2, "text-anchor": "middle", "font-size": 11.5, fill: "#3d434d", "font-weight": 600, transform: `rotate(-90 15 ${pad.t + ph / 2})` }, "Residual O − C (km/s)"));
+
+      const col = isFixed ? "#0d7a52" : (isBroken ? "#b8293d" : "#0f4c81");
+      cur.pts.forEach(pt => {
+        const xx = srx(useTimeAxis ? pt.t : pt.ph);
+        svgR.appendChild(el("line", { x1: xx, x2: xx, y1: sry(pt.r - pt.err), y2: sry(pt.r + pt.err), stroke: col, "stroke-width": 1.2, opacity: 0.7 }));
+        svgR.appendChild(el("circle", { cx: xx, cy: sry(pt.r), r: st.rvs.length > 60 ? 2.8 : 4, fill: col, stroke: "#fff", "stroke-width": 0.9 }));
+      });
+    }
+
+    const noteEl = document.getElementById("m1-star-note");
+    noteEl.className = "note-box " + (isFixed ? "emerald" : (isBroken ? "rose" : ""));
+    noteEl.innerHTML = `<strong>${st.name} (${st.table}):</strong> ${st.note}`;
+  }
+
+  // =========================================================================
+  // MODULE 2: 5788346533133183744 10-BAND SED + PHOTOCENTER IMPOSTOR KILLER
+  // =========================================================================
+  const m2 = DATA.module2;
+  let m2Idx = 1; // Default to the dramatic killed 0.60+0.60 M0V+M0V view!
+  const m2BtnWrap = document.getElementById("m2-scenarios");
+  m2.scenarios.forEach((sc, idx) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    const cls = sc.status === "KILLED" ? "danger" : "good";
+    b.className = `btn ${cls}` + (idx === m2Idx ? " active" : "");
+    b.textContent = (sc.status === "KILLED" ? "✕ " : "✓ ") + sc.label;
+    b.addEventListener("click", () => {
+      m2Idx = idx;
+      [...m2BtnWrap.children].forEach((c, i) => c.classList.toggle("active", i === idx));
+      renderModule2();
+    });
+    m2BtnWrap.appendChild(b);
+  });
+
+  function renderModule2() {
+    const sc = m2.scenarios[m2Idx];
+    const killed = sc.status === "KILLED";
+    const tone = killed ? "rose" : "emerald";
+
+    document.getElementById("m2-kpis").innerHTML = `
+      <div class="kpi ${tone}">
+        <div class="k-lbl">Model Status</div>
+        <div class="k-val">${sc.status}</div>
+        <div class="k-sub">10-band SED: ${sc.sigma_sed.toFixed(1)}σ (Δχ² = +${sc.dchi2.toFixed(1)})</div>
+      </div>
+      <div class="kpi ${sc.l_Ks_pct > 20 ? "rose" : ""}">
+        <div class="k-lbl">2MASS K_s / WISE W2 Light</div>
+        <div class="k-val">${sc.l_Ks_pct.toFixed(1)}% / ${sc.l_W2_pct.toFixed(1)}%</div>
+        <div class="k-sub">Optical Gaia G light: ${sc.l_G_pct.toFixed(1)}%</div>
+      </div>
+      <div class="kpi ${killed ? "rose" : "emerald"}">
+        <div class="k-lbl">Photocenter Astrometry Test</div>
+        <div class="k-val">${sc.phot_sigma.split(" ")[0]}</div>
+        <div class="k-sub">${sc.phot_sigma}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Decisive Next Observation</div>
+        <div class="k-val" style="font-size:15px;">SPHERE AO + HST FUV</div>
+        <div class="k-sub">63 mas apastron + 2029.2 (~5.8 km/s) RVs</div>
+      </div>
+    `;
+
+    // Left SVG: 10-band SED + residuals
+    const svgSed = document.getElementById("svg-m2-sed");
+    clear(svgSed);
+    const W = 560, H = 340, pad = { l: 54, r: 22, t: 16, b: 36 };
+    const topH = 180, gap = 22, botY = pad.t + topH + gap, botH = H - botY - pad.b;
+    const pw = W - pad.l - pad.r;
+    const logMin = Math.log10(0.38), logMax = Math.log10(5.2);
+    const sx = lam => pad.l + ((Math.log10(lam) - logMin) / (logMax - logMin)) * pw;
+
+    const allM = sc.bands.flatMap(b => [b.obs, b.mod]);
+    const mMin = Math.min(...allM) - 0.35, mMax = Math.max(...allM) + 0.35;
+    // Inverted magnitude axis (brighter up)
+    const syTop = m => pad.t + ((m - mMin) / (mMax - mMin)) * topH;
+
+    // Grid top
+    for (let i = 0; i <= 4; i++) {
+      const mv = mMin + (mMax - mMin) * (i / 4);
+      const yy = syTop(mv);
+      svgSed.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: yy, y2: yy, stroke: "#eceae4" }));
+      svgSed.appendChild(el("text", { x: pad.l - 7, y: yy + 4, "text-anchor": "end", "font-size": 10.5, fill: "#66707f", "font-family": "var(--mono)" }, mv.toFixed(1)));
+    }
+    svgSed.appendChild(el("rect", { x: pad.l, y: pad.t, width: pw, height: topH, fill: "none", stroke: "#cfc9bd" }));
+    svgSed.appendChild(el("text", { x: 14, y: pad.t + topH / 2, "text-anchor": "middle", "font-size": 11, fill: "#3d434d", "font-weight": 600, transform: `rotate(-90 14 ${pad.t + topH / 2})` }, "Apparent Mag (bright ↑)"));
+
+    // Highlight IR zone (>1.1 um)
+    svgSed.appendChild(el("rect", { x: sx(1.1), y: pad.t, width: W - pad.r - sx(1.1), height: topH, fill: killed ? "#fcebef" : "#f4f6fa", opacity: 0.55 }));
+    svgSed.appendChild(el("text", { x: sx(2.2), y: pad.t + 15, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: killed ? "#b8293d" : "#475569" }, "2MASS + AllWISE IR Killer Zone"));
+
+    // Model line
+    const modCol = killed ? "#b8293d" : "#0d7a52";
+    const mPath = sc.bands.map((b, i) => `${i === 0 ? "M" : "L"}${sx(b.lam_um).toFixed(1)},${syTop(b.mod).toFixed(1)}`).join(" ");
+    svgSed.appendChild(el("path", { d: mPath, fill: "none", stroke: modCol, "stroke-width": 2.4 }));
+    sc.bands.forEach((b, idx) => {
+      const xx = sx(b.lam_um);
+      svgSed.appendChild(el("circle", { cx: xx, cy: syTop(b.mod), r: 3.3, fill: modCol }));
+      svgSed.appendChild(el("circle", { cx: xx, cy: syTop(b.obs), r: 4.1, fill: "#17191c", stroke: "#fff", "stroke-width": 1 }));
+      const lblY = pad.t + topH + (b.band === "V" ? 21 : 12);
+      svgSed.appendChild(el("text", { x: xx, y: lblY, "text-anchor": "middle", "font-size": 9.8, fill: "#475569", "font-family": "var(--mono)" }, b.band));
+    });
+
+    // Legend top
+    svgSed.appendChild(el("circle", { cx: pad.l + 14, cy: pad.t + 15, r: 4, fill: "#17191c" }));
+    svgSed.appendChild(el("text", { x: pad.l + 23, y: pad.t + 19, "font-size": 11, fill: "#17191c", "font-weight": 600 }, "Observed"));
+    svgSed.appendChild(el("line", { x1: pad.l + 85, x2: pad.l + 105, y1: pad.t + 15, y2: pad.t + 15, stroke: modCol, "stroke-width": 2.5 }));
+    svgSed.appendChild(el("text", { x: pad.l + 111, y: pad.t + 19, "font-size": 11, fill: modCol, "font-weight": 600 }, "Model"));
+
+    // Bottom residual panel (Obs - Mod in mag)
+    const maxRes = Math.max(0.18, ...sc.bands.map(b => Math.abs(b.resid))) * 1.18;
+    const syBot = r => botY + (1 - (r + maxRes) / (2 * maxRes)) * botH;
+    svgSed.appendChild(el("rect", { x: pad.l, y: botY, width: pw, height: botH, fill: "none", stroke: "#cfc9bd" }));
+    svgSed.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: syBot(0), y2: syBot(0), stroke: "#66707f", "stroke-dasharray": "4,3" }));
+    [-maxRes * 0.7, 0, maxRes * 0.7].forEach(v => {
+      svgSed.appendChild(el("text", { x: pad.l - 7, y: syBot(v) + 4, "text-anchor": "end", "font-size": 10, fill: "#66707f", "font-family": "var(--mono)" }, (v > 0 ? "+" : "") + v.toFixed(2)));
+    });
+    svgSed.appendChild(el("text", { x: 14, y: botY + botH / 2, "text-anchor": "middle", "font-size": 10.5, fill: "#3d434d", "font-weight": 600, transform: `rotate(-90 14 ${botY + botH / 2})` }, "Obs−Mod"));
+    svgSed.appendChild(el("text", { x: pad.l + pw / 2, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: "#3d434d", "font-weight": 600 }, "Wavelength Band (0.44 μm B → 4.6 μm W2)"));
+
+    sc.bands.forEach(b => {
+      const xx = sx(b.lam_um);
+      const y0 = syBot(0), yv = syBot(b.resid);
+      const barCol = Math.abs(b.resid) > 0.08 ? "#b8293d" : "#0d7a52";
+      svgSed.appendChild(el("rect", { x: xx - 8, y: Math.min(y0, yv), width: 16, height: Math.max(1.5, Math.abs(yv - y0)), fill: barCol, rx: 2, opacity: 0.85 }));
+    });
+
+    // Right SVG: Self-Consistent Photocenter Orbit a0(m, m) vs observed 2.5734 AU
+    const svgPh = document.getElementById("svg-m2-phot");
+    clear(svgPh);
+    const pPad = { l: 56, r: 22, t: 22, b: 44 };
+    const ppw = W - pPad.l - pPad.r, pph = H - pPad.t - pPad.b;
+    const x0 = 0.40, x1 = 1.00, y0 = 0.25, y1 = 2.85;
+    const spx = m => pPad.l + ((m - x0) / (x1 - x0)) * ppw;
+    const spy = a => pPad.t + (1 - (a - y0) / (y1 - y0)) * pph;
+
+    for (let v = 0.6; v <= 2.65; v += 0.4) {
+      svgPh.appendChild(el("line", { x1: pPad.l, x2: W - pPad.r, y1: spy(v), y2: spy(v), stroke: "#eceae4" }));
+      svgPh.appendChild(el("text", { x: pPad.l - 8, y: spy(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#66707f", "font-family": "var(--mono)" }, v.toFixed(1)));
+    }
+    [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0].forEach(v => {
+      svgPh.appendChild(el("line", { x1: spx(v), x2: spx(v), y1: pPad.t, y2: H - pPad.b, stroke: "#f2f0eb" }));
+      svgPh.appendChild(el("text", { x: spx(v), y: H - pPad.b + 16, "text-anchor": "middle", "font-size": 11, fill: "#66707f", "font-family": "var(--mono)" }, v.toFixed(1)));
+    });
+
+    // Forbidden zone shaded between peak a0_max and observed 2.5734 AU
+    svgPh.appendChild(el("rect", { x: pPad.l, y: spy(m2.a0_obs_au), width: ppw, height: spy(2.178) - spy(m2.a0_obs_au), fill: "#fcebef", opacity: 0.7 }));
+    svgPh.appendChild(el("text", { x: pPad.l + ppw / 2, y: spy(2.38), "text-anchor": "middle", "font-size": 11.5, "font-weight": 700, fill: "#b8293d" }, "IMPOSSIBLE FOR ANY MS+MS BINARY (−14.3σ GAP)"));
+
+    // Observed a0 band
+    svgPh.appendChild(el("rect", { x: pPad.l, y: spy(m2.a0_obs_au + m2.a0_obs_err_au), width: ppw, height: spy(m2.a0_obs_au - m2.a0_obs_err_au) - spy(m2.a0_obs_au + m2.a0_obs_err_au), fill: "#0d7a52", opacity: 0.25 }));
+    svgPh.appendChild(el("line", { x1: pPad.l, x2: W - pPad.r, y1: spy(m2.a0_obs_au), y2: spy(m2.a0_obs_au), stroke: "#0d7a52", "stroke-width": 2.4 }));
+    svgPh.appendChild(el("text", { x: pPad.l + 8, y: spy(m2.a0_obs_au) - 7, "font-size": 11.5, "font-weight": 700, fill: "#0d7a52" }, "Observed Gaia DR4 a₀ = 2.573 ± 0.028 AU (Single WD / DWD / WD+M match!)"));
+
+    // Three M1 curves
+    const styles = [
+      { key: "m1_091", col: "#64748b", dash: "4,3", lbl: "M₁=0.91 M☉" },
+      { key: "m1_098", col: "#b8293d", dash: "",    lbl: "M₁=0.98 M☉ (fiducial)" },
+      { key: "m1_105", col: "#94a3b8", dash: "2,2", lbl: "M₁=1.05 M☉" },
+    ];
+    styles.forEach(s => {
+      const pts = m2.phot_curves[s.key].filter(p => p.a0 >= y0);
+      const d = pts.map((p, i) => `${i === 0 ? "M" : "L"}${spx(p.m).toFixed(1)},${spy(p.a0).toFixed(1)}`).join(" ");
+      svgPh.appendChild(el("path", { d, fill: "none", stroke: s.col, "stroke-width": s.key === "m1_098" ? 2.6 : 1.6, "stroke-dasharray": s.dash }));
+    });
+    // Mark 0.60+0.60 & 0.72+0.72 on the M1=0.98 curve
+    const c98 = m2.phot_curves.m1_098;
+    const p60 = c98.find(p => Math.abs(p.m - 0.60) < 0.006);
+    const p72 = c98.find(p => Math.abs(p.m - 0.72) < 0.006);
+    if (p60) {
+      svgPh.appendChild(el("circle", { cx: spx(p60.m), cy: spy(p60.a0), r: sc.key === "ms_060" ? 6.5 : 4.5, fill: "#b8293d", stroke: "#fff", "stroke-width": 1.5 }));
+      svgPh.appendChild(el("line", { x1: spx(p60.m) - 4, y1: spy(p60.a0) + 5, x2: spx(p60.m) - 18, y2: spy(p60.a0) + 26, stroke: "#b8293d", "stroke-width": 1 }));
+      svgPh.appendChild(el("text", { x: spx(p60.m) - 20, y: spy(p60.a0) + 37, "text-anchor": "end", "font-size": 10.5, "font-weight": 700, fill: "#b8293d" }, `0.60+0.60 (${p60.a0.toFixed(2)} AU)`));
+    }
+    if (p72) {
+      svgPh.appendChild(el("circle", { cx: spx(p72.m), cy: spy(p72.a0), r: sc.key === "ms_072" ? 6.5 : 4.5, fill: "#9a5b08", stroke: "#fff", "stroke-width": 1.5 }));
+      svgPh.appendChild(el("text", { x: spx(p72.m) + 10, y: spy(p72.a0) - 5, "font-size": 10.5, "font-weight": 700, fill: "#9a5b08" }, `0.72+0.72 (${p72.a0.toFixed(2)} AU)`));
+    }
+
+    svgPh.appendChild(el("rect", { x: pPad.l, y: pPad.t, width: ppw, height: pph, fill: "none", stroke: "#cfc9bd" }));
+    svgPh.appendChild(el("text", { x: pPad.l + ppw / 2, y: H - 6, "text-anchor": "middle", "font-size": 11.5, fill: "#3d434d", "font-weight": 600 }, "Individual Star Mass m in Equal-Mass MS+MS Triple (M₂ = 2m) [M☉]"));
+    svgPh.appendChild(el("text", { x: 15, y: pPad.t + pph / 2, "text-anchor": "middle", "font-size": 11.5, fill: "#3d434d", "font-weight": 600, transform: `rotate(-90 15 ${pPad.t + pph / 2})` }, "Self-Consistent Photocenter a₀ [AU]"));
+
+    const nEl = document.getElementById("m2-note");
+    nEl.className = "note-box " + tone;
+    nEl.innerHTML = `<strong>${sc.label} — ${sc.status}:</strong> ${sc.note}`;
+  }
+
+  // =========================================================================
+  // MODULE 3: 472003196296355712 ORBIT, K35 LEAKAGE & M1->M2 MASS SLIDER
+  // =========================================================================
+  const m3 = DATA.module3;
+  let m3M1 = 1.50;
+  let m3ClockId = "gspspec";
+
+  // Exact cubic solver for M2 given M1, f(M), inc
+  function solveM2(m1, fM, incDeg) {
+    const s3 = Math.pow(Math.sin(incDeg * Math.PI / 180), 3);
+    let lo = 0.05, hi = 20.0;
+    for (let i = 0; i < 60; i++) {
+      const mid = 0.5 * (lo + hi);
+      if ((mid * mid * mid * s3) / ((m1 + mid) * (m1 + mid)) < fM) lo = mid;
+      else hi = mid;
+    }
+    return 0.5 * (lo + hi);
+  }
+
+  // Exact Pecaut & Mamajek M_G(m) interpolation for twin-MS flux ratio vs ZP-corrected giant M_G0 = +0.54
+  const pmMG = [[0.60, 8.03], [0.70, 7.12], [0.80, 6.14], [0.85, 5.71], [0.90, 5.36], [0.95, 5.01], [1.00, 4.69], [1.10, 4.10], [1.21, 3.63], [1.30, 3.28], [1.40, 2.94]];
+  function interpMG(m) {
+    if (m <= pmMG[0][0]) return pmMG[0][1];
+    if (m >= pmMG[pmMG.length - 1][0]) return pmMG[pmMG.length - 1][1];
+    for (let i = 0; i < pmMG.length - 1; i++) {
+      if (m >= pmMG[i][0] && m <= pmMG[i + 1][0]) {
+        const f = (m - pmMG[i][0]) / (pmMG[i + 1][0] - pmMG[i][0]);
+        return pmMG[i][1] + f * (pmMG[i + 1][1] - pmMG[i][1]);
+      }
+    }
+    return 4.69;
+  }
+
+  const m3Slider = document.getElementById("m3-m1-slider");
+  const m3Readout = document.getElementById("m3-m1-readout");
+  const m3Presets = document.getElementById("m3-presets");
+
+  m3.m1_clocks.forEach(cl => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn" + (cl.status === "corrupted" ? " danger" : "") + (cl.id === m3ClockId ? " active" : "");
+    b.textContent = `${cl.label} (${cl.m1.toFixed(2)})`;
+    b.addEventListener("click", () => {
+      m3ClockId = cl.id;
+      m3M1 = cl.m1;
+      m3Slider.value = String(cl.m1);
+      [...m3Presets.children].forEach(c => c.classList.remove("active"));
+      b.classList.add("active");
+      renderModule3Dynamic();
+    });
+    m3Presets.appendChild(b);
+  });
+  m3Slider.addEventListener("input", () => {
+    m3M1 = parseFloat(m3Slider.value);
+    m3ClockId = "custom";
+    [...m3Presets.children].forEach(c => c.classList.remove("active"));
+    renderModule3Dynamic();
+  });
+
+  function renderModule3Dynamic() {
+    m3Readout.textContent = m3M1.toFixed(2) + " M☉";
+    const m2 = solveM2(m3M1, m3.fM_msun, m3.inc_deg);
+    const mEach = m2 / 2.0;
+    const mgTwin = interpMG(mEach);
+    const lTwinPct = 200.0 * Math.pow(10, -0.4 * (mgTwin - m3.M_G0_giant_zp));
+
+    let regime = "Heavy Neutron Star", regTone = "emerald";
+    if (m2 >= 2.20) { regime = "Lower Mass Gap"; regTone = m3ClockId === "apogee" ? "rose" : "amber"; }
+    else if (m2 < 1.65) { regime = "Canonical Neutron Star"; regTone = "emerald"; }
+
+    const twinVerdict = lTwinPct > m3.l95_plus058_pct
+      ? `KILLED by l₉₅ (${lTwinPct.toFixed(1)}% > 6.6%)`
+      : (lTwinPct > m3.l95_nom_pct
+          ? `Marginal vs l₉₅ = 3.1% (open @ +0.058 ZP)`
+          : `ALLOWED below l₉₅ = 3.1% (needs R ≥ 40k spec!)`);
+    const twinTone = lTwinPct > m3.l95_plus058_pct ? "emerald" : (lTwinPct > m3.l95_nom_pct ? "amber" : "rose");
+
+    document.getElementById("m3-kpis").innerHTML = `
+      <div class="kpi ${regTone}">
+        <div class="k-lbl">Solved Dark Companion Mass M₂</div>
+        <div class="k-val">${m2.toFixed(2)} M☉</div>
+        <div class="k-sub">${regime} (f(M) = 0.600, i = 88.7°)</div>
+      </div>
+      <div class="kpi ${twinTone}">
+        <div class="k-lbl">Twin MS+MS (${mEach.toFixed(2)}+${mEach.toFixed(2)}) Flux l_G</div>
+        <div class="k-val">${lTwinPct.toFixed(1)}%</div>
+        <div class="k-sub">${twinVerdict}</div>
+      </div>
+      <div class="kpi emerald">
+        <div class="k-lbl">K35 Scan-Angle Leakage Proof</div>
+        <div class="k-val">9.60 → 1.15</div>
+        <div class="k-sub">ΔBIC = +6,192 (0% pure blends pass)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Self-Lensing Transit Probability</div>
+        <div class="k-val">5.05% (b = 2.77)</div>
+        <div class="k-sub">Next conj: 2032-05-27 ± 378 d</div>
+      </div>
+    `;
+
+    const cl = m3.m1_clocks.find(c => c.id === m3ClockId);
+    const nEl = document.getElementById("m3-clock-note");
+    if (cl) {
+      nEl.className = "note-box " + (cl.status === "corrupted" ? "rose" : (cl.status === "consensus" ? "emerald" : ""));
+      nEl.innerHTML = `<strong>${cl.label} (log g = ${cl.logg.toFixed(3)}, M₁ = ${cl.m1.toFixed(2)} M☉ → M₂ = ${m2.toFixed(2)} M☉):</strong> ${cl.note}`;
+    } else {
+      nEl.className = "note-box";
+      nEl.innerHTML = `<strong>Custom M₁ = ${m3M1.toFixed(2)} M☉ → M₂ = ${m2.toFixed(2)} M☉:</strong> Using ZP-corrected giant luminosity (M_G,0 = +0.54, fixing Beta's 2.23–2.8× missing-A_G bug), an equal-mass ${mEach.toFixed(2)}+${mEach.toFixed(2)} M☉ MS+MS inner binary contributes <strong>${lTwinPct.toFixed(1)}%</strong> of the G-band light vs Alpha's physical limit l₉₅ ≤ 3.1% (6.6% under +0.058 mas ZP). Because 0.85+0.85 K+K (1.7%) and 0.95 WD + 0.85 K1V (0.85%) evade both l₉₅ and 1 u/UVOT exposure, <strong>R ≥ 40,000 optical spectroscopy (380–700 nm)</strong> is the single decisive observation.`;
+    }
+  }
+
+  function renderModule3StaticPlots() {
+    // Left SVG: 54 Real RVs of 472003196296355712
+    const svg = document.getElementById("svg-m3-rv");
+    clear(svg);
+    const W = 560, H = 320, pad = { l: 54, r: 20, t: 18, b: 44 };
+    const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+    const orb = m3.orbit_curve;
+    const allPts = m3.gaia_rvs.concat(m3.ground_rvs);
+    const tMin = Math.min(...allPts.map(d => d.t)) - 120;
+    const tMax = Math.max(...allPts.map(d => d.t)) + 160;
+    const curve = [];
+    for (let i = 0; i <= 240; i++) {
+      const tx = tMin + (tMax - tMin) * (i / 240);
+      const M = (2 * Math.PI / orb.P) * (tx - orb.tp_j2010);
+      const E = solveKepler(M, orb.e);
+      const nu = 2 * Math.atan2(Math.sqrt(1 + orb.e) * Math.sin(0.5 * E), Math.sqrt(1 - orb.e) * Math.cos(0.5 * E));
+      const om = orb.omega_deg * Math.PI / 180;
+      curve.push({ t: tx, y: orb.gamma + orb.K1 * (Math.cos(nu + om) + orb.e * Math.cos(om)) });
+    }
+    const yMin = -14, yMax = 30;
+    const sx = t => pad.l + ((t - tMin) / (tMax - tMin)) * pw;
+    const sy = y => pad.t + (1 - (y - yMin) / (yMax - yMin)) * ph;
+
+    [-10, 0, 10, 20].forEach(v => {
+      svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: sy(v), y2: sy(v), stroke: "#eceae4" }));
+      svg.appendChild(el("text", { x: pad.l - 8, y: sy(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#66707f", "font-family": "var(--mono)" }, v));
+    });
+    for (let yr = 2015; yr <= 2022; yr += 1) {
+      const td = (yr - 2010) * 365.25;
+      if (td >= tMin && td <= tMax) {
+        svg.appendChild(el("line", { x1: sx(td), x2: sx(td), y1: pad.t, y2: H - pad.b, stroke: "#f2f0eb" }));
+        svg.appendChild(el("text", { x: sx(td), y: H - pad.b + 16, "text-anchor": "middle", "font-size": 11, fill: "#66707f", "font-family": "var(--mono)" }, yr));
+      }
+    }
+    svg.appendChild(el("rect", { x: pad.l, y: pad.t, width: pw, height: ph, fill: "none", stroke: "#cfc9bd" }));
+    svg.appendChild(el("text", { x: pad.l + pw / 2, y: H - 6, "text-anchor": "middle", "font-size": 11.5, fill: "#3d434d", "font-weight": 600 }, "Observation Year (TCB)"));
+    svg.appendChild(el("text", { x: 15, y: pad.t + ph / 2, "text-anchor": "middle", "font-size": 11.5, fill: "#3d434d", "font-weight": 600, transform: `rotate(-90 15 ${pad.t + ph / 2})` }, "Radial Velocity (km/s)"));
+
+    const dPath = curve.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.t).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
+    svg.appendChild(el("path", { d: dPath, fill: "none", stroke: "#0f4c81", "stroke-width": 2.3 }));
+
+    m3.gaia_rvs.forEach(pt => {
+      svg.appendChild(el("line", { x1: sx(pt.t), x2: sx(pt.t), y1: sy(pt.rv - pt.err), y2: sy(pt.rv + pt.err), stroke: "#17191c", "stroke-width": 1.1, opacity: 0.6 }));
+      svg.appendChild(el("circle", { cx: sx(pt.t), cy: sy(pt.rv), r: 3.4, fill: "#17191c", stroke: "#fff", "stroke-width": 0.9 }));
+    });
+    m3.ground_rvs.forEach(pt => {
+      const col = pt.src === "APOGEE DR17" ? "#0d7a52" : "#b8293d";
+      svg.appendChild(el("line", { x1: sx(pt.t), x2: sx(pt.t), y1: sy(pt.rv - pt.err), y2: sy(pt.rv + pt.err), stroke: col, "stroke-width": 1.8 }));
+      svg.appendChild(el("rect", { x: sx(pt.t) - 4.5, y: sy(pt.rv) - 4.5, width: 9, height: 9, fill: col, stroke: "#fff", "stroke-width": 1.2, rx: 1.5 }));
+    });
+    // Legend
+    svg.appendChild(el("circle", { cx: pad.l + 14, cy: pad.t + 16, r: 3.6, fill: "#17191c" }));
+    svg.appendChild(el("text", { x: pad.l + 22, y: pad.t + 20, "font-size": 10.5, fill: "#17191c", "font-weight": 600 }, "Gaia DR4 RVS (50)"));
+    svg.appendChild(el("rect", { x: pad.l + 132, y: pad.t + 11.5, width: 8, height: 8, fill: "#0d7a52" }));
+    svg.appendChild(el("text", { x: pad.l + 145, y: pad.t + 20, "font-size": 10.5, fill: "#0d7a52", "font-weight": 600 }, "APOGEE DR17 (3)"));
+    svg.appendChild(el("rect", { x: pad.l + 252, y: pad.t + 11.5, width: 8, height: 8, fill: "#b8293d" }));
+    svg.appendChild(el("text", { x: pad.l + 265, y: pad.t + 20, "font-size": 10.5, fill: "#b8293d", "font-weight": 600 }, "LAMOST MRS (1)"));
+
+    // Right SVG: 300-Trial K35 Leakage Scatter (log Pre vs linear Post sig35 — displays ALL 300 trials!)
+    const svgK = document.getElementById("svg-m3-k35");
+    clear(svgK);
+    const lkx0 = Math.log10(1.2), lkx1 = Math.log10(95.0), ky0 = 0, ky1 = 16.5;
+    const skx = x => pad.l + ((Math.log10(Math.max(1.2, x)) - lkx0) / (lkx1 - lkx0)) * pw;
+    const sky = y => pad.t + (1 - (y - ky0) / (ky1 - ky0)) * ph;
+
+    [2, 5, 10, 20, 40, 80].forEach(v => {
+      svgK.appendChild(el("line", { x1: skx(v), x2: skx(v), y1: pad.t, y2: H - pad.b, stroke: "#f2f0eb" }));
+      svgK.appendChild(el("text", { x: skx(v), y: H - pad.b + 16, "text-anchor": "middle", "font-size": 11, fill: "#66707f", "font-family": "var(--mono)" }, v));
+    });
+    [0, 3, 6, 9, 12, 15].forEach(v => {
+      svgK.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: sky(v), y2: sky(v), stroke: "#eceae4" }));
+      svgK.appendChild(el("text", { x: pad.l - 8, y: sky(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#66707f", "font-family": "var(--mono)" }, v));
+    });
+    // Safe post-fit collapse zone (post_sig35 < 3.5)
+    svgK.appendChild(el("rect", { x: pad.l, y: sky(3.5), width: pw, height: sky(0) - sky(3.5), fill: "#e6f6ef", opacity: 0.72 }));
+    svgK.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: sky(3.5), y2: sky(3.5), stroke: "#0d7a52", "stroke-dasharray": "4,3" }));
+    svgK.appendChild(el("text", { x: pad.l + 8, y: sky(15.2), "font-size": 10.5, "font-weight": 700, fill: "#0d7a52" }, "Post-Fit < 3.5 = Clean Orbit (K35 collapses)"));
+
+    // Plot all 300 real MC points
+    const grps = [
+      { key: "clean_orbit_random_geom", col: "#94a3b8", r: 2.5, op: 0.55 },
+      { key: "clean_orbit_exact_geom", col: "#0f4c81", r: 2.9, op: 0.75 },
+      { key: "pure_blend_k35", col: "#b8293d", r: 2.9, op: 0.70 },
+    ];
+    grps.forEach(g => {
+      m3.k35.groups[g.key].pts.forEach(p => {
+        svgK.appendChild(el("circle", { cx: skx(p.pre), cy: sky(Math.min(ky1 - 0.2, p.post)), r: g.r, fill: g.col, opacity: g.op }));
+      });
+    });
+
+    // Real 472003196296355712 marker (gold circle + crisp leader line to whitespace)
+    const rx = skx(m3.k35.real_pre_al), ry = sky(m3.k35.real_post_al);
+    svgK.appendChild(el("line", { x1: rx + 6, y1: ry - 4, x2: skx(19.5), y2: sky(2.0), stroke: "#17191c", "stroke-width": 1.3 }));
+    svgK.appendChild(el("circle", { cx: rx, cy: ry, r: 7.5, fill: "#f59e0b", stroke: "#17191c", "stroke-width": 2 }));
+    svgK.appendChild(el("text", { x: skx(20.5), y: sky(1.85), "text-anchor": "start", "font-size": 10.6, "font-weight": 700, fill: "#17191c" }, "REAL 472003196296355712"));
+    svgK.appendChild(el("text", { x: skx(20.5), y: sky(0.75), "text-anchor": "start", "font-size": 10.0, "font-family": "var(--mono)", fill: "#0d7a52", "font-weight": 700 }, "9.83 → 1.15 (ΔBIC=+6,192)"));
+
+    // Clean cluster labels in open space
+    svgK.appendChild(el("text", { x: skx(42), y: sky(15.2), "text-anchor": "middle", "font-size": 10.4, "font-weight": 700, fill: "#b8293d" }, "Pure K35 Blends (100 · 0% pass)"));
+    svgK.appendChild(el("text", { x: skx(10.0), y: sky(6.4), "text-anchor": "middle", "font-size": 10.2, "font-weight": 700, fill: "#0f4c81" }, "Clean Orbits Exact Geom (100)"));
+    svgK.appendChild(el("line", { x1: skx(9.7), y1: sky(5.9), x2: skx(9.7), y2: sky(3.7), stroke: "#0f4c81", "stroke-width": 1, "stroke-dasharray": "2,2" }));
+    svgK.appendChild(el("text", { x: skx(3.0), y: sky(4.5), "text-anchor": "middle", "font-size": 9.8, "font-weight": 600, fill: "#64748b" }, "Random Geom (100)"));
+
+    svgK.appendChild(el("rect", { x: pad.l, y: pad.t, width: pw, height: ph, fill: "none", stroke: "#cfc9bd" }));
+    svgK.appendChild(el("text", { x: pad.l + pw / 2, y: H - 6, "text-anchor": "middle", "font-size": 11.5, fill: "#3d434d", "font-weight": 600 }, "Pre-Fit Catalog sp_sig35 (Log Scale, Before Subtracting Orbit)"));
+    svgK.appendChild(el("text", { x: 15, y: pad.t + ph / 2, "text-anchor": "middle", "font-size": 11.5, fill: "#3d434d", "font-weight": 600, transform: `rotate(-90 15 ${pad.t + ph / 2})` }, "Post-Keplerian Residual sp_sig35"));
+  }
+
+  // =========================================================================
+  // MODULE 4: FILTERABLE ALL-9 MURDER BOARD & HALL OF SELF-CORRECTIONS
+  // =========================================================================
+  const m4 = DATA.module4;
+  let m4Cat = "all";
+  let m4Query = "";
+
+  const tbody = document.getElementById("m4-tbody");
+  function renderModule4() {
+    tbody.innerHTML = "";
+    const q = m4Query.trim().toLowerCase();
+    const filtered = m4.rows.filter(r => {
+      if (m4Cat !== "all" && r.category !== m4Cat) return false;
+      if (q) {
+        const hay = `${r.sid} ${r.alias} ${r.status_badge} ${r.orbit} ${r.mass} ${r.key_evidence} ${r.caveats}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td colspan="4" style="text-align:center;color:var(--muted);padding:20px;">No targets match filter.</td>`;
+      tbody.appendChild(tr);
+      return;
+    }
+
+    filtered.forEach(r => {
+      const tr = document.createElement("tr");
+      tr.className = "main-row";
+      tr.innerHTML = `
+        <td><div class="mono" style="font-weight:700;color:var(--ink);">${r.sid}</div><div style="font-size:12px;color:var(--muted);">${r.alias}</div></td>
+        <td><span class="pill ${r.status_tone}">${r.status_badge}</span></td>
+        <td><div style="font-weight:600;color:var(--ink);">${r.mass}</div><div style="font-size:12px;color:var(--muted);">${r.orbit}</div></td>
+        <td style="font-size:12.5px;color:var(--ink-2);">${r.novelty}</td>
+      `;
+      const dtr = document.createElement("tr");
+      dtr.className = "detail-row";
+      dtr.innerHTML = `
+        <td colspan="4">
+          <div class="detail-inner">
+            <div style="margin-bottom:6px;"><strong>Forensic Evidence:</strong> ${r.key_evidence}</div>
+            <div><strong>Wave 3 Referee Caveats &amp; Revisions:</strong> ${r.caveats}</div>
+          </div>
+        </td>
+      `;
+      tr.addEventListener("click", () => dtr.classList.toggle("open"));
+      tbody.appendChild(tr);
+      tbody.appendChild(dtr);
+    });
+  }
+
+  document.querySelectorAll("#m4-filters .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      m4Cat = btn.getAttribute("data-cat");
+      document.querySelectorAll("#m4-filters .btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderModule4();
+    });
+  });
+  document.getElementById("m4-search").addEventListener("input", e => {
+    m4Query = e.target.value;
+    renderModule4();
+  });
+
+  // Render Hall of Self-Corrections
+  const corrGrid = document.getElementById("m4-corr-grid");
+  m4.self_corrections.forEach(c => {
+    const card = document.createElement("div");
+    const cls = c.tag.includes("RETRACTION") ? "retract" : (c.tag.includes("SCOOP") ? "scoop" : "");
+    card.className = "corr-card " + cls;
+    card.innerHTML = `<div class="corr-tag">${c.tag}</div><h3>${c.title}</h3><p>${c.body}</p>`;
+    corrGrid.appendChild(card);
+  });
+
+  // Initial renders
+  renderModule1();
+  renderModule2();
+  renderModule3StaticPlots();
+  renderModule3Dynamic();
+  renderModule4();
+})();
+</script>
+</body>
+</html>

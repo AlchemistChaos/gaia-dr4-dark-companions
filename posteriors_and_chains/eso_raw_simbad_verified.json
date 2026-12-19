@@ -1,0 +1,57 @@
+{
+  "eso_obscore_box": {
+    "status": 200,
+    "data": {
+      "metadata": [
+        {
+          "name": "target_name",
+          "description": "The target name as assigned by the Principal Investigator; ref. Ref. OBJECT keyword in ESO SDP standard. For spectroscopic public surveys, the value shall be set to the survey source identifier, which shall be unique within the survey",
+          "datatype": "char"
+        },
+        {
+          "name": "instrument_name",
+          "description": "Name of the instrument(s) utilised to gather the data; if the data set combines multiple instruments, usually the value MULTI is assigned.",
+          "datatype": "char"
+        },
+        {
+          "name": "dataproduct_type",
+          "description": "Logical data set type (image, spectrum, visibility, cube, measurements, etc.)",
+          "datatype": "char"
+        },
+        {
+          "name": "s_ra",
+          "description": "Equatorial coordinate: Right Ascension (FK5/J2000); Image/tile/cube centre, barycentre of image arrays in MEF format ; spectroscopic target position; centre of the survey field in case of catalogues. Ref. RA keyword in ESO SDP standard.",
+          "datatype": "double"
+        },
+        {
+          "name": "s_dec",
+          "description": "Equatorial coordinate: Declination (FK5/J2000); Image/tile/cube centre, barycentre of image arrays in MEF format ; spectroscopic target position; centre of the survey field in case of catalogues. Ref. DEC keyword in ESO SDP standard.",
+          "datatype": "double"
+        },
+        {
+          "name": "t_min",
+          "description": "Start time in MJD; ref MJD-OBS keyword in ESO SDP standard.",
+          "datatype": "double"
+        },
+        {
+          "name": "t_max",
+          "description": "Stop time in MJD; ref. MJD-END keyword in ESO SDP standard.",
+          "datatype": "double"
+        },
+        {
+          "name": "snr",
+          "description": "ESO-specific field not present in the standard ObsCore. The average signal-to-noise ratio of a spectrum. Not applicable to other data product types.",
+          "datatype": "double"
+        }
+      ],
+      "data": []
+    }
+  },
+  "eso_raw_box": {
+    "error": "HTTPSConnectionPool(host='archive.eso.org', port=443): Read timed out. (read timeout=8)"
+  },
+  "simbad_script": {
+    "status": 404,
+    "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"robots\" content=\"noindex, nofollow\">\n  <meta name=\"theme-color\" content=\"#f8fafc\">\n  <title>Page unavailable \u00e2\u0080\u0094 CDS</title>\n  <style>\n    :root {\n      color-scheme: light;\n      font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;\n      font-synthesis: none;\n    }\n    * { box-sizing: border-box; }\n    body {\n      min-height: 100vh;\n      min-height: 100dvh;\n      margin: 0;\n      display: flex;\n      flex-direction: column;\n      background: #f8fafc;\n      color: #172b45;\n    }\n    .topline {\n      height: 5px;\n      background: linear-gradient(90deg, #1c4e83, #3c9db6);\n    }\n    .site-header {\n"
+  }
+}
