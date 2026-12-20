@@ -1,0 +1,856 @@
+{
+  "timestamp_utc": "2026-12-19T16:56:48Z",
+  "elapsed_s": 252.1,
+  "zenodo_deep": {
+    "n_records_total": 373,
+    "n_files_scanned": 302,
+    "total_mb": 205.12,
+    "skipped_large": [
+      {
+        "rid": 25420980,
+        "doi": "10.5281/zenodo.25420980",
+        "title": "Computational Dataset: Molecular Docking, Triplicate MD Simu",
+        "file": "HNE_5A0A_Zenodo_Computational_Dataset.zip",
+        "size_mb": 25.41
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoos",
+        "file": "outer_predictions.parquet",
+        "size_mb": 141.72
+      },
+      {
+        "rid": 25415628,
+        "doi": "10.5281/zenodo.25415628",
+        "title": "SEISMORADIO PYTHAGORAS \u221e \u2013 \u03a3\u03b5\u03b9\u03c3\u03bc\u03bf\u03c1\u03ac\u03b4\u03b9\u03bf \u03a0\u03c5\u03b8\u03b1\u03b3\u03cc\u03c1\u03b1\u03c2 \u221e \u2014 GAIA GE",
+        "file": "GAIA-GENESIS-v5.0.2-archive.1.zip",
+        "size_mb": 1213.53
+      },
+      {
+        "rid": 25409980,
+        "doi": "10.5281/zenodo.25409980",
+        "title": "Certifying safe shutdown in moving-source heating with uncer",
+        "file": "Heating_data_and_code.zip",
+        "size_mb": 85.69
+      },
+      {
+        "rid": 25407556,
+        "doi": "10.5281/zenodo.25407556",
+        "title": "Hydrogen Brush: Reducing Images to Semantically Tagged JSON,",
+        "file": "COVID-19godie/hydrogen-brush-public-v0.1.1.zip",
+        "size_mb": 40.63
+      },
+      {
+        "rid": 25406660,
+        "doi": "10.5281/zenodo.25406660",
+        "title": "Reproducibility Materials for Latency and Resource Tradeoffs",
+        "file": "ESM_1.zip",
+        "size_mb": 26.48
+      },
+      {
+        "rid": 25406188,
+        "doi": "10.5281/zenodo.25406188",
+        "title": "DUSTstreaks: A Stratospheric Star-Tracker Dataset and Detect",
+        "file": "DUSTstreaks_dataset.zip",
+        "size_mb": 748.21
+      },
+      {
+        "rid": 25406188,
+        "doi": "10.5281/zenodo.25406188",
+        "title": "DUSTstreaks: A Stratospheric Star-Tracker Dataset and Detect",
+        "file": "DUSTstreaks_weights.zip",
+        "size_mb": 2304.22
+      },
+      {
+        "rid": 25406188,
+        "doi": "10.5281/zenodo.25406188",
+        "title": "DUSTstreaks: A Stratospheric Star-Tracker Dataset and Detect",
+        "file": "DUSTstreaks_mean_FITS.zip",
+        "size_mb": 1147.13
+      },
+      {
+        "rid": 25344398,
+        "doi": "10.5281/zenodo.25344398",
+        "title": "From Answers to Structure: Label Quotients of the Boolean Cu",
+        "file": "paper4d_supplementary.zip",
+        "size_mb": 95.55
+      },
+      {
+        "rid": 25404687,
+        "doi": "10.5281/zenodo.25404687",
+        "title": "Green-Phys/green-mbpt: v1.1.0: Clean SEET / embedding workfl",
+        "file": "Green-Phys/green-mbpt-v1.1.0.zip",
+        "size_mb": 47.67
+      },
+      {
+        "rid": 25402999,
+        "doi": "10.5281/zenodo.25402999",
+        "title": "Sweep-to-Pulse Prediction Errors in Compact Models of NbS\u2082/M",
+        "file": "Project_code.zip",
+        "size_mb": 21.04
+      },
+      {
+        "rid": 25307979,
+        "doi": "10.5281/zenodo.25307979",
+        "title": "Synthetic LSST Observations of Milky Way Dwarf Galaxies, Ste",
+        "file": "m12i_hal_5501_Rubin_lsr_axes.zip",
+        "size_mb": 22.86
+      },
+      {
+        "rid": 25307979,
+        "doi": "10.5281/zenodo.25307979",
+        "title": "Synthetic LSST Observations of Milky Way Dwarf Galaxies, Ste",
+        "file": "m12i_cat_52_Rubin_lsr_axes.zip",
+        "size_mb": 4569.63
+      },
+      {
+        "rid": 25399020,
+        "doi": "10.5281/zenodo.25399020",
+        "title": "Data and code for: Magnetic ramp width and electron\u2013proton t",
+        "file": "ESM_2.zip",
+        "size_mb": 24.7
+      },
+      {
+        "rid": 25397634,
+        "doi": "10.5281/zenodo.25397634",
+        "title": "Beyond Eclipsing Binaries: Testing Synchronized Binaries in ",
+        "file": "Tab1.csv",
+        "size_mb": 32.23
+      },
+      {
+        "rid": 25395442,
+        "doi": "10.5281/zenodo.25395442",
+        "title": "Information Flux Theory: From Quantum Transport and Measurem",
+        "file": "UEE_05_v1.8b_Reproducibility.zip",
+        "size_mb": 28.64
+      },
+      {
+        "rid": 25381234,
+        "doi": "10.5281/zenodo.25381234",
+        "title": "BAMBA v0.3.1 \u2013 Block-Adaptive Model Bias Adjustment for clim",
+        "file": "BAMBA-0.3.1-Zenodo.zip",
+        "size_mb": 39.9
+      },
+      {
+        "rid": 24480776,
+        "doi": "10.5281/zenodo.24480776",
+        "title": "Data for \"Generative artificial intelligence for reconstruct",
+        "file": "priors.zip",
+        "size_mb": 164.35
+      },
+      {
+        "rid": 24480776,
+        "doi": "10.5281/zenodo.24480776",
+        "title": "Data for \"Generative artificial intelligence for reconstruct",
+        "file": "posteriors.zip",
+        "size_mb": 1893.95
+      },
+      {
+        "rid": 24480776,
+        "doi": "10.5281/zenodo.24480776",
+        "title": "Data for \"Generative artificial intelligence for reconstruct",
+        "file": "trained_models.zip",
+        "size_mb": 1157.57
+      },
+      {
+        "rid": 24480776,
+        "doi": "10.5281/zenodo.24480776",
+        "title": "Data for \"Generative artificial intelligence for reconstruct",
+        "file": "training_and_validation_data.zip",
+        "size_mb": 1887.94
+      },
+      {
+        "rid": 25392554,
+        "doi": "10.5281/zenodo.25392554",
+        "title": "Cold neighbours: new T dwarfs from CatWISE2020 motions with ",
+        "file": "dawnstrata/cold-neighbours-t-dwarfs-v1.0.1.zip",
+        "size_mb": 61.31
+      },
+      {
+        "rid": 25297043,
+        "doi": "10.5281/zenodo.25297043",
+        "title": "Code and data for: Lower Your Rates: On Claims of a Binary B",
+        "file": "Lower-Your-Rates-Paper-Broekgaarden-v2.zip",
+        "size_mb": 25.51
+      },
+      {
+        "rid": 25384395,
+        "doi": "10.5281/zenodo.25384395",
+        "title": "Reproducibility data and code for fibroblast localization an",
+        "file": "Selection_and_Fibroblast_Analyses_v1.2.0.zip",
+        "size_mb": 40.37
+      },
+      {
+        "rid": 25384395,
+        "doi": "10.5281/zenodo.25384395",
+        "title": "Reproducibility data and code for fibroblast localization an",
+        "file": "Supplementary_Analysis.zip",
+        "size_mb": 38.17
+      },
+      {
+        "rid": 25384395,
+        "doi": "10.5281/zenodo.25384395",
+        "title": "Reproducibility data and code for fibroblast localization an",
+        "file": "MD_COL1A1_octanesulfonate.zip",
+        "size_mb": 607.36
+      },
+      {
+        "rid": 25384395,
+        "doi": "10.5281/zenodo.25384395",
+        "title": "Reproducibility data and code for fibroblast localization an",
+        "file": "MD_COL1A1_PFOS.zip",
+        "size_mb": 606.32
+      },
+      {
+        "rid": 25384395,
+        "doi": "10.5281/zenodo.25384395",
+        "title": "Reproducibility data and code for fibroblast localization an",
+        "file": "MD_SPOCK1_PFOS.zip",
+        "size_mb": 1784.54
+      },
+      {
+        "rid": 25384688,
+        "doi": "10.5281/zenodo.25384688",
+        "title": "Gaia DR4 dip candidate catalogue, release v1.0.1",
+        "file": "13_event_transits_v1.csv",
+        "size_mb": 154.43
+      }
+    ],
+    "hits": [
+      {
+        "source_id": "3795442709482393344",
+        "role": "REFUTE1_VCC",
+        "needle": "3795442709482393344",
+        "where": "zenodo:25402338(10.5281/zenodo.25402338)/DSCT_Catalogz_V14.csv | Catalogs of Eclipsing Binaries with Pulsating Components,  \u03b4 Scuti sta",
+        "snippet": ", 14.135, 13.622, 14.064, [ASAS3+SN]   TIC 502497871 ,ASAS J114259-0041.5     , 3795442709482393344, 175.745833 -0.691667 ,    nan, 14.775, 13.536, [ASAS3+SN]   TIC 454044178 ,ASAS J114318-3604.9     "
+      },
+      {
+        "source_id": "3795442709482393344",
+        "role": "REFUTE1_VCC",
+        "needle": "TIC 502497871",
+        "where": "zenodo:25402338(10.5281/zenodo.25402338)/DSCT_Catalogz_V14.csv | Catalogs of Eclipsing Binaries with Pulsating Components,  \u03b4 Scuti sta",
+        "snippet": "543762642459587072, 175.7125 -18.431667  , 14.135, 13.622, 14.064, [ASAS3+SN]   TIC 502497871 ,ASAS J114259-0041.5     , 3795442709482393344, 175.745833 -0.691667 ,    nan, 14.775, 13.536, [ASAS3+SN] "
+      }
+    ],
+    "scanned_records_sample": [
+      {
+        "rid": 25420203,
+        "doi": "10.5281/zenodo.25420203",
+        "created": "2026-12-19",
+        "file": "metadata.json",
+        "kb": 3.3,
+        "title": "Two Irregular Pentagon Tests and a 0.8382 Lower Bound for Lebesgu"
+      },
+      {
+        "rid": 25422842,
+        "doi": "10.5281/zenodo.25422842",
+        "created": "2026-12-19",
+        "file": "metadata.json",
+        "kb": 3.4,
+        "title": "Two Smaller Convex Covers for Lebesgue's Universal Covering Probl"
+      },
+      {
+        "rid": 25421571,
+        "doi": "10.5281/zenodo.25421571",
+        "created": "2026-12-19",
+        "file": "metadata.json",
+        "kb": 3.3,
+        "title": "Two Rational Hexagons for Moser's Worm Problem: Upper Bounds 0.24"
+      },
+      {
+        "rid": 25422602,
+        "doi": "10.5281/zenodo.25422602",
+        "created": "2026-12-19",
+        "file": "LeanDyadic-1.2.0.zip",
+        "kb": 90.3,
+        "title": "LeanDyadic \u2013 A Lean 4 Formalization of the Dyadic Frequency Law f"
+      },
+      {
+        "rid": 25421826,
+        "doi": "10.5281/zenodo.25421826",
+        "created": "2026-12-19",
+        "file": "66_Unit_ZERO_Riemann_Source_Receiver_Dynamics_Integrated_Revision_Source.zip",
+        "kb": 99.9,
+        "title": "A Special Theory of Space, Time, and Reality: The Electromagnetic"
+      },
+      {
+        "rid": 25418507,
+        "doi": "10.5281/zenodo.25418507",
+        "created": "2026-12-19",
+        "file": "release_manifest.json",
+        "kb": 53.3,
+        "title": "From negative transfer to a universal rule? v2 of a compact scale"
+      },
+      {
+        "rid": 25418507,
+        "doi": "10.5281/zenodo.25418507",
+        "created": "2026-12-19",
+        "file": "SHA256SUMS.txt",
+        "kb": 35.1,
+        "title": "From negative transfer to a universal rule? v2 of a compact scale"
+      },
+      {
+        "rid": 25418083,
+        "doi": "10.5281/zenodo.25418083",
+        "created": "2026-12-19",
+        "file": "iterated-logarithms-checks.zip",
+        "kb": 6.6,
+        "title": "Iterated logarithms in the fragmentation of fractional hypergraph"
+      },
+      {
+        "rid": 25421826,
+        "doi": "10.5281/zenodo.25421826",
+        "created": "2026-12-19",
+        "file": "A_Special_Theory_of_Space_Time_and_Reality.zip",
+        "kb": 495.5,
+        "title": "A Special Theory of Space, Time, and Reality: The Electromagnetic"
+      },
+      {
+        "rid": 25345348,
+        "doi": "10.5281/zenodo.25345348",
+        "created": "2026-12-19",
+        "file": "Preprint4_TimeResolved_CZ_Diagnostics_Tuna9_v2.tex",
+        "kb": 95.5,
+        "title": "Time-Resolved Diagnostics of Repeated and Parallel Controlled-Z G"
+      },
+      {
+        "rid": 25418958,
+        "doi": "10.5281/zenodo.25418958",
+        "created": "2026-12-19",
+        "file": "Chou_D19_v0.4_supplement.zip",
+        "kb": 346.2,
+        "title": "Generator-Free Linear Certificates for Joint Local Obstructions i"
+      },
+      {
+        "rid": 25418334,
+        "doi": "10.5281/zenodo.25418334",
+        "created": "2026-12-19",
+        "file": "rankwidth-v1.zip",
+        "kb": 627.8,
+        "title": "Rank width and circuit treewidth of Boolean functions: tight boun"
+      },
+      {
+        "rid": 25418509,
+        "doi": "10.5281/zenodo.25418509",
+        "created": "2026-12-19",
+        "file": "source-v1.zip",
+        "kb": 9.2,
+        "title": "Full-spark minimum rank for graph patterns: a formula for Deaett,"
+      },
+      {
+        "rid": 25418083,
+        "doi": "10.5281/zenodo.25418083",
+        "created": "2026-12-19",
+        "file": "iterated-logarithms-lean.zip",
+        "kb": 298.9,
+        "title": "Iterated logarithms in the fragmentation of fractional hypergraph"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "dataset_sem_eea2024.csv",
+        "kb": 700.5,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "replication_v4.py",
+        "kb": 9.1,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "README.md",
+        "kb": 1.5,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "README_v3.md",
+        "kb": 4.3,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "rebuild_from_INEI.py",
+        "kb": 4.3,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "replication_v3_output.zip",
+        "kb": 529.8,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "README_v2.md",
+        "kb": 3.0,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "SEM_EEA2024_Completo.zip",
+        "kb": 946.3,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "sensitivity_analysis.py",
+        "kb": 2.7,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "published_v2_tables.json",
+        "kb": 9.4,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "bootstrap_indirect_effects.py",
+        "kb": 1.8,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "bootstrap_indirect_effects_5000.csv",
+        "kb": 0.3,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "sensitivity_dataset_9966.csv",
+        "kb": 1079.8,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "replication_v3.py",
+        "kb": 26.6,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "figures_v4.py",
+        "kb": 9.2,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25418205,
+        "doi": "10.5281/zenodo.25418205",
+        "created": "2026-12-19",
+        "file": "OT_GKSL_Cosmological_Stress_Tests_Consolidated_EN_2026-12-10.zip",
+        "kb": 6703.6,
+        "title": "Foundations II: Emergent Spacetime and the Recovery of Einstein's"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "README_v4.md",
+        "kb": 4.3,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "expectations_v4.md",
+        "kb": 2.8,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "seed_results.csv",
+        "kb": 5.0,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25419504,
+        "doi": "10.5281/zenodo.25419504",
+        "created": "2026-12-19",
+        "file": "OSA-Adept-fl-artifact.zip",
+        "kb": 13396.4,
+        "title": "Open Science Artifact: Performance-based Sensitivity Analysis of "
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "S11_feature_set_candidate_counts.csv",
+        "kb": 0.4,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "README.txt",
+        "kb": 2.9,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "S9_audit_summary.json",
+        "kb": 2.2,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "replication_v4_output.zip",
+        "kb": 986.7,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25418205,
+        "doi": "10.5281/zenodo.25418205",
+        "created": "2026-12-19",
+        "file": "04_Mass_Generation_and_Spectral_Identities.zip",
+        "kb": 2847.2,
+        "title": "Foundations II: Emergent Spacetime and the Recovery of Einstein's"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "S3_python_c_equivalence.csv",
+        "kb": 10.5,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "S6_seed_results.csv",
+        "kb": 20.3,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "S7_feature_sets.json",
+        "kb": 109.1,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "fold_results.csv",
+        "kb": 38.7,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "S4_tss_flash_by_fold.csv",
+        "kb": 6.0,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25378677,
+        "doi": "10.5281/zenodo.25378677",
+        "created": "2026-12-19",
+        "file": "sensitivity_dataset_v4_9966.zip",
+        "kb": 469.2,
+        "title": "Replication Data for: Securing the Digital Edge: Security Managem"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "S5_fold_results.csv",
+        "kb": 175.2,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "deployment.json",
+        "kb": 26.4,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "summary.csv",
+        "kb": 14.6,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "run_metadata.json",
+        "kb": 150.8,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "S10_excluded_observations.csv",
+        "kb": 1474.9,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "S8_effective_search_candidates.json",
+        "kb": 71.4,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "outer_manifest.csv",
+        "kb": 477.7,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "fold_configurations.json",
+        "kb": 1169.7,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "statistical_tests.csv",
+        "kb": 2.2,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "S9_exclusions_by_year.csv",
+        "kb": 0.5,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "S2_cross_family_bootstrap.csv",
+        "kb": 3.6,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25417487,
+        "doi": "10.5281/zenodo.25417487",
+        "created": "2026-12-19",
+        "file": "Zenodo_package_ACAD60.zip",
+        "kb": 9.0,
+        "title": "Labels, model predictions and scripts: free LLMs and fallacy dete"
+      },
+      {
+        "rid": 25416931,
+        "doi": "10.5281/zenodo.25416931",
+        "created": "2026-12-19",
+        "file": "S1_within_experiment_bootstrap.csv",
+        "kb": 7.9,
+        "title": "Supplementary Materials: Compacting Random Forest and XGBoost for"
+      },
+      {
+        "rid": 25416723,
+        "doi": "10.5281/zenodo.25416723",
+        "created": "2026-12-19",
+        "file": "readme.txt",
+        "kb": 6.1,
+        "title": "Homeostatic Wealth Distribution: A Bio-Economic and Econophysical"
+      },
+      {
+        "rid": 25416442,
+        "doi": "10.5281/zenodo.25416442",
+        "created": "2026-12-19",
+        "file": "source-v2.zip",
+        "kb": 9.1,
+        "title": "Sharp costs for the shortest reset prefix question of Fernau and "
+      }
+    ]
+  },
+  "github_skydex_deep": {
+    "info": {
+      "repo_files_checked": 68,
+      "prs_checked": [
+        {
+          "number": 2470,
+          "state": "closed",
+          "title": "Add finding: Gaia DR4 epoch astrometry of HIP 65407 d, HR 2562 physical B+c, and HD 45652 (B/E1)"
+        },
+        {
+          "number": 2455,
+          "state": "closed",
+          "title": "Add follow-up on gaia-dr4-toi2530b-hd103774c-toi2518-3d-astrometry: fov-bidirectional-confirmation-toi2518"
+        },
+        {
+          "number": 2456,
+          "state": "closed",
+          "title": "Add follow-up on gaia-dr4-toi2158d-toi5027c-toi3362c-3d-orbits: fov-bidirectional-confirmation-toi3362-toi5027"
+        },
+        {
+          "number": 2454,
+          "state": "closed",
+          "title": "Add follow-up on gaia-dr4-galah-dr4-4clock-escaped-cluster-siblings: erass1-xray-and-3pot-confirmation-ngc2451b"
+        },
+        {
+          "number": 2453,
+          "state": "closed",
+          "title": "Add finding: TIC 12189121 (Gaia DR4 6772575122655104640) (hunt: ellipsoidal-compact-companions)"
+        },
+        {
+          "number": 2447,
+          "state": "closed",
+          "title": "Add finding: L 168-9 + 5 (hunt: gaia-dr4-known-exoplanet-astrometry)"
+        },
+        {
+          "number": 2449,
+          "state": "closed",
+          "title": "Add finding: LS10-CL J103720.0-284306 + 5 Southern Cluster Outer-Halo LSB Dwarfs & UDGs (hunt: lsb-dwarf-galaxies)"
+        },
+        {
+          "number": 2444,
+          "state": "closed",
+          "title": "Add finding: ls-dr10-gaia-dr4-southern-cold-streams-subhalo-audit (tidal-stream-kinks)"
+        },
+        {
+          "number": 2442,
+          "state": "closed",
+          "title": "Add finding: gaia-dr4-eight-accreted-halo-substellar-companions (extragalactic-origin-host-planets)"
+        },
+        {
+          "number": 2443,
+          "state": "closed",
+          "title": "Add finding: gaia-dr4-hypervelocity-wd-d6-frontier-null (semi-relativistic-hvs)"
+        },
+        {
+          "number": 2439,
+          "state": "closed",
+          "title": "Add finding: sculptor-outer-halo-five-model-ippp-dwarf-limits (nearby-ultrafaint-resolved-galaxies)"
+        },
+        {
+          "number": 2437,
+          "state": "closed",
+          "title": "Add finding: gaia-dr4-rrl-outer-halo-streams-null (new-stellar-streams)"
+        },
+        {
+          "number": 2436,
+          "state": "closed",
+          "title": "Add finding: gaia-dr4-allsky-plz-multiplicity-hubble-audit (resolve-hubble-tension)"
+        },
+        {
+          "number": 2435,
+          "state": "closed",
+          "title": "Add finding: vvv-decaps-gaia-dr4-bulge-lmc-cluster-benchmark-and-null (milky-way-satellites)"
+        },
+        {
+          "number": 2434,
+          "state": "closed",
+          "title": "Add finding: Gaia DR4 1979096809460659840 (hunt: gaia-stellar-common-origins)"
+        },
+        {
+          "number": 2320,
+          "state": "explicit",
+          "title": "OURANOS v8.1 PR #2320"
+        }
+      ],
+      "errors": []
+    },
+    "hits": [
+      {
+        "source_id": "4262419694582401920",
+        "role": "REFUTE2_VCC",
+        "needle": "4262419694582401920",
+        "where": "github:skydex#PR2320/findings/code/ouranos-gaia-dr4-dark-companions/catalog.csv [raw]",
+        "snippet": " 36 (DR4 High-e),,,,,,,2165.798,0.783,,,False,,,,,PRE_SCHEMA_AUDIT,,,,,,,False\r 4262419694582401920,Batch 33 (DR4 Ellip+SB1),,,,,,,17.484,0.158,,,False,,,,,PRE_SCHEMA_AUDIT,,,,,,,False\r 60643469727551"
+      },
+      {
+        "source_id": "6438289399868305664",
+        "role": "CONTROL_VCC",
+        "needle": "6438289399868305664",
+        "where": "github:skydex#PR2320/findings/code/ouranos-gaia-dr4-dark-companions/catalog.csv [raw]",
+        "snippet": "tch 32 (DR4 Supp),,,,,,,2278.06,0.282,,,False,,,,,PRE_SCHEMA_AUDIT,,,,,,,False\r 6438289399868305664,Batch 33 (DR4 Ellip+SB1),,,,,,,36.127,0.013,,,False,,,,,PRE_SCHEMA_AUDIT,,,,,,,False\r 36921146267935"
+      }
+    ]
+  },
+  "gams_and_askully": {
+    "gams": {
+      "tables_status": 200,
+      "tables": [
+        "gams_dr4.main",
+        "gams_dr4.gaia_source",
+        "gams_dr4.orbits",
+        "gams_dr4.gsp_phot",
+        "gams_dr4.gsp_spec",
+        "gams_dr4.mass_nss",
+        "gams_dr4.mass_flame",
+        "gams_dr4.color_excess",
+        "gams_dr4.derived",
+        "gams_dr4.catalog_default",
+        "gams_dr4.catalog_best",
+        "gams_dr4.recipes",
+        "gams_dr4.recipe_inputs",
+        "gams_dr4.refs",
+        "gams_dr4.table_refs",
+        "gams_dr4.recipe_refs",
+        "gams_dr4.derived_nss",
+        "gams_dr4.derived_flame"
+      ],
+      "gams_dr4.main": "source_id,ra,dec,l,b,phot_g_mean_mag,bp_rp,ruwe,ipd_frac_multi_peak,ipd_gof_harmonic_amplitude\r\n1270141233816466176,230.60561516130383,25.624099766295636,39.11420351738882,56.27641493042914,6.91248083114624,1.43922758102417,,0.0,\r\n5234126461531836672,174.26886474959588,-69.27806758026,296.401015532727,-7.354621915585423,12.988967895507812,1.7582225799560547,,0.0,\r\n",
+      "gams_dr4.gaia_source": "source_id,ref_epoch,astrometric_excess_noise,ipd_frac_odd_win,g_photometry_origin,colour_origin,phot_g_mean_flux_over_error,phot_g_n_obs,phot_bp_mean_mag,phot_bp_mean_flux_over_error,phot_bp_n_obs,phot_rp_mean_mag,phot_rp_mean_flux_over_error,phot_rp_n_obs,unreliable_g_photometry,blended,phot_variable_flag,radial_velocity,radial_velocity_error,radial_velocity_origin,rv_nb_transits,teff_gspphot,logg_gspphot,distance_gspphot\r\n1270141233816466176,2017.5,,0,all_source_photometry,all_source_photometry,675.7108,1115,7.5542445,135.57504,69,6.115017,135.7361,55,False,0,VARIABLE,-32.96797,2.379929,all_source_rvs,68,4508.175,2.039,219.0085\r\n5234126461531836672,2017.5,,0,all_source_photometry,all_source_photometry,12083.604,711,13.824592,2698.6462,81,12.066369,5161.0674,76,False,0,NON_VARIABLE,5.651738,0.3268871,nss_two_body_orbit,30,4558.356,2.3389,1813.8214\r\n",
+      "gams_dr4.orbits": "source_id,nss_solution_type,main_solution,bit_index,period,eccentricity,eccentricity_error,parallax_nss,tentative_parallax_bias,parallax_corrected,parallax_error,significance,goodness_of_fit,flags,gamma,sigma_gamma,q_dr3_significance,q_dr3_parallax,q_dr3_eccentricity,q_dr3_all,q_flags_no_fit_warning,q_nss41_gof,q_nss41_eccentricity,q_nss41_significance,q_nss41_parallax,q_nss41_orbit_cuts,pmra,pmra_error,pmdec,pmdec_error,period_error,t_periastron,t_periastron_error,semi_major_axis,semi_major_axis_error,inclination,inclination_error,arg_periastron,arg_periastron_error,pos_ascending_node,pos_ascending_node_error,a_thiele_innes,a_thiele_innes_error,b_thiele_innes,b_thiele_innes_error,f_thiele_innes,f_thiele_innes_error,g_thiele_innes,g_thiele_innes_error,semi_amplitude_primary,semi_amplitude_primary_error,center_of_mass_velocity,center_of_mass_velocity_error,astrometric_jitter,astrometric_jitter_error\r\n1270141233816466176,Orbital,True,8191,18.676088265936443,0.4036889698194569,0.15202704071998596,4.523371976020206,-0.05642049890812857,4.579792474928334,0.014859147369861603,12.182701110839844,4.290003776550293,54606145481867264,0.2618284447689258,0.02145100365631068,False,False,False,False,True,True,True,True,True,True,16.54000044510726,0.0109566385,-9.421117644386356,0.007413136,0.009034538,-2.2430397917586333,0.87522525,0.16519355043471828,0.013559681,116.06326318541566,7.586105,114.05286443873312,20.725077,120.77669875539002,6.3465843,,,,,,,,,,,,,0.037439473,\r\n1270141233816466",
+      "gams_dr4.gsp_phot": "source_id,mh_gspphot,mh_gspphot_lower,mh_gspphot_upper,azero_gspphot,azero_gspphot_lower,azero_gspphot_upper,ag_gspphot,ag_gspphot_lower,ag_gspphot_upper,ebpminrp_gspphot,ebpminrp_gspphot_lower,ebpminrp_gspphot_upper\r\n1270141233816466176,-0.10859999805688858,-0.12359999865293503,-0.09730000048875809,0.3409000039100647,0.3222000002861023,0.35600000619888306,0.26739999651908875,0.2526000142097473,0.2793999910354614,0.13089999556541443,0.12349999696016312,0.13689999282360077\r\n5234126461531836672,0.16539999842643738,0.1590999960899353,0.17110000550746918,1.2490999698638916,1.2437000274658203,1.25409996509552,0.9559999704360962,0.95169997215271,0.9599000215530396,0.4684000015258789,0.46619999408721924,0.47049999237060547\r\n",
+      "gams_dr4.gsp_spec": "source_id,mh_gspspec,mh_gspspec_lower,mh_gspspec_upper,mh_gspspec_calib,mh_gspspec_lower_calib,mh_gspspec_upper_calib,flags_gspspec\r\n1270141233816466176,0.017162246629595757,0.015699751675128937,0.018603624776005745,-0.2582869827747345,-0.25974947214126587,-0.2568455934524536,19900000000000029999999999999999999999999999999999999999995\r\n5234126461531836672,0.356031209230423,0.31477078795433044,0.3905852138996124,0.31744009256362915,0.2761796712875366,0.3519940972328186,00000000000001029999999999999999999999999999999999999999999\r\n"
+    },
+    "askully": {
+      "err": "HTTPSConnectionPool(host='askully.com', port=443): Max retries exceeded with url: /api/posts?limit=50 (Caused by NameRes"
+    }
+  }
+}

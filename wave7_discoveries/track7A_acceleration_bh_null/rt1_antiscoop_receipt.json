@@ -1,0 +1,2929 @@
+{
+  "timestamp_utc": "2026-12-19T18:05:06Z",
+  "elapsed_s": 3348.2,
+  "local_exclusions": {
+    "known_compact_objects.csv": {
+      "bytes": 6867002,
+      "hits": []
+    },
+    "published_exclusions.parquet": {
+      "rows": 995,
+      "hits": []
+    },
+    "published_exclusions.json": {
+      "bytes": 336611,
+      "hits": []
+    },
+    "bh_two_body_orbit.parquet": {
+      "rows": 126,
+      "hits": []
+    },
+    "nss_two_body_orbit.parquet": {
+      "rows": 5901111,
+      "hits": []
+    },
+    "nss_two_body_orbit_supp.parquet": {
+      "rows": 37603,
+      "hits": []
+    },
+    "nss_resolved_pair_supp.parquet": {
+      "rows": 5666,
+      "hits": []
+    },
+    "nss_multiple_orbits.parquet": {
+      "rows": 16681,
+      "hits": []
+    },
+    "nss_multiple_orbits_supp.parquet": {
+      "rows": 1153,
+      "hits": []
+    },
+    "nss_acceleration_astro_supp.parquet": {
+      "rows": 6888,
+      "hits": []
+    },
+    "nss_non_linear_spectro.parquet": {
+      "rows": 79653,
+      "hits": [
+        "244733803536590336",
+        "1349343072157497984",
+        "1688224242443721600",
+        "3263540627968122368",
+        "3409965993053229952",
+        "5541065715218509952"
+      ]
+    },
+    "vari_compact_companion.parquet": {
+      "rows": 6224,
+      "hits": []
+    },
+    "unmodeled_ruwe_rv_outliers.parquet": {
+      "rows": 86551,
+      "hits": []
+    },
+    "unmodeled_ruwe_rv_outliers_allsky_dr3xdr4.parquet": {
+      "rows": 61658,
+      "hits": []
+    },
+    "spurious_signal_nss_join.parquet": {
+      "rows": 17934,
+      "hits": []
+    },
+    "nss_masses.parquet": {
+      "rows": 4323300,
+      "hits": []
+    },
+    "nss_masses_supp.parquet": {
+      "rows": 34362,
+      "hits": []
+    }
+  },
+  "zenodo_deep": {
+    "n_records_total": 352,
+    "n_gaia_astro_records": 81,
+    "gaia_records": [
+      {
+        "rid": 25408754,
+        "doi": "10.5281/zenodo.25408754",
+        "created": "2026-12-19",
+        "title": "Gaia DR4 3D Epoch Astrometry of TOI-2530 b (A/E2), HD 103774 c (A/E1), and the TOI-2518 Outer Candidate (B/E1)",
+        "n_files": 1
+      },
+      {
+        "rid": 25402338,
+        "doi": "10.5281/zenodo.25402338",
+        "created": "2026-12-19",
+        "title": "Catalogs of Eclipsing Binaries with Pulsating Components,  \u03b4 Scuti stars and \u03b3 Doradus stars",
+        "n_files": 3
+      },
+      {
+        "rid": 25397634,
+        "doi": "10.5281/zenodo.25397634",
+        "created": "2026-12-18",
+        "title": "Beyond Eclipsing Binaries: Testing Synchronized Binaries in Fast-Rotating Dwarfs with Gaia DR4",
+        "n_files": 1
+      },
+      {
+        "rid": 25394787,
+        "doi": "10.5281/zenodo.25394787",
+        "created": "2026-12-18",
+        "title": "Milky Way Black Holes \u2014 robust binary catalogue",
+        "n_files": 2
+      },
+      {
+        "rid": 25374000,
+        "doi": "10.5281/zenodo.25374000",
+        "created": "2026-12-18",
+        "title": "Close pairs in Gaia DR4 epoch images: catalogue, empirical LSF libraries, fits and code",
+        "n_files": 1
+      },
+      {
+        "rid": 25392554,
+        "doi": "10.5281/zenodo.25392554",
+        "created": "2026-12-18",
+        "title": "Cold neighbours: new T dwarfs from CatWISE2020 motions with time-reversed controls, SPHEREx methane spectropho",
+        "n_files": 1
+      },
+      {
+        "rid": 25384688,
+        "doi": "10.5281/zenodo.25384688",
+        "created": "2026-12-18",
+        "title": "Gaia DR4 dip candidate catalogue, release v1.0.1",
+        "n_files": 11
+      },
+      {
+        "rid": 25364793,
+        "doi": "10.5281/zenodo.25364793",
+        "created": "2026-12-18",
+        "title": "BANYAN \u03a3 models for Gaia DR4 \u2014 MOCAdb public set 32",
+        "n_files": 6
+      },
+      {
+        "rid": 25385459,
+        "doi": "10.5281/zenodo.25385459",
+        "created": "2026-12-18",
+        "title": "PHANTOM Candidate TIC 56246481: A 3.71251-Day Transiting Sub-Saturn-Size Candidate Around a Mid-M Dwarf in TES",
+        "n_files": 51
+      },
+      {
+        "rid": 23570984,
+        "doi": "10.5281/zenodo.23570984",
+        "created": "2026-12-18",
+        "title": "Supplemental material of the paper \"Gaia Data Release 4: Synthetic photometry from Gaia BP/RP spectra and the ",
+        "n_files": 92
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "created": "2026-12-18",
+        "title": "PS1 XPSP",
+        "n_files": 68
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "created": "2026-12-18",
+        "title": "JKC XPSP",
+        "n_files": 41
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "created": "2026-12-18",
+        "title": "DES-Y6 XPSP",
+        "n_files": 73
+      },
+      {
+        "rid": 25331237,
+        "doi": "10.5281/zenodo.25331237",
+        "created": "2026-12-17",
+        "title": "Three-Dimensional Architectures of Hierarchical Triple Stars from Gaia DR4 Epoch Astrometry, Radial Velocities",
+        "n_files": 11
+      },
+      {
+        "rid": 25330428,
+        "doi": "10.5281/zenodo.25330428",
+        "created": "2026-12-17",
+        "title": "Pre-Event Coupled Three-Body Eclipse Timing and Depth Forecast for TIC 202043675 (Cycles 103\u2013115, 2026\u20132027)",
+        "n_files": 6
+      },
+      {
+        "rid": 25315145,
+        "doi": "10.5281/zenodo.25315145",
+        "created": "2026-12-17",
+        "title": "PySyzygos: predicting stellar occultations by asteroids, planets and moons for observer sites",
+        "n_files": 1
+      },
+      {
+        "rid": 25311993,
+        "doi": "10.5281/zenodo.25311993",
+        "created": "2026-12-17",
+        "title": "Discovery of a co-moving companion to the wide binary BD+17 3346 from Gaia DR4 all-source astrometry (Zimmerma",
+        "n_files": 9
+      },
+      {
+        "rid": 25307447,
+        "doi": "10.5281/zenodo.25307447",
+        "created": "2026-12-16",
+        "title": "Eclipse-timing confirmation of Gaia DR4 astrometric orbits: 7 eclipsing binaries in hierarchical triples and 4",
+        "n_files": 14
+      },
+      {
+        "rid": 25307550,
+        "doi": "10.5281/zenodo.25307550",
+        "created": "2026-12-16",
+        "title": "V2874 Cyg is a hierarchical triple: a Gaia DR4 astrometric orbit and a light-travel-time signal seen in Gaia-f",
+        "n_files": 10
+      },
+      {
+        "rid": 25302625,
+        "doi": "10.5281/zenodo.25302625",
+        "created": "2026-12-16",
+        "title": "gaia-dr4-cstar: an empirical C* (corrected BP/RP flux excess) calibration for Gaia DR4",
+        "n_files": 1
+      },
+      {
+        "rid": 25296125,
+        "doi": "10.5281/zenodo.25296125",
+        "created": "2026-12-16",
+        "title": "PF-DR4: a pre-registered, gated list of Gaia DR4 astrometric-microlensing predictions (2027-2045)",
+        "n_files": 1
+      },
+      {
+        "rid": 25296014,
+        "doi": "10.5281/zenodo.25296014",
+        "created": "2026-12-16",
+        "title": "Gaia DR4 astrometric orbits of hot subdwarf binaries",
+        "n_files": 0
+      },
+      {
+        "rid": 25295652,
+        "doi": "10.5281/zenodo.25295652",
+        "created": "2026-12-16",
+        "title": "Three primary and seven secondary unconfirmed Wolf-Rayet star candidates newly labelled by the Gaia DR4 emissi",
+        "n_files": 17
+      },
+      {
+        "rid": 25287340,
+        "doi": "10.5281/zenodo.25287340",
+        "created": "2026-12-16",
+        "title": "Gaia's first principal data release (Gaia DR4)",
+        "n_files": 1
+      },
+      {
+        "rid": 25269728,
+        "doi": "10.5281/zenodo.25269728",
+        "created": "2026-12-16",
+        "title": "Thirteen candidate wide white dwarf pairs from Euclid DR1 and Gaia DR4",
+        "n_files": 5
+      },
+      {
+        "rid": 25265021,
+        "doi": "10.5281/zenodo.25265021",
+        "created": "2026-12-16",
+        "title": "Supplemental Data and Reproduction Code: Two Retrograde Hierarchical Triples from Gaia DR4 (HD 200086 and TYC ",
+        "n_files": 5
+      },
+      {
+        "rid": 25226268,
+        "doi": "10.5281/zenodo.25226268",
+        "created": "2026-12-15",
+        "title": "Twenty-three eclipsing binaries found by matching Gaia DR4 orbits to TESS photometry",
+        "n_files": 5
+      },
+      {
+        "rid": 25213467,
+        "doi": "10.5281/zenodo.25213467",
+        "created": "2026-12-14",
+        "title": "Data, code and provenance for 'Expansion and mass segregation of the young cluster NGC 6383: Correcting a prop",
+        "n_files": 6
+      },
+      {
+        "rid": 25210453,
+        "doi": "10.5281/zenodo.25210453",
+        "created": "2026-12-14",
+        "title": "Out-of-sample Test of Gaia DR4 Eclipsing-binary Ephemerides with TESS: Most Eclipses Fall within 0.05 Cycle; P",
+        "n_files": 1
+      },
+      {
+        "rid": 25192410,
+        "doi": "10.5281/zenodo.25192410",
+        "created": "2026-12-14",
+        "title": "Out-of-sample Test of Gaia DR4 Radial-velocity Trends with Later Ground-based Spectroscopy: Changes Detected, ",
+        "n_files": 1
+      },
+      {
+        "rid": 25178891,
+        "doi": "10.5281/zenodo.25178891",
+        "created": "2026-12-14",
+        "title": "Out-of-sample Test of Gaia DR4 Acceleration Solutions with Roman: Displacements Detected, but about 14 Times S",
+        "n_files": 1
+      },
+      {
+        "rid": 24985546,
+        "doi": "10.5281/zenodo.24985546",
+        "created": "2026-12-13",
+        "title": "Gaia DR4: The parallax and geometry of the Large Magellanic Cloud",
+        "n_files": 1
+      },
+      {
+        "rid": 25149163,
+        "doi": "10.5281/zenodo.25149163",
+        "created": "2026-12-13",
+        "title": "Pre-registration: how completely do Rubin Observatory's public alerts catch predicted brightness changes of kn",
+        "n_files": 20
+      },
+      {
+        "rid": 25147219,
+        "doi": "10.5281/zenodo.25147219",
+        "created": "2026-12-13",
+        "title": "Roman WFI deblending of Gaia DR4 microlensing events and science alerts \u2014 supporting data",
+        "n_files": 1
+      },
+      {
+        "rid": 25147217,
+        "doi": "10.5281/zenodo.25147217",
+        "created": "2026-12-13",
+        "title": "Roman WFI imaging of Gaia DR4 exoplanet and substellar companion candidates \u2014 supporting data",
+        "n_files": 1
+      },
+      {
+        "rid": 25147215,
+        "doi": "10.5281/zenodo.25147215",
+        "created": "2026-12-13",
+        "title": "Roman WFI imaging of Gaia DR4 gravitational lens candidates \u2014 supporting data",
+        "n_files": 1
+      },
+      {
+        "rid": 25146617,
+        "doi": "10.5281/zenodo.25146617",
+        "created": "2026-12-13",
+        "title": "Roman WFI and Gaia DR4 compact-remnant candidates \u2014 supporting data",
+        "n_files": 1
+      },
+      {
+        "rid": 25144214,
+        "doi": "10.5281/zenodo.25144214",
+        "created": "2026-12-13",
+        "title": "Independent Multi-Archive and Within-Scan Verification of the Claimed 865.68 nm Narrowband Transient in TYC 58",
+        "n_files": 2
+      },
+      {
+        "rid": 25122768,
+        "doi": "10.5281/zenodo.25122768",
+        "created": "2026-12-12",
+        "title": "Companion candidates without official orbits in Gaia DR4 epoch astrometry: vetted candidate table, follow-up t",
+        "n_files": 7
+      },
+      {
+        "rid": 25115951,
+        "doi": "10.5281/zenodo.25115951",
+        "created": "2026-12-12",
+        "title": "Companion masses of GALAH DR4 [Ba/Fe] >= +1 dwarfs and subgiants with Gaia DR4 astrometric orbits: a matched-c",
+        "n_files": 8
+      },
+      {
+        "rid": 25112916,
+        "doi": "10.5281/zenodo.25112916",
+        "created": "2026-12-12",
+        "title": "Full-Sky NASA TESS Validation and 10-Year Joint Ephemerides for Ten New ESA Gaia DR4 Transiting Giant Planet C",
+        "n_files": 16
+      },
+      {
+        "rid": 25110127,
+        "doi": "10.5281/zenodo.25110127",
+        "created": "2026-12-12",
+        "title": "Long-Period Dark-Remnant Candidates Beyond the Gaia DR4 5.5-Year Baseline, Empirical Local-Field Parallax Cali",
+        "n_files": 2
+      },
+      {
+        "rid": 25108291,
+        "doi": "10.5281/zenodo.25108291",
+        "created": "2026-12-12",
+        "title": "Data and reproduction code for \"Gaia DR4 4189125046835748352: A Metal-Poor Halo Star with a Candidate ~2 Msun ",
+        "n_files": 15
+      },
+      {
+        "rid": 25108288,
+        "doi": "10.5281/zenodo.25108288",
+        "created": "2026-12-12",
+        "title": "Data and reproduction code for \"Gaia DR4 5256805503783961472: A Candidate Lower-Mass-Gap Black Hole Orbiting a",
+        "n_files": 15
+      },
+      {
+        "rid": 25099275,
+        "doi": "10.5281/zenodo.25099275",
+        "created": "2026-12-11",
+        "title": "Cepheids, Gaia DR4, HST, JWST,  the Hubble Tension, and the Distance Network",
+        "n_files": 1
+      },
+      {
+        "rid": 25091115,
+        "doi": "10.5281/zenodo.25091115",
+        "created": "2026-12-11",
+        "title": "Impact of variability and multiplicity on Gaia DR4 parallax measurements of Cepheids",
+        "n_files": 1
+      },
+      {
+        "rid": 25090909,
+        "doi": "10.5281/zenodo.25090909",
+        "created": "2026-12-11",
+        "title": "Gaia DR4: Epoch spectra of Cepheids and RR Lyrae stars",
+        "n_files": 1
+      },
+      {
+        "rid": 25087770,
+        "doi": "10.5281/zenodo.25087770",
+        "created": "2026-12-11",
+        "title": "Structural properties and non-equivalence of screened gravitational responses in the Enchan model",
+        "n_files": 6
+      },
+      {
+        "rid": 25082096,
+        "doi": "10.5281/zenodo.25082096",
+        "created": "2026-12-11",
+        "title": "Period Aliases in Gaia DR4 Planetary Transits and an Error-Scale Difference in Gaia DR4 Radial-Velocity Trends",
+        "n_files": 1
+      },
+      {
+        "rid": 25077138,
+        "doi": "10.5281/zenodo.25077138",
+        "created": "2026-12-11",
+        "title": "Figures and tables related to the Gaia DR4 Nearest Stars Dynamics catalogue",
+        "n_files": 13
+      },
+      {
+        "rid": 25072452,
+        "doi": "10.5281/zenodo.25072452",
+        "created": "2026-12-10",
+        "title": "A 2.3 Msun companion to a red giant in NGC 6819, confirmed from the ground and probably a close pair of normal",
+        "n_files": 0
+      },
+      {
+        "rid": 25070507,
+        "doi": "10.5281/zenodo.25070507",
+        "created": "2026-12-10",
+        "title": "A Volume-Limited Gaia DR4 Census of 30 Accelerating <250 pc White Dwarf Binaries Missed by the Non-Single-Star",
+        "n_files": 1
+      },
+      {
+        "rid": 25065963,
+        "doi": "10.5281/zenodo.25065963",
+        "created": "2026-12-10",
+        "title": "Hide and seek with Gaia: where are the RR Lyrae in binaries? Results from Gaia DR3 and expectation with Gaia D",
+        "n_files": 1
+      },
+      {
+        "rid": 25062458,
+        "doi": "10.5281/zenodo.25062458",
+        "created": "2026-12-10",
+        "title": "Gaia DR4 and ZTF Light Curves and Vetting Catalogs for Two Uncatalogued Aperiodic Main-Sequence Dippers",
+        "n_files": 4
+      },
+      {
+        "rid": 25022863,
+        "doi": "10.5281/zenodo.25022863",
+        "created": "2026-12-09",
+        "title": "Gaia DR4 6074597066816900224: a K dwarf with a dark companion candidate of at least 0.9 solar masses in an 11-",
+        "n_files": 9
+      },
+      {
+        "rid": 25014975,
+        "doi": "10.5281/zenodo.25014975",
+        "created": "2026-12-09",
+        "title": "esa/gaia-supdate: Gaia DR4 version",
+        "n_files": 1
+      },
+      {
+        "rid": 24863117,
+        "doi": "10.5281/zenodo.24863117",
+        "created": "2026-12-09",
+        "title": "The Hierarchical Structure of the Milky Way II: Digital Catalogue of 1,409 Uncatalogued Gaia DR3 AstroLink Clu",
+        "n_files": 19
+      },
+      {
+        "rid": 24988797,
+        "doi": "10.5281/zenodo.24988797",
+        "created": "2026-12-08",
+        "title": "Spatial\u2013Energetic Constraints on Anomalous Circumstellar Optical Scatterers Using Gaia DR4 Epoch Astrometry an",
+        "n_files": 1
+      },
+      {
+        "rid": 24988002,
+        "doi": "10.5281/zenodo.24988002",
+        "created": "2026-12-08",
+        "title": "Gaia DR4 epoch radial velocities at TESS ephemerides (addendum II): TOI-7891.01 has a companion at or above th",
+        "n_files": 8
+      },
+      {
+        "rid": 24979294,
+        "doi": "10.5281/zenodo.24979294",
+        "created": "2026-12-08",
+        "title": "Gaia DR4 from the Clouds to M31 and M33",
+        "n_files": 1
+      },
+      {
+        "rid": 24978505,
+        "doi": "10.5281/zenodo.24978505",
+        "created": "2026-12-08",
+        "title": "Gaia DR4: Gaia unveils two-billion-star map of our galaxy and beyond",
+        "n_files": 1
+      },
+      {
+        "rid": 24978034,
+        "doi": "10.5281/zenodo.24978034",
+        "created": "2026-12-08",
+        "title": "Updates on GSP-Spec for Gaia DR4",
+        "n_files": 1
+      },
+      {
+        "rid": 24972171,
+        "doi": "10.5281/zenodo.24972171",
+        "created": "2026-12-08",
+        "title": "Eclipse-timing confirmation of Gaia DR4 astrometric orbits II (addendum): 1 more eclipsing binary in a hierarc",
+        "n_files": 11
+      },
+      {
+        "rid": 24969465,
+        "doi": "10.5281/zenodo.24969465",
+        "created": "2026-12-08",
+        "title": "Data and verification bundle for \"A Massive Dark Compact Companion in a 1004-Day Astrometric Orbit Around the ",
+        "n_files": 10
+      },
+      {
+        "rid": 24958389,
+        "doi": "10.5281/zenodo.24958389",
+        "created": "2026-12-08",
+        "title": "TIC 65344135.01: a 36.88-day transiting sub-Saturn candidate in public TESS data (analysis, ephemeris and foll",
+        "n_files": 1
+      },
+      {
+        "rid": 24956918,
+        "doi": "10.5281/zenodo.24956918",
+        "created": "2026-12-07",
+        "title": "23 candidate wide co-moving systems with a cool white dwarf or an L0 dwarf in Gaia DR4: a dated list",
+        "n_files": 8
+      },
+      {
+        "rid": 24910089,
+        "doi": "10.5281/zenodo.24910089",
+        "created": "2026-12-07",
+        "title": "Siril Astrometry Catalogue extracted from Gaia DR4",
+        "n_files": 4
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "created": "2026-12-07",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompressed for random access)",
+        "n_files": 48
+      },
+      {
+        "rid": 24822471,
+        "doi": "10.5281/zenodo.24822471",
+        "created": "2026-12-07",
+        "title": "Gaia DR4 catalogue, cell measurements, N-body mock tables and code for vertical breathing in the Milky Way bar",
+        "n_files": 32
+      },
+      {
+        "rid": 24897893,
+        "doi": "10.5281/zenodo.24897893",
+        "created": "2026-12-06",
+        "title": "PHANTOM Candidate EPIC 247458708 (TIC 68573783): An 11.662-Day, 1.3-Earth-Radius Transit Candidate Around a Ne",
+        "n_files": 42
+      },
+      {
+        "rid": 24892993,
+        "doi": "10.5281/zenodo.24892993",
+        "created": "2026-12-06",
+        "title": "Gaia DR4 3723361785181985280: A 647.7-Day Binary Hosting a 1.68 Solar-Mass Dark Companion Candidate",
+        "n_files": 2
+      },
+      {
+        "rid": 24881307,
+        "doi": "10.5281/zenodo.24881307",
+        "created": "2026-12-06",
+        "title": "Replication Data and Code for: Astrometric-Spectroscopic Audits of Gaia DR4 Black Hole Candidates, an Archive ",
+        "n_files": 1
+      },
+      {
+        "rid": 24881271,
+        "doi": "10.5281/zenodo.24881271",
+        "created": "2026-12-06",
+        "title": "Replication Data and Code for: Localizing Blazar Optical Cores Relative to VLBI with Exact 1/F Gaia DR4 Epoch ",
+        "n_files": 1
+      },
+      {
+        "rid": 24881199,
+        "doi": "10.5281/zenodo.24881199",
+        "created": "2026-12-06",
+        "title": "Replication Data and Code for: Orbital Pulsation-Modulated Variability-Induced Motion in Gaia DR4 and a Geomet",
+        "n_files": 1
+      },
+      {
+        "rid": 24881117,
+        "doi": "10.5281/zenodo.24881117",
+        "created": "2026-12-06",
+        "title": "Replication Data and Code for: CD-56 1162 (TIC 382044802): The Brightest Repeating Self-Lensing and Doppler-Be",
+        "n_files": 1
+      },
+      {
+        "rid": 24885218,
+        "doi": "10.5281/zenodo.24885218",
+        "created": "2026-12-06",
+        "title": "A Dynamical Mass for Gaia-BDASOI-00595 and a Radial-Velocity Test of Gaia-BDASOI-00961",
+        "n_files": 1
+      },
+      {
+        "rid": 24873406,
+        "doi": "10.5281/zenodo.24873406",
+        "created": "2026-12-06",
+        "title": "TIC 178484144: a transiting-companion candidate (giant planet or low-mass star) on an evolved F star from TESS",
+        "n_files": 6
+      },
+      {
+        "rid": 24881625,
+        "doi": "10.5281/zenodo.24881625",
+        "created": "2026-12-06",
+        "title": "shikharsehgal1/tess-gaia-dr4-candidates: v1.2: corrected depths/radii, rerun checks, revised paper",
+        "n_files": 1
+      },
+      {
+        "rid": 24878053,
+        "doi": "10.5281/zenodo.24878053",
+        "created": "2026-12-05",
+        "title": "Optical fading of white dwarfs in Gaia DR4: light curves, image measurements, reduction scripts, and prior-rep",
+        "n_files": 1
+      },
+      {
+        "rid": 24873199,
+        "doi": "10.5281/zenodo.24873199",
+        "created": "2026-12-05",
+        "title": "Data and code for \"TIC 398268505: An Eccentric M-dwarf Eclipsing Binary in a Gaia DR4 Triple\"",
+        "n_files": 3
+      },
+      {
+        "rid": 24867256,
+        "doi": "10.5281/zenodo.24867256",
+        "created": "2026-12-05",
+        "title": "SearchChev catalogue, version 2: periodic variables among Gaia DR3 stars without a variability result (6,843 s",
+        "n_files": 7
+      }
+    ],
+    "n_files_scanned": 132,
+    "total_mb": 95.75,
+    "skipped_large": [
+      {
+        "rid": 25397634,
+        "doi": "10.5281/zenodo.25397634",
+        "title": "Beyond Eclipsing Binaries: Testing Synchronized Binaries in Fast-",
+        "file": "Tab1.csv",
+        "size_mb": 32.23
+      },
+      {
+        "rid": 25374000,
+        "doi": "10.5281/zenodo.25374000",
+        "title": "Close pairs in Gaia DR4 epoch images: catalogue, empirical LSF li",
+        "file": "gaia_dr4_pairs_c85a558.tar",
+        "size_mb": 1945.71
+      },
+      {
+        "rid": 25392554,
+        "doi": "10.5281/zenodo.25392554",
+        "title": "Cold neighbours: new T dwarfs from CatWISE2020 motions with time-",
+        "file": "dawnstrata/cold-neighbours-t-dwarfs-v1.0.1.zip",
+        "size_mb": 61.31
+      },
+      {
+        "rid": 25384688,
+        "doi": "10.5281/zenodo.25384688",
+        "title": "Gaia DR4 dip candidate catalogue, release v1.0.1",
+        "file": "13_event_transits_v1.csv",
+        "size_mb": 154.43
+      },
+      {
+        "rid": 25384688,
+        "doi": "10.5281/zenodo.25384688",
+        "title": "Gaia DR4 dip candidate catalogue, release v1.0.1",
+        "file": "14_artefact_tests_v1.csv",
+        "size_mb": 313.31
+      },
+      {
+        "rid": 25364793,
+        "doi": "10.5281/zenodo.25364793",
+        "title": "BANYAN \u03a3 models for Gaia DR4 \u2014 MOCAdb public set 32",
+        "file": "bsmdid32-training.parquet",
+        "size_mb": 189.93
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_1198654178936661376_1747776059948382848.fits.zip",
+        "size_mb": 770.9
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_1747776124372240256_1821010406304795264.fits.zip",
+        "size_mb": 763.63
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4268781464513216896_4297432779033304832.fits.zip",
+        "size_mb": 724.46
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5369755928097014528_5429187413491861632.fits.zip",
+        "size_mb": 781.34
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5595535967935097728_5639746364109142912.fits.zip",
+        "size_mb": 792.54
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_847314622785769472_1198654144578406272.fits.zip",
+        "size_mb": 773.99
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5341959037221641472_5369755928088518656.fits.zip",
+        "size_mb": 768.72
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5429187413491874432_5530245352569058176.fits.zip",
+        "size_mb": 772.46
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5639746364109150336_5723941883619931264.fits.zip",
+        "size_mb": 791.7
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_6003234875209141120_6034591057050384256.fits.zip",
+        "size_mb": 702.59
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_6197437254631127168_6368791090939651328.fits.zip",
+        "size_mb": 744.0
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_1821010406350040192_1851907748201713280.fits.zip",
+        "size_mb": 762.45
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_1851907748201718144_1928110393696258944.fits.zip",
+        "size_mb": 784.89
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_2189680537758204800_2276476054365429248.fits.zip",
+        "size_mb": 755.31
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_1928110397991672576_1979639865130096640.fits.zip",
+        "size_mb": 784.46
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_1979639865135094784_2018160778288146688.fits.zip",
+        "size_mb": 770.96
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4102731603593058048_4128279924499291008.fits.zip",
+        "size_mb": 713.28
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_214157927058131200_352890249800086016.fits.zip",
+        "size_mb": 751.17
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_2018160778291668864_2035600475832294400.fits.zip",
+        "size_mb": 756.69
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_2035600505862510080_2065424586960227584.fits.zip",
+        "size_mb": 761.01
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_2065424586960233472_2125745688946567296.fits.zip",
+        "size_mb": 763.62
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4078881444031126656_4102731603593043072.fits.zip",
+        "size_mb": 732.65
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4200521205684094848_4240415576345783040.fits.zip",
+        "size_mb": 734.8
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_2125745688946567936_2189680537758204032.fits.zip",
+        "size_mb": 753.56
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_2276476084428009984_2898034405657468672.fits.zip",
+        "size_mb": 757.6
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_2898034409954829184_3020969671183927296.fits.zip",
+        "size_mb": 793.8
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_3020969671183929472_3103962183240319744.fits.zip",
+        "size_mb": 766.29
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_3103962213304105472_3224211367625357952.fits.zip",
+        "size_mb": 767.15
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_3224211401985095424_3377059358085279872.fits.zip",
+        "size_mb": 751.63
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4040745398620224384_4078881444029385216.fits.zip",
+        "size_mb": 735.74
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_3377059358085284736_3485201862891023104.fits.zip",
+        "size_mb": 746.38
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_352890284159833216_441175398513136256.fits.zip",
+        "size_mb": 787.51
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_3485202069049452160_4040745398614068224.fits.zip",
+        "size_mb": 747.57
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4161733940147045120_4200521205684091904.fits.zip",
+        "size_mb": 722.81
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4128279928776700544_4161733940147015296.fits.zip",
+        "size_mb": 698.87
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_6863876369199834880_6917528413461083136.fits.zip",
+        "size_mb": 256.45
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4240415580649759104_4268781430153469440.fits.zip",
+        "size_mb": 730.37
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4295806720_214157927058125312.fits.zip",
+        "size_mb": 741.16
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4447854490922025472_4504236794361058048.fits.zip",
+        "size_mb": 762.13
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4922074994149283712_5236711825705536768.fits.zip",
+        "size_mb": 767.46
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4531640236211183616_4652914856920211072.fits.zip",
+        "size_mb": 781.56
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4297432779033777024_4321376160877840256.fits.zip",
+        "size_mb": 729.77
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4321376160877850880_4447854422202537472.fits.zip",
+        "size_mb": 733.34
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5236711825705542656_5259581491434881280.fits.zip",
+        "size_mb": 753.47
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_441175398513620096_514302783005953920.fits.zip",
+        "size_mb": 783.85
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4504236794361066624_4531640236204459648.fits.zip",
+        "size_mb": 760.6
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_4652914856920211328_4922074921133576064.fits.zip",
+        "size_mb": 744.31
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_514302783005958016_847314588426031232.fits.zip",
+        "size_mb": 763.2
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5259581491434891392_5313358364631974400.fits.zip",
+        "size_mb": 761.58
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5313358364631978240_5341959037221640960.fits.zip",
+        "size_mb": 750.1
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5530245352574041472_5595535967934958720.fits.zip",
+        "size_mb": 772.41
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5885579335706157184_5906346907005249664.fits.zip",
+        "size_mb": 741.59
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5723941883620028928_5807361899550005888.fits.zip",
+        "size_mb": 774.13
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5831038439369547008_5850246151597447040.fits.zip",
+        "size_mb": 756.59
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5807361929605238784_5831038439369544320.fits.zip",
+        "size_mb": 779.5
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5850246181619569792_5865962291611656448.fits.zip",
+        "size_mb": 750.31
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_6034591057050416128_6064350202570577408.fits.zip",
+        "size_mb": 735.38
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5906346907005251840_5929682976179691648.fits.zip",
+        "size_mb": 747.23
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5865962295889209472_5885579335706155776.fits.zip",
+        "size_mb": 749.07
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5929682976179693696_5950257145158361600.fits.zip",
+        "size_mb": 723.64
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_6064350202579030784_6096867292567297152.fits.zip",
+        "size_mb": 770.52
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5974428190258267904_6003234845158707072.fits.zip",
+        "size_mb": 706.4
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_5950257175166812160_5974428185956519296.fits.zip",
+        "size_mb": 716.19
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_6639718310870933376_6715964979789012864.fits.zip",
+        "size_mb": 755.63
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_6096867296865902464_6197437250337364096.fits.zip",
+        "size_mb": 769.5
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_6368791155362059008_6639718276511206272.fits.zip",
+        "size_mb": 783.19
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_6715965009850979072_6743073984432148224.fits.zip",
+        "size_mb": 734.36
+      },
+      {
+        "rid": 24836442,
+        "doi": "10.5281/zenodo.24836442",
+        "title": "PS1 XPSP",
+        "file": "GAIA_DR4_ASSC_PS1_6743073984432148352_6863876369199833344.fits.zip",
+        "size_mb": 737.82
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_5932680489704460672_5970538904095252992.fits.zip",
+        "size_mb": 707.67
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_5538485122766692736_5626095141279437824.fits.zip",
+        "size_mb": 776.08
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_1358960848257923072_1819606428743641856.fits.zip",
+        "size_mb": 781.05
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_1819606428743641984_1872244654566335232.fits.zip",
+        "size_mb": 749.12
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_1872244654566348544_1989558868760993024.fits.zip",
+        "size_mb": 774.92
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_1989558868760999552_2035836522908514432.fits.zip",
+        "size_mb": 734.31
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_2035836527197809920_2095918992199421568.fits.zip",
+        "size_mb": 752.14
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_2095918996498272384_2213986204357498624.fits.zip",
+        "size_mb": 736.9
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_4348353709433038720_4504535797134414976.fits.zip",
+        "size_mb": 761.34
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_2213986273076972416_2907194716202671872.fits.zip",
+        "size_mb": 771.65
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_3438370291114748032_4047162840008093056.fits.zip",
+        "size_mb": 764.92
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_4047162840008100480_4099695169173057024.fits.zip",
+        "size_mb": 720.77
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_4213105803458343040_4285185387727261312.fits.zip",
+        "size_mb": 708.71
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_4285185387727261568_4348353709433038464.fits.zip",
+        "size_mb": 711.23
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_4295806720_271908126039956096.fits.zip",
+        "size_mb": 742.3
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_454099337366951040_680440604869836544.fits.zip",
+        "size_mb": 746.78
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_4617334759415282432_5219571848146412288.fits.zip",
+        "size_mb": 780.04
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_6028217463055415424_6078034964791585024.fits.zip",
+        "size_mb": 736.96
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_5970538904101274368_6028217463027448704.fits.zip",
+        "size_mb": 699.16
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_6875049567701088128_6917528443525529728.fits.zip",
+        "size_mb": 104.41
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_6210836689305487872_6598898980343066240.fits.zip",
+        "size_mb": 784.14
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_6078034994844966528_6210836659244318336.fits.zip",
+        "size_mb": 778.59
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_6726814097247054976_6875049537642324096.fits.zip",
+        "size_mb": 767.76
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_6598899010407963136_6726814097245353472.fits.zip",
+        "size_mb": 778.15
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_680440643526014208_1358960779538444288.fits.zip",
+        "size_mb": 790.09
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_5860455696873362304_5895452537817224064.fits.zip",
+        "size_mb": 702.26
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_5895452537817225984_5932680489704392576.fits.zip",
+        "size_mb": 747.7
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_271908130338179584_454099337366950784.fits.zip",
+        "size_mb": 769.18
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_2907194784922155520_3055722274503822208.fits.zip",
+        "size_mb": 780.11
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_3055722274503826432_3265796172992344832.fits.zip",
+        "size_mb": 778.37
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_3265796443574853248_3438370256755013888.fits.zip",
+        "size_mb": 755.35
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_4151148460668932864_4213105773410584448.fits.zip",
+        "size_mb": 713.62
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_4099695199146530304_4151148460668915712.fits.zip",
+        "size_mb": 692.77
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_4504535827163417728_4617334759415279744.fits.zip",
+        "size_mb": 761.05
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_5626095141279439616_5777074511723940864.fits.zip",
+        "size_mb": 795.21
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_5408923933900909952_5538485092708114176.fits.zip",
+        "size_mb": 767.47
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_5219571878205772928_5279431769425481984.fits.zip",
+        "size_mb": 757.17
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_5279431799482732928_5340205797223795968.fits.zip",
+        "size_mb": 744.74
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_5340205797223799552_5408923929592512640.fits.zip",
+        "size_mb": 767.46
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_5777074546083641088_5830952398253740288.fits.zip",
+        "size_mb": 776.13
+      },
+      {
+        "rid": 24836498,
+        "doi": "10.5281/zenodo.24836498",
+        "title": "JKC XPSP",
+        "file": "GAIA_DR4_ASSC_JKC_5830952398253749248_5860455696873362176.fits.zip",
+        "size_mb": 739.64
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4160192051202343936_4197485561469663872.fits.zip",
+        "size_mb": 614.15
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4080606543417542528_4103910829801040768.fits.zip",
+        "size_mb": 649.31
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_2034553049241235712_2060065365458065792.fits.zip",
+        "size_mb": 673.67
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_209502732263717248_330386824488048512.fits.zip",
+        "size_mb": 653.09
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4197485561469664512_4225778705757876352.fits.zip",
+        "size_mb": 641.57
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4262632102157515136_4289318211418470784.fits.zip",
+        "size_mb": 629.06
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_6829636954335781888_6917528413461083136.fits.zip",
+        "size_mb": 348.08
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_995557858546287104_1430878387706681728.fits.zip",
+        "size_mb": 696.25
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_1945418252907361280_1983631848249867136.fits.zip",
+        "size_mb": 690.86
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4954756293657888128_5236143034558873472.fits.zip",
+        "size_mb": 676.33
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5309558521169723008_5337686880459638656.fits.zip",
+        "size_mb": 658.57
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_6206077728104151552_6385658763244441856.fits.zip",
+        "size_mb": 657.75
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_6385658763244548096_6638422158461436800.fits.zip",
+        "size_mb": 698.17
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_1430878559505375488_1801724869279267456.fits.zip",
+        "size_mb": 681.14
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_1801724869279414912_1827002568587259776.fits.zip",
+        "size_mb": 662.14
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_1827002568587302016_1861412167239528960.fits.zip",
+        "size_mb": 692.13
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_2060065365458067456_2099068096583817472.fits.zip",
+        "size_mb": 665.95
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_2018899886306861824_2034553049240404096.fits.zip",
+        "size_mb": 668.55
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_1861412197289411968_1945418252907360768.fits.zip",
+        "size_mb": 702.91
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_2099068100882119168_2176224400919431808.fits.zip",
+        "size_mb": 673.7
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_2938348136927958144_3045012034816491264.fits.zip",
+        "size_mb": 695.57
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_2176224405223982464_2221730232251221248.fits.zip",
+        "size_mb": 655.44
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_2221730232251222272_2679481043429633920.fits.zip",
+        "size_mb": 675.07
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_2679481082084650368_2938348106868446720.fits.zip",
+        "size_mb": 696.04
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_3045012034821471616_3121041339732109824.fits.zip",
+        "size_mb": 677.51
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4225778705757880064_4262632102141572480.fits.zip",
+        "size_mb": 637.29
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_428577091206981888_494385885782929280.fits.zip",
+        "size_mb": 694.94
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4477318108310991744_4510489029792360448.fits.zip",
+        "size_mb": 666.43
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4289318211438167808_4311949669760395264.fits.zip",
+        "size_mb": 636.29
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4295806720_209502732263716608.fits.zip",
+        "size_mb": 647.73
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4311949699772884864_4367423845259015552.fits.zip",
+        "size_mb": 629.49
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5236143034558878464_5256944626353566080.fits.zip",
+        "size_mb": 658.92
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5337686880459709184_5357176479978427776.fits.zip",
+        "size_mb": 665.18
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5500464869667299968_5546407108354537472.fits.zip",
+        "size_mb": 668.78
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5357176479978427904_5409490968348732928.fits.zip",
+        "size_mb": 696.0
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5656425577545392768_5764919921776859008.fits.zip",
+        "size_mb": 700.78
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5409490968348733056_5500464805244874368.fits.zip",
+        "size_mb": 696.33
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5849904370966829952_5864106075483573376.fits.zip",
+        "size_mb": 658.82
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_6019906563861409920_6053115805109427584.fits.zip",
+        "size_mb": 605.06
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5880841746248645120_5900350381055079808.fits.zip",
+        "size_mb": 642.76
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5923826019478961408_5942082035686100224.fits.zip",
+        "size_mb": 640.0
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5900350381076534144_5923826019478961280.fits.zip",
+        "size_mb": 660.24
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5942082035686101888_5961052528256191104.fits.zip",
+        "size_mb": 640.96
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_1983631852544058240_2018899886306861568.fits.zip",
+        "size_mb": 681.4
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4103910829807479168_4128353660481673600.fits.zip",
+        "size_mb": 622.45
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_3121041344029914624_3318813622956976768.fits.zip",
+        "size_mb": 672.65
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_330386888911638400_428577091206980864.fits.zip",
+        "size_mb": 704.83
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_3318813622956989056_3398925036589591936.fits.zip",
+        "size_mb": 663.67
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_3398925036589604096_3551134661765295232.fits.zip",
+        "size_mb": 655.43
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_3551134691828528512_4046168877155695872.fits.zip",
+        "size_mb": 675.52
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4128353660482877312_4160192051202333312.fits.zip",
+        "size_mb": 604.61
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4046168877157973760_4080606543416607360.fits.zip",
+        "size_mb": 649.89
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4510489029793148032_4538605947296188544.fits.zip",
+        "size_mb": 679.69
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4657226553188902400_4954756293657888000.fits.zip",
+        "size_mb": 658.06
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4367423879618731136_4477318108310983040.fits.zip",
+        "size_mb": 652.76
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5256944626353566976_5309558521169697152.fits.zip",
+        "size_mb": 670.23
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_4538605947296189184_4657226553148205568.fits.zip",
+        "size_mb": 681.79
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5546407138400785536_5607493431759010176.fits.zip",
+        "size_mb": 694.53
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_494385890077560704_566293052886333952.fits.zip",
+        "size_mb": 697.05
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5607493431759011968_5656425547481642496.fits.zip",
+        "size_mb": 712.58
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5813065238166115712_5831721476628512640.fits.zip",
+        "size_mb": 688.36
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_566293052886338304_995557854251523840.fits.zip",
+        "size_mb": 676.12
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_6071637795679523456_6106832922363287808.fits.zip",
+        "size_mb": 679.86
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5764919921776862592_5813065238166115584.fits.zip",
+        "size_mb": 689.26
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5864106075483593216_5880841746248639872.fits.zip",
+        "size_mb": 666.38
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5831721476628514432_5849904370944455936.fits.zip",
+        "size_mb": 662.67
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5961052528256263808_5989206034558833792.fits.zip",
+        "size_mb": 613.4
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_5989206034558841600_6019906563861409024.fits.zip",
+        "size_mb": 607.24
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_6053115805125604480_6071637795679512064.fits.zip",
+        "size_mb": 664.06
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_6736689468331034624_6829636954335781760.fits.zip",
+        "size_mb": 653.18
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_6638422158461441408_6711712717349085184.fits.zip",
+        "size_mb": 667.28
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_6711712717349091328_6736689468331027456.fits.zip",
+        "size_mb": 654.49
+      },
+      {
+        "rid": 24836577,
+        "doi": "10.5281/zenodo.24836577",
+        "title": "DES-Y6 XPSP",
+        "file": "GAIA_DR4_ASSC_DES_Y6_6106832922364358272_6206077728104148992.fits.zip",
+        "size_mb": 680.54
+      },
+      {
+        "rid": 25287340,
+        "doi": "10.5281/zenodo.25287340",
+        "title": "Gaia's first principal data release (Gaia DR4)",
+        "file": "gaia_dr4_sahlmann.pdf",
+        "size_mb": 64.67
+      },
+      {
+        "rid": 25213467,
+        "doi": "10.5281/zenodo.25213467",
+        "title": "Data, code and provenance for 'Expansion and mass segregation of ",
+        "file": "scripts.tar",
+        "size_mb": 50.69
+      },
+      {
+        "rid": 25213467,
+        "doi": "10.5281/zenodo.25213467",
+        "title": "Data, code and provenance for 'Expansion and mass segregation of ",
+        "file": "inputs.tar",
+        "size_mb": 719.32
+      },
+      {
+        "rid": 25149163,
+        "doi": "10.5281/zenodo.25149163",
+        "title": "Pre-registration: how completely do Rubin Observatory's public al",
+        "file": "predictions_events.csv.gz",
+        "size_mb": 26.92
+      },
+      {
+        "rid": 25122768,
+        "doi": "10.5281/zenodo.25122768",
+        "title": "Companion candidates without official orbits in Gaia DR4 epoch as",
+        "file": "figures.zip",
+        "size_mb": 29.71
+      },
+      {
+        "rid": 25091115,
+        "doi": "10.5281/zenodo.25091115",
+        "title": "Impact of variability and multiplicity on Gaia DR4 parallax measu",
+        "file": "poster_RRLCp_Katia - Katia Sivkova.pdf",
+        "size_mb": 37.13
+      },
+      {
+        "rid": 25077138,
+        "doi": "10.5281/zenodo.25077138",
+        "title": "Figures and tables related to the Gaia DR4 Nearest Stars Dynamics",
+        "file": "GNSD_individual_stars_figures.zip",
+        "size_mb": 141.41
+      },
+      {
+        "rid": 25065963,
+        "doi": "10.5281/zenodo.25065963",
+        "title": "Hide and seek with Gaia: where are the RR Lyrae in binaries? Resu",
+        "file": "3-Iorio.pdf",
+        "size_mb": 38.71
+      },
+      {
+        "rid": 24863117,
+        "doi": "10.5281/zenodo.24863117",
+        "title": "The Hierarchical Structure of the Milky Way II: Digital Catalogue",
+        "file": "astrolink_dr3_all97_dss2_optical_atlas.pdf",
+        "size_mb": 42.41
+      },
+      {
+        "rid": 24979294,
+        "doi": "10.5281/zenodo.24979294",
+        "title": "Gaia DR4 from the Clouds to M31 and M33",
+        "file": "PVP from the Magellanic Clouds to M31 and M33.pdf",
+        "size_mb": 44.41
+      },
+      {
+        "rid": 24978505,
+        "doi": "10.5281/zenodo.24978505",
+        "title": "Gaia DR4: Gaia unveils two-billion-star map of our galaxy and bey",
+        "file": "Introduction webinar.pdf",
+        "size_mb": 59.87
+      },
+      {
+        "rid": 24910089,
+        "doi": "10.5281/zenodo.24910089",
+        "title": "Siril Astrometry Catalogue extracted from Gaia DR4",
+        "file": "siril_cat_dr4_healpix8_astro.dat",
+        "size_mb": 1522.47
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_28.dat",
+        "size_mb": 911.27
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_29.dat",
+        "size_mb": 912.69
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_47.dat",
+        "size_mb": 911.29
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_3.dat",
+        "size_mb": 911.83
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_32.dat",
+        "size_mb": 869.75
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_31.dat",
+        "size_mb": 913.1
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_30.dat",
+        "size_mb": 911.98
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_36.dat",
+        "size_mb": 912.21
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_45.dat",
+        "size_mb": 845.0
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_34.dat",
+        "size_mb": 561.54
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_35.dat",
+        "size_mb": 506.61
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_44.dat",
+        "size_mb": 911.59
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_9.dat",
+        "size_mb": 895.69
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_37.dat",
+        "size_mb": 912.79
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_38.dat",
+        "size_mb": 911.84
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_39.dat",
+        "size_mb": 911.86
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_4.dat",
+        "size_mb": 807.34
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_10.dat",
+        "size_mb": 479.27
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_11.dat",
+        "size_mb": 784.52
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_1.dat",
+        "size_mb": 909.81
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_0.dat",
+        "size_mb": 818.86
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_12.dat",
+        "size_mb": 912.93
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_13.dat",
+        "size_mb": 912.58
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_46.dat",
+        "size_mb": 913.04
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_6.dat",
+        "size_mb": 905.31
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_42.dat",
+        "size_mb": 912.83
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_15.dat",
+        "size_mb": 911.35
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_17.dat",
+        "size_mb": 537.35
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_5.dat",
+        "size_mb": 490.35
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_41.dat",
+        "size_mb": 912.72
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_14.dat",
+        "size_mb": 911.92
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_16.dat",
+        "size_mb": 585.04
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_18.dat",
+        "size_mb": 862.87
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_2.dat",
+        "size_mb": 907.91
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_19.dat",
+        "size_mb": 826.91
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_20.dat",
+        "size_mb": 907.01
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_21.dat",
+        "size_mb": 911.98
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_24.dat",
+        "size_mb": 892.05
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_40.dat",
+        "size_mb": 913.57
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_26.dat",
+        "size_mb": 760.62
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_22.dat",
+        "size_mb": 848.81
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_25.dat",
+        "size_mb": 797.16
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_7.dat",
+        "size_mb": 804.88
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_27.dat",
+        "size_mb": 499.59
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_43.dat",
+        "size_mb": 911.85
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_23.dat",
+        "size_mb": 911.6
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_33.dat",
+        "size_mb": 826.67
+      },
+      {
+        "rid": 24925294,
+        "doi": "10.5281/zenodo.24925294",
+        "title": "Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompr",
+        "file": "siril_cat1_dr4_healpix8_xpcts_8.dat",
+        "size_mb": 780.86
+      }
+    ],
+    "hits": [
+      {
+        "source_id": "3409965993053229952",
+        "role": "QUAR_CONTROL",
+        "needle": "3409965993053229952",
+        "where": "zenodo:25110127(10.5281/zenodo.25110127) [meta] Long-Period Dark-Remnant Candidates Beyond the Gaia DR4 5.5-Year Baseline, Empir",
+        "snippet": " as a composite G8III + F0V+F0V triple, and flags isolated accelerator Gaia DR4 3409965993053229952 for 1 RV in 2026.</li></ol>"
+      }
+    ]
+  },
+  "skydex_github_gams_askully": {
+    "skydex_llms": {
+      "status": 200,
+      "bytes": 585373,
+      "hits": []
+    },
+    "github": {
+      "prs_checked": [
+        {
+          "number": 2470,
+          "state": "closed",
+          "title": "Add finding: Gaia DR4 epoch astrometry of HIP 65407 d, HR 2562 physical B+c, and HD 45652 (B/E1)"
+        },
+        {
+          "number": 2455,
+          "state": "closed",
+          "title": "Add follow-up on gaia-dr4-toi2530b-hd103774c-toi2518-3d-astrometry: fov-bidirectional-confirmation-toi2518"
+        },
+        {
+          "number": 2457,
+          "state": "closed",
+          "title": "Add follow-up on vultur-tidal-dark-companion-candidates: raw-rvs-chromatic-confirmation-tic12248288-tic60374011"
+        },
+        {
+          "number": 2456,
+          "state": "closed",
+          "title": "Add follow-up on gaia-dr4-toi2158d-toi5027c-toi3362c-3d-orbits: fov-bidirectional-confirmation-toi3362-toi5027"
+        },
+        {
+          "number": 2454,
+          "state": "closed",
+          "title": "Add follow-up on gaia-dr4-galah-dr4-4clock-escaped-cluster-siblings: erass1-xray-and-3pot-confirmation-ngc2451b"
+        },
+        {
+          "number": 2433,
+          "state": "closed",
+          "title": "Add finding: 2MASS J05202362-6933268 + 3 (hunt: episodic-mass-ejections-massive-stars)"
+        },
+        {
+          "number": 2441,
+          "state": "closed",
+          "title": "Add finding: fashi-dr2-lsdr10-hi-udgs-and-dark-halos (hi-dark-galaxies)"
+        },
+        {
+          "number": 2453,
+          "state": "closed",
+          "title": "Add finding: TIC 12189121 (Gaia DR4 6772575122655104640) (hunt: ellipsoidal-compact-companions)"
+        },
+        {
+          "number": 2447,
+          "state": "closed",
+          "title": "Add finding: L 168-9 + 5 (hunt: gaia-dr4-known-exoplanet-astrometry)"
+        },
+        {
+          "number": 2449,
+          "state": "closed",
+          "title": "Add finding: LS10-CL J103720.0-284306 + 5 Southern Cluster Outer-Halo LSB Dwarfs & UDGs (hunt: lsb-dwarf-galaxies)"
+        },
+        {
+          "number": 2444,
+          "state": "closed",
+          "title": "Add finding: ls-dr10-gaia-dr4-southern-cold-streams-subhalo-audit (tidal-stream-kinks)"
+        },
+        {
+          "number": 2442,
+          "state": "closed",
+          "title": "Add finding: gaia-dr4-eight-accreted-halo-substellar-companions (extragalactic-origin-host-planets)"
+        },
+        {
+          "number": 2443,
+          "state": "closed",
+          "title": "Add finding: gaia-dr4-hypervelocity-wd-d6-frontier-null (semi-relativistic-hvs)"
+        },
+        {
+          "number": 2439,
+          "state": "closed",
+          "title": "Add finding: sculptor-outer-halo-five-model-ippp-dwarf-limits (nearby-ultrafaint-resolved-galaxies)"
+        },
+        {
+          "number": 2437,
+          "state": "closed",
+          "title": "Add finding: gaia-dr4-rrl-outer-halo-streams-null (new-stellar-streams)"
+        },
+        {
+          "number": 2436,
+          "state": "closed",
+          "title": "Add finding: gaia-dr4-allsky-plz-multiplicity-hubble-audit (resolve-hubble-tension)"
+        },
+        {
+          "number": 2435,
+          "state": "closed",
+          "title": "Add finding: vvv-decaps-gaia-dr4-bulge-lmc-cluster-benchmark-and-null (milky-way-satellites)"
+        },
+        {
+          "number": 2434,
+          "state": "closed",
+          "title": "Add finding: Gaia DR4 1979096809460659840 (hunt: gaia-stellar-common-origins)"
+        },
+        {
+          "number": 2431,
+          "state": "closed",
+          "title": "Add finding: desi-dr1-gaia-dr4-four-faint-hvs-and-disk-ejecta (galactic-centre-cluster-hvs)"
+        },
+        {
+          "number": 2432,
+          "state": "closed",
+          "title": "Add finding: gaia-dr4-faint-nss-microlensing-slb-null (self-lensing-bh-tess)"
+        },
+        {
+          "number": 2426,
+          "state": "closed",
+          "title": "Add finding: Gaia DR4 4059904358752983296 (hunt: ellipsoidal-compact-companions)"
+        },
+        {
+          "number": 2320,
+          "state": "explicit",
+          "title": "OURANOS v8.1 PR #2320"
+        }
+      ],
+      "repo_files": 98,
+      "hits": []
+    },
+    "gams": {
+      "tables_status": 200,
+      "tables": [
+        "gams_dr4.main",
+        "gams_dr4.gaia_source",
+        "gams_dr4.orbits",
+        "gams_dr4.gsp_phot",
+        "gams_dr4.gsp_spec",
+        "gams_dr4.mass_nss",
+        "gams_dr4.mass_flame",
+        "gams_dr4.color_excess",
+        "gams_dr4.derived",
+        "gams_dr4.catalog_default",
+        "gams_dr4.catalog_best",
+        "gams_dr4.recipes",
+        "gams_dr4.recipe_inputs",
+        "gams_dr4.refs",
+        "gams_dr4.table_refs",
+        "gams_dr4.recipe_refs",
+        "gams_dr4.derived_nss",
+        "gams_dr4.derived_flame"
+      ]
+    },
+    "askully": {
+      "err": "HTTPSConnectionPool(host='askully.com', port=443): Max retries exceeded with url: /api/posts?limit=50 (Caused by NameRes"
+    }
+  },
+  "sesame_and_arxiv": {
+    "sesame": {
+      "3263540627968122368": {
+        "Gaia DR3 3263540627968122368": [
+          "err:HTTPSConnectionPool(host='vizier.cfa.harvard.edu', port=443): Read timed out. (read timeout=15)"
+        ],
+        "2MASS J03395620-0016540": [
+          "err:HTTPSConnectionPool(host='vizier.cfa.harvard.edu', port=443): Read timed out. (read timeout=15)"
+        ],
+        "TIC 301562532": [
+          "err:HTTPSConnectionPool(host='vizier.cfa.harvard.edu', port=443): Read timed out. (read timeout=15)"
+        ]
+      },
+      "5541065715218509952": {
+        "Gaia DR3 5541065715218509952": [
+          "err:HTTPSConnectionPool(host='vizier.cfa.harvard.edu', port=443): Read timed out. (read timeout=15)"
+        ],
+        "2MASS J08071899-3756141": [
+          "err:HTTPSConnectionPool(host='vizier.cfa.harvard.edu', port=443): Read timed out. (read timeout=15)"
+        ],
+        "TIC 134107413": [
+          "err:HTTPSConnectionPool(host='vizier.cfa.harvard.edu', port=443): Read timed out. (read timeout=15)"
+        ]
+      },
+      "1349343072157497984": {
+        "Gaia DR3 1349343072157497984": [
+          "#=Sca=Simbad (CfA, via client/server):    1  2200ms",
+          "%C.0 *  ",
+          "%J 265.64511333 +44.17105179 = 17 42 34.827  +44 10 15.79 ",
+          "%J.E [0.0128 0.0142 90] A 2020yCat.1350....0G",
+          "%V v -11.42 A [0.89] 2018yCat.1345....0G",
+          "%M.B 13.02 [0.27]  D 2000A&A...355L..27H",
+          "%M.V 12.15 [0.17]  D 2000A&A...355L..27H",
+          "%M.G 11.635674 [0.002761]  C 2020yCat.1350....0G",
+          "%M.J 9.932 [0.022]  C 2003yCat.2246....0C",
+          "%M.H 9.42 [0.018]  C 2003yCat.2246....0C",
+          "%M.K 9.305 [0.012]  C 2003yCat.2246....0C",
+          "%I.0 TYC 3100-1113-1",
+          "%I TYC 3100-1113-1",
+          "%I 2MASS J17423483+4410157",
+          "%I TIC 193576480",
+          "%I Gaia DR2 1349343072157497984",
+          "%I Gaia DR3 1349343072157497984",
+          "%I Gaia DR1 1349343072157497984"
+        ],
+        "2MASS J17423483+4410157": [
+          "#=Sca=Simbad (CfA, via client/server):    1  1692ms",
+          "%C.0 *  ",
+          "%J 265.64511333 +44.17105179 = 17 42 34.827  +44 10 15.79 ",
+          "%J.E [0.0128 0.0142 90] A 2020yCat.1350....0G",
+          "%V v -11.42 A [0.89] 2018yCat.1345....0G",
+          "%M.B 13.02 [0.27]  D 2000A&A...355L..27H",
+          "%M.V 12.15 [0.17]  D 2000A&A...355L..27H",
+          "%M.G 11.635674 [0.002761]  C 2020yCat.1350....0G",
+          "%M.J 9.932 [0.022]  C 2003yCat.2246....0C",
+          "%M.H 9.42 [0.018]  C 2003yCat.2246....0C",
+          "%M.K 9.305 [0.012]  C 2003yCat.2246....0C",
+          "%I.0 TYC 3100-1113-1",
+          "%I TYC 3100-1113-1",
+          "%I 2MASS J17423483+4410157",
+          "%I TIC 193576480",
+          "%I Gaia DR2 1349343072157497984",
+          "%I Gaia DR3 1349343072157497984",
+          "%I Gaia DR1 1349343072157497984"
+        ],
+        "TIC 193576480": [
+          "#=Sca=Simbad (CfA, via client/server):    1  1807ms",
+          "%C.0 *  ",
+          "%J 265.64511333 +44.17105179 = 17 42 34.827  +44 10 15.79 ",
+          "%J.E [0.0128 0.0142 90] A 2020yCat.1350....0G",
+          "%V v -11.42 A [0.89] 2018yCat.1345....0G",
+          "%M.B 13.02 [0.27]  D 2000A&A...355L..27H",
+          "%M.V 12.15 [0.17]  D 2000A&A...355L..27H",
+          "%M.G 11.635674 [0.002761]  C 2020yCat.1350....0G",
+          "%M.J 9.932 [0.022]  C 2003yCat.2246....0C",
+          "%M.H 9.42 [0.018]  C 2003yCat.2246....0C",
+          "%M.K 9.305 [0.012]  C 2003yCat.2246....0C",
+          "%I.0 TYC 3100-1113-1",
+          "%I TYC 3100-1113-1",
+          "%I 2MASS J17423483+4410157",
+          "%I TIC 193576480",
+          "%I Gaia DR2 1349343072157497984",
+          "%I Gaia DR3 1349343072157497984",
+          "%I Gaia DR1 1349343072157497984"
+        ]
+      },
+      "244733803536590336": {
+        "Gaia DR3 244733803536590336": [
+          "#=Sca=Simbad (CfA, via client/server):    1  2660ms",
+          "%C.0 *  ",
+          "%J 54.83629153 +45.41613302 = 03 39 20.710  +45 24 58.08 ",
+          "%J.E [0.0210 0.0182 90] A 2020yCat.1350....0G",
+          "%V v -26.45 A [0.31] 2018yCat.1345....0G",
+          "%M.B 12.02 [0.16]  D 2000A&A...355L..27H",
+          "%M.V 11.01 [0.08]  D 2000A&A...355L..27H",
+          "%M.G 10.575844 [0.002761]  C 2020yCat.1350....0G",
+          "%M.J 8.553 [0.021]  C 2003yCat.2246....0C",
+          "%M.H 7.95 [0.023]  C 2003yCat.2246....0C",
+          "%M.K 7.789 [0.02]  C 2003yCat.2246....0C",
+          "%I.0 TYC 3313-744-1",
+          "%I TYC 3313-744-1",
+          "%I 2MASS J03392070+4524580",
+          "%I TIC 65573514",
+          "%I Gaia DR2 244733799238082048",
+          "%I Gaia DR3 244733803536590336",
+          "%I Gaia DR1 244733799238082048"
+        ],
+        "2MASS J03392070+4524580": [
+          "#=Sca=Simbad (CfA, via client/server):    1  2078ms",
+          "%C.0 *  ",
+          "%J 54.83629153 +45.41613302 = 03 39 20.710  +45 24 58.08 ",
+          "%J.E [0.0210 0.0182 90] A 2020yCat.1350....0G",
+          "%V v -26.45 A [0.31] 2018yCat.1345....0G",
+          "%M.B 12.02 [0.16]  D 2000A&A...355L..27H",
+          "%M.V 11.01 [0.08]  D 2000A&A...355L..27H",
+          "%M.G 10.575844 [0.002761]  C 2020yCat.1350....0G",
+          "%M.J 8.553 [0.021]  C 2003yCat.2246....0C",
+          "%M.H 7.95 [0.023]  C 2003yCat.2246....0C",
+          "%M.K 7.789 [0.02]  C 2003yCat.2246....0C",
+          "%I.0 TYC 3313-744-1",
+          "%I TYC 3313-744-1",
+          "%I 2MASS J03392070+4524580",
+          "%I TIC 65573514",
+          "%I Gaia DR2 244733799238082048",
+          "%I Gaia DR3 244733803536590336",
+          "%I Gaia DR1 244733799238082048"
+        ],
+        "TIC 65573514": [
+          "#=Sca=Simbad (CfA, via client/server):    1  1123ms",
+          "%C.0 *  ",
+          "%J 54.83629153 +45.41613302 = 03 39 20.710  +45 24 58.08 ",
+          "%J.E [0.0210 0.0182 90] A 2020yCat.1350....0G",
+          "%V v -26.45 A [0.31] 2018yCat.1345....0G",
+          "%M.B 12.02 [0.16]  D 2000A&A...355L..27H",
+          "%M.V 11.01 [0.08]  D 2000A&A...355L..27H",
+          "%M.G 10.575844 [0.002761]  C 2020yCat.1350....0G",
+          "%M.J 8.553 [0.021]  C 2003yCat.2246....0C",
+          "%M.H 7.95 [0.023]  C 2003yCat.2246....0C",
+          "%M.K 7.789 [0.02]  C 2003yCat.2246....0C",
+          "%I.0 TYC 3313-744-1",
+          "%I TYC 3313-744-1",
+          "%I 2MASS J03392070+4524580",
+          "%I TIC 65573514",
+          "%I Gaia DR2 244733799238082048",
+          "%I Gaia DR3 244733803536590336",
+          "%I Gaia DR1 244733799238082048"
+        ]
+      },
+      "3409965993053229952": {
+        "Gaia DR3 3409965993053229952": [
+          "err:HTTPSConnectionPool(host='vizier.cfa.harvard.edu', port=443): Read timed out. (read timeout=15)"
+        ],
+        "2MASS J04512678+1914268": [
+          "err:HTTPSConnectionPool(host='vizier.cfa.harvard.edu', port=443): Read timed out. (read timeout=15)"
+        ],
+        "TIC 18755635": [
+          "#=Vl=VizieR (local):    1    16ms",
+          "%J 072.8616082004928 +19.2407960664297 = 04:51:26.78 +19:14:26.8",
+          "%I.0 {TIC} 18755635"
+        ]
+      },
+      "1688224242443721600": {
+        "Gaia DR3 1688224242443721600": [
+          "#=Sca=Simbad (CfA, via client/server):    1   925ms",
+          "%C.0 RG*",
+          "%J 196.70638873 +72.99775342 = 13 06 49.533  +72 59 51.91 ",
+          "%J.E [0.0220 0.0194 90] A 2020yCat.1350....0G",
+          "%V v -46.702599 A [0.001671] 2020AJ....160..120J",
+          "%M.B 12.05 [0.18]  D 2000A&A...355L..27H",
+          "%M.V 10.79 [0.06]  D 2000A&A...355L..27H",
+          "%M.G 10.227912 [0.002781]  C 2020yCat.1350....0G",
+          "%M.J 8.297 [0.024]  C 2003yCat.2246....0C",
+          "%M.H 7.611 [0.029]  C 2003yCat.2246....0C",
+          "%M.K 7.470 [0.020]  C 2003yCat.2246....0C",
+          "%I.0 2MASS J13064953+7259520",
+          "%I TYC 4407-968-1",
+          "%I AP J13064953+7259520",
+          "%I GSC 04407-00968",
+          "%I 2MASS J13064953+7259520",
+          "%I TIC 198490994",
+          "%I Gaia DR2 1688224242443721600",
+          "%I Gaia DR3 1688224242443721600",
+          "%I Gaia DR1 1688224238148104576"
+        ]
+      }
+    },
+    "arxiv_direct": {
+      "3263540627968122368": [],
+      "5541065715218509952": [],
+      "1349343072157497984": [],
+      "244733803536590336": [],
+      "3409965993053229952": [],
+      "1688224242443721600": []
+    },
+    "arxiv_recent_dr4": [
+      {
+        "id": "http://arxiv.org/abs/2612.29369v1",
+        "published": "2026-12-17T18:44:26Z",
+        "title": "New highly plausible black holes with luminous companions in Gaia DR4",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.27749v1",
+        "published": "2026-12-17T01:55:47Z",
+        "title": "JWST/MIRI Coronagraphy Reveals a Complex M-dwarf System: an Eccentric Warm Jupiter and Benchmark Binary Brown-Dwarf Pair Orbiting HIP 79431",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.27051v1",
+        "published": "2026-12-16T17:48:55Z",
+        "title": "HD 165353: The Nearest Known Neutron-Star Candidate in a Binary, 250 Light-Years Away",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.27324v1",
+        "published": "2026-12-16T17:16:22Z",
+        "title": "Wrong Period Detections in Gaia DR4 Astrometric Time Series: Anticipating Scanning-Law Aliases in Periodogram Searches for Astrometric Companions",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.25937v1",
+        "published": "2026-12-16T05:34:43Z",
+        "title": "A Massive Neutron Star Candidate in an Eccentric Binary Revealed by Gaia DR4",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.25759v1",
+        "published": "2026-12-16T02:26:24Z",
+        "title": "Hypervelocity Stars in Gaia DR4: A Closer Look at RVS Spectra, Epoch Astrometry, and Galactic Center Origin",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.25090v1",
+        "published": "2026-12-15T18:42:55Z",
+        "title": "Learning AGN Properties from Redshift to Black Hole Mass with Low-Resolution Gaia XP Spectra",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.24486v1",
+        "published": "2026-12-15T13:42:03Z",
+        "title": "The circular velocity, enclosed mass, and dark matter fraction of the LMC",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.24397v1",
+        "published": "2026-12-15T12:44:47Z",
+        "title": "Weighing a young pulsar and its Be companion with Gaia DR4, VLBI, and pulsar timing",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.23196v1",
+        "published": "2026-12-14T19:10:58Z",
+        "title": "A Mass-Gap Black Hole Candidate in a 63-Day Binary Identified with Gaia DR4",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.22381v1",
+        "published": "2026-12-14T14:47:33Z",
+        "title": "Identification of 1 white dwarf -- black hole and 27 white dwarf -- neutron star binary candidates in Gaia DR4",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.21716v1",
+        "published": "2026-12-14T08:07:23Z",
+        "title": "Dormant Compact-Object Binary Candidates from Gaia DR4, Proper-Motion Anomalies, and LAMOST DR13",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.21534v1",
+        "published": "2026-12-14T05:49:00Z",
+        "title": "A Gaia DR4 Search for Massive Unseen Compact Companions in SDSS-V Hot-Star Targets",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.21116v3",
+        "published": "2026-12-13T19:59:44Z",
+        "title": "Gaia-BHOI-059: A Hot Young Star Orbiting a Probable 8.5-Solar-Mass Black Hole",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.20959v1",
+        "published": "2026-12-13T16:47:29Z",
+        "title": "An Accreting 36 Minute White Dwarf--Hot Subdwarf Binary Discovered in a Periodicity Search of 1.64 Billion Gaia Photometric Time Series",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.20262v2",
+        "published": "2026-12-12T21:45:03Z",
+        "title": "A sodium-rich star orbiting the nearest known neutron star candidate",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.19351v1",
+        "published": "2026-12-11T20:16:31Z",
+        "title": "Exploring black hole natal kicks with Gaia DR4",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.16140v1",
+        "published": "2026-12-10T05:18:21Z",
+        "title": "How Low Can You Go? Gaia Black Hole Companions Constrain the Binary Mass Ratio Distribution for Extremely Low Values of q",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.15890v1",
+        "published": "2026-12-09T23:12:34Z",
+        "title": "Triage of the Gaia DR4 astrometric orbits. I. A living catalog and the first neutron-star harvest",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.15447v1",
+        "published": "2026-12-09T18:42:37Z",
+        "title": "The environment and nature of MWC 656 in Gaia DR4",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.15148v1",
+        "published": "2026-12-09T15:28:01Z",
+        "title": "A paucity of low-mass black holes in Gaia DR4 binaries",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.13669v2",
+        "published": "2026-12-08T18:52:03Z",
+        "title": "Discovery of nine OB + BH binaries in Gaia DR4",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.12685v1",
+        "published": "2026-12-08T08:01:52Z",
+        "title": "Comment on \"The dark companion of J0008+0128 need not be a supermassive neutron star\"",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.11908v1",
+        "published": "2026-12-07T19:00:06Z",
+        "title": "Do black holes in binaries and in isolation differ in mass? Probing core collapse with Gaia DR4 and microlensing",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.11420v1",
+        "published": "2026-12-07T16:30:12Z",
+        "title": "Forming Gaia BH21 through isolated binary evolution",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.10168v1",
+        "published": "2026-12-07T01:29:44Z",
+        "title": "From stellar winds to pair instability: the metallicity-dependent maximum black-hole mass from Gaia DR4 and DR5",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.10109v1",
+        "published": "2026-12-06T23:38:20Z",
+        "title": "A Gaia DR4 catalogue of candidate OB + black hole binaries",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.09953v1",
+        "published": "2026-12-06T18:59:35Z",
+        "title": "Reassessing Gaia DR4 Dormant Black Hole Candidates with Independent Radial Velocities and Stellar Characterization",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.09854v1",
+        "published": "2026-12-06T16:26:36Z",
+        "title": "Mapping the Gaia DR4 Black Hole Candidates with LAMOST Spectroscopic Observations",
+        "abstract_hits": []
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.09223v1",
+        "published": "2026-12-05T22:39:45Z",
+        "title": "Seen and Heard: The intrinsic populations of Gaia and LIGO-Virgo-KAGRA black holes",
+        "abstract_hits": []
+      }
+    ]
+  }
+}

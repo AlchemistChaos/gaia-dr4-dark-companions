@@ -1,0 +1,30 @@
+================================================================================
+ARXIV SUBMISSION METADATA (READY TO PASTE INTO https://arxiv.org/submit)
+================================================================================
+
+UPLOAD FILE:
+  outputs/publication/arxiv_gaia_dr4_audit_submit.tar.gz
+  (Contains ONLY: main.tex, fig1_tperi_proof.pdf, fig2_archive_defects_overview.pdf, fig3_dr3_dr4_scale_shifts.pdf)
+
+PRIMARY CATEGORY:
+  astro-ph.IM (Instrumentation and Methods for Astrophysics)
+
+CROSS-LIST CATEGORIES:
+  astro-ph.SR (Solar and Stellar Astrophysics)
+  [Optional: astro-ph.GA (Astrophysics of Galaxies)]
+
+TITLE (Plain LaTeX for arXiv form):
+An Archive-Wide Forensic Audit of ESA Gaia Data Release 4 VOParquet and TAP Metadata: Malformed XML Headers, Time-Origin Contradictions, Unit Errors, and the $G = 13.0$ CCD Window-Class Shift in ipd_gof_harmonic_amplitude
+
+AUTHORS:
+River Baig (ORCID: 0009-0007-9272-9577)
+
+COMMENTS:
+9 pages, 3 figures, 4 tables. All verbatim XML extracts, 142-table audit ledger, 80-pair DR3-to-DR4 scale benchmark, and offline verification suites archived at Zenodo (v1.1.0, https://doi.org/10.5281/zenodo.25419002) and GitHub (https://github.com/AlchemistChaos/gaia-dr4-dark-companions/releases/tag/v1.1.0).
+
+ABSTRACT (1,515 chars — standard MathJax-safe LaTeX, zero custom macros, well under arXiv's 1,920-char cap):
+I present a deterministic forensic audit of all 142 public ESA Gaia Data Release 4 (DR4) IVOA VOParquet tables (6,076 columns), cross-checked against live ESA TAP metadata and the Gaia DR4 Known Issues registry as of 2026 December 19. While 103 tables verify clean and nearly all numerical science values are sound, 21 tables exhibit unreported machine-readable metadata defects affecting IVOA parsers (astropy.io.votable, TOPCAT/STILTS, PyVO). Across all 10 orbital tables (6,596,994 primary solutions), embedded XML headers bind t_periastron* to J2010.0 (JD 2455197.5) despite numerical values referenced to J2017.5 (JD 2457936.875; +2,739.375 d offset proven at $\Delta\chi^2_{\mathrm{RV}}=+3,166,037.03$ and Gaia BH1 astrometric RMS $1.586\rightarrow0.036$ mas), while 1,188,430 eclipsing-binary crossing times omit ref and 6,725 full-JD rows incur a +6,722 yr double offset. Fourteen newly discovered defective tables include three malformed XML headers crashing parsers across $7.96\times10^6$ rows, four upstream TAP/XML unit defects ($73.4\times10^6$ affected rows/values across ApEmission, AllSourceRvs, VariAgn, and NssMultipleOrbits*), and a +5,197.500 d origin split in VariMicrolensing. Across 5,691 mutually clean (RUWE < 1.2) stars over 12/12 HEALPix-0 pixels, I also quantify a sharp $3.05\times$ step in ipd_gof_harmonic_amplitude > 0.15 at $G=13.0$ (46.3% vs. 15.2%). Immediate parser overrides, IVOA-compliant DPAC fixes, and an offline-reproducible verification archive are provided.
+
+LICENSE RECOMMENDATION:
+  CC BY 4.0 (Creative Commons Attribution 4.0 International — standard for astronomy/data papers)
+================================================================================

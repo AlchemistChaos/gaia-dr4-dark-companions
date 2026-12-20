@@ -1,0 +1,391 @@
+\pdfoutput=1
+\documentclass[twocolumn]{aastex631}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+
+% Breakable monospace helpers safe inside moving arguments, captions, tables, and twocolumn text
+\newcommand{\ub}{\_\allowbreak}
+\newcommand{\dotb}{.\allowbreak}
+\newcommand{\id}[1]{\texttt{#1}}
+
+\shorttitle{Forensic Audit of \textit{Gaia} DR4 Metadata}
+\shortauthors{Baig}
+
+\begin{document}
+
+\title{An Archive-Wide Forensic Audit of ESA \textit{Gaia} Data Release 4 VOParquet and TAP Metadata: Malformed XML Headers, Time-Origin Contradictions, Unit Errors, and the $G = 13.0$ CCD Window-Class Shift in \texttt{ipd\ub gof\ub harmonic\ub amplitude}}
+
+\author[0009-0007-9272-9577]{River Baig}
+\affiliation{Independent Researcher}
+\email{hi@rtk.dev}
+
+\begin{abstract}
+I present a deterministic forensic audit of all 142 public ESA \textit{Gaia} Data Release 4 (DR4) IVOA VOParquet tables ($6{,}076$ columns), cross-checked against live ESA TAP metadata and the \textit{Gaia} DR4 Known Issues registry as of 2026 December 19. While 103 tables verify clean and nearly all numerical science values are sound, 21 tables exhibit unreported machine-readable metadata defects affecting IVOA parsers (\id{astropy.io.votable}, TOPCAT/STILTS, PyVO). Across all 10 orbital tables ($6{,}596{,}994$ primary solutions), embedded XML headers bind \id{t\ub periastron*} to \id{J2010.0} (\id{JD~2455197.5}) despite numerical values referenced to \id{J2017.5} (\id{JD~2457936.875}; $+2{,}739.375\,$d offset proven at $\Delta\chi^2_{\mathrm{RV}}=+3{,}166{,}037.03$ and Gaia~BH1 astrometric RMS $1.586\rightarrow0.036\,$mas), while $1{,}188{,}430$ eclipsing-binary crossing times omit \id{ref} and $6{,}725$ full-JD rows incur a $+6{,}722\,$yr double offset. Fourteen newly discovered defective tables include three malformed XML headers crashing parsers across $7.96\times10^6$ rows, four upstream TAP/XML unit defects ($73.4\times10^6$ affected rows/values across \id{ApEmission}, \id{AllSourceRvs}, \id{VariAgn}, and \id{NssMultipleOrbits*}), and a $+5{,}197.500\,$d origin split in \id{VariMicrolensing}. Across $5{,}691$ mutually clean (\id{RUWE}~$<1.2$) stars over 12/12 HEALPix-0 pixels, I also quantify a sharp $3.05\times$ step in \id{ipd\ub gof\ub harmonic\ub amplitude}~$>0.15$ at $G=13.0$ ($46.3\%$ vs.\ $15.2\%$). Immediate parser overrides, IVOA-compliant DPAC fixes, and an offline-reproducible verification archive are provided.
+\end{abstract}
+
+\keywords{Astronomy databases (83) --- Astrometry (80) --- Catalogs (205) --- Binary stars (154) --- Gravitational microlensing (672)}
+
+\section{Introduction}
+\label{sec:intro}
+
+\textit{Gaia} Data Release 4 \citep[DR4; released 2026 December 2;][]{Brown2026,Hernandez2026,deBruijne2026} marks a milestone in public astronomical data distribution by delivering bulk mission catalogs as IVOA VOParquet v1.0 files \citep{Taylor2025} that embed normative VOTable 1.5 XML metadata \citep{Ochsenbein2025} inside Apache Parquet file footers (\id{IVOA\dotb VOTable-Parquet\dotb content}). Massive time-domain, non-single-star (NSS), radial-velocity (RVS), and astrophysical-parameter catalogs now carry machine-readable coordinate-system (\id{<COOSYS>}), time-system (\id{<TIMESYS>}), physical-unit (VOUnits), and Unified Content Descriptor (UCD1+) declarations directly alongside binary columnar data.
+
+Automated research pipelines built on IVOA-compliant tooling---\id{astropy\dotb io\dotb votable} \citep{Astropy2022}, TOPCAT/STILTS \citep{Taylor2005}, and PyVO---increasingly consume these metadata fields verbatim to align multi-table epochs, propagate physical units, and construct automated sample selections. Consequently, mismatches between embedded XML/TAP metadata and stored numerical conventions can silently inject severe phase, epoch, or unit errors across millions of sources, even when the underlying astrophysical measurements produced by the \textit{Gaia} Data Processing and Analysis Consortium (DPAC) are scientifically accurate.
+
+I emphasize at the outset a critical distinction of scope: \textit{nearly all numerical catalog measurements in \textit{Gaia} DR4 are internally consistent and scientifically sound} (the sole numerical data-integrity outliers documented here are nine negative companion-mass lower bounds and one overflow periastron epoch in the Performance Verification table \id{RvConstrainedSingleSystems}). Every primary issue reported here is a machine-readable schema, XML serialization, \id{<TIMESYS>} binding, or upstream TAP unit/UCD defect. All findings were disclosed responsibly to the ESA \textit{Gaia} Helpdesk prior to public release (ticket \id{GAIASD-1345}) and cross-checked against ESA's live \textit{Gaia} DR4 Known Issues registry as of 2026 December 19 UTC.
+
+In addition to metadata forensics, users migrating binary- and compact-object selection pipelines from \textit{Gaia} DR3 to DR4 need quantitative benchmarks of how shared quality, error, and astrophysical-parameter columns rescale between releases. Per ESA's \textit{Gaia} (E)DR3 Known Issues documentation, DR3 erroneously computed \id{ipd\ub gof\ub harmonic\ub amplitude} from Image Parameter Determination (IPD) $G$-band flux rather than IPD Goodness of Fit (GoF); DR4 restored the intended IPD GoF harmonic observable. Because DR3 and DR4 measure distinct physical quantities under the same column name, legacy DR3 quality cuts such as \id{ipd\ub gof\ub harmonic\ub amplitude}~$<0.15$ can silently reject large fractions of clean single stars unless their magnitude and spatial dependence are characterized across the full sky.
+
+This paper is organized as follows. Section~\ref{sec:methods} describes the deterministic enumeration and dual-parser audit of all 142 public DR4 VOParquet tables. Section~\ref{sec:orbital} presents the empirical proof of the $+2{,}739.375\,$d \id{t\ub periastron*} \id{<TIMESYS>} contradiction across all 10 orbital tables, omitted \id{ref} attributes on $1.19\times10^6$ eclipsing-binary crossing times, and the $+6{,}722\,$yr full-JD double-offset bug. Section~\ref{sec:xml} details three malformed XML headers that crash standard parsers across $7.96\times10^6$ rows. Section~\ref{sec:units} documents upstream TAP and XML unit and UCD defects across \id{ApEmission}, \id{AllSourceRvs}, \id{VariAgn}, and \id{NssMultipleOrbits*}. Section~\ref{sec:timesys_other} analyzes time-origin and reference-frame defects in \id{VariMicrolensing}, \id{GumSn}, \id{SsoObservation}, and \id{CommandedScanLaw}, lower-severity advisories, and verified clean controls. Section~\ref{sec:scale} presents the all-sky $N=5{,}691$ DR3-to-DR4 scale-shift audit resolving the $G=13.0$ CCD window-class step. Section~\ref{sec:workarounds} provides concrete community workarounds, IVOA-compliant DPAC remediations, and offline reproducibility instructions.
+
+\section{Archive-Wide Survey and Verification Methodology}
+\label{sec:methods}
+
+\subsection{Complete Enumeration of All 142 Public VOParquet Tables}
+
+I enumerated every public \textit{Gaia} DR4 product directory hosted on ESA's official CDN77 distribution mirror (\url{https://cdn.gea.esac.esa.int/Gaia/gdr4/}) across all 21 top-level archive directories (18 thematic categories plus three top-level product directories: \id{GaiaSource}, \id{GaiaSourceWithRv}, and \id{SpuriousSignal}), recovering exactly 142 public VOParquet tables spanning $6{,}076$ schema columns. Cross-checking against ESA's official \id{\ub catalogue\ub sizes\dotb txt} inventory confirms that the only six DR4 tables absent from bulk CDN77 distribution are the six DataLink/Helpdesk-only epoch products (\id{epoch\ub astrometry}, \id{epoch\ub image}, \id{epoch\ub photometry\ub ccd}, \id{rvs\ub epoch\ub spectrum}, \id{xp\ub epoch\ub crowding}, and \id{xp\ub epoch\ub spectrum}), whose public Golden Sample mirrors are included in the 142 audited tables.
+
+For each of the 142 products, I fetched the Parquet footer metadata from a representative shard via HTTP byte-range requests (verifying four core orbital shards bit-for-bit against ESA's official \id{\ub MD5SUM\dotb txt}) and extracted the verbatim \id{IVOA\dotb VOTable-Parquet\dotb content} UTF-8 XML payload. Every header was parsed independently with Python's \id{xml\dotb etree\dotb ElementTree\dotb fromstring()} and \id{astropy\dotb io\dotb votable\dotb parse(..., verify="warn")}. All column unit strings were additionally tested against \id{astropy\dotb units\dotb Unit(..., format="vounit", parse\ub strict="raise")}.
+
+\subsection{TAP Cross-Checks, Known-Issues Deduplication, and Structural Invariants}
+
+Each table's extracted \id{<FIELD>} names, units, UCDs, and \id{<TIMESYS>} bindings were cross-checked against live ESA ESAC TAP (\url{https://gea.esac.esa.int/tap-server/tap}, \id{tap\ub schema\dotb columns}) and ARI Heidelberg TAP metadata to distinguish VOParquet-exporter defects from upstream \textit{Gaia} Data Model/TAP defects. Every candidate discrepancy was tested empirically against numerical row values either from cached CDN77 Parquet shards or live ESA TAP queries, and deduplicated against ESA's live \textit{Gaia} DR4 Known Issues page (\url{https://www.cosmos.esa.int/web/gaia/dr4-known-issues}, 35 entries all dated 2026 December 2, retrieved 2026 December 19 UTC).
+
+Crucially, the automated detector independently flagged two issues already documented by ESA on 2026 December 2: (1)~\id{ApRvsEpoch} and \id{ApXpEpoch} storing on-board mission timeline (OBMT) nanoseconds ($[2.67\times10^{16}, 1.96\times10^{17}]$) in \id{observation\ub time} declared as \id{unit="d"} bound to \id{ref\ub JD\ub BARYCENTRIC}, and (2)~\id{SsoObservation\dotb phase\ub angle} storing radians ($[0.0904, 0.7613]$ across the cached $N=5{,}000$ TAP sample) despite degree metadata. Both serve as end-to-end positive sensitivity controls and are explicitly credited to ESA's Known Issues rather than claimed as new defects.
+
+Four archive-wide structural invariants verified 100\% clean across all 142 tables (including raw/sanitized inspection of the 127 fields inside the three malformed XML headers of Section~\ref{sec:xml}):
+\begin{enumerate}
+    \item \textit{Coordinate epoch consistency:} $0/142$ tables carry a stale \id{<COOSYS>} epoch; all 62 declared \id{<COOSYS>} tags (60 natively parsed plus two in sanitized \id{NssAccelerationAstro*}) carry \id{epoch="2017.5"}.
+    \item \textit{Reference integrity:} $0/6{,}076$ \id{<FIELD>} elements contain a dangling \id{ref} pointing to a nonexistent \id{TIMESYS}, \id{COOSYS}, or \id{GROUP} identifier.
+    \item \textit{Column parity:} $0/142$ tables exhibit any column-name mismatch between the binary Parquet schema and embedded VOTable XML.
+    \item \textit{Cross-mirror unit parity:} Zero physical-unit conflicts exist between ARI Heidelberg TAP and ESA VOParquet XML across overlapping tables (the 180 string differences are purely syntactic VOUnit formatting such as \id{um**-1} vs.\ \id{1 / um}).
+\end{enumerate}
+
+However, the audit uncovered a single architectural root cause behind nearly every time-metadata defect in \textit{Gaia} DR4. First, \textit{across all 142 public VOParquet tables, only one \id{<TIMESYS>} definition exists anywhere in the archive}:
+{\small
+\begin{verbatim}
+<TIMESYS ID="ref_JD_BARYCENTRIC"
+  timeorigin="2455197.5"
+  timescale="TCB"
+  refposition="BARYCENTER"/>
+\end{verbatim}
+}
+which is declared in 35 tables and bound to 66 \id{<FIELD>} columns. Zero DR4 VOParquet files declare a \id{J2017.5} (\id{2457936.875}), full-JD (\id{JD-origin}), \id{JD~2450000.0}, \id{UTC}, or spacecraft-\id{TOPOCENTER} \id{<TIMESYS>}. Second, checking \id{(ucd, unit)} across all $5{,}949$ natively parsed \id{<FIELD>} elements reveals an \textit{exact 100\% bijection}: all $66/66$ fields bound to \id{ref="ref\ub JD\ub BARYCENTRIC"} have \id{ucd="time.epoch"} and \id{unit="d"}, and $0/5{,}883$ unbound fields satisfy that predicate. ESA's VOParquet exporter therefore applied a single blanket rule (\id{ucd == "time.epoch" AND unit == "d"}~$\rightarrow$~\id{ref="ref\ub JD\ub BARYCENTRIC"}). Whenever a table stores epochs in any system other than $\mathrm{BJD}_{\mathrm{TCB}}-2455197.5$ (or assigns \id{ucd="time.epoch"} to a duration), the exporter binds the sole \id{J2010.0} \id{<TIMESYS>} erroneously; conversely, any true epoch column carrying another UCD (e.g., \id{time.crossing}) or unit (\id{ns}) omits \id{ref} altogether.
+
+Table~\ref{tab:classification} summarizes the deterministic classification of all 142 tables, and Table~\ref{tab:defects} indexes every confirmed unreported defect group (\id{T0-01} and \id{NEW-01}--\id{NEW-07}). Note that \id{<VOTABLE version="1.5" xmlns="http://www.ivoa.net/xml/VOTable/v1.3">} is mandated by IVOA VOTable 1.5 and is not flagged as a defect.
+
+\begin{table*}[t]
+\centering
+\caption{Deterministic Audit Classification of All 142 Public ESA \textit{Gaia} DR4 VOParquet Tables ($6{,}076$ Columns)}
+\label{tab:classification}
+\footnotesize
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{8.4cm}@{}}
+\hline\hline
+Audit Classification & Tables & Share & Scope Summary \\
+\hline
+Verified clean (\id{CLEAN\ub VERIFIED}) & 103 & 72.5\% & Valid XML, \id{COOSYS} 2017.5, consistent units, UCDs, and time systems \\
+Lower-severity advisories (\id{NEW-08}) & 16 & 11.3\% & Valid XML and data; omitted \id{<TIMESYS>}/\id{ref} (13) or UCD nits (3) \\
+Newly discovered defects (\id{NEW-01}--\id{07})$^a$ & 14 & 9.9\% & XML crashes (3), TAP/XML units (3), time/PV defects (8) \\
+Core orbital defects (\id{T0-01}) & 7 & 4.9\% & \id{t\ub periastron*} J2017.5 vs.\ J2010.0, \id{eclipse\ub time\ub *}, \id{arg\ub periastron2*} \\
+ESA Known Issues reproduced$^a$ & 2 & 1.4\% & \id{ApRvsEpoch}, \id{ApXpEpoch} (credited; excluded from new claims) \\
+\hline
+Total public DR4 VOParquet archive & 142 & 100.0\% & $5{,}949$ natively parsed fields + $127$ in 3 crashing XMLs $= 6{,}076$ \\
+\hline
+\end{tabular}
+\begin{minipage}{0.96\textwidth}
+\vspace{3pt}
+\footnotesize
+\textit{Note.} $^a$\,\id{SsoObservation} is classified once under the 14 \id{NEW-01}--\id{07} tables due to its unreported \id{NEW-07} \id{<TIMESYS>} defects on \id{epoch} and \id{epoch\ub utc}; its separate \id{phase\ub angle} radians-vs.-degrees defect is reproduced as a sensitivity control and credited exclusively to ESA's 2026 December 2 Known Issues.
+\end{minipage}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Master Registry of Confirmed Unreported ESA \textit{Gaia} DR4 Metadata Defects (\id{T0-01} and \id{NEW-01}--\id{NEW-07})}
+\label{tab:defects}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.8cm}r>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\hline\hline
+ID & Severity & Origin & Affected Table(s) & Scope (ESA TAP) & Empirical Defect Summary \\
+\hline
+\id{T0-01a} & High & VOParquet XML & 7 core orbital tables (Table~\ref{tab:orbital10}) & $6{,}595{,}803$ rows & \id{t\ub periastron*} bound to \id{2455197.5} (J2010.0) while storing J2017.5 ($+2{,}739.375\,$d) \\
+\id{T0-01b} & Med-High & VOParquet XML & \id{NssTwoBodyOrbit} (\&\id{\ub Supp}) & $1{,}188{,}430$ rows & \id{eclipse\ub time\ub primary/secondary} omit \id{ref} while storing J2017.5 values \\
+\id{T0-01c} & High & TAP + XML & \id{NssMultipleOrbits} (\&\id{\ub Supp}) & $2{,}623$ rows & \id{arg\ub periastron2*} declare \id{km.s**-1} while storing degrees $[0, 360)$ \\
+\id{NEW-01} & High & VOParquet XML & \id{NssAccelerationAstro}, \id{\ub Supp}, \id{GravLensInputList} & $7{,}956{,}211$ rows & Malformed XML crashes \id{astropy.io.votable} \& \id{ElementTree} (unescaped \id{<Fg>} \& \id{\&}) \\
+\id{NEW-02} & High & TAP + XML & \id{ApEmission} & $32{,}708{,}467$ vals & \id{activityindex\ub t2\ub *\ub uncertainty} declare \id{unit="mm"} ($10^6\times$ typo) while storing \id{nm} \\
+\id{NEW-03} & High & XML + Origin & \id{VariMicrolensing} & $1{,}360$ rows & Einstein duration \id{te} bound to \id{2455197.5}; \id{tmax} unbound; \id{t0\ub parallax} in $\mathrm{JD}-2450000.0$ ($+5{,}197.5\,$d) \\
+\id{NEW-04a} & High & VOParquet XML & \id{ResolvedPairOrbit}, \id{RvConstrainedSingleSystems}, \id{RvConstrainedMultipleSystems} & $1{,}191$ rows & Expands \id{t\ub periastron*} J2017.5 vs.\ J2010.0 bug to all 10/10 orbital tables ($6{,}596{,}994$ total) \\
+\id{NEW-04b} & High & VOParquet XML & \id{RvConstrained*}, \id{GbotObservation} & $6{,}725$ rows & Full unoffset JD ($\sim2{,}455{,}000$) bound to \id{2455197.5} ($+6{,}722\,$yr double offset); \id{unit="?ISOTime'"} crash \\
+\id{NEW-05} & Med-High & TAP + XML & \id{AllSourceRvs} & $38{,}692{,}178$ rows & \id{scan\ub angle\ub signal\ub significance} (\id{stat.snr}) declares \id{km.s**-1}; two UCD errors \\
+\id{NEW-06} & Medium & TAP + XML & \id{VariAgn} & $1{,}966{,}371$ rows & \id{linear\ub trend} and \id{max\ub slope} declare \id{unit="mag"} (\id{phot.mag}), missing \id{d$^{-1}$} \\
+\id{NEW-07} & Medium & VOParquet XML & \id{GumSn}, \id{SsoObservation}, \id{CommandedScanLaw} & 3 full products & SN explosion-relative \id{epoch}, Gaiacentric UTC \id{epoch\ub utc}, and Gaiacentric \id{jd\ub time} bound to Barycentric TCB J2010.0 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\section{\texorpdfstring{Orbital \texttt{<TIMESYS>} Contradictions Across All 10 Orbital Tables}{Orbital TIMESYS Contradictions Across All 10 Orbital Tables}}
+\label{sec:orbital}
+
+\subsection{Archive-Wide Scope Across 6,596,994 Primary Solutions}
+
+Across all 10 \textit{Gaia} DR4 orbital VOParquet tables---seven core NSS/BH/RVS tables plus three Performance Verification (PV) tables (Table~\ref{tab:orbital10})---every \id{t\ub periastron} (and \id{t\ub periastron1}/\id{t\ub periastron2}) column is bound via \id{ref="ref\ub JD\ub BARYCENTRIC"} to \id{timeorigin="2455197.5"} (\id{J2010.0 TCB}), identical to \id{RvsEpochParametersSingle\dotb obs\ub time\ub rv}, \id{EpochPhotometry\dotb \{g,bp,rp\}\ub obs\ub time}, and \id{VariCompactCompanion\dotb t0\ub *}. Matching 122 identical \id{transit\ub id} rows between \id{RvsEpochParametersSingle} and \id{EpochAstrometryGoldenSample} across three stars yields $\id{obs\ub time\ub rv} - t_{\mathrm{AF}} = +57.5$ to $+58.3\,$s---the exact physical \textit{Gaia} focal-plane AF-to-RVS transit time---confirming directly that epoch time series genuinely use \id{JD~2455197.5}.
+
+In contrast, $99.9994\%$ of primary orbital $\id{t\ub periastron}/P$ values across \id{NssTwoBodyOrbit} (and $100.000\%$ in \id{NssTwoBodyOrbitSupp}, \id{RvsTwoBodyOrbit}, \id{BhTwoBodyOrbit} \citep{Mazeh2026}, \id{NssMultipleOrbits}, \id{NssMultipleOrbitsSupp}, and \id{RvConstrainedMultipleSystems}) sit symmetrically inside $[-0.5, +0.5]$ around zero, demonstrating that numerical periastron epochs are referenced to the DR4 astrometric reference epoch \id{J2017.5 TCB} (\id{JD~2457936.875}). The sole 34 outliers out of $5{,}901{,}111$ rows in \id{NssTwoBodyOrbit} with $|\id{t\ub periastron}/P| > 0.5$ are all \id{solution\ub type == 'VIMO'} ($t_{\mathrm{peri}}/P \in [-2.216, -0.518]$, values $[-895.39, -362.74]\,$d, still centered near mission start rather than $+2{,}739\,$d). Because $\mathrm{J2017.5} - \mathrm{J2010.0} = 7.5 \times 365.25 = +2{,}739.375000\,$d, any IVOA-compliant parser honoring \id{<TIMESYS>} shifts orbital phases by exactly $+2{,}739.375\,$d.
+
+\begin{table*}[t]
+\centering
+\caption{Complete Inventory of All 10 \textit{Gaia} DR4 Orbital VOParquet Tables Exhibiting the \id{t\ub periastron*} J2017.5 vs.\ J2010.0 \id{<TIMESYS>} Contradiction}
+\label{tab:orbital10}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llrrrrr>{\raggedright\arraybackslash}p{2.8cm}@{}}
+\hline\hline
+Table Name & Col. ($+\id{tp2}$) & Rows & Min (d) & Med (d) & Max (d) & In $[-P/2,P/2]$ & Empirical Proof \\
+\hline
+\id{NssTwoBodyOrbit} & \id{t\ub peri} & 5,901,111 & $-3{,}117.31$ & $0.000$ & $+3{,}495.04$ & 99.9994\%$^a$ & Live RV + AL \\
+\id{NssTwoBodyOrbitSupp} & \id{t\ub peri} & 37,603 & $-2{,}767.58$ & $-0.154$ & $+2{,}830.12$ & 100.0000\% & Live RV \\
+\id{RvsTwoBodyOrbit} & \id{t\ub peri} & 638,966 & $-1{,}580.64$ & $-0.262$ & $+1{,}502.88$ & 100.0000\% & Live RV + 33,219 tie \\
+\id{BhTwoBodyOrbit}$^d$ & \id{t\ub peri} & 126 & $-1{,}156.81$ & $-2.007$ & $+1{,}201.78$ & 100.0000\% & Live RV + AL (BH1--4) \\
+\id{NssMultipleOrbits} & \id{t\ub peri} ($+2{,}589$)$^c$ & 16,681 & $-2{,}357.03$ & $-0.013$ & $+2{,}291.91$ & 100.0000\% & Live RV \\
+\id{NssMultipleOrbitsSupp} & \id{t\ub peri} ($+37$) & 1,153 & $-2{,}128.26$ & $+0.006$ & $+2{,}021.46$ & 100.0000\% & XML + dist. \\
+\id{RvCombinedOrbitalSolutions}$^d$ & \id{t\ub peri1} ($+11$) & 163 & $-4{,}225.87$ & $+17.35$ & $+2{,}819.89$ & 76.7\% & XML + dist. \\
+\id{ResolvedPairOrbit}$^{d,e}$ & \id{t\ub peri} & 480 & $-7{,}653.57$ & $-1{,}200.94$ & $+266{,}024.48$ & 80.4\% & 21-pair ($20.25\,$mas) \\
+\id{RvConstrainedSingleSystems}$^{d,e}$ & \id{t\ub peri} & 546 & $-10{,}816.69$ & $-7.20$ & $+1.055\times10^9$$^b$ & 99.63\%$^b$ & 387-sys \id{t0\ub rv} tie \\
+\id{RvConstrainedMultipleSystems}$^{d,e}$ & \id{t\ub peri1} ($+88$) & 165 & $-1{,}069.83$ & $+4.29$ & $+1{,}014.80$ & 100.0000\% & 111-sys \id{t0\ub rv1} tie \\
+\hline
+Total (10/10 orbital tables) & \id{t\ub peri*} ($+2{,}725$) & 6,596,994 & --- & --- & --- & --- & Unanimous J2017.5 \\
+\hline
+\end{tabular}
+\begin{minipage}{0.96\textwidth}
+\vspace{3pt}
+\footnotesize
+\textit{Notes.} Column abbreviations: \id{t\ub peri} = \id{t\ub periastron}; parenthetical counts give populated \id{t\ub periastron2} (\id{tp2}) secondary orbits ($2{,}589+37+11+88=2{,}725$ total). $^a$\,All 34/5,901,111 rows outside $[-P/2,+P/2]$ have \id{solution\ub type == 'VIMO'} ($t_{\mathrm{peri}}/P \in [-2.216,-0.518]$). $^b$\,Two outliers lie outside $[-P/2,+P/2]$: overflow row \id{5300239064919282816} (\id{t\ub periastron} $= +1{,}055{,}335{,}040.0\,$d; valid non-overflow max is $+10{,}789.63\,$d) and \id{4996711836306613120} ($P=100.63\,$d, \id{t\ub periastron} $= -10{,}816.69\,$d); excluding the overflow row gives $544/545=99.82\%$. $^c$\,Three outer orbits populate \id{t\ub periastron2} ($2{,}589$) without populating \id{arg\ub periastron2} ($2{,}586$; Section~\ref{sec:units}). $^d$\,Performance Verification (PV) product. $^e$\,Newly identified PV expansion tables (\id{NEW-04a}).
+\end{minipage}
+\end{table*}
+
+\subsection{Empirical RV, Along-Scan Astrometry, and Sky-Position Proofs}
+
+Three independent codebases evaluated published DR4 orbital solutions directly against untouched \id{RvsEpochParametersSingle} and \id{EpochAstrometryGoldenSample} telemetry with zero free orbital shape parameters:
+\begin{enumerate}
+    \item \textit{Codebase A --- 14-orbit multi-table RV proof (\id{verify\ub release\ub offline\dotb py} / \id{gate4\ub empirical\ub results\dotb json}; 531 clean \id{valid\ub flag == True} RVs across five core tables; Figure~\ref{fig:tperi}):} Evaluating published orbits via Newton--Raphson Kepler inversion under the XML-declared \id{J2010.0} origin yields $\chi^2_{\mathrm{RV}} = 3{,}166{,}932.26$ ($\chi^2_\nu = 5{,}964.09$), collapsing to $\chi^2_{\mathrm{RV}} = 895.23$ ($\chi^2_\nu = 1.686$) under \id{J2017.5}---an improvement of $\Delta\chi^2_{\mathrm{RV}} = +3{,}166{,}037.03$, unanimous across 14/14 orbits. Splitting by processing pipeline accounts for $\chi^2_\nu = 1.686$: the 10 CU4 orbits ($403$ RVs) achieve $\chi^2_\nu = 1.292$ (fitted zero-point shift $\Delta t_0 = +2{,}739.3700 \pm 0.0098\,$d, $-7.2\,$min, $-0.51\sigma$), whereas the four CU6 \id{RvsTwoBodyOrbit} solutions ($128$ RVs) yield $\chi^2_\nu = 2.927$ because uninflated formal transit errors in \id{RvsEpochParametersSingle} omit CU4's internal RV jitter and outlier model.
+    \item \textit{Codebase B --- Standalone 8-orbit CDN77 reproducer (\id{reproduce\ub dr4\ub tperi\ub bug\dotb py} / \id{repro\ub results\dotb json}):} Across eight high-S/N orbits spanning $P = 1.878\,$d (Gaia~BH4) to $4{,}399.6\,$d (Gaia~BH3; overlapping Codebase A on Gaia~BH3 and \id{6425795958477665280}, where a stricter \id{outlier\ub status == 0} cut retains 72 vs.\ 81 RVs), scaling single-orbit formal errors to effective uncertainties $\sigma_{\mathrm{eff}} = \sigma_{\mathrm{formal}}\sqrt{\max(1, \chi^2_\nu)}$ yields an inverse-variance weighted mean offset of $\Delta t_0 = +2{,}739.37505 \pm 0.00336\,$d ($+4.6\,$s, $+0.016\sigma$ from exact $+2{,}739.37500\,$d; global $\chi^2 = 1.572/8\,\mathrm{dof}$; $\Sigma\Delta\chi^2 = +2{,}322{,}574.79$).
+    \item \textit{Codebase C --- Independent 12-orbit replication (\id{gate4\ub voparquet\ub replication\dotb py}, mirrored on GitHub; 833 RVs including Gaia~BH1 and BH2):} Confirms $\Delta\chi^2 = +1{,}028{,}823.55$ across all 12 orbits, with $\Delta t_0 = +2{,}739.37455 \pm 0.01939\,$d ($-0.023\sigma$) on its 10 CU4/PV orbits ($744$ RVs; $+2{,}739.2440 \pm 0.0156\,$d across all 12 including two CU6 orbits).
+    \item \textit{Zero modulo-$P$ ambiguity:} Two single-star orbits with $P > 2{,}739.375\,$d directly anchor the non-modular epoch (Figure~\ref{fig:tperi}c--d): \id{520352128482187136} (\id{RvsTwoBodyOrbit}, $P = 3{,}598.22\,$d, $\Delta t_0 = +2{,}750.76 \pm 10.77\,$d) and Gaia~BH3 (\id{4318465066420528000}, $P = 4{,}399.63\,$d, $\Delta t_0 = +2{,}745.93 \pm 8.00\,$d effective; $\pm 7.50\,$d formal). A 27.4-year global Chinese Remainder Theorem scan over $\Delta t_0 \in [-4{,}000, +6{,}000]\,$d ($0.05\,$d step) isolates \id{J2017.5} over every competing minimum by $\Delta\chi^2 > 104{,}217$ and excludes all other \textit{Gaia} epochs (\id{J2010.0}, \id{J2015.0}, \id{J2015.5}, \id{J2016.0}, \id{J2017.0}, \id{J2018.0}) by $\Delta\chi^2 \ge +780{,}000$.
+    \item \textit{1D along-scan astrometry and archive-wide cross-table tie:} Across 267 \id{EpochAstrometryGoldenSample} transits in three eccentric binaries, switching from \id{J2010.0} to \id{J2017.5} improves $\Delta\chi^2_{\mathrm{AL}} = +40{,}813.5$; for Gaia~BH1 (\id{4373465352415301632}, 64 transits), along-scan RMS drops from $1.586\,$mas to $0.036\,$mas ($\Delta\chi^2_{\mathrm{AL}} = +36{,}175.4$). Across $33{,}219$ shared eccentric orbits ($e>0.3$, $P>100\,$d, $|\Delta P/P|<0.002$) appearing in both CU6 \id{RvsTwoBodyOrbit} and CU4 \id{NssTwoBodyOrbit}, $\mathrm{median}(t_{\mathrm{peri,RVS}} - t_{\mathrm{peri,NSS}}) = -0.00045\,$d ($-39\,$s), confirming archive-wide \id{J2017.5} uniformity.
+    \item \textit{Expansion to three Performance Verification orbital tables (\id{NEW-04a}; Figure~\ref{fig:defects}b--c):} In \id{ResolvedPairOrbit}, evaluating exact zero-free-parameter Campbell sky separations $(\Delta\alpha^*,\Delta\delta)$ at \id{J2017.5} against \id{gaia\ub source} across 21 short-period ($P < 7{,}000\,$d), eccentric ($e > 0.35$) pairs (minimizing over $\pm180^\circ$ primary/secondary $\omega$ orientation) yields a median residual of $20.25\,$mas (IQR $[13.01, 38.27]\,$mas; $20/21 < 50\,$mas, reflecting nonlinear orbital motion relative to linear 5-parameter \id{gaia\ub source} mean positions) versus $159.49\,$mas ($7.9\times$ worse) under XML \id{J2010.0} (\id{JD~2455197.5}), $84.23\,$mas under 2016~Jan~1.0 (\id{JD~2457388.5}), and $179.12\,$mas under 2000~Jan~1.0 (\id{JD~2451544.5}). In \id{RvConstrainedSingleSystems} ($N=387$) and \id{RvConstrainedMultipleSystems} ($N=111$), comparing \id{t\ub periastron} against internal full-JD RV reference epochs \id{t0\ub rv}/\id{t0\ub rv1} yields median orbital phase residuals $|\Delta\phi| = 0.00836$ and $0.00284$ cycles under \id{J2017.5} versus random uniform phase ($0.2473$ and $0.2699$) under XML \id{J2010.0}.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig1_tperi_proof.pdf}
+\caption{Phase-folded \textit{Gaia} DR4 RVS radial velocities for four benchmark binaries from Codebase A spanning $P = 21.0\,$d to $4{,}400\,$d across three orbital tables---(a)~SB1 \id{2107161743410940672} (\id{NssTwoBodyOrbit}), (b)~\id{AstroSpectroSB1} \id{6425795958477665280} (\id{NssTwoBodyOrbit}), (c)~non-modular anchor \id{520352128482187136} (\id{RvsTwoBodyOrbit}, $P=3{,}598\,$d~$>2{,}739\,$d), and (d)~non-modular anchor Gaia~BH3 (\id{BhTwoBodyOrbit}, $P=4{,}400\,$d; effective $\sigma_{\mathrm{eff}}=8.0\,$d)---comparing published DR4 models evaluated under XML-declared \id{J2010.0} (dashed red) versus true \id{J2017.5 TCB} (solid blue). Across all 14 Codebase A orbits, $\Delta\chi^2_{\mathrm{RV}} = +3{,}166{,}037.03$; across the standalone 8-orbit Codebase B reproducer, $\Delta t_0 = +2{,}739.37505 \pm 0.00336\,$d ($+4.6\,$s, $+0.016\sigma$).}
+\label{fig:tperi}
+\end{figure*}
+
+\subsection{\texorpdfstring{Omitted \texttt{ref} on \texttt{eclipse\ub time\ub *} (\texttt{T0-01b})}{Omitted ref on eclipse\_time\_* (T0-01b)}}
+
+In \id{NssTwoBodyOrbit} ($1{,}188{,}430$ populated rows: $1{,}182{,}252$ \id{EclipsingBinary}, $5{,}749$ \id{EclipsingSpectroSB1}, and $429$ \id{EclipsingSpectroSB2}; $0/37{,}603$ populated in \id{NssTwoBodyOrbitSupp}, which shares the identical schema), both \id{eclipse\ub time\ub primary} and \id{eclipse\ub time\ub secondary} carry \id{unit="d"} and \id{ucd="time.crossing"} with \id{ref} omitted. Under IVOA VOTable 1.5 Section~3.5 \citep{Ochsenbein2025}, omitting \id{ref} makes no normative time-system assertion while leaving \id{2455197.5} as the sole \id{<TIMESYS>} declared in the file. Numerically, \id{eclipse\ub time\ub primary} spans $[-118.42, +743.18]\,$d ($96.45\%$ positive; median $+0.3084\,$d, rising to $+87.2\,$d for $1{,}981$ systems with $P>100\,$d). Across all $1{,}143{,}300$ near-circular ($e<0.01$) eclipsing binaries with both columns populated, the phase difference between \id{eclipse\ub time\ub primary} and the superior-conjunction prediction from \id{t\ub periastron} yields $\mathrm{median}(|\Delta\phi|) = 0.000000$ ($p_{90} = 0.00000$), proving directly that \id{eclipse\ub time\ub *} share the \id{J2017.5} origin.
+
+\subsection{\texorpdfstring{Full-JD Double-Offset Bug ($+6{,}722\,$yr), Corrupted VOUnit, and PV Outliers (\texttt{NEW-04b})}{Full-JD Double-Offset Bug (+6,722 yr), Corrupted VOUnit, and PV Outliers (NEW-04b)}}
+
+In three DR4 tables totaling $6{,}725$ populated full-JD rows, columns storing \textit{full unoffset Julian Dates} ($\sim2{,}455{,}000$) are bound to \id{ref="ref\ub JD\ub BARYCENTRIC"} (\id{timeorigin="2455197.5"}). Any parser adding \id{timeorigin} produces $\mathrm{JD} \approx 4{,}910{,}000$ (year $\sim8725\,$AD, a $+6{,}722.0\,$yr error):
+\begin{enumerate}
+    \item \id{Auxiliary/GbotObservation} ($6{,}226$ rows): \id{obs\ub time\ub jd} spans $[2456854.60110346, 2458795.61639482]$ (verified against \id{obs\ub time\ub iso} row 0, \id{2014-07-16T02:25:35.33900000}, to $<1\,$ms) while bound to \id{2455197.5}. In the same XML header, \id{obs\ub time\ub iso} declares \id{unit="?ISOTime'"} (violating IVOA VOUnits v1.1 syntax and raising \id{W50}), whereas ESA ESAC TAP declares \id{unit="'ISOTime'"}, indicating a leading-quote corruption during VOParquet export.
+    \item \id{RvConstrainedSingleSystems\dotb t0\ub rv} ($388$ full-JD rows in $[2411054.5, 2464881.0]$, median $2{,}454{,}571.3$ across all $388$ rows and $2{,}454{,}605.6$ across the $387$ non-overflow phase-closure rows, plus $158$ unmasked \id{0.0} sentinels) and \id{RvConstrainedMultipleSystems\dotb t0\ub rv1} ($111$ full-JD rows in $[2440041.0, 2463786.4]$, plus $54$ literal \id{0.0} rows; sibling columns \id{t0\ub rv2..4} carry the identical erroneous binding, with 2 literal \id{0.0} entries in \id{t0\ub rv2} and all-null \id{t0\ub rv3/4}): in both tables, \id{t\ub periastron*} (\id{J2017.5}) and \id{t0\ub rv*} (\id{JD-origin}) share the identical \id{ref="ref\ub JD\ub BARYCENTRIC"} (\id{2455197.5}) tag even though neither column uses \id{2455197.5}.
+\end{enumerate}
+
+Additionally, \id{RvConstrainedSingleSystems} contains the sole numerical outliers found in this audit: nine rows store unphysical negative companion mass lower bounds (\id{m2\ub lower}~$<0$) down to $-9.2073 \times 10^{16}\,M_{\mathrm{Jup}}$ (including \id{source\ub id} \id{4996711836306613120}, which also carries \id{t\ub periastron} $= -10{,}816.69\,$d at $P=100.63\,$d, \id{169149766470219520}, \id{5300239064919282816}, \id{1090159839002347136}, and \id{1709456705329541504}), and one row (\id{5300239064919282816}, $P=1{,}860.65\,$d) stores an overflow \id{t\ub periastron} $= +1{,}055{,}335{,}040.0\,$d ($2.89\times10^6\,$yr).
+
+\section{\texorpdfstring{Malformed VOParquet XML Headers Crashing Standard Parsers (\texttt{NEW-01})}{Malformed VOParquet XML Headers Crashing Standard Parsers (NEW-01)}}
+\label{sec:xml}
+
+Dual parsing with \id{xml\dotb etree\dotb ElementTree} and \id{astropy\dotb io\dotb votable} succeeds on 139/142 XML headers and fails with hard syntax exceptions on exactly three official ESA \textit{Gaia} DR4 tables totaling $7{,}956{,}211$ rows:
+\begin{enumerate}
+    \item \id{Non-single\ub stars/NssAccelerationAstro} ($3{,}365{,}947$ rows, $1.2\,$GB) and \id{NssAccelerationAstroSupp} ($6{,}888$ rows, $63\,$MB): both fail at line 353, column 10 (\id{ParseError: mismatched tag} / \id{ValueError: 353:10: mismatched tag}) because the \id{<DESCRIPTION>} of \id{flux\ub factor\ub cms\ub vim} contains unescaped angle brackets:
+{\small
+\begin{verbatim}
+<DESCRIPTION>
+  Fcms / <Fg> flux factor
+</DESCRIPTION>
+\end{verbatim}
+}
+    Every XML parser interprets \id{<Fg>} as an unclosed child tag.
+    \item \id{Extra-galactic/GravLensInputList} ($4{,}583{,}376$ rows, $56\,$MB): fails at line 82, column 78 (\id{not well-formed (invalid token)}) because the table-level \id{<DESCRIPTION>} contains an unescaped ampersand inside a LaTeX ADS bibcode:
+{\small
+\begin{verbatim}
+\citep{2021A&A...656A..51G}
+\end{verbatim}
+}
+\end{enumerate}
+Both errors are trivially fixed in the VOParquet exporter by XML-escaping \id{<Fg>}~$\rightarrow$~\id{\&lt;Fg\&gt;} and \id{2021A\&A}~$\rightarrow$~\id{2021A\&amp;A}.
+
+\section{Upstream TAP and VOParquet Physical-Unit and UCD Defects}
+\label{sec:units}
+
+Unlike the XML-only issues above, four physical-unit defects originate upstream in the \textit{Gaia} DR4 Data Model and propagate identically into both ESA ESAC TAP \id{tap\ub schema\dotb columns} and VOParquet XML headers (with ARI Heidelberg TAP displaying spaced unit strings such as \id{km / s} in place of VOUnit \id{km.s**-1}):
+
+\begin{enumerate}
+    \item \textit{\id{ApEmission} $10^6\times$ \id{mm}-vs.-\id{nm} typo (\id{NEW-02}; Figure~\ref{fig:defects}a):} Across all $6{,}076$ archive columns, \id{unit="mm"} appears exclusively on the three \ion{Ca}{2} 854.2\,nm (\id{t2}) activity-index uncertainty columns in \id{gaiadr4\dotb ap\ub emission} (\id{activityindex\ub t2\ub \{spec,phot,espcs\}\ub uncertainty}; $2{,}394{,}941 + 19{,}707{,}504 + 10{,}606{,}022 = 32{,}708{,}467$ populated values). All six sibling \id{t1} and \id{t3} uncertainty columns declare \id{unit="nm"}. Empirically on shard \id{000\ub 001\ub 001}, \id{t2} values match \id{t1} and \id{t3} in nanometers to $0.96\times$--$0.98\times$: median $0.001642$ ($p_{05}$--$p_{95} = [0.000410, 0.003654]$, $N=6{,}774$) versus $0.001713$ and $0.001708\,$nm for \id{spec}, and median $0.007658$ ($[0.001022, 0.017185]$, $N=42{,}172$) versus $0.007785$ and $0.007915\,$nm for \id{phot}; Parquet footer statistics on the same shard ($N=23{,}616$ non-null \id{espcs} rows) likewise confirm identical nanometer-scale ranges across \id{t1}, \id{t2}, and \id{t3} ($[0.000139, 0.474312]$, $[0.000132, 0.222385]$, and $[0.000138, 0.125413]$). Any unit-aware pipeline comparing \id{activityindex\ub t2\ub *} (\id{nm}) to its uncertainty (\id{mm}) inflates the error bar by $10^6$. In addition, all nine \id{activityindex\ub t\{1,2,3\}\ub *\ub uncertainty} columns omit \id{stat.error;} from \id{ucd="spect.index"}.
+    \item \textit{\id{AllSourceRvs} velocity unit on dimensionless SNR (\id{NEW-05}):} Across $38{,}692{,}178$ populated rows in core \id{gaiadr4\dotb all\ub source\ub rvs}, \id{scan\ub angle\ub signal\ub significance} (\id{ucd="stat.snr"}, shard median $1.180$, range $[0.0056, 38.38]$, $N=47{,}850$) erroneously declares \id{unit="km.s**-1"} in both ESA TAP and XML (\id{km / s} in ARI TAP). Two sibling columns carry wrong UCDs: \id{scan\ub angle\ub signal\ub amplitude} (a genuine velocity amplitude in \id{km\,s$^{-1}$}, median $30.32$) carries \id{ucd="pos.posAng"}, and \id{grvs\ub mag\ub amplitude\ub robust} (a genuine magnitude amplitude in \id{mag}, median $0.532$) carries \id{ucd="stat.error;\allowbreak spect.dopplerVeloc.opt;\allowbreak em.opt.I"}.
+    \item \textit{\id{VariAgn} missing time denominator (\id{NEW-06}):} Across all $1{,}966{,}371$ rows of \id{gaiadr4\dotb vari\ub agn}, both \id{linear\ub trend} (archive range $[-0.00235, +0.00252]$, $N=5{,}000$ sample $p_{05}$--$p_{95} = [-2.42\times10^{-4}, +2.36\times10^{-4}]$) and \id{max\ub slope} (archive range $[0.00174, 23.365]$, archive mean $1.534$, sample median $1.344$) declare \id{unit="mag"} (\id{ucd="phot.mag"}) despite physically storing magnitude derivatives in \id{mag\,d$^{-1}$} (UCD1+ v1.6 \id{phot.mag;arith.rate}).
+    \item \textit{\id{NssMultipleOrbits*} \id{km.s**-1} on degrees (\id{T0-01c}):} Across \id{NssMultipleOrbits} ($2{,}586$ populated rows; three fewer than \id{t\ub periastron2}) and \id{NssMultipleOrbitsSupp} ($37$ rows; $2{,}623$ total), \id{arg\ub periastron2} and \id{arg\ub periastron2\ub error} declare \id{unit="km.s**-1"} in both ESA TAP and XML (\id{km / s} in ARI TAP) despite storing angles in degrees over $[0.000, 359.744]$. Remarkably, $\max(\id{arg\ub periastron2\ub error}) = 572{,}957{,}786{,}112.0 \equiv \mathrm{float32}(10^{10}\,\mathrm{rad} \times 180/\pi)$, confirming internal conversion to degrees.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig2_archive_defects_overview.pdf}
+\caption{Empirical verification of four newly discovered \textit{Gaia} DR4 metadata defects across the 142-table archive audit. (a)~\id{ApEmission} \ion{Ca}{2} IRT \id{spec} and \id{phot} uncertainties (part of $32.7\times10^6$ affected values including \id{espcs}): \id{t2} columns declare \id{unit="mm"} ($10^6\times$ larger) while numerically matching \id{t1}/\id{t3} in \id{nm}. (b)~\id{ResolvedPairOrbit}: sky-position residuals for 21 short-period eccentric pairs collapse from $159.49\,$mas (XML \id{J2010.0}) to $20.25\,$mas (\id{J2017.5}), vs.\ $84.23\,$mas at 2016~Jan~1.0 (\id{2457388.5}) and $179.12\,$mas at 2000~Jan~1.0 (\id{2451544.5}). (c)~\id{RvConstrainedSingleSystems} ($N=387$): internal phase closure between \id{t0\ub rv} (full JD) and \id{t\ub periastron} (\id{J2017.5}) collapses from uniform random phase ($0.2473$) to $0.0084$ cycles despite both columns sharing \id{ref\ub JD\ub BARYCENTRIC} (\id{2455197.5}). (d)~\id{VariMicrolensing} (all $1{,}360$ DR4 events, unclipped): \id{paczynski2\ub t0\ub parallax} sits at an exact $+5{,}197.500\,$d median offset ($\mathrm{JD}-2450000.0$) from \id{paczynski2\ub tmax} ($\mathrm{JD}-2455197.5$).}
+\label{fig:defects}
+\end{figure*}
+
+\section{Additional Time-System Defects, Lower-Severity Advisories, and Clean Controls}
+\label{sec:timesys_other}
+
+\subsection{\texorpdfstring{Triple \texttt{<TIMESYS>} Defect and $+5{,}197.500\,$d Origin Split in \texttt{VariMicrolensing} (\texttt{NEW-03})}{Triple TIMESYS Defect and +5,197.500 d Origin Split in VariMicrolensing (NEW-03)}}
+
+Auditing all $1{,}360/1{,}360$ rows of \id{Variability/VariMicrolensing} (Figure~\ref{fig:defects}d) reveals three simultaneous time-metadata defects inside one table---all triggered by the blanket \id{(ucd="time.epoch", unit="d")} exporter rule of Section~\ref{sec:methods}:
+\begin{enumerate}
+    \item The Einstein crossing \textit{durations} \id{paczynski\{0,1,2\}\ub te} (\id{paczynski0\ub te}: $[0.13, 9{,}904.2]\,$d, $p_{05}$--$p_{95} = [18.5, 139.4]\,$d, median $51.33\,$d; \id{paczynski1\ub te} median $54.49\,$d; \id{paczynski2\ub te} median $54.38\,$d) carry upstream \id{ucd="time.epoch"} instead of UCD1+ v1.6 \id{time.scale} or \id{time.duration}, triggering erroneous binding to \id{ref="ref\ub JD\ub BARYCENTRIC"} (\id{2455197.5}) and causing IVOA parsers to interpret a 51-day timescale as 2010 February.
+    \item The true peak-amplification epochs \id{paczynski\{0,1,2\}\ub tmax} (\id{paczynski2\ub tmax}: $[1{,}508.00, 3{,}993.77]\,$d, median $2{,}666.11\,$d; \id{paczynski0/1\ub tmax}: $[1{,}631.77, 3{,}619.19]\,$d, median $2{,}661.41\,$d; genuinely $\mathrm{BJD}-2455197.5$) omit \id{ref}.
+    \item \id{paczynski2\ub t0\ub parallax} ($[6{,}829.27, 8{,}816.59]\,$d, median $7{,}858.91\,$d) omits \id{ref} and never mentions its time origin in \id{<DESCRIPTION>}, yet across all $1{,}360$ events yields $\mathrm{median}(\id{t0\ub parallax} - \id{p2\ub tmax}) = +5{,}197.500000\,$d ($15.0\%$ within $<0.001\,$d) and $\mathrm{median}(\id{t0\ub parallax} - \id{p1\ub tmax}) = +5{,}197.499997\,$d ($44.9\%$ within $<0.001\,$d)---proving that \id{t0\ub parallax} uses the OGLE/microlensing $\mathrm{JD}-2{,}450{,}000.0$ convention ($2455197.5 - 2450000.0 = +5{,}197.5\,$d). Separately, \id{paczynski2\ub chi2} and \id{paczynski2\ub chi2\ub dof} carry \id{phot.flux;stat.param} UCDs instead of \id{stat.fit.chi2}.
+\end{enumerate}
+
+\subsection{\texorpdfstring{Wrong Semantics, Timescale, and Reference Position (\texttt{NEW-07})}{Wrong Semantics, Timescale, and Reference Position (NEW-07)}}
+
+Three additional products bind non-barycentric or non-\id{TCB} columns to \id{ref\ub JD\ub BARYCENTRIC} (\id{timeorigin="2455197.5"}, \id{TCB}, \id{BARYCENTER}):
+\begin{enumerate}
+    \item \id{Simulation/GumSn\dotb epoch} ($4{,}862$ rows): stores days since supernova explosion ($[-20.0, +106.0]\,$d, median $+38.0\,$d), not an absolute \id{J2010.0} epoch.
+    \item \id{Solar\ub system/SsoObservation}: empirically across $N=5{,}000$ rows, $\id{epoch} - \id{epoch\ub utc} \in [85.56, 90.25]\,$s (median $88.90\,$s, matching the exact $\mathrm{TCB}-\mathrm{UTC}$ offset during 2014--2020), confirming \id{epoch\ub utc} is Gaiacentric (\id{TOPOCENTER}) UTC yet bound to \id{TCB BARYCENTER} ($\sim89\,$s scale error plus $\pm500\,$s light-time error); \id{epoch} is likewise Gaiacentric \id{TCB} bound to \id{BARYCENTER}. (The same table also carries a secondary UCD nit on \id{g\ub flux}, declared as \id{phot.mag;stat.mean}.)
+    \item \id{Auxiliary/CommandedScanLaw\dotb jd\ub time}: empirically across $N=5{,}000$ rows, $\id{bjd\ub fov1} - \id{jd\ub time} \in [-362.87, +362.91]\,$s, confirming \id{jd\ub time} is Gaiacentric (\id{TOPOCENTER}) despite sharing the barycentric \id{<TIMESYS>} of \id{bjd\ub fov1/2}.
+\end{enumerate}
+
+\subsection{\texorpdfstring{Lower-Severity Advisories (\texttt{NEW-08}) and Verified Clean Controls}{Lower-Severity Advisories (NEW-08) and Verified Clean Controls}}
+
+Sixteen additional tables carry valid XML and numerically consistent data but omit \id{<TIMESYS>}/\id{ref} on epoch columns (13 tables: \id{VariCepheid}, \id{VariRrlyrae}, \id{VariRotationModulation}, \id{VariPlanetaryTransit}, \id{VariFlaringStar}, \id{VariSummary}, \id{VariRadVelStatistics}, \id{CrowdedFieldImage}, \id{CrowdedFieldImageSummary}, \id{RvsTransitDescription}, and \id{obs\ub time\ub tcb} in \id{EpochAstrometryGoldenSample}, \id{BrightSourceEpochAstrometry}, and \id{CrowdedFieldEpochAstrometry}) or carry secondary UCD nits (3 tables: \id{VariClassifierFeature\dotb *\ub frequency}, \id{GumMw\dotb periastron\ub date}---which also omits \id{ref}---and \id{Gbms\dotb v\{ra,dec\}\ub *\ub kinegeo}). Notably, \id{RvsTransitDescription\dotb ccd\ub obs\ub times} (\id{unit="ns"}, no \id{<TIMESYS>}) empirically spans $[2.662\times10^{16}, 1.962\times10^{17}]\,$ns---representing OBMT nanoseconds rather than \id{J2010.0} TCB nanoseconds ($\sim1.47\times10^{17}$--$3.17\times10^{17}\,$ns), a $\sim1{,}400\,$d distinction worth flagging for RVS users.
+
+Across all 61 unique non-empty unit strings in the archive, only one---\id{"?ISOTime'"} (\id{NEW-04b})---violates IVOA VOUnits v1.1 syntax. Two additional raw XML strings fail \id{astropy\dotb units\dotb Unit(..., format="vounit", parse\ub strict="raise")} despite being syntactically permitted under IVOA VOUnits v1.1: \id{log(cm.s**-2)} (52 $\log g$ columns; valid per VOUnits v1.1 Section~2.9 Table~8, unsupported by Astropy's parser) and unquoted \id{jupiterMass} (9 PV columns; syntactically allowed as an unknown unit under VOUnits v1.1 Section~2.11, though quoting \id{'jupiterMass'} as recommended there allows Astropy to accept it cleanly).
+
+To prevent false alarms, every suspicious metadata flag was checked against actual row values. Persisted offline clean controls include \id{AllSourcePhotometry\dotb correlation\ub metric\ub diag\ub dist} (\id{unit="deg"}, \id{ucd="stat.correlation"}; genuinely spans $[0.0036^\circ, 89.9998^\circ]$), \id{VariCepheid\dotb orbit\ub tp} (27 rows, $[967.15, 2{,}147.68]\,$d; genuinely \id{J2010.0}, unlike NSS orbital tables), \id{VariCompactCompanion\dotb t0\ub *} ($[2{,}159, 3{,}181]\,$d, genuinely \id{J2010.0}), and angular PV columns (\id{argument\ub periastron*} in radians $[0.005, 6.280]$; live shard inspection likewise confirmed \id{VariPlanetaryTransit\dotb transit\ub depth} in mmag $[7.01, 20.76]$).
+
+\section{\texorpdfstring{All-Sky DR3-to-DR4 Column-Scale Shift Audit and the $G = 13.0$ Window-Class Step}{All-Sky DR3-to-DR4 Column-Scale Shift Audit and the G = 13.0 Window-Class Step}}
+\label{sec:scale}
+
+\subsection{Uniform 12/12 HEALPix-0 Stratified Sampling Design}
+
+To test whether any shared astrometric, photometric, RVS, or astrophysical-parameter column shifted scale systematically between \textit{Gaia} DR3 and DR4, I constructed three strictly disjoint, mutually clean (\id{RUWE}~$<1.2$ in both DR3 and DR4), all-sky (12/12 HEALPix level-0 pixels, zero overlapping \id{source\ub id}s) matched samples totaling $N = 5{,}691$ unique stars:
+\begin{enumerate}
+    \item \textit{Unbiased All-Sky Thumbnail Sample ($N = 3{,}664$, 12/12 HP0, source-weighted):} Drawn from ESA's official \id{GaiaSource/\ub thumbnail\dotb parquet} ($20{,}000$ stars, $G \in [8.47, 22.52]$; clean matched subset $G \in [8.47, 20.99]$) matched to \id{gaiadr3\dotb gaia\ub source} (60 populated shared numeric columns audited).
+    \item \textit{All-Sky Bright 2D-Window Sample ($N = 1{,}282$, $G \in [7, 13)$, 12/12 HP0, area-weighted):} Sampled uniformly across 24 dispersed sky patches (two per HEALPix-0 pixel; 99--117 stars per pixel, maximum pixel share $9.1\%$, $53.4\%$ Southern sky $\delta<0$) joining \id{gaia\ub source}, \id{all\ub source\ub rvs}, \id{ap\ub xp}, \id{ap\ub rvs}, and \id{ap\ub emission} against DR3 counterparts (20 bright/AP columns audited; 80 total column-sample pairs spanning 73 distinct columns, with 7 audited in both samples).
+    \item \textit{All-Sky Transition 1D-Window Sample ($N = 745$, $G \in [13, 14)$, 12/12 HP0, area-weighted):} Uniformly sampled (60--63 stars per pixel, $58.4\%$ Southern sky) to resolve \textit{Gaia}'s $G = 13.0$ 2D-to-1D CCD window-class boundary directly.
+\end{enumerate}
+Note that the $G$-magnitude profile in Table~\ref{tab:ipd_gmag} transitions from equal-area 24-patch sampling ($G<14$) to source-weighted Thumbnail sampling ($G\ge14$, weighted toward the Galactic plane); the 110 clean Thumbnail stars with $G<14$ ($45$ in $[8.47, 13)$ with $37.8\% > 0.15$; $65$ in $[13, 14)$ with $16.9\% > 0.15$) independently confirm the same step.
+
+\subsection{\texorpdfstring{The Sharp $G = 13.0$ Step and Spatial Anisotropy in \texttt{ipd\ub gof\ub harmonic\ub amplitude}}{The Sharp G = 13.0 Step and Spatial Anisotropy in ipd\_gof\_harmonic\_amplitude}}
+
+Across all 73 distinct shared columns audited, \id{ipd\ub gof\ub harmonic\ub amplitude} is the \textit{only} astrometric, photometric, or RVS quality metric exhibiting a large upward shift from DR3 to DR4 (Table~\ref{tab:ipd_gmag} and Figure~\ref{fig:scales}b). Rather than a DR4 pathology, this shift is a direct consequence of ESA's documented fix of the DR3 bug in which \id{ipd\ub gof\ub harmonic\ub amplitude} was erroneously computed from IPD $G$-band flux instead of IPD GoF (\url{https://www.cosmos.esa.int/web/gaia/dr3-known-issues}). Restoring the true IPD GoF harmonic reveals a pronounced operational discontinuity right at \textit{Gaia}'s $G = 13.0$ 2D-to-1D CCD window boundary:
+\begin{itemize}
+    \item For bright 2D-window clean stars ($G \in [7, 13)$, $N=1{,}282$), the median rises from $0.0192$ (DR3) to $0.1302$ (DR4), a pairwise median ratio of $6.99\times$ (IQR $[3.21, 16.52]$, Spearman $\rho = +0.238$), driving the fraction exceeding DR3's classic $0.15$ blend cut from $0.23\%$ to \textbf{$46.3\%$} ($593/1{,}282$; i.i.d.\ Wilson 95\% CI $[43.5\%, 49.0\%]$). Because stars within each sky patch share correlated scan-angle coverage, cluster-level dispersion across the 12 HEALPix-0 pixels is wider (per-pixel median $55.4\%$, IQR $[15.6\%, 64.8\%]$, range $6.8\%$--$82.0\%$, cluster SE $\pm 8.3\%$).
+    \item Immediately faintward of $G = 13.0$ ($G \in [13, 14)$, 1D window, $N=745$), the median drops abruptly by $2.1\times$ (from $0.1396$ in $[12.5, 13.0)$ to $0.0655$) and the fraction failing $>0.15$ plunges by \textbf{$3.05\times$} across $[7,13)$ vs.\ $[13,14)$ (95\% CI $[2.55\times, 3.66\times]$, two-proportion $z = 14.19$)---and by \textbf{$3.15\times$} directly across the boundary from $[12.5, 13.0)$ ($47.8\%$ $[43.2\%, 52.5\%]$) to $[13.0, 14.0)$ (\textbf{$15.2\%$} $[12.8\%, 17.9\%]$, per-HP0 median $13.6\%$, IQR $[10.4\%, 19.2\%]$, cluster SE $\pm 2.5\%$)---remaining near $14.7\%$--$20.8\%$ through $G = 22$.
+    \item \textit{Severe scan-law spatial anisotropy:} Inside the North Ecliptic Pole HEALPix-0 pixel (\id{hp0 = 3}, where scan-angle coverage is dense and nearly isotropic), only $6.8\%$ ($8/117$, Wilson 95\% CI $[3.5\%, 12.9\%]$) of bright clean $G<13$ stars exceed $0.15$, compared to \textbf{$50.2\%$} ($585/1{,}165$, Wilson 95\% CI $[47.3\%, 53.1\%]$; per-pixel median $58.0\%$, IQR $[33.9\%, 67.9\%]$) across the remaining 11/12 of the sky (\id{hp0}~$\ne 3$). Naive SQL queries without \id{ORDER BY random\ub index} (which scan in \id{source\ub id} order and over-sample \id{hp0 = 3}) can therefore underestimate the all-sky bright false-blend rate by $>4\times$.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{All-Sky $G$-Magnitude Profile of \id{ipd\ub gof\ub harmonic\ub amplitude} Across $N = 5{,}691$ Mutually Clean (\id{RUWE}~$<1.2$) Stars (12/12 HEALPix-0)}
+\label{tab:ipd_gmag}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lccrrrrrrl@{}}
+\hline\hline
+$G$-Band Bin & Window & Sample & $N$ & Med DR3 & Med DR4 & Med Ratio & Ratio IQR & DR3 $>0.15$ & DR4 $>0.15$ (Wilson 95\% CI) \\
+\hline
+$[7.0, 10.0)$ & 2D & Bright (Area) & 127 & 0.0194 & 0.1169 & $6.04\times$ & $[2.93, 14.67]$ & 0.0\% & 40.9\% $[32.8, 49.6]$ \\
+$[10.0, 11.5)$ & 2D & Bright (Area) & 273 & 0.0185 & 0.1179 & $7.91\times$ & $[3.61, 16.82]$ & 0.0\% & 42.1\% $[36.4, 48.1]$ \\
+$[11.5, 12.5)$ & 2D & Bright (Area) & 447 & 0.0181 & 0.1416 & $7.52\times$ & $[3.34, 19.10]$ & 0.0\% & 48.8\% $[44.2, 53.4]$ \\
+$[12.5, 13.0)$ & 2D & Bright (Area) & 435 & 0.0209 & 0.1396 & $6.30\times$ & $[2.89, 13.87]$ & 0.7\% & 47.8\% $[43.2, 52.5]$ \\
+\hline
+$[13.0, 14.0)$ & 1D & Transition (Area) & 745 & 0.0207 & 0.0655 & $3.33\times$ & $[1.63, 6.37]$ & 0.0\% & 15.2\% $[12.8, 17.9]$ \\
+$[14.0, 16.0)$ & 1D & Thumbnail (Src)$^a$ & 432 & 0.0185 & 0.0714 & $3.87\times$ & $[2.00, 8.18]$ & 0.2\% & 20.8\% $[17.3, 24.9]$ \\
+$[16.0, 18.0)$ & 1D & Thumbnail (Src)$^a$ & 591 & 0.0203 & 0.0723 & $3.58\times$ & $[1.81, 8.79]$ & 0.3\% & 20.5\% $[17.4, 23.9]$ \\
+$[18.0, 19.5)$ & 1D & Thumbnail (Src)$^a$ & 976 & 0.0229 & 0.0653 & $2.83\times$ & $[1.45, 6.01]$ & 1.8\% & 16.9\% $[14.7, 19.4]$ \\
+$[19.5, 22.0)$ & 1D & Thumbnail (Src)$^a$ & 1,555 & 0.0308 & 0.0660 & $2.10\times$ & $[1.12, 4.07]$ & 3.0\% & 14.7\% $[13.1, 16.6]$ \\
+\hline
+All Bright $[7, 13)$ & 2D & 12/12 HP0 (Area) & 1,282 & 0.0192 & 0.1302 & $6.99\times$ & $[3.21, 16.52]$ & 0.23\% & 46.3\% $[43.5, 49.0]$ \\
+All-Sky Thumbnail$^a$ & Mixed & 12/12 HP0 (Src) & 3,664 & 0.0248 & 0.0673 & $2.66\times$ & $[1.37, 5.95]$ & 1.9\% & 17.3\% $[16.1, 18.5]$ \\
+\hline
+\end{tabular}
+\begin{minipage}{0.96\textwidth}
+\vspace{3pt}
+\footnotesize
+\textit{Notes.} $^a$\,The four binned Thumbnail rows ($G\ge14$) sum to $3{,}554$ stars ($5{,}581$ across all nine bins); the remaining $110$ disjoint Thumbnail stars with $G<14$ ($45$ at $G<13$ with $37.8\%>0.15$; $65$ at $13\le G<14$ with $16.9\%>0.15$) are included in the $N=3{,}664$ All-Sky Thumbnail total ($N=5{,}691$ overall). Binomial Wilson 95\% CIs reflect per-star i.i.d.\ sampling; cluster-level dispersion across the 12 HEALPix-0 pixels is reported in Section~\ref{sec:scale}.
+\end{minipage}
+\end{table*}
+
+\subsection{Other Error-Model and Astrophysical-Parameter Recalibrations}
+
+Figure~\ref{fig:scales}a summarizes the broader 80-pair scale-shift landscape (reporting strictly additive median shifts on signed columns and disclosing zero-inflation explicitly):
+\begin{itemize}
+    \item \textit{Bright-star ($G<13$) error-model improvements:} \id{vbroad\ub error} drops by $4.5\times$ ($0.221\times$, median $3.382\rightarrow0.663\,$km\,s$^{-1}$, $N=355$, $\rho=+0.896$) while \id{vbroad} itself remains unchanged ($0.977\times$), meaning legacy \id{vbroad/vbroad\ub error} S/N cuts scale up by $\sim4.5\times$. Likewise, \id{astrometric\ub excess\ub noise} drops to exact zero for $66.0\%$ of clean bright stars ($0.201\times$ on the $N_{\mathrm{pos}} = 436/1{,}282$ positive subset).
+    \item \textit{GSP-Phot recalibration (All-Sky Thumbnail, $N=1{,}506$):} \id{mh} (\id{mh\ub gspphot}) shifts additively by $+0.655\,$dex (median $-0.775\rightarrow-0.061\,$dex, correcting DR3's metal-poor bias), accompanied by upward shifts in \id{ag} ($1.95\times$, $+0.212\,$mag), \id{ebpminrp} ($1.81\times$), and \id{distance\ub gspphot} ($1.67\times$).
+    \item \textit{Expected baseline scaling and scale-stable metrics:} Across the All-Sky Thumbnail ($N=3{,}664$), astrometric, $G$-band, and RVS observation counts scale by $1.84\times$--$1.94\times$ ($66/34 = 1.941$; \id{phot\ub bp/rp\ub n\ub obs} scale by $1.57\times$--$1.76\times$), proper-motion errors by $0.345\times$--$0.349\times$ ($(66/34)^{-1.5}=0.370$), and parallax/RV errors by $0.55\times$--$0.68\times$. Meanwhile, \id{ruwe} ($0.993\times$ All-Sky; $1.006\times$ Bright $G<13$), \id{astrometric\ub gof\ub al} ($-0.15$ All-Sky; $+0.23$ Bright), \id{rv\ub renormalised\ub gof} ($+0.05$ Bright), \id{rv\ub amplitude\ub robust} ($1.14\times$ Bright), \id{mass\ub flame} ($1.00\times$ Bright), \id{radius\ub flame} ($0.99\times$ Bright, $\rho=0.998$), \id{lum\ub flame} ($1.06\times$ Bright), \id{teff\ub gspspec} ($0.99\times$ Bright), and \id{logg\ub gspspec} ($1.03\times$ Bright) exhibit clean scale stability.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig3_dr3_dr4_scale_shifts.pdf}
+\caption{All-sky \textit{Gaia} DR3-to-DR4 column-scale benchmark across $N=5{,}691$ unique, mutually clean (\id{RUWE}~$<1.2$) stars over 12/12 HEALPix-0 pixels. (a)~Pairwise DR4/DR3 median ratios and interquartile ranges highlighting expected 66/34-month baseline gains (blue, with dotted $1.94\times$ and dash-dotted $0.37\times$ reference lines), scale-stable parameters (green), GSP-Phot recalibrations (orange), bright-star error-model improvements (purple), and the DR3$\rightarrow$DR4 IPD observable fix in \id{ipd\ub gof\ub harmonic\ub amplitude} (red). (b)~Stacked $G$-magnitude profile of \id{ipd\ub gof\ub harmonic\ub amplitude}: top panel shows the fraction of clean stars exceeding $0.15$ with Wilson 95\% confidence intervals, resolving the sharp $3.15\times$ boundary step at $G=13.0$ ($47.8\%$ in $[12.5,13.0)$ to $15.2\%$ in $[13,14)$; $3.05\times$ for all $G<13$); bottom panel shows the corresponding pairwise DR4/DR3 median ratio and IQR.}
+\label{fig:scales}
+\end{figure*}
+
+\section{Community Workarounds, Recommended DPAC Fixes, and Reproducibility}
+\label{sec:workarounds}
+
+\subsection{Immediate Workarounds for \textit{Gaia} DR4 Pipeline Authors}
+
+Until ESA DPAC updates the VOParquet headers, upstream TAP unit metadata, or \textit{Gaia} DR4 Known Issues page, users parsing DR4 VOParquet or TAP tables should apply five defensive overrides:
+\begin{enumerate}
+    \item \textit{Orbital and eclipse epochs (all 10 orbital tables):} Ignore \id{ref\ub JD\ub BARYCENTRIC} on \id{t\ub periastron*} and \id{eclipse\ub time\ub *} and compute $\mathrm{BJD}_{\mathrm{TCB}} = 2457936.875 + \text{value}$ explicitly. For \id{GbotObservation\dotb obs\ub time\ub jd} and \id{RvConstrained*\dotb t0\ub rv*}, treat non-zero values as full unoffset Julian Dates (and mask literal \id{0.0} sentinels and negative \id{m2\ub lower} rows in \id{RvConstrainedSingleSystems}).
+    \item \textit{XML sanitization (\id{NEW-01}):} Read \id{NssAccelerationAstro}, \id{NssAccelerationAstroSupp}, and \id{GravLensInputList} directly via Parquet column readers (\id{pyarrow\dotb parquet}) or escape \id{<Fg>} and \id{2021A\&A} before passing \id{IVOA\dotb VOTable-Parquet\dotb content} to \id{astropy\dotb io\dotb votable}.
+    \item \textit{Unit overrides (\id{NEW-02/05/06}, \id{T0-01c}):} Treat \id{ApEmission\dotb activityindex\ub t2\ub *\ub uncertainty} as \id{nm}, \id{AllSourceRvs\dotb scan\ub angle\ub signal\ub significance} as dimensionless, \id{VariAgn\dotb \{linear\ub trend,max\ub slope\}} as \id{mag\,d$^{-1}$}, and \id{NssMultipleOrbits*\dotb arg\ub periastron2*} as degrees.
+    \item \textit{Non-standard time tables (\id{NEW-03/07}):} Treat \id{VariMicrolensing\dotb paczynski*\ub te} as durations, \id{paczynski*\ub tmax} as $\mathrm{BJD}-2455197.5$, and \id{paczynski2\ub t0\ub parallax} as $\mathrm{JD}-2450000.0$; treat \id{GumSn\dotb epoch} as days since explosion, \id{SsoObservation\dotb epoch\ub utc} as Gaiacentric UTC, and \id{SsoObservation\dotb epoch} / \id{CommandedScanLaw\dotb jd\ub time} as Gaiacentric TCB.
+    \item \textit{Bright-star quality cuts:} Do not port DR3 \id{ipd\ub gof\ub harmonic\ub amplitude}~$<0.15$ cuts to DR4 stars with $G<13$ (which discard $46.3\%$ of clean single stars, and $50.2\%$ outside the NEP), and recalibrate \id{vbroad/vbroad\ub error} cuts for the $4.5\times$ uncertainty drop.
+\end{enumerate}
+
+\subsection{Recommended IVOA-Compliant DPAC Remediations and Reproducibility}
+
+Every metadata defect reported here can be remediated cleanly without altering archival science values by:
+\begin{enumerate}
+    \item Replacing the blanket \id{(ucd="time.epoch", unit="d")} exporter rule with explicit per-column \id{<TIMESYS>} bindings conforming to IVOA VOTable 1.5 Section~3.5: \id{timeorigin="2457936.875"} (\id{J2017.5}, \id{TCB}, \id{BARYCENTER}) for all 10 orbital tables and \id{eclipse\ub time\ub *}; \id{timeorigin="JD-origin"} for full-JD columns (\id{GbotObservation\dotb obs\ub time\ub jd}, \id{RvConstrained*\dotb t0\ub rv*}); \id{timeorigin="2450000.0"} for \id{VariMicrolensing\dotb paczynski2\ub t0\ub parallax}; \id{refposition="TOPOCENTER"} (or \id{UNKNOWN} when spacecraft ephemerides are unavailable to clients) for Gaiacentric \id{UTC} and \id{TCB} columns in \id{SsoObservation} and \id{CommandedScanLaw}; and \id{xtype="timestamp"} (with \id{unit} and \id{timeorigin} omitted) for \id{GbotObservation\dotb obs\ub time\ub iso}.
+    \item XML-escaping \id{<DESCRIPTION>} payloads in the VOParquet exporter (\id{NEW-01}) and quoting \id{'jupiterMass'} per VOUnits v1.1 Section~2.11.
+    \item Correcting the four upstream Data Model/TAP physical units and associated UCD1+ v1.6 strings (\id{time.scale} or \id{time.duration} for \id{paczynski*\ub te}; \id{phot.mag;arith.rate} with \id{unit="mag.d**-1"} for \id{VariAgn}; \id{stat.error;spect.index} for \id{ApEmission} uncertainties; \id{stat.fit.chi2} for \id{paczynski2\ub chi2*}), and auditing the nine negative \id{m2\ub lower} and one overflow \id{t\ub periastron} rows in \id{RvConstrainedSingleSystems}.
+\end{enumerate}
+
+All verbatim XML extracts, untouched MD5-verified ESA shards, the complete 142-table classification ledger (\id{archive\ub 142\ub tables\ub audit\dotb csv}), the 80-pair DR3-to-DR4 benchmark table (\id{dr3\ub dr4\ub scale\ub shifts\ub summary\dotb csv}), empirical TAP verification receipts, the standalone live CDN77 reproducer (\id{reproduce\ub dr4\ub tperi\ub bug\dotb py}), and the deterministic offline verification suite (\id{verify\ub release\ub offline\dotb py}, 118/118 SHA-256 checks; plus Track~6D's 12/12 \id{verification\ub assertions\dotb json} receipt) are permanently archived on Zenodo \citep[\id{v1.1.0}, \id{doi:10.5281/zenodo.25419002}; Concept DOI \id{10.5281/zenodo.25403307};][]{Baig2026}, with the full replication scripts (\id{verify\ub all\ub trackD\ub findings\dotb py} and \id{gate4\ub voparquet\ub replication\dotb py}) mirrored at \url{https://github.com/AlchemistChaos/gaia-dr4-dark-companions/releases/tag/v1.1.0}.
+
+\begin{acknowledgments}
+This work has made use of public data from the European Space Agency (ESA) mission \textit{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the \textit{Gaia} Data Processing and Analysis Consortium (DPAC). I thank the ESA \textit{Gaia} Helpdesk team for logging these metadata disclosures under ticket \id{GAIASD-1345} and acknowledge the ARI Heidelberg TAP service. In accordance with AAS Journals generative AI policy, supervised multi-agent workflows powered by Google Antigravity assisted with archive-crawling scripts, empirical verification, adversarial auditing, plotting, and manuscript drafting; I conceived and directed the investigation, independently audited all findings, and accept sole responsibility for all content.
+\end{acknowledgments}
+
+\facilities{Gaia}
+\software{Astropy \citep{Astropy2022}, NumPy \citep{Harris2020}, SciPy \citep{Virtanen2020}, PyArrow (Apache Arrow), Matplotlib \citep{Hunter2007}}
+
+\begin{thebibliography}{}
+\bibitem[Astropy Collaboration et al.(2022)]{Astropy2022} Astropy Collaboration, Price-Whelan, A.~M., Lim, P.~L., et al.\ 2022, \apj, 935, 167
+\bibitem[Baig(2026)]{Baig2026} Baig, R.\ 2026, Zenodo, doi:10.5281/zenodo.25419002
+\bibitem[de Bruijne et al.(2026)]{deBruijne2026} de Bruijne, J.~H.~J., Massalkhi, S., C\'anovas, H., et al.\ 2026, arXiv:2612.02808
+\bibitem[Gaia Collaboration et al.(2026a)]{Brown2026} Gaia Collaboration, Brown, A.~G.~A., Vallenari, A., et al.\ 2026a, arXiv:2612.06191
+\bibitem[Gaia Collaboration et al.(2026b)]{Mazeh2026} Gaia Collaboration, Mazeh, T., Panuzzo, P., et al.\ 2026b, arXiv:2612.04279
+\bibitem[Harris et al.(2020)]{Harris2020} Harris, C.~R., Millman, K.~J., van der Walt, S.~J., et al.\ 2020, \nat, 585, 357
+\bibitem[Hern\'andez et al.(2026)]{Hernandez2026} Hern\'andez, J., Lindegren, L., Klioner, S., et al.\ 2026, arXiv:2612.03167
+\bibitem[Hunter(2007)]{Hunter2007} Hunter, J.~D.\ 2007, Computing in Science \& Engineering, 9, 90
+\bibitem[Ochsenbein et al.(2025)]{Ochsenbein2025} Ochsenbein, F., Williams, R., Davenhall, C., et al.\ 2025, IVOA Recommendation: VOTable Format Definition, Version 1.5 (2025 January 16)
+\bibitem[Taylor(2005)]{Taylor2005} Taylor, M.~B.\ 2005, in ASP Conf.\ Ser.\ 347, ADASS XIV, ed.\ P.\ Shopbell, M.\ Britton, \& R.\ Ebert (San Francisco, CA: ASP), 29
+\bibitem[Taylor et al.(2025)]{Taylor2025} Taylor, M., Pineau, F.-X., Dubois-Felsmann, G., \& Sip\"ocz, B.\ 2025, IVOA Note: Parquet in the VO, Version 1.0 (2025 January 16)
+\bibitem[Virtanen et al.(2020)]{Virtanen2020} Virtanen, P., Gommers, R., Oliphant, T.~E., et al.\ 2020, Nature Methods, 17, 261
+\end{thebibliography}
+
+\end{document}
