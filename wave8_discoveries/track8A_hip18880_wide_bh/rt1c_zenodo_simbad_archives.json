@@ -1,0 +1,46 @@
+{
+  "cadc_obscore": {
+    "http": 200,
+    "text": "obs_collection,instrument_name,target_name,t_min,t_max,em_min,em_max\nTESS,Photometer,FIELD,58838.81649074074,58838.83732384259,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,58829.12919216435,58829.15002525463,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59914.783740266204,59914.78605484954,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59911.37400885417,59911.3763234375,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59911.135581724535,59911.13789630787,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59910.21891063658,59910.22122521991,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59914.45040685185,59914.452721435184,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59914.51985133102,59914.52216591435,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59910.568449224535,59910.57076380787,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59914.841610625,59914.84392520833,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59912.29530931713,59912.297623900464,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59911.43187951389,59911.43419409722,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59910.73048706019,59910.73280164352,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59912.72355162037,59912.725866203706,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59915.783739363425,59915.78605394676,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59914.383277175926,59914.38559175926,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59915.12864755787,59915.1309621412,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59910.07076193287,59910.0730765162,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59912.13558644676,59912.137901030095,6.0E-7,1.0E-6\nTESS,Photometer,FIELD,59914.397166076385,59914.399480659726"
+  },
+  "heasarc_cone": {
+    "swiftmastr": {
+      "http": 200,
+      "hits": 0,
+      "snip": ""
+    },
+    "rosmaster": {
+      "http": 200,
+      "hits": 0,
+      "snip": ""
+    },
+    "xmmmaster": {
+      "http": 200,
+      "hits": 0,
+      "snip": ""
+    },
+    "chanmaster": {
+      "http": 200,
+      "hits": 0,
+      "snip": ""
+    },
+    "iuemaster": {
+      "http": 200,
+      "hits": 0,
+      "snip": ""
+    }
+  },
+  "zenodo": {
+    "records": 112,
+    "files_ok": 146,
+    "mb": 74.67,
+    "hits": [
+      {
+        "needle": "3409965993053229952",
+        "where": "zenodo:25110127:meta",
+        "snippet": "I + F0V+F0V triple, and flags isolated accelerator Gaia DR4 3409965993053229952 for 1 RV in 2026.</li></ol>\", \"access_right\": \"open\", \"creators\": [{\"name\": \"Sharma, Nikhil Vinay\", "
+      }
+    ]
+  },
+  "arxiv": []
+}
