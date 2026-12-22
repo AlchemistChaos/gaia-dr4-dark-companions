@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="vari_pms_oscillator">
+      <DESCRIPTION>
+        This table describes the pre-main sequence oscillators.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_frequencies"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of frequencies stored
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pms_frequencies_g"
+             datatype="double"
+             arraysize="*"
+             ucd="src.var.pulse"
+             unit="d**-1">
+        <DESCRIPTION>
+          Final frequencies in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pms_frequencies_g_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.pulse"
+             unit="d**-1">
+        <DESCRIPTION>
+          Final frequency errors in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pms_amplitudes_g"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude"
+             unit="mmag">
+        <DESCRIPTION>
+          Final amplitudes in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pms_amplitudes_g_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.amplitude"
+             unit="mmag">
+        <DESCRIPTION>
+          Final amplitude errors in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pms_phases_g"
+             datatype="float"
+             arraysize="*"
+             ucd="time.phase"
+             unit="rad">
+        <DESCRIPTION>
+          Final phases in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pms_phases_g_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;time.phase"
+             unit="rad">
+        <DESCRIPTION>
+          Final phase errors in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sn_freq_g"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          Signal-To-Noise ratio for frequencies in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="membership_pms_osc"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="src.class">
+        <DESCRIPTION>
+          Membership to the classes of PMS Oscillator
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

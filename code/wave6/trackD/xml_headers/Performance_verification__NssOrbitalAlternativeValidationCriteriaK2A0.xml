@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="nss_orbital_alternative_validation_criteria_k2_a0">
+      <DESCRIPTION>
+        This table provides additional statistical criteria which allow for advanced filtering of the two-Keplerian (three-body) astrometric solutions. It also provides the mutual inclination posteriors for these three-body systems.
+      </DESCRIPTION>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source Identifier (DR4)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="solution_type"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.note">
+        <DESCRIPTION>
+          NSS model adopted
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="solution_origin"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Origin of the solution in the archive
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_type"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Type of the selected model (K2A0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="strict_sample"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Whether the target belongs to the strict sample
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dbic_k0"
+             datatype="float"
+             ucd="stat.fit">
+        <DESCRIPTION>
+          min(BIC K0A*H*) - BIC model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dbic_k1"
+             datatype="float"
+             ucd="stat.fit">
+        <DESCRIPTION>
+          min(BIC K1A*H*) - BIC model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dbic_k1_hp"
+             datatype="float"
+             ucd="stat.fit">
+        <DESCRIPTION>
+          min(BIC K1A*H+) - BIC model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dbic_k2_hp"
+             datatype="float"
+             ucd="stat.fit">
+        <DESCRIPTION>
+          min(BIC K2A0H+) - BIC model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="periodogram_period"
+             datatype="float"
+             ucd="time.period"
+             unit="d">
+        <DESCRIPTION>
+          Period of the highest peak in the first periodogram
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="periodogram_log10fap"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          False alarm probability (log10) of the first periodogram
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="periodogram2_period"
+             datatype="float"
+             ucd="time.period"
+             unit="d">
+        <DESCRIPTION>
+          Period of the highest peak in the second periodogram
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="periodogram2_log10fap"
+             datatype="float"
+             ucd="stat">
+        <DESCRIPTION>
+          False alarm probability (log10) of the second periodogram
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reduced_chi2_with_jitter"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          Reduced chi2 of the model, including the jitter term in the uncertainties
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reduced_chi2_without_jitter"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          Reduced chi2 of the model, without the jitter term in the uncertainties
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dfreq_h3"
+             datatype="double"
+             ucd="stat.value"
+             unit="d**-1">
+        <DESCRIPTION>
+          Frequency difference between the highest peaks in the first periodogram
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dfreq2_h3"
+             datatype="double"
+             ucd="stat.value"
+             unit="d**-1">
+        <DESCRIPTION>
+          Frequency difference between the highest peaks in the second periodogram
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="scanangle_ampl_h3"
+             datatype="float"
+             ucd="stat.param"
+             unit="mas">
+        <DESCRIPTION>
+          Fitted amplitude of the scan-angle 3rd harmonics in the model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="scanangle_ampl_h3_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="mas">
+        <DESCRIPTION>
+          Uncertainty on the amplitude of the scan-angle 3rd harmonics
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis_h3"
+             datatype="float"
+             ucd="stat.param"
+             unit="mas">
+        <DESCRIPTION>
+          Semi-major axis of the first Keplerian in the model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis_h3_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="mas">
+        <DESCRIPTION>
+          Uncertainty on the semi-major axis of the first Keplerian in the scan-angle 3rd harmonics model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis2_h3"
+             datatype="float"
+             ucd="stat.param"
+             unit="mas">
+        <DESCRIPTION>
+          Semi-major axis of the second Keplerian in the model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis2_h3_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="mas">
+        <DESCRIPTION>
+          Uncertainty on the semi-major axis of the second Keplerian in the scan-angle 3rd harmonics model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_inner"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Mass used for the inner companion to compute the Hill stability criterion
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_inner_origin"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Origin of the mass used for the inner companion to compute the Hill stability criterion
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_outer"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Mass used for the outer companion to compute the Hill stability criterion
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_outer_origin"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Origin of the mass used for the outer companion to compute the Hill stability criterion
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hill_ratio"
+             datatype="float"
+             ucd="phys">
+        <DESCRIPTION>
+          Hill stability criterion
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mutual_inclination_posterior"
+             datatype="float"
+             arraysize="*"
+             ucd="stat">
+        <DESCRIPTION>
+          Posterior probability for the mutual inclination between both orbits.
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

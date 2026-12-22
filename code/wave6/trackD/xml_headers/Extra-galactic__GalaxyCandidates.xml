@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="galaxy_candidates">
+      <DESCRIPTION>
+        This table contains parameters derived from various modules dedicated to the classification and characterisation of sources considered as galaxy candidates.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Unique source identifier (unique within a particular Data Release)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vari_best_class_name"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Name of photometric variability best class as listed in Gaia source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vari_best_class_prob"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from the variability classification result corresponding to the variability best class, when available
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_combmod_galaxy"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-Combmod of being a galaxy (data used: BP/RP spectrum, photometry, astrometry)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_combmod_quasar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-Combmod of being a quasar (data used: BP/RP spectrum, photometry, astrometry)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its Combmod classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc_alpha"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its CombmodAlpha classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc_supp"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its CombmodSupp classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc_allos"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its Allosmod classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc_spec"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its Specmod classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc_spec_supp"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its SpecmodSupp classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc_joint"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its Specmod and Allosmod classifiers
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_dsc"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag reporting the DSC processing status per source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_oa"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by OA in the neuron that represents the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_uca"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by UCA in the neuron that represents the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redshift_ugc"
+             datatype="float"
+             ucd="src.redshift">
+        <DESCRIPTION>
+          Redshift from UGC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redshift_ugc_lower"
+             datatype="float"
+             ucd="stat.value;src.redshift">
+        <DESCRIPTION>
+          Redshift prediction lower limit from UGC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redshift_ugc_upper"
+             datatype="float"
+             ucd="stat.value;src.redshift">
+        <DESCRIPTION>
+          Redshift prediction upper limit from UGC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_transits_af"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of AF transits used for the morphological analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_transits_sm"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of SM transits used for the morphological analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="angular_coverage_af"
+             datatype="float"
+             ucd="instr.tel;instr.fov">
+        <DESCRIPTION>
+          Angular coverage of AF transits used for the morphological analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="angular_coverage_sm"
+             datatype="float"
+             ucd="instr.tel;instr.fov">
+        <DESCRIPTION>
+          Angular coverage of SM transits used for the morphological analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="posangle_sersic"
+             datatype="double"
+             ucd="pos.posAng"
+             unit="deg">
+        <DESCRIPTION>
+          Fitted position angle of the source for the Sérsic Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="posangle_sersic_error"
+             datatype="double"
+             ucd="stat.error;pos.posAng"
+             unit="deg">
+        <DESCRIPTION>
+          Error on the fitted position angle of the source for the Sérsic Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intensity_sersic"
+             datatype="double"
+             ucd="phot.flux;em.opt"
+             unit="'electron'.s**-1.pixel**-1">
+        <DESCRIPTION>
+          Fitted intensity of the source for the Sérsic Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intensity_sersic_error"
+             datatype="double"
+             ucd="stat.error;phot.flux;em.opt"
+             unit="'electron'.s**-1.pixel**-1">
+        <DESCRIPTION>
+          Error on the fitted intensity of the source at effective radius radiusSersic
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_sersic"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Fitted effective radius of the source for the Sérsic Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_sersic_error"
+             datatype="double"
+             ucd="stat.error;phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Error on the fitted effective radius of the source for the Sérsic Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ellipticity_sersic"
+             datatype="double"
+             ucd="src.ellipticity">
+        <DESCRIPTION>
+          Fitted ellipticity of source for the Sérsic Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ellipticity_sersic_error"
+             datatype="double"
+             ucd="stat.error;src.ellipticity">
+        <DESCRIPTION>
+          Error on the fitted ellipticity of the source for the Sérsic Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_sersic"
+             datatype="float"
+             ucd="src.morph.param">
+        <DESCRIPTION>
+          Fitted Sérsic Index for Sérsic Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_sersic_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Error on the fitted Sérsic Index for Sérsic Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="l2_sersic"
+             datatype="double"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          L2 norm for the Sérsic Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_sersic"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicative of processing or scientific quality for the morphological parameters fitting for the Sérsic Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="posangle_de_vaucouleurs"
+             datatype="double"
+             ucd="pos.posAng"
+             unit="deg">
+        <DESCRIPTION>
+          Fitted position angle of the source for the de Vaucouleurs Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="posangle_de_vaucouleurs_error"
+             datatype="double"
+             ucd="stat.error;pos.posAng"
+             unit="deg">
+        <DESCRIPTION>
+          Error on the fitted position angle of the source for the de Vaucouleurs Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intensity_de_vaucouleurs"
+             datatype="double"
+             ucd="phot.flux;em.opt"
+             unit="'electron'.s**-1.pixel**-1">
+        <DESCRIPTION>
+          Fitted intensity of the source for the de Vaucouleurs Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intensity_de_vaucouleurs_error"
+             datatype="double"
+             ucd="stat.error;phot.flux;em.opt"
+             unit="'electron'.s**-1.pixel**-1">
+        <DESCRIPTION>
+          Error on the fitted intensity of the bulge for the de Vaucouleurs Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_de_vaucouleurs"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Fitted effective radius of the source for de Vaucouleurs Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_de_vaucouleurs_error"
+             datatype="double"
+             ucd="stat.error;phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Error on the fitted effective radius of the source for the de Vaucouleurs Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ellipticity_de_vaucouleurs"
+             datatype="double"
+             ucd="src.ellipticity">
+        <DESCRIPTION>
+          Fitted ellipticity of source for the de Vaucouleurs Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ellipticity_de_vaucouleurs_error"
+             datatype="double"
+             ucd="stat.error;src.ellipticity">
+        <DESCRIPTION>
+          Error on the fitted ellipticity of the source for the de Vaucouleurs Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="l2_de_vaucouleurs"
+             datatype="double"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          L2 norm for the de Vaucouleurs Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_de_vaucouleurs"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicative of processing or scientific quality for the morphological parameters fitting for the de Vaucouleurs Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="posangle_combined"
+             datatype="double"
+             ucd="pos.posAng"
+             unit="deg">
+        <DESCRIPTION>
+          Fitted position angle of the source for the combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="posangle_combined_error"
+             datatype="double"
+             ucd="stat.error;pos.posAng"
+             unit="deg">
+        <DESCRIPTION>
+          Error on the fitted position angle of the source for the combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intensity_bulge_combined"
+             datatype="double"
+             ucd="phot.flux;em.opt"
+             unit="'electron'.s**-1.pixel**-1">
+        <DESCRIPTION>
+          Fitted intensity of the bulge for the combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intensity_bulge_combined_error"
+             datatype="double"
+             ucd="stat.error;phot.flux;em.opt"
+             unit="'electron'.s**-1.pixel**-1">
+        <DESCRIPTION>
+          Error on the fitted intensity of the bulge for the combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_bulge_combined"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Fitted effective radius of the bulge for combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_bulge_combined_error"
+             datatype="double"
+             ucd="stat.error;phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Error on the fitted effective radius of the bulge for the combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intensity_disc_combined"
+             datatype="double"
+             ucd="phot.flux;em.opt"
+             unit="'electron'.s**-1.pixel**-1">
+        <DESCRIPTION>
+          Fitted intensity of the disc for the combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intensity_disc_combined_error"
+             datatype="double"
+             ucd="stat.error;phot.flux;em.opt"
+             unit="'electron'.s**-1.pixel**-1">
+        <DESCRIPTION>
+          Error on the fitted intensity of the disc for the combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_disc_combined"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Fitted effective radius of the disc for combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_disc_combined_error"
+             datatype="double"
+             ucd="stat.error;phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Error on the fitted effective radius of the disc for the combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ellipticity_combined"
+             datatype="double"
+             ucd="src.ellipticity">
+        <DESCRIPTION>
+          Fitted ellipticity of source for the combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ellipticity_combined_error"
+             datatype="double"
+             ucd="stat.error;src.ellipticity">
+        <DESCRIPTION>
+          Error on the fitted ellipticity of the source for the combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="l2_combined"
+             datatype="double"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          L2 norm for the combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_combined"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicative of processing or scientific quality for the morphological parameters fitting for the combined (bulge+disc) Profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_selection_flags"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Bit indicative of whether the input data from a given module met the source list eligibility criteria for the source of interest
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

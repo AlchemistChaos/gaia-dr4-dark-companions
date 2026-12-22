@@ -1,0 +1,780 @@
+{
+  "downloaded_mb": 5.817,
+  "results": {
+    "OnboardSsoAfDetection": {
+      "key": "Gaia/gdr4/Performance_verification/OnboardSsoAfDetection/data/OnboardSsoAfDetection.parquet",
+      "file_size_bytes": 731207762,
+      "rg0_rows": 1811926,
+      "num_row_groups": 6,
+      "footer_stats": {
+        "epoch": {
+          "compressed_bytes_rg0": 13497297,
+          "num_values_rg0": 1811926,
+          "footer_min": 1666.4581096,
+          "footer_max": 3671.8915267,
+          "footer_null_count": 0
+        }
+      },
+      "sampled_stats": {}
+    },
+    "GravLensObservation": {
+      "key": "Gaia/gdr4/Extra-galactic/GravLensObservation/data/region=000/sector_001/GravLensObservation_000_001_001.parquet",
+      "file_size_bytes": 35675583,
+      "rg0_rows": 600004,
+      "num_row_groups": 1,
+      "footer_stats": {
+        "epoch": {
+          "compressed_bytes_rg0": 4360996,
+          "num_values_rg0": 600004,
+          "footer_min": 1704.8680829747123,
+          "footer_max": 3667.1009675516616,
+          "footer_null_count": 0
+        }
+      },
+      "sampled_stats": {}
+    },
+    "GravLensOutlier": {
+      "key": "Gaia/gdr4/Extra-galactic/GravLensOutlier/data/region=000/sector_001/GravLensOutlier_000_001_001.parquet",
+      "file_size_bytes": 3592293,
+      "rg0_rows": 62428,
+      "num_row_groups": 1,
+      "footer_stats": {
+        "epoch": {
+          "compressed_bytes_rg0": 430305,
+          "num_values_rg0": 62428,
+          "footer_min": 1704.8680829020047,
+          "footer_max": 3667.100215366328,
+          "footer_null_count": 0
+        }
+      },
+      "sampled_stats": {
+        "epoch": {
+          "n_valid": 62428,
+          "min": 1704.8680829020047,
+          "p05": 1822.784780680755,
+          "median": 2248.568253782176,
+          "p95": 3556.103673493294,
+          "max": 3667.100215366328
+        }
+      }
+    },
+    "CrowdedFieldImageSummary": {
+      "key": "Gaia/gdr4/Crowded_fields/CrowdedFieldImageSummary/data/cf_region=BAADE_S_WINDOW/sector_001/CrowdedFieldImageSummary_BAADE_S_WINDOW_001_001.parquet",
+      "file_size_bytes": 188827,
+      "rg0_rows": 850,
+      "num_row_groups": 1,
+      "footer_stats": {
+        "image_start_time": {
+          "compressed_bytes_rg0": 4347,
+          "num_values_rg0": 850,
+          "footer_min": 1882.9602356676521,
+          "footer_max": 3572.4956152063787,
+          "footer_null_count": 0
+        },
+        "image_end_time": {
+          "compressed_bytes_rg0": 4363,
+          "num_values_rg0": 850,
+          "footer_min": 1882.9606407345912,
+          "footer_max": 3572.4960201979334,
+          "footer_null_count": 0
+        }
+      },
+      "sampled_stats": {
+        "image_start_time": {
+          "n_valid": 850,
+          "min": 1882.9602356676521,
+          "p05": 1909.1310664994971,
+          "median": 2671.096619777585,
+          "p95": 3542.8730373940652,
+          "max": 3572.4956152063787
+        },
+        "image_end_time": {
+          "n_valid": 850,
+          "min": 1882.9606407345912,
+          "p05": 1909.1312130840013,
+          "median": 2671.096945779488,
+          "p95": 3542.873085925329,
+          "max": 3572.4960201979334
+        }
+      }
+    },
+    "CrowdedFieldEpochPhotometry": {
+      "key": "Gaia/gdr4/Crowded_fields/CrowdedFieldEpochPhotometry/data/region=7000333/sector_001/CrowdedFieldEpochPhotometry_7000333_001_001.parquet",
+      "file_size_bytes": 60164717,
+      "rg0_rows": 2806006,
+      "num_row_groups": 1,
+      "footer_stats": {
+        "g_obs_time": {
+          "compressed_bytes_rg0": 9953946,
+          "num_values_rg0": 2806006,
+          "footer_min": 1882.96119076483,
+          "footer_max": 3572.495163969094,
+          "footer_null_count": 0
+        }
+      },
+      "sampled_stats": {}
+    },
+    "RvsTransitDescription": {
+      "key": "Gaia/gdr4/Spectroscopy/RvsTransitDescription/data/region=000/sector_001/RvsTransitDescription_000_001_001.parquet",
+      "file_size_bytes": 171387803,
+      "rg0_rows": 5290100,
+      "num_row_groups": 2,
+      "footer_stats": {
+        "ccd_obs_times": {
+          "compressed_bytes_rg0": 80318851,
+          "num_values_rg0": 15870300,
+          "footer_min": 26619269752561324,
+          "footer_max": 196156349539144924,
+          "footer_null_count": 0
+        }
+      },
+      "sampled_stats": {}
+    },
+    "RvsEpochParametersDouble": {
+      "key": "Gaia/gdr4/Spectroscopy/RvsEpochParametersDouble/data/region=000/sector_001/RvsEpochParametersDouble_000_001_001.parquet",
+      "file_size_bytes": 181421,
+      "rg0_rows": 1736,
+      "num_row_groups": 1,
+      "footer_stats": {
+        "obs_time_rv": {
+          "compressed_bytes_rg0": 12679,
+          "num_values_rg0": 1736,
+          "footer_min": 1705.4411235525959,
+          "footer_max": 3666.850219248894,
+          "footer_null_count": 0
+        },
+        "obs_time_bary_corr": {
+          "compressed_bytes_rg0": 10737,
+          "num_values_rg0": 1736,
+          "footer_min": -353971582337,
+          "footer_max": 363128756662,
+          "footer_null_count": 0
+        }
+      },
+      "sampled_stats": {
+        "obs_time_rv": {
+          "n_valid": 1736,
+          "min": 1705.4411235525959,
+          "p05": 1843.8052515760428,
+          "median": 3180.754947881632,
+          "p95": 3646.6468170799285,
+          "max": 3666.850219248894
+        },
+        "obs_time_bary_corr": {
+          "n_valid": 1736,
+          "min": -353971582337.0,
+          "p05": -344532803016.75,
+          "median": 151377194426.5,
+          "p95": 359251484661.5,
+          "max": 363128756662.0
+        }
+      }
+    },
+    "ApRvsEpoch": {
+      "key": "Gaia/gdr4/Astrophysical_parameters/ApRvsEpoch/data/region=000/sector_001/ApRvsEpoch_000_001_001.parquet",
+      "file_size_bytes": 93336,
+      "rg0_rows": 131,
+      "num_row_groups": 1,
+      "footer_stats": {
+        "observation_time": {
+          "compressed_bytes_rg0": 1074,
+          "num_values_rg0": 131,
+          "footer_min": 2.6786021072894204e+16,
+          "footer_max": 1.9607077180608858e+17,
+          "footer_null_count": 0
+        }
+      },
+      "sampled_stats": {
+        "observation_time": {
+          "n_valid": 131,
+          "min": 2.6786021072894204e+16,
+          "p05": 3.701037662262571e+16,
+          "median": 1.382937743448474e+17,
+          "p95": 1.9433739354758227e+17,
+          "max": 1.9607077180608858e+17
+        }
+      }
+    },
+    "ApXpEpoch": {
+      "key": "Gaia/gdr4/Astrophysical_parameters/ApXpEpoch/data/region=000/sector_001/ApXpEpoch_000_001_001.parquet",
+      "file_size_bytes": 59802,
+      "rg0_rows": 2293,
+      "num_row_groups": 1,
+      "footer_stats": {
+        "observation_time": {
+          "compressed_bytes_rg0": 17089,
+          "num_values_rg0": 2293,
+          "footer_min": 2.6742574539303904e+16,
+          "footer_max": 1.961070045859883e+17,
+          "footer_null_count": 0
+        }
+      },
+      "sampled_stats": {
+        "observation_time": {
+          "n_valid": 2293,
+          "min": 2.6742574539303904e+16,
+          "p05": 3.7806530955271496e+16,
+          "median": 1.5381202955152186e+17,
+          "p95": 1.9445455685759766e+17,
+          "max": 1.961070045859883e+17
+        }
+      }
+    },
+    "ApEmission": {
+      "key": "Gaia/gdr4/Astrophysical_parameters/ApEmission/data/region=000/sector_001/ApEmission_000_001_001.parquet",
+      "file_size_bytes": 7771896,
+      "rg0_rows": 67417,
+      "num_row_groups": 1,
+      "footer_stats": {
+        "activityindex": {
+          "compressed_bytes_rg0": 162737,
+          "num_values_rg0": 67417,
+          "footer_min": -0.09471502900123596,
+          "footer_max": 0.10890085250139236,
+          "footer_null_count": 25019
+        },
+        "activityindex_uncertainty": {
+          "compressed_bytes_rg0": 161536,
+          "num_values_rg0": 67417,
+          "footer_min": 4.4693104428006336e-05,
+          "footer_max": 0.17480318248271942,
+          "footer_null_count": 25019
+        },
+        "activityindex_t1_spec": {
+          "compressed_bytes_rg0": 33276,
+          "num_values_rg0": 67417,
+          "footer_min": -0.03148317337036133,
+          "footer_max": 0.06868669390678406,
+          "footer_null_count": 60643
+        },
+        "activityindex_t1_spec_uncertainty": {
+          "compressed_bytes_rg0": 32519,
+          "num_values_rg0": 67417,
+          "footer_min": 7.752182864351198e-05,
+          "footer_max": 0.0076600369065999985,
+          "footer_null_count": 60643
+        },
+        "activityindex_t2_spec": {
+          "compressed_bytes_rg0": 33405,
+          "num_values_rg0": 67417,
+          "footer_min": -0.04737019166350365,
+          "footer_max": 0.08952030539512634,
+          "footer_null_count": 60643
+        },
+        "activityindex_t2_spec_uncertainty": {
+          "compressed_bytes_rg0": 32532,
+          "num_values_rg0": 67417,
+          "footer_min": 7.440369518008083e-05,
+          "footer_max": 0.009141888469457626,
+          "footer_null_count": 60643
+        },
+        "activityindex_t3_spec": {
+          "compressed_bytes_rg0": 33220,
+          "num_values_rg0": 67417,
+          "footer_min": -0.03619837760925293,
+          "footer_max": 0.09074375778436661,
+          "footer_null_count": 60643
+        },
+        "activityindex_t3_spec_uncertainty": {
+          "compressed_bytes_rg0": 32506,
+          "num_values_rg0": 67417,
+          "footer_min": 7.852230191929266e-05,
+          "footer_max": 0.007817331701517105,
+          "footer_null_count": 60643
+        },
+        "activityindex_t1_phot": {
+          "compressed_bytes_rg0": 163648,
+          "num_values_rg0": 67417,
+          "footer_min": -0.13743464648723602,
+          "footer_max": 0.13648958504199982,
+          "footer_null_count": 25245
+        },
+        "activityindex_t1_phot_uncertainty": {
+          "compressed_bytes_rg0": 160437,
+          "num_values_rg0": 67417,
+          "footer_min": 7.752182864351198e-05,
+          "footer_max": 0.47431209683418274,
+          "footer_null_count": 25245
+        },
+        "activityindex_t2_phot": {
+          "compressed_bytes_rg0": 164373,
+          "num_values_rg0": 67417,
+          "footer_min": -0.2024775892496109,
+          "footer_max": 0.21135248243808746,
+          "footer_null_count": 25245
+        },
+        "activityindex_t2_phot_uncertainty": {
+          "compressed_bytes_rg0": 160541,
+          "num_values_rg0": 67417,
+          "footer_min": 7.18268274795264e-05,
+          "footer_max": 0.22238482534885406,
+          "footer_null_count": 25245
+        },
+        "activityindex_t3_phot": {
+          "compressed_bytes_rg0": 163573,
+          "num_values_rg0": 67417,
+          "footer_min": -0.22070938348770142,
+          "footer_max": 0.21105076372623444,
+          "footer_null_count": 25245
+        },
+        "activityindex_t3_phot_uncertainty": {
+          "compressed_bytes_rg0": 160446,
+          "num_values_rg0": 67417,
+          "footer_min": 7.852230191929266e-05,
+          "footer_max": 0.12541256844997406,
+          "footer_null_count": 25245
+        },
+        "activityindex_t1_espcs": {
+          "compressed_bytes_rg0": 95317,
+          "num_values_rg0": 67417,
+          "footer_min": -0.09723293036222458,
+          "footer_max": 0.13030104339122772,
+          "footer_null_count": 43801
+        },
+        "activityindex_t1_espcs_uncertainty": {
+          "compressed_bytes_rg0": 93975,
+          "num_values_rg0": 67417,
+          "footer_min": 0.00013884138024877757,
+          "footer_max": 0.47431209683418274,
+          "footer_null_count": 43801
+        },
+        "activityindex_t2_espcs": {
+          "compressed_bytes_rg0": 95629,
+          "num_values_rg0": 67417,
+          "footer_min": -0.16215656697750092,
+          "footer_max": 0.20135720074176788,
+          "footer_null_count": 43801
+        },
+        "activityindex_t2_espcs_uncertainty": {
+          "compressed_bytes_rg0": 94032,
+          "num_values_rg0": 67417,
+          "footer_min": 0.00013173908519092947,
+          "footer_max": 0.22238482534885406,
+          "footer_null_count": 43801
+        },
+        "activityindex_t3_espcs": {
+          "compressed_bytes_rg0": 95347,
+          "num_values_rg0": 67417,
+          "footer_min": -0.20463910698890686,
+          "footer_max": 0.21163122355937958,
+          "footer_null_count": 43801
+        },
+        "activityindex_t3_espcs_uncertainty": {
+          "compressed_bytes_rg0": 93953,
+          "num_values_rg0": 67417,
+          "footer_min": 0.00013750785728916526,
+          "footer_max": 0.12541256844997406,
+          "footer_null_count": 43801
+        }
+      },
+      "sampled_stats": {
+        "activityindex": {
+          "n_valid": 42398,
+          "min": -0.09471502900123596,
+          "p05": -0.003950402466580272,
+          "median": 0.012125242967158556,
+          "p95": 0.03473783303052188,
+          "max": 0.10890085250139236
+        },
+        "activityindex_uncertainty": {
+          "n_valid": 42398,
+          "min": 4.4693104428006336e-05,
+          "p05": 0.0006059042527340353,
+          "median": 0.004469068022444844,
+          "p95": 0.010045908065512778,
+          "max": 0.17480318248271942
+        },
+        "activityindex_t1_spec": {
+          "n_valid": 6774,
+          "min": -0.03148317337036133,
+          "p05": -0.009322807379066943,
+          "median": 0.006867147283628583,
+          "p95": 0.02638350203633308,
+          "max": 0.06868669390678406
+        },
+        "activityindex_t1_spec_uncertainty": {
+          "n_valid": 6774,
+          "min": 7.752182864351198e-05,
+          "p05": 0.00045186691568233073,
+          "median": 0.0017126695602200925,
+          "p95": 0.0037396945408545404,
+          "max": 0.0076600369065999985
+        },
+        "activityindex_t2_spec": {
+          "n_valid": 6774,
+          "min": -0.04737019166350365,
+          "p05": -0.012642000103369353,
+          "median": 0.0052709514275193214,
+          "p95": 0.02581156315281987,
+          "max": 0.08952030539512634
+        },
+        "activityindex_t2_spec_uncertainty": {
+          "n_valid": 6774,
+          "min": 7.440369518008083e-05,
+          "p05": 0.00041020444041350856,
+          "median": 0.0016416854341514409,
+          "p95": 0.0036538947955705196,
+          "max": 0.009141888469457626
+        },
+        "activityindex_t3_spec": {
+          "n_valid": 6774,
+          "min": -0.03619837760925293,
+          "p05": -0.009922443749383092,
+          "median": 0.008077418431639671,
+          "p95": 0.027516094874590634,
+          "max": 0.09074375778436661
+        },
+        "activityindex_t3_spec_uncertainty": {
+          "n_valid": 6774,
+          "min": 7.852230191929266e-05,
+          "p05": 0.0004350894203525968,
+          "median": 0.0017080443212762475,
+          "p95": 0.0037748022121377274,
+          "max": 0.007817331701517105
+        },
+        "activityindex_t1_phot": {
+          "n_valid": 42172,
+          "min": -0.13743464648723602,
+          "p05": -0.012645732378587127,
+          "median": 0.01002452289685607,
+          "p95": 0.036726395785808566,
+          "max": 0.13648958504199982
+        },
+        "activityindex_t1_phot_uncertainty": {
+          "n_valid": 42172,
+          "min": 7.752182864351198e-05,
+          "p05": 0.0010810737090650947,
+          "median": 0.007785147055983543,
+          "p95": 0.017338244337588543,
+          "max": 0.47431209683418274
+        },
+        "activityindex_t2_phot": {
+          "n_valid": 42172,
+          "min": -0.2024775892496109,
+          "p05": -0.011863844702020286,
+          "median": 0.010069490410387516,
+          "p95": 0.041550257615745025,
+          "max": 0.21135248243808746
+        },
+        "activityindex_t2_phot_uncertainty": {
+          "n_valid": 42172,
+          "min": 7.18268274795264e-05,
+          "p05": 0.0010221310774795713,
+          "median": 0.007657734677195549,
+          "p95": 0.01718493197113275,
+          "max": 0.22238482534885406
+        },
+        "activityindex_t3_phot": {
+          "n_valid": 42172,
+          "min": -0.22070938348770142,
+          "p05": -0.010643482627347111,
+          "median": 0.011732115410268307,
+          "p95": 0.042790720611810676,
+          "max": 0.21105076372623444
+        },
+        "activityindex_t3_phot_uncertainty": {
+          "n_valid": 42172,
+          "min": 7.852230191929266e-05,
+          "p05": 0.001071147999027744,
+          "median": 0.007915240712463856,
+          "p95": 0.017727123387157914,
+          "max": 0.12541256844997406
+        }
+      }
+    },
+    "AllSourceRvs": {
+      "key": "Gaia/gdr4/All-source/AllSourceRvs/data/region=000/sector_001/AllSourceRvs_000_001_001.parquet",
+      "file_size_bytes": 25660129,
+      "rg0_rows": 240996,
+      "num_row_groups": 1,
+      "footer_stats": {
+        "radial_velocity_scan_angle": {
+          "compressed_bytes_rg0": 213084,
+          "num_values_rg0": 240996,
+          "footer_min": -443.6197204589844,
+          "footer_max": 563.4881591796875,
+          "footer_null_count": 193146
+        },
+        "scan_angle_signal_significance": {
+          "compressed_bytes_rg0": 205323,
+          "num_values_rg0": 240996,
+          "footer_min": 0.005572643596678972,
+          "footer_max": 38.38031005859375,
+          "footer_null_count": 193146
+        },
+        "scan_angle_signal_amplitude": {
+          "compressed_bytes_rg0": 212254,
+          "num_values_rg0": 240996,
+          "footer_min": 0.004430106841027737,
+          "footer_max": 3655.654052734375,
+          "footer_null_count": 193146
+        },
+        "grvs_mag_amplitude_robust": {
+          "compressed_bytes_rg0": 203590,
+          "num_values_rg0": 240996,
+          "footer_min": 0.0008378034690394998,
+          "footer_max": 3.87162446975708,
+          "footer_null_count": 194191
+        }
+      },
+      "sampled_stats": {
+        "radial_velocity_scan_angle": {
+          "n_valid": 47850,
+          "min": -443.6197204589844,
+          "p05": -94.22333908081055,
+          "median": 4.5527260303497314,
+          "p95": 93.96121215820297,
+          "max": 563.4881591796875
+        },
+        "scan_angle_signal_significance": {
+          "n_valid": 47850,
+          "min": 0.005572643596678972,
+          "p05": 0.32446938157081606,
+          "median": 1.1800698637962341,
+          "p95": 2.699869418144224,
+          "max": 38.38031005859375
+        },
+        "scan_angle_signal_amplitude": {
+          "n_valid": 47850,
+          "min": 0.004430106841027737,
+          "p05": 0.25899201780557635,
+          "median": 30.31645393371582,
+          "p95": 251.75400772094724,
+          "max": 3655.654052734375
+        },
+        "grvs_mag_amplitude_robust": {
+          "n_valid": 46805,
+          "min": 0.0008378034690394998,
+          "p05": 0.06522515267133713,
+          "median": 0.5320274233818054,
+          "p95": 1.5032885551452633,
+          "max": 3.87162446975708
+        }
+      }
+    },
+    "AllSourcePhotometry": {
+      "key": "Gaia/gdr4/All-source/AllSourcePhotometry/data/region=000/sector_001/AllSourcePhotometry_000_001_001.parquet",
+      "file_size_bytes": 263661762,
+      "rg0_rows": 591763,
+      "num_row_groups": 2,
+      "footer_stats": {
+        "correlation_metric_diag_dist": {
+          "compressed_bytes_rg0": 672740,
+          "num_values_rg0": 591763,
+          "footer_min": 0.003631907980889082,
+          "footer_max": 89.99976348876953,
+          "footer_null_count": 424435
+        }
+      },
+      "sampled_stats": {}
+    },
+    "NssOrbitalAlternativeValidationCriteriaK1A0": {
+      "key": "Gaia/gdr4/Performance_verification/NssOrbitalAlternativeValidationCriteriaK1A0/data/NssOrbitalAlternativeValidationCriteriaK1A0.parquet",
+      "file_size_bytes": 9593034,
+      "rg0_rows": 135489,
+      "num_row_groups": 1,
+      "footer_stats": {
+        "m2_dark": {
+          "compressed_bytes_rg0": 470792,
+          "num_values_rg0": 135489
+        },
+        "periodogram_period": {
+          "compressed_bytes_rg0": 493752,
+          "num_values_rg0": 135489
+        }
+      },
+      "sampled_stats": {}
+    },
+    "Gbms": {
+      "key": "Gaia/gdr4/Performance_verification/Gbms/data/Gbms_0.parquet",
+      "file_size_bytes": 341756955,
+      "rg0_rows": 1152811,
+      "num_row_groups": 3,
+      "footer_stats": {
+        "vra_med_kinegeo": {
+          "compressed_bytes_rg0": 2342607,
+          "num_values_rg0": 1152811,
+          "footer_min": -147.50506591796875,
+          "footer_max": 404.82305908203125,
+          "footer_null_count": 559007
+        },
+        "vdec_med_kinegeo": {
+          "compressed_bytes_rg0": 2329348,
+          "num_values_rg0": 1152811,
+          "footer_min": -378.3638000488281,
+          "footer_max": 135.80838012695312,
+          "footer_null_count": 559007
+        }
+      },
+      "sampled_stats": {}
+    },
+    "RvConstrainedSingleSystems_deep": {
+      "total": 546,
+      "bad_tperi_gt_1e5": [
+        {
+          "source_id": 5300239064919282816,
+          "period": 1860.648193,
+          "t_periastron": 1055335040.0,
+          "m2_lower": -79588835328.0
+        }
+      ],
+      "m2_lower_negative_count": 9,
+      "m2_lower_negative_samples": [
+        {
+          "source_id": 169149766470219520,
+          "m2_lower": -4558163.5,
+          "m_plan_rv": 28.46
+        },
+        {
+          "source_id": 169149766470219520,
+          "m2_lower": -53183860736.0,
+          "m_plan_rv": 28.46
+        },
+        {
+          "source_id": 1090159839002347136,
+          "m2_lower": -10984941.0,
+          "m_plan_rv": 15.0
+        },
+        {
+          "source_id": 1709456705329541504,
+          "m2_lower": -36.3696403503418,
+          "m_plan_rv": 2.71
+        },
+        {
+          "source_id": 1909401760972212224,
+          "m2_lower": -25672.3984375,
+          "m_plan_rv": 3.5
+        },
+        {
+          "source_id": 4996584567835662848,
+          "m2_lower": -1655674.0,
+          "m_plan_rv": 26.572
+        },
+        {
+          "source_id": 4996711836306613120,
+          "m2_lower": -9.207309512002765e+16,
+          "m_plan_rv": 20.6
+        },
+        {
+          "source_id": 5300239064919282816,
+          "m2_lower": -357867487232.0,
+          "m_plan_rv": 5.5
+        },
+        {
+          "source_id": 5300239064919282816,
+          "m2_lower": -79588835328.0,
+          "m_plan_rv": 5.5
+        }
+      ],
+      "t0_rv_zero_count": 158,
+      "t0_rv_full_jd_count": 388,
+      "t0_rv_other_count": 0,
+      "t0_rv_other_samples": []
+    },
+    "VariMicrolensing_deep": {
+      "n_rows": 64,
+      "t0_parallax_min_med_max": [
+        7074.7370659667895,
+        7809.565497062576,
+        8743.824452601759
+      ],
+      "p2_tmax_min_med_max": [
+        1627.1525017214008,
+        2610.67574045714,
+        3546.324452601839
+      ],
+      "p1_tmax_min_med_max": [
+        1877.2372675975785,
+        2611.9105094803963,
+        3546.320250889752
+      ],
+      "diff_t0_minus_p2_min_med_max": [
+        5054.93233437681,
+        5197.499999999796,
+        5616.509929310916
+      ],
+      "diff_t0_minus_p1_min_med_max": [
+        5194.784648500734,
+        5197.499994194517,
+        5201.530915884134
+      ],
+      "frac_exact_5197_5_p1": 0.515625,
+      "frac_exact_5197_5_p2": 0.171875,
+      "samples": [
+        {
+          "source_id": 4060651270675417600,
+          "paczynski0_te": 174.36703491210938,
+          "paczynski1_tmax": 2942.99684379017,
+          "paczynski2_tmax": 2944.7355460650288,
+          "paczynski2_t0_parallax": 8140.496843027087
+        },
+        {
+          "source_id": 4060802934552022656,
+          "paczynski0_te": 40.674198150634766,
+          "paczynski1_tmax": 3109.3660340001807,
+          "paczynski2_tmax": 3109.3620373904705,
+          "paczynski2_t0_parallax": 8306.862037390641
+        },
+        {
+          "source_id": 4060818774400043392,
+          "paczynski0_te": 26.727357864379883,
+          "paczynski1_tmax": 3537.325396211352,
+          "paczynski2_tmax": 3537.3253906802274,
+          "paczynski2_t0_parallax": 8734.825390680016
+        },
+        {
+          "source_id": 4060858769126041344,
+          "paczynski0_te": 73.21353912353516,
+          "paczynski1_tmax": 2482.3884818376973,
+          "paczynski2_tmax": 2535.9707908807322,
+          "paczynski2_t0_parallax": 7679.87709900478
+        },
+        {
+          "source_id": 4060928686888295808,
+          "paczynski0_te": 11.34426498413086,
+          "paczynski1_tmax": 2593.6997573645785,
+          "paczynski2_tmax": 2591.656972340308,
+          "paczynski2_t0_parallax": 7791.192376537645
+        },
+        {
+          "source_id": 4060931336940814848,
+          "paczynski0_te": 178.1433868408203,
+          "paczynski1_tmax": 2357.6671515810303,
+          "paczynski2_tmax": 2376.0855993623845,
+          "paczynski2_t0_parallax": 7559.198067465164
+        },
+        {
+          "source_id": 4060941198237761792,
+          "paczynski0_te": 60.74783706665039,
+          "paczynski1_tmax": 2981.186591824051,
+          "paczynski2_tmax": 2960.2588829621673,
+          "paczynski2_t0_parallax": 8178.686504110039
+        },
+        {
+          "source_id": 4060975175627956352,
+          "paczynski0_te": 26.136205673217773,
+          "paczynski1_tmax": 2785.747123082634,
+          "paczynski2_tmax": 2785.7471230351366,
+          "paczynski2_t0_parallax": 7983.247123035022
+        }
+      ]
+    },
+    "VariCepheid_orbit_tp_deep": {
+      "n_nonnull": 1,
+      "min_med_max": [
+        2063.748617909249,
+        2063.748617909249,
+        2063.748617909249
+      ],
+      "samples": [
+        {
+          "source_id": 447183340501268352,
+          "source_orbital_period": 306.7803649902344,
+          "orbit_tp": 2063.748617909249,
+          "reference_time_g": 1681.3742590836662,
+          "epoch_g": 1652.2486976330797
+        }
+      ]
+    }
+  }
+}

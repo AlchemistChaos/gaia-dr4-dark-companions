@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="gbot_observation">
+      <DESCRIPTION>
+        Ground-based position measurements of the Gaia satellite taken by the GBOT project for the purpose of Gaia orbit reconstruction.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_time_iso"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="time.epoch"
+             unit="?ISOTime'">
+        <DESCRIPTION>
+          middle of the exposure time in ISO format
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_time_jd"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          middle of the exposure time as JD
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="exposure_duration"
+             datatype="float"
+             ucd="time.duration"
+             unit="s">
+        <DESCRIPTION>
+          duration of the exposure
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="passband"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="instr.bandpass">
+        <DESCRIPTION>
+          spectral passband filter used
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="observatory_code"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id">
+        <DESCRIPTION>
+          IAU observatory code
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="telescope"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="instr.tel">
+        <DESCRIPTION>
+          Name of telescope
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="instrument"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="instr">
+        <DESCRIPTION>
+          camera and detector
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alpha"
+             datatype="double"
+             ucd="pos.eq.ra"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          measured right ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alpha_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.ra"
+             unit="arcsec">
+        <DESCRIPTION>
+          formal standard error of alpha
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="delta"
+             datatype="double"
+             ucd="pos.eq.dec"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          measured declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="delta_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.dec"
+             unit="arcsec">
+        <DESCRIPTION>
+          formal standard error of delta
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="error_correlation"
+             datatype="float"
+             ucd="stat.correlation;pos.eq">
+        <DESCRIPTION>
+          formal correlation of the errors in alpha and delta
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="magnitude"
+             datatype="float"
+             ucd="phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          observed magnitude in the given passband
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="delivery_flag"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          true if delivered to ESOC for orbit reconstruction
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="xp_epoch_spectrum">
+      <DESCRIPTION>
+        This table contains the epoch BP and RP spectra collected at transit level for non-SSO sources.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier (unique within a particular Data Release)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="transit_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Unique transit Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_obs_time"
+             datatype="double"
+             ucd="time.epoch"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          BP CCD transit observation time
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_pseudo_wavelength"
+             datatype="float"
+             arraysize="*"
+             ucd="em.wl;em.opt.B">
+        <DESCRIPTION>
+          The array of sample positions of the BP spectrum in units of pseudo-wavelengths
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_flux"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.flux;stat.mean"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          BP spectrum flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_flux_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Error on the flux for each sample of the BP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_gate"
+             datatype="int"
+             ucd="instr.setup">
+        <DESCRIPTION>
+          Gate information for the selection of the appropriate calibration for the BP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_ac_window_centre"
+             datatype="float"
+             ucd="instr.setup"
+             unit="pixel">
+        <DESCRIPTION>
+          AC window centre value for the evaluation of the calibration for the BP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_ac_ce"
+             datatype="float"
+             ucd="instr.setup"
+             unit="pixel">
+        <DESCRIPTION>
+          AC centring error value for the evaluation of the calibration for the BP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_ac_rate"
+             datatype="float"
+             ucd="obs.param"
+             unit="pixel.s**-1">
+        <DESCRIPTION>
+          AC rate value for the evaluation of the calibration for the BP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_masked_samples"
+             datatype="int"
+             arraysize="*"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          List of BP sample indices masked or flagged as outliers in PhotPipe processing
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_obs_time"
+             datatype="double"
+             ucd="time.epoch"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          RP CCD transit observation time
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_pseudo_wavelength"
+             datatype="float"
+             arraysize="*"
+             ucd="em.wl;em.opt.R">
+        <DESCRIPTION>
+          The array of sample positions of the RP spectrum in units of pseudo-wavelengths
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_flux"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.flux;stat.mean"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          RP spectrum flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_flux_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Error on the flux for each sample of the RP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_gate"
+             datatype="int"
+             ucd="instr.setup">
+        <DESCRIPTION>
+          Gate information for the selection of the appropriate calibration for the RP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_ac_window_centre"
+             datatype="float"
+             ucd="instr.setup"
+             unit="pixel">
+        <DESCRIPTION>
+          AC window centre value for the evaluation of the calibration for the RP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_ac_ce"
+             datatype="float"
+             ucd="instr.setup"
+             unit="pixel">
+        <DESCRIPTION>
+          AC centring error value for the evaluation of the calibration for the RP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_ac_rate"
+             datatype="float"
+             ucd="obs.param"
+             unit="pixel.s**-1">
+        <DESCRIPTION>
+          AC rate value for the evaluation of the calibration for the RP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_masked_samples"
+             datatype="int"
+             arraysize="*"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          List of RP sample indices masked or flagged as outliers in PhotPipe processing
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="window_class"
+             datatype="int"
+             ucd="obs.param">
+        <DESCRIPTION>
+          Window class
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_ccd_info_flags"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          CCD-level information on the input BP observations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_ccd_proc_flags"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          CCD-level information on PhotPipe processing for the BP observation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_ccd_info_flags"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          CCD-level information on the input RP observations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_ccd_proc_flags"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          CCD-level information on PhotPipe processing for the RP observation
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

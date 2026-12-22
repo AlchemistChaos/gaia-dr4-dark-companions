@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="vari_long_period_variable">
+      <DESCRIPTION>
+        This table describes the Long Period Variable stars.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="score_lpv"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          A score reflecting the consistency of periodicity detections
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_rp_spectra_valid_abbe"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of overall valid RP spectra, based on Abbe value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_rp_spectra_two_valid_maxima"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of RP spectra having valid pseudo-wavelength locations of the two highest peaks
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_wl_rp_maximum"
+             datatype="float"
+             ucd="em.wl;stat.max">
+        <DESCRIPTION>
+          Median of the pseudo-wavelengths of the maximum in RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_wl_rp_minimum"
+             datatype="float"
+             ucd="em.wl;stat.min">
+        <DESCRIPTION>
+          Median of the pseudo-wavelengths of the minimum in RP spectra located between the two highest maxima
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_rp_flux_ratio_max_max"
+             datatype="float"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Median of the flux ratio between the two highest maxima
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_rp_flux_ratio_max_min"
+             datatype="float"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Median of the flux ratio between the highest maximum and the minimum between the two highest maxima
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_delta_wl_rp"
+             datatype="float"
+             ucd="em.wl;stat.median">
+        <DESCRIPTION>
+          Median of the pseudo-wavelength separations between the two highest peaks in RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="chemical_type"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Character indicating whether it is a O-rich or C-rich star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_reference_time"
+             datatype="float"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Reference time used in the Fourier Series models of the time series (G FoV, RP, BP, and RV where applicable)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_phot_num_frequencies"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of frequencies included in the models of the photometric time series (G FoV, RP, BP)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_phot_frequency"
+             datatype="double"
+             arraysize="*"
+             ucd="src.var.pulse"
+             unit="d**-1">
+        <DESCRIPTION>
+          Frequency in the Fourier Series model of the photometric time series (G FoV, RP, BP)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_phot_frequency_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.pulse"
+             unit="d**-1">
+        <DESCRIPTION>
+          Uncertainty on the frequency in the model of the photometric time series (G FoV, RP, BP)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_phot_multiband_info"
+             datatype="int"
+             arraysize="*"
+             ucd="meta.number">
+        <DESCRIPTION>
+          A four digit integer array indicating a compatible frequency detection in G, RP, BP, RV time series, respectively
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_g_mean_mag"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          The constant term in the Fourier Series modeling the G FoV time serie
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_g_mean_mag_error"
+             datatype="float"
+             ucd="stat.error;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the constant term in the Fourier Series modeling the G FoV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_g_amplitude"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Amplitude in the Fourier Series model of the G FoV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_g_amplitude_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the amplitude in the Fourier Series model of the G FoV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_g_phase"
+             datatype="float"
+             arraysize="*"
+             ucd="time.phase">
+        <DESCRIPTION>
+          Phase in the Fourier Series model of the G FoV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_g_phase_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;time.phase">
+        <DESCRIPTION>
+          Uncertainty on the phase in the Fourier Series model of the G FoV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_g_qr5_residuals"
+             datatype="float"
+             ucd="stat.fit.residual;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Trimmed range of the G FoV residual time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rp_mean_mag"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          The constant term in the Fourier Series modeling the RP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rp_mean_mag_error"
+             datatype="float"
+             ucd="stat.error;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the constant term in the Fourier Series modeling the RP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rp_amplitude"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Amplitude in the Fourier Series model of the RP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rp_amplitude_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the amplitude in the Fourier Series model of the RP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rp_phase"
+             datatype="float"
+             arraysize="*"
+             ucd="time.phase">
+        <DESCRIPTION>
+          Phase in the Fourier Series model of the RP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rp_phase_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;time.phase">
+        <DESCRIPTION>
+          Uncertainty on the phase in the Fourier Series model of the RP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rp_qr5_residuals"
+             datatype="float"
+             ucd="stat.fit.residual;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Trimmed range of the RP residual time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_bp_mean_mag"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          The constant term in the Fourier Series modeling the BP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_bp_mean_mag_error"
+             datatype="float"
+             ucd="stat.error;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the constant term in the Fourier Series modeling the BP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_bp_amplitude"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Amplitude in the Fourier Series model of the BP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_bp_amplitude_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the amplitude in the Fourier Series model of the BP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_bp_phase"
+             datatype="float"
+             arraysize="*"
+             ucd="time.phase">
+        <DESCRIPTION>
+          Phase in the Fourier Series model of the BP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_bp_phase_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;time.phase">
+        <DESCRIPTION>
+          Uncertainty on the phase in the Fourier Series model of the BP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_bp_qr5_residuals"
+             datatype="float"
+             ucd="stat.fit.residual;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Trimmed range of the BP residual time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rv_num_frequencies"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of frequencies included in the model of the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rv_mean"
+             datatype="float"
+             ucd="spect.dopplerVeloc;stat.mean"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          The constant term in the Fourier Series modeling the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rv_mean_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Uncertainty on the constant term in the Fourier Series modeling the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rv_frequency"
+             datatype="double"
+             arraysize="*"
+             ucd="src.var.pulse"
+             unit="d**-1">
+        <DESCRIPTION>
+          Frequency in the Fourier Series model of the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rv_frequency_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.pulse"
+             unit="d**-1">
+        <DESCRIPTION>
+          Uncertainty on the frequency in the model of the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rv_amplitude"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Amplitude in the Fourier Series model of the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rv_amplitude_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.amplitude"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Uncertainty on the amplitude in the Fourier Series model of the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rv_phase"
+             datatype="float"
+             arraysize="*"
+             ucd="time.phase">
+        <DESCRIPTION>
+          Phase in the Fourier Series model of the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rv_phase_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;time.phase">
+        <DESCRIPTION>
+          Uncertainty on the phase in the Fourier Series model of the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_rv_qr5_residuals"
+             datatype="float"
+             ucd="stat.fit.residual;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Trimmed range of the radial velocity residual time series
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

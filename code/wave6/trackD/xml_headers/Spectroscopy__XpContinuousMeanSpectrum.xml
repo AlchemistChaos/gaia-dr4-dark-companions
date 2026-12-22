@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="xp_continuous_mean_spectrum">
+      <DESCRIPTION>
+        Table hosting the mean BP and RP spectra based on the continuous representation in basis functions.
+      </DESCRIPTION>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier (unique within a particular Data Release)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_basis_function_id"
+             datatype="int"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Identifier defining the set of basis functions for the BP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_degrees_of_freedom"
+             datatype="int"
+             ucd="stat.fit.dof">
+        <DESCRIPTION>
+          Degrees of freedom for the BP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_n_parameters"
+             datatype="int"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Number of parameters for the BP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_n_measurements"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of measurements used for the BP spectrum generation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_n_rejected_measurements"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of rejected measurements in the BP spectrum generation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_standard_deviation"
+             datatype="float"
+             ucd="stat.stdev">
+        <DESCRIPTION>
+          Standard deviation for the BP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_chi_squared"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Chi squared for the BP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_coefficients"
+             datatype="double"
+             arraysize="*"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Basis function coefficients for the BP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_coefficient_errors"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Basis function coefficient errors for the BP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_coefficient_correlations"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Correlation matrix for BP coefficients
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_n_relevant_bases"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of bases that are relevant for the representation of this mean BP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_relative_shrinking"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Measure of the relative shrinking of the coefficient vector when truncation is applied for the mean BP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_basis_function_id"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Identifier defining the set of basis functions for the RP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_degrees_of_freedom"
+             datatype="int"
+             ucd="stat.fit.dof">
+        <DESCRIPTION>
+          Degrees of freedom for the RP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_n_parameters"
+             datatype="int"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Number of parameters for the RP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_n_measurements"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of measurements used for the RP spectrum generation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_n_rejected_measurements"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of rejected measurements in the RP spectrum generation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_standard_deviation"
+             datatype="float"
+             ucd="stat.stdev">
+        <DESCRIPTION>
+          Standard deviation for the RP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_chi_squared"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Chi squared for the RP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_coefficients"
+             datatype="double"
+             arraysize="*"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Basis function coefficients for the RP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_coefficient_errors"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Basis function coefficient errors for the RP spectrum representation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_coefficient_correlations"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Correlation matrix for RP coefficients
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_n_relevant_bases"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of bases that are relevant for the representation of this mean RP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_relative_shrinking"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Measure of the relative shrinking of the coefficient vector when truncation is applied for the mean RP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="spec_proc_flag"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Source-level processing information
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

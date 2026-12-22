@@ -1,0 +1,887 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="all_source_photometry">
+      <DESCRIPTION>
+        This table contains the photometry in the G and, where applicable, BP and/or RP band information for all the sources published in the Gaia catalogue. This photometry is generated exclusively by the PhotPipe module (ADD REF).
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="designation"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source designation (unique across all Data Releases)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="random_index_as"
+             datatype="long"
+             ucd="meta.code">
+        <DESCRIPTION>
+          Random index for use when selecting subsets
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_gaia_source"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating presence in the main Gaia source catalogue
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="raw_g_mean_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Approximate G magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_n_obs"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of observations contributing to G photometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_mean_flux"
+             datatype="double"
+             ucd="phot.flux;em.opt"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          G-band mean flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_mean_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Error on G-band mean flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_mean_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt">
+        <DESCRIPTION>
+          G-band mean flux divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_mean_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          G-band mean magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="unreliable_g"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Unreliable G-band mean flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_n_obs"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of observations contributing to BP photometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_mean_flux"
+             datatype="double"
+             ucd="phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Integrated BP mean flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_mean_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Error on the integrated BP mean flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_mean_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.B">
+        <DESCRIPTION>
+          Integrated BP mean flux divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_mean_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Integrated BP mean magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="unreliable_bp"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Unreliable BP mean flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_n_obs"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of observations contributing to RP photometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_mean_flux"
+             datatype="double"
+             ucd="phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Integrated RP mean flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_mean_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Error on the integrated RP mean flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_mean_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.R">
+        <DESCRIPTION>
+          Integrated RP mean flux divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_mean_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Integrated RP mean magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="unreliable_rp"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Unreliable RP mean flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_proc_flag"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Source-level processing information
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_rp"
+             datatype="float"
+             ucd="phot.color;em.opt.B;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          BP - RP colour
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_g"
+             datatype="float"
+             ucd="phot.color;em.opt.B;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          BP - G colour
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_rp"
+             datatype="float"
+             ucd="phot.color;em.opt;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          G - RP colour
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nu_eff"
+             datatype="float"
+             ucd="em.wavenumber;em.opt"
+             unit="um**-1">
+        <DESCRIPTION>
+          Effective wavenumber
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nu_eff_error"
+             datatype="float"
+             ucd="stat.error;em.wavenumber;em.opt"
+             unit="um**-1">
+        <DESCRIPTION>
+          Uncertainty on the effective wavenumber
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="col_const_prob"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Colour constancy probability
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_noisy_ccd"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of noisy G-band CCD transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="colour_params"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Colour parameters used to calibrate the epoch photometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="correlation_metric_r"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Correlation metric R for the G, BP and RP photometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="correlation_metric_diag_dist"
+             datatype="float"
+             ucd="stat.correlation"
+             unit="deg">
+        <DESCRIPTION>
+          Correlation metric diagonal distance for the G, BP and RP photometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_n_contaminated_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of BP contaminated transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_n_blended_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of BP blended transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_n_deblended_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of BP deblended transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_n_reconstructed_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of BP reconstructed transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_n_contaminated_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of RP contaminated transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_n_blended_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of RP blended transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_n_deblended_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of RP deblended transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_n_reconstructed_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of RP reconstructed transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_n_outlier"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of rejected observations for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_n_cal"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of calibrated epochs for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_n_uncal"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of uncalibrated epochs for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_flux_standard_deviation"
+             datatype="float"
+             ucd="stat.stdev;phot.flux;em.opt"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Standard deviation of the flux distribution for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_flux_skewness"
+             datatype="float"
+             ucd="phot.flux;stat.param">
+        <DESCRIPTION>
+          Measure of the skewness of the flux distribution for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_flux_kurtosis"
+             datatype="float"
+             ucd="phot.flux;stat.param">
+        <DESCRIPTION>
+          Measure of the kurtosis of the flux distribution for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_pc05"
+             datatype="float"
+             ucd="phot.flux;stat.param"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          5th percentile of the flux distribution for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_pc95"
+             datatype="float"
+             ucd="phot.flux;stat.param"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          95th percentile of the flux distribution for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_flux_uwv"
+             datatype="double"
+             ucd="stat.variance;phot.flux;em.opt">
+        <DESCRIPTION>
+          Unit weight variance of fluxes for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_flux_median"
+             datatype="float"
+             ucd="phot.flux;stat.median"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Median flux in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_flux_mad"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Median absolute deviation of the G-band flux distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_flux_min"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Minimum flux value for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_flux_max"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Maximum flux value for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_flux_first_quartile"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          First quartile of the G-band flux distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_flux_third_quartile"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Third quartile of the G-band flux distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_stetson_index"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt">
+        <DESCRIPTION>
+          Stetson variability index for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_const_prob"
+             datatype="float"
+             ucd="stat.probability;phot.flux;em.opt">
+        <DESCRIPTION>
+          Constant source probability for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_abbe_value"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt">
+        <DESCRIPTION>
+          Abbé value for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_harmonic_amplitude"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt">
+        <DESCRIPTION>
+          Amplitude of G photometric residual versus position angle of scan
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_harmonic_phase"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt"
+             unit="deg">
+        <DESCRIPTION>
+          Phase of the G photometric residual versus position angle of scan
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_proc_flags"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Photometric processing flags in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_n_outlier"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of rejected observations for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_n_cal"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of calibrated epochs for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_n_uncal"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of uncalibrated epochs for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_neg"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of observations with negative fluxes for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_flux_standard_deviation"
+             datatype="float"
+             ucd="stat.stdev;phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Standard deviation of the flux distribution for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_flux_skewness"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B">
+        <DESCRIPTION>
+          Measure of the skewness of the flux distribution for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_flux_kurtosis"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B">
+        <DESCRIPTION>
+          Measure of the kurtosis of the flux distribution for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_pc05"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          5th percentile of the flux distribution for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_pc95"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          95th percentile of the flux distribution for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_flux_uwv"
+             datatype="double"
+             ucd="stat.value;phot.flux;em.opt.B">
+        <DESCRIPTION>
+          Unit weight variance of fluxes for the BP-band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_flux_median"
+             datatype="float"
+             ucd="phot.flux;stat.median"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Median flux in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_flux_mad"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Median absolute deviation of the BP-band flux distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_flux_min"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Minimum flux value for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_flux_max"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Maximum flux value for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_flux_first_quartile"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          First quartile of the BP-band flux distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_flux_third_quartile"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Third quartile of the BP-band flux distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_stetson_index"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B">
+        <DESCRIPTION>
+          Stetson variability index for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_const_prob"
+             datatype="float"
+             ucd="stat.probability;phot.flux;em.opt.B">
+        <DESCRIPTION>
+          Constant source probability for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_abbe_value"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B">
+        <DESCRIPTION>
+          Abbé value for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_harmonic_amplitude"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B">
+        <DESCRIPTION>
+          Amplitude of BP photometric residual versus position angle of scan
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_harmonic_phase"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B"
+             unit="deg">
+        <DESCRIPTION>
+          Phase of BP photometric residual versus position angle of scan
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_proc_flags"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Photometric processing flags in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_n_outlier"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of rejected observations for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_n_cal"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of calibrated epochs for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_n_uncal"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of uncalibrated epochs for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_neg"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of observations with negative fluxes for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_flux_standard_deviation"
+             datatype="float"
+             ucd="stat.stdev;phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Standard deviation of the flux distribution for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_flux_skewness"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R">
+        <DESCRIPTION>
+          Measure of the skewness of the flux distribution for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_flux_kurtosis"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R">
+        <DESCRIPTION>
+          Measure of the kurtosis of the flux distribution for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_pc05"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          5th percentile of the flux distribution for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_pc95"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          95th percentile of the flux distribution for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_flux_uwv"
+             datatype="double"
+             ucd="stat.value;phot.flux;em.opt.R">
+        <DESCRIPTION>
+          Unit weight variance of fluxes for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_flux_median"
+             datatype="float"
+             ucd="phot.flux;stat.median"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Median flux in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_flux_mad"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Median absolute deviation of the RP-band flux distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_flux_min"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Minimum flux value for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_flux_max"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Maximum flux value for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_flux_first_quartile"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          First quartile of the RP-band flux distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_flux_third_quartile"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Third quartile of the RP-band flux distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_stetson_index"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R">
+        <DESCRIPTION>
+          Stetson variability index for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_const_prob"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R">
+        <DESCRIPTION>
+          Constant source probability for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_abbe_value"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R">
+        <DESCRIPTION>
+          Abbe value for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_harmonic_amplitude"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R">
+        <DESCRIPTION>
+          Amplitude of RP photometric residual versus position angle of scan
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_harmonic_phase"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R"
+             unit="deg">
+        <DESCRIPTION>
+          Phase of RP photometric residual versus position angle of scan
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_proc_flags"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Photometric processing flags in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_integrated_spectrum"
+             datatype="float"
+             ucd="phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Integral of the BP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_integrated_spectrum"
+             datatype="float"
+             ucd="phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Integral of the RP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

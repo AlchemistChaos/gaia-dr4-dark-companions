@@ -1,0 +1,81 @@
+{
+  "source_id": "2334050846881528576",
+  "tic": 34040424,
+  "dr4_epochs": {
+    "gaia_source": {
+      "status": "cached",
+      "rows": 1,
+      "kb": 71.7
+    },
+    "epoch_astrometry": {
+      "status": "cached",
+      "rows": 93,
+      "kb": 94.2,
+      "n_transits_flat": 93
+    },
+    "epoch_rv": {
+      "status": "cached",
+      "rows": 41,
+      "kb": 23.5
+    },
+    "epoch_photometry": {
+      "status": "cached",
+      "rows": 86,
+      "kb": 22.0
+    },
+    "nss_epoch_flags": {
+      "status": "cached",
+      "rows": 172,
+      "kb": 7.5
+    }
+  },
+  "spoc_tpfs": {
+    "sec2": {
+      "status": "ok",
+      "prov": "SPOC",
+      "uri": "mast:TESS/product/tess2018234235059-s0002-0000000034040424-0121-s_tp.fits",
+      "path": "code/wave10/tess_precessing_triples_survey/tic34040424_package/spoc_tpfs/tic34040424_s0002_tp.fits",
+      "size_mb": 48.36,
+      "shape": [
+        19737,
+        11,
+        11
+      ],
+      "has_wcs": true,
+      "camera": 1,
+      "ccd": 2
+    },
+    "sec69": {
+      "status": "ok",
+      "prov": "SPOC",
+      "uri": "mast:TESS/product/tess2023237165326-s0069-0000000034040424-0264-s_tp.fits",
+      "path": "code/wave10/tess_precessing_triples_survey/tic34040424_package/spoc_tpfs/tic34040424_s0069_tp.fits",
+      "size_mb": 45.5,
+      "shape": [
+        18569,
+        11,
+        11
+      ],
+      "has_wcs": true,
+      "camera": 1,
+      "ccd": 2
+    },
+    "sec107": {
+      "status": "ok",
+      "prov": "SPOC",
+      "uri": "mast:TESS/product/tess2026221103959-s0107-0000000034040424-0309-s_tp.fits",
+      "path": "code/wave10/tess_precessing_triples_survey/tic34040424_package/spoc_tpfs/tic34040424_s0107_tp.fits",
+      "size_mb": 50.6,
+      "shape": [
+        20656,
+        11,
+        11
+      ],
+      "has_wcs": true,
+      "camera": 1,
+      "ccd": 4
+    },
+    "total_tpf_mb": 144.46
+  },
+  "elapsed_s": 216.8
+}

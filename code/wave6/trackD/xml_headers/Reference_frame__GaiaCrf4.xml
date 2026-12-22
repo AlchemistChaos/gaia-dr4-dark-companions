@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="gaia_crf4">
+      <DESCRIPTION>
+        This is the defining table of the Gaia Celestial Reference Frame 4 (Gaia CRF4). It contains information about the QSO candidates considered for Gaia CRF4, plus a flag for each source indicating whether it is an actual member of Gaia CRF4, as well as a category indicating QSO sub-populations to which the source belongs. In addition, cross-match information to other catalogues is given.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_crf4"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Indicates whether the source is accepted for Gaia CRF4
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_category"
+             datatype="int"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Category of the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_crf3"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Whether the source was part of Gaia-CRF3
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_dr3_astrometric_selection"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Whether the source was part of the astrometric selection of Gaia DR3
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id_dr3"
+             datatype="long"
+             ucd="meta.id.cross">
+        <DESCRIPTION>
+          The DR3 source identifier of the source if known
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="found_in_catalogue"
+             datatype="long"
+             ucd="meta.id.assoc">
+        <DESCRIPTION>
+          A bit map of the catalogue where this source was found
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

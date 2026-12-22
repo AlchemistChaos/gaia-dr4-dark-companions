@@ -1,0 +1,981 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="vari_rrlyrae">
+      <DESCRIPTION>
+        This table describes the RR Lyrae stars.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pf"
+             datatype="double"
+             ucd="src.var;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Period corresponding to the fundamental pulsation mode in the G-band time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pf_error"
+             datatype="float"
+             ucd="stat.error;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Uncertainty of the pf period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p1_o"
+             datatype="double"
+             ucd="src.var;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Period corresponding to the first overtone pulsation mode in the G-band time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p1_o_error"
+             datatype="float"
+             ucd="stat.error;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Uncertainty of the first overtone period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch_g"
+             datatype="double"
+             ucd="time.epoch;stat.max"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Epoch of the maximum of the light curve in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch_g_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Uncertainty on the epoch of the maximum in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch_bp"
+             datatype="double"
+             ucd="time.epoch;stat.max"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Epoch of the maximum of the light curve in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch_bp_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Uncertainty on the epoch of the maximum in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch_rp"
+             datatype="double"
+             ucd="time.epoch;stat.max"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Epoch of the maximum of the light curve in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch_rp_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Uncertainty on the epoch of the maximum in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch_grvs"
+             datatype="double"
+             ucd="time.epoch;stat.max"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Epoch of the maximum of the light curve in the Grvs band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch_grvs_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Uncertainty on the epoch of the maximum in the Grvs band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch_rv"
+             datatype="double"
+             ucd="time.epoch;stat.min"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Epoch of the minimum of the radial velocity curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch_rv_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Uncertainty on the epoch of the maximum in the radial velocity curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="int_average_g"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Intensity-averaged magnitude in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="int_average_g_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the intensity-average magnitude in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="int_average_bp"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Intensity-averaged magnitude in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="int_average_bp_error"
+             datatype="float"
+             ucd="stat.error;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on intensity-average magnitude in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="int_average_rp"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Intensity-averaged magnitude in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="int_average_rp_error"
+             datatype="float"
+             ucd="stat.error;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on intensity-average magnitude in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="int_average_grvs"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Intensity-averaged magnitude in the Grvs band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="int_average_grvs_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on intensity-average magnitude in the Grvs band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="average_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc;stat.mean"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Mean radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="average_rv_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc;stat.mean"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Uncertainty on the mean radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="peak_to_peak_g"
+             datatype="float"
+             ucd="src.var.amplitude;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Peak-to-peak amplitude of the G band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="peak_to_peak_g_error"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the peak-to-peak amplitude in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="peak_to_peak_bp"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Peak-to-peak amplitude of the BP band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="peak_to_peak_bp_error"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the peak-to-peak amplitude in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="peak_to_peak_rp"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Peak-to-peak amplitude of the RP band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="peak_to_peak_rp_error"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the peak-to-peak amplitude in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="peak_to_peak_grvs"
+             datatype="float"
+             ucd="src.var.amplitude;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Peak-to-peak amplitude of the Grvs band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="peak_to_peak_grvs_error"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the peak-to-peak amplitude in the Grvs band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="peak_to_peak_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Peak-to-peak amplitude of the radial velocity curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="peak_to_peak_rv_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Uncertainty on the peak-to-peak amplitude in the radial velocity curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="metallicity"
+             datatype="float"
+             ucd="phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Metallicity of the star from the Fourier parameters of the light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="metallicity_error"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty of the metallicity parameter
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r21_g"
+             datatype="float"
+             ucd="stat.Fourier">
+        <DESCRIPTION>
+          Fourier decomposition parameter A2/A1 (for G band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r21_g_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Uncertainty on the r21 parameter A2/A1 (for G band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r31_g"
+             datatype="float"
+             ucd="stat.Fourier">
+        <DESCRIPTION>
+          Fourier decomposition parameter A3/A1 (for G band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r31_g_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Uncertainty on the r31 parameter A3/A1 (for G band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi21_g"
+             datatype="float"
+             ucd="stat.Fourier"
+             unit="rad">
+        <DESCRIPTION>
+          Fourier decomposition parameter phi2 - 2*phi1 (for G band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi21_g_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="rad">
+        <DESCRIPTION>
+          Uncertainty on the phi21 parameter in the G band: phi2 - 2*phi1 (for G band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi31_g"
+             datatype="float"
+             ucd="stat.Fourier"
+             unit="rad">
+        <DESCRIPTION>
+          Fourier decomposition parameter phi3 - 3*phi1 (for G band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi31_g_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="rad">
+        <DESCRIPTION>
+          Uncertainty on the phi31 parameter in the G band: phi3 - 3*phi1 (for G band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r21_grvs"
+             datatype="float"
+             ucd="stat.Fourier">
+        <DESCRIPTION>
+          Fourier decomposition parameter A2/A1 (for Grvs band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r21_grvs_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Uncertainty on the parameter A2/A1 (for Grvs band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r31_grvs"
+             datatype="float"
+             ucd="stat.Fourier">
+        <DESCRIPTION>
+          Fourier decomposition parameter A3/A1 (for Grvs band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r31_grvs_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Uncertainty on the parameter A3/A1 (for Grvs band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi21_grvs"
+             datatype="float"
+             ucd="stat.Fourier"
+             unit="rad">
+        <DESCRIPTION>
+          Fourier decomposition parameter phi2 - 2*phi1 (for Grvs band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi21_grvs_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="rad">
+        <DESCRIPTION>
+          Uncertainty on the parameter phi2 - 2*phi1 (for Grvs band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi31_grvs"
+             datatype="float"
+             ucd="stat.Fourier"
+             unit="rad">
+        <DESCRIPTION>
+          Fourier decomposition parameter phi3 - 3*phi1 (for Grvs band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi31_grvs_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="rad">
+        <DESCRIPTION>
+          Uncertainty on the parameter phi3 - 3*phi1 (for Grvs band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r21_rv"
+             datatype="float"
+             ucd="stat.Fourier">
+        <DESCRIPTION>
+          Fourier decomposition parameter A2/A1 (for radial velocity curve)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r21_rv_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Uncertainty on the parameter A2/A1 (for radial velocity curve)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r31_rv"
+             datatype="float"
+             ucd="stat.Fourier">
+        <DESCRIPTION>
+          Fourier decomposition parameter A3/A1 (for radial velocity curve)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r31_rv_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Uncertainty on the parameter A3/A1 (for radial velocity curve)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi21_rv"
+             datatype="float"
+             ucd="stat.Fourier"
+             unit="rad">
+        <DESCRIPTION>
+          Fourier decomposition parameter phi2 - 2*phi1 (for radial velocity curve)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi21_rv_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="rad">
+        <DESCRIPTION>
+          Uncertainty on the parameter phi2 - 2*phi1 (for radial velocity curve)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi31_rv"
+             datatype="float"
+             ucd="stat.Fourier"
+             unit="rad">
+        <DESCRIPTION>
+          Fourier decomposition parameter phi3 - 3*phi1 (for radial velocity curve)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi31_rv_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="rad">
+        <DESCRIPTION>
+          Uncertainty on the parameter phi3 - 3*phi1 (for radial velocity curve)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_clean_epochs_g"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of G FoV epochs used in the fitting algorithm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_clean_epochs_bp"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of BP epochs used in the fitting algorithm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_clean_epochs_rp"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of RP epochs used in the fitting algorithm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_clean_epochs_grvs"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of Grvs epochs used in the fitting algorithm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_clean_epochs_rv"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of radial velocity epochs used in the fitting algorithm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zp_mag_g"
+             datatype="float"
+             ucd="phot.calib;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Zero point (mag) of the final model of the G band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zp_mag_bp"
+             datatype="float"
+             ucd="phot.calib;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Zero point (mag) of the final model of the BP band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zp_mag_rp"
+             datatype="float"
+             ucd="phot.calib;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Zero point (mag) of the final model of the RP band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zp_mag_grvs"
+             datatype="float"
+             ucd="phot.calib;em.opt.I"
+             unit="mag">
+        <DESCRIPTION>
+          Zero point (mag) of the final model of the Grvs band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zp_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Zero point (km/s) of the final model of the radial velocity curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_harmonics_for_p1_g"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of harmonics used to model the first periodicity of the G-band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_harmonics_for_p2_g"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of harmonics used to model the second periodicity of the G-band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_harmonics_for_p1_grvs"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of harmonics used to model the first periodicity of the Grvs-band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_harmonics_for_p2_grvs"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of harmonics used to model the second periodicity of the Grvs-band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_harmonics_for_p1_rv"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of harmonics used to model the first periodicity of the radial velocity curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_harmonics_for_p2_rv"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of harmonics used to model the second periodicity of the radial velocity curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_absorption"
+             datatype="float"
+             ucd="phys.absorption.gal"
+             unit="mag">
+        <DESCRIPTION>
+          Interstellar absorption in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_absorption_error"
+             datatype="float"
+             ucd="stat.error;phys.absorption.gal"
+             unit="mag">
+        <DESCRIPTION>
+          Error on the interstellar absorption in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lc_quality_flag_g"
+             datatype="float"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Photometry quality flags for the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lc_quality_flag_bp"
+             datatype="float"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Photometry quality flags for the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lc_quality_flag_rp"
+             datatype="float"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Photometry quality flags for the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lc_quality_flag_grvs"
+             datatype="float"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Photometry quality flags for the Grvs band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_quality_flag"
+             datatype="float"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Quality flags for the radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi_rise"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Parameter measuring the skewness of the light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="uniformity_index_g"
+             datatype="float"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Uniformity index in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="uniformity_index_bp"
+             datatype="float"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Uniformity index in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="uniformity_index_rp"
+             datatype="float"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Uniformity index in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="uniformity_index_grvs"
+             datatype="float"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Uniformity index in the Grvs band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="uniformity_index_rv"
+             datatype="float"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Uniformity index in the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reference_time_g"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Reference time of the Fourier modelled G-band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reference_time_bp"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Reference time of the Fourier modelled BP-band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reference_time_rp"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Reference time of the Fourier modelled RP-band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reference_time_grvs"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Reference time of the Fourier modelled Grvs-band light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reference_time_rv"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Reference time of the Fourier modelled radial velocity curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1"
+             datatype="double"
+             ucd="stat.Fourier"
+             unit="d**-1">
+        <DESCRIPTION>
+          First frequency of the non-linear Fourier modelling
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1_error"
+             datatype="float"
+             ucd="stat.Fourier"
+             unit="d**-1">
+        <DESCRIPTION>
+          Error of the first frequency of the non-linear Fourier modelling
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq2"
+             datatype="double"
+             ucd="stat.Fourier"
+             unit="d**-1">
+        <DESCRIPTION>
+          Second frequency of the non-linear Fourier modelling in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq2_error"
+             datatype="float"
+             ucd="stat.Fourier"
+             unit="d**-1">
+        <DESCRIPTION>
+          Error of the second frequency of the non-linear Fourier modelling in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1_harmonic_ampl_g"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Amplitudes of the Fourier model for the first frequency in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1_harmonic_ampl_g_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Errors of the amplitudes of the Fourier model for the first frequency in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1_harmonic_phase_g"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.Fourier"
+             unit="rad">
+        <DESCRIPTION>
+          Phases of the Fourier model for the first frequency in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1_harmonic_phase_g_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="rad">
+        <DESCRIPTION>
+          Errors of the phases of the Fourier model for the first frequency in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1_harmonic_ampl_grvs"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Amplitudes of the Fourier model for the first frequency in the Grvs band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1_harmonic_ampl_grvs_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Errors of the amplitudes of the Fourier model for the first frequency in the Grvs band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1_harmonic_phase_grvs"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.Fourier"
+             unit="rad">
+        <DESCRIPTION>
+          Phases of the Fourier model for the first frequency in the Grvs band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1_harmonic_phase_grvs_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="rad">
+        <DESCRIPTION>
+          Errors of the phases of the Fourier model for the first frequency in the Grvs band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1_harmonic_ampl_rv"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Amplitudes of the Fourier model for the first frequency of the radial velocity curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1_harmonic_ampl_rv_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Errors of the amplitudes of the Fourier model for the first frequency of the radial velocity curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1_harmonic_phase_rv"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.Fourier"
+             unit="rad">
+        <DESCRIPTION>
+          Phases of the Fourier model for the first frequency of the radial velocity curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fund_freq1_harmonic_phase_rv_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="rad">
+        <DESCRIPTION>
+          Errors of the phases of the Fourier model for the first frequency of the radial velocity curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="best_classification"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class;src.class">
+        <DESCRIPTION>
+          Best RR Lyrae classification estimate out of (RRC, RRAB, RRD)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Mass of the star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_error"
+             datatype="float"
+             ucd="stat.error;phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Error on the mass of the star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="blazhko_flag"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Flag for the occurrence of the Blazhko effect
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

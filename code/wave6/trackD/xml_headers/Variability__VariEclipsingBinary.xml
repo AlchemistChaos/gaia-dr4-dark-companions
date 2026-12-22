@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="vari_eclipsing_binary">
+      <DESCRIPTION>
+        This table describes the properties of the eclipsing binaries resulting from the variability analysis.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="global_ranking"
+             datatype="float"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Number between 0 (worst) and 1 (best)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reference_time"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Reference time used for the geometric model fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="frequency"
+             datatype="double"
+             ucd="src.orbital"
+             unit="d**-1">
+        <DESCRIPTION>
+          Frequency of geometric model of the eclipsing binary light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="frequency_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="d**-1">
+        <DESCRIPTION>
+          Uncertainty of frequency
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_reference_level"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Magnitude reference level of geometric model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_reference_level_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on magnitude reference level of geometric model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_gaussian1_phase"
+             datatype="float"
+             ucd="time.phase">
+        <DESCRIPTION>
+          Phase of the Gaussian 1 component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_gaussian1_phase_error"
+             datatype="float"
+             ucd="stat.error;time.phase">
+        <DESCRIPTION>
+          Uncertainty on phase of the Gaussian 1 component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_gaussian1_sigma"
+             datatype="float"
+             ucd="stat.stdev">
+        <DESCRIPTION>
+          Standard deviation [phase] of Gaussian 1 component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_gaussian1_sigma_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Uncertainty on standard deviation [phase] of Gaussian 1 component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_gaussian1_depth"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Magnitude depth of Gaussian 1 component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_gaussian1_depth_error"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on magnitude depth of Gaussian 1 component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_gaussian2_phase"
+             datatype="float"
+             ucd="time.phase">
+        <DESCRIPTION>
+          Phase of Gaussian 2 component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_gaussian2_phase_error"
+             datatype="float"
+             ucd="stat.error;time.phase">
+        <DESCRIPTION>
+          Uncertainty on phase of Gaussian 2 component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_gaussian2_sigma"
+             datatype="float"
+             ucd="stat.stdev">
+        <DESCRIPTION>
+          Standard deviation [phase] of Gaussian 2 component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_gaussian2_sigma_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Uncertainty on standard deviation [phase] of Gaussian 2 component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_gaussian2_depth"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Magnitude depth of Gaussian2 component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_gaussian2_depth_error"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on magnitude depth of Gaussian2 component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_cosine_half_period_amplitude"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Amplitude of the cosine component with half the period of the geometric model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_cosine_half_period_amplitude_error"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on amplitude of the cosine component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_cosine_half_period_phase"
+             datatype="float"
+             ucd="time.phase">
+        <DESCRIPTION>
+          Reference phase of the cosine component with half the period of the geometric model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="geom_model_cosine_half_period_phase_error"
+             datatype="float"
+             ucd="stat.error;time.phase">
+        <DESCRIPTION>
+          Uncertainty on reference phase of the cosine component
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_type"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Type of geometrical model of the light curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_model_parameters"
+             datatype="int"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Number of free parameters of the geometric model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reduced_chi2"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Reduced Chi2 of the geometrical model fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derived_primary_ecl_phase"
+             datatype="float"
+             ucd="time.phase">
+        <DESCRIPTION>
+          Primary eclipse: phase at geometrically deepest point
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derived_primary_ecl_phase_error"
+             datatype="float"
+             ucd="stat.error;time.phase">
+        <DESCRIPTION>
+          Primary eclipse: uncertainty on primary eclipse phase
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derived_primary_ecl_duration"
+             datatype="float"
+             ucd="time.duration">
+        <DESCRIPTION>
+          Primary eclipse: duration [phase fraction]
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derived_primary_ecl_duration_error"
+             datatype="float"
+             ucd="stat.error;time.duration">
+        <DESCRIPTION>
+          Primary eclipse: uncertainty on duration of primary eclipse
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derived_primary_ecl_depth"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Primary eclipse: depth
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derived_primary_ecl_depth_error"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Primary eclipse: uncertainty on primary eclipse depth
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derived_secondary_ecl_phase"
+             datatype="float"
+             ucd="time.phase">
+        <DESCRIPTION>
+          Secondary eclipse: phase at geometrically second deepest point
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derived_secondary_ecl_phase_error"
+             datatype="float"
+             ucd="stat.error;time.phase">
+        <DESCRIPTION>
+          Secondary eclipse: uncertainty on secondary eclipse phase
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derived_secondary_ecl_duration"
+             datatype="float"
+             ucd="time.duration">
+        <DESCRIPTION>
+          Secondary eclipse: duration [phase fraction]
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derived_secondary_ecl_duration_error"
+             datatype="float"
+             ucd="stat.error;time.duration">
+        <DESCRIPTION>
+          Secondary eclipse: uncertainty on secondary eclipse duration
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derived_secondary_ecl_depth"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Secondary eclipse: depth
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derived_secondary_ecl_depth_error"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Secondary eclipse: uncertainty on secondary eclipse depth
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="frequency_rv_consistency_flag"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag if the frequency field is consistent with the dominant frequency found in radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sample_classification"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="src.class">
+        <DESCRIPTION>
+          String-based sample classification
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_usable"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          True when photometric BP time series seems usable for modelling
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_usable"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          True when photometric RP time series seems usable for modelling
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="delta_global_ranking_bp_min_g"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          BP-G global ranking difference of partial refitted model in BP
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="delta_global_ranking_rp_min_g"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          RP-G global ranking difference of partial refitted model in RP
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_skewness"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          G-band skewness of the input data
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_signal_to_noise"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          G-band signal-to-noise estimate of the input data
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_median"
+             datatype="float"
+             ucd="phot.mag;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          G-band median magnitude of the input data
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_num_obs"
+             datatype="int"
+             ucd="stat.value">
+        <DESCRIPTION>
+          G-band number of observations of the input data
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classification_score"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Input classification score of classifier that was used to select eclipsing binaries to process
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

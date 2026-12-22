@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TABLE name="crowded_field_image_summary">
+      <DESCRIPTION>
+        This table contains metadata for the electronically de-biased and astrometrically calibrated crowded-field images (also known as SIF CF images) published as FITS files.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="image_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Unique crowded field image identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="region_name"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id;obs.field">
+        <DESCRIPTION>
+          Crowded field region
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="image_length"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Length of image in samples
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="image_width"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Width of image in samples
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="image_start_time"
+             datatype="double"
+             ucd="time.start"
+             unit="d">
+        <DESCRIPTION>
+          Time of image acquisition start
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="image_end_time"
+             datatype="double"
+             ucd="time.end"
+             unit="d">
+        <DESCRIPTION>
+          Time of image acquisition end
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gain"
+             datatype="float"
+             ucd="instr.setup"
+             unit="adu.'electron'**-1">
+        <DESCRIPTION>
+          CCD Gain
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tdn"
+             datatype="float"
+             ucd="instr.det.noise"
+             unit="'electron'">
+        <DESCRIPTION>
+          Total detection noise
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="image_boundaries_ra"
+             datatype="float"
+             arraysize="*"
+             ucd="pos.eq.ra"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Right ascension of image polygon corners
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="image_boundaries_dec"
+             datatype="float"
+             arraysize="*"
+             ucd="pos.eq.dec"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Declination of image polygon corners
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ccd_row"
+             datatype="int"
+             ucd="instr.tel;instr.det">
+        <DESCRIPTION>
+          CCD Row
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fov"
+             datatype="int"
+             ucd="instr.tel;instr.fov">
+        <DESCRIPTION>
+          Field of view
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="image_centre_ra"
+             datatype="float"
+             ucd="pos.eq.ra"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Right ascension of image centre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="image_centre_dec"
+             datatype="float"
+             ucd="pos.eq.dec"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Declination of image centre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="scan_angle"
+             datatype="float"
+             ucd="pos.posAng"
+             unit="deg">
+        <DESCRIPTION>
+          Mean scan angle over the image
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

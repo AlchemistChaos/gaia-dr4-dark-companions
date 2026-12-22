@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="vari_agn">
+      <DESCRIPTION>
+        This table provides information on AGN properties.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fractional_variability_g"
+             datatype="float"
+             ucd="src.var.amplitude;em.opt">
+        <DESCRIPTION>
+          Fractional variability in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="structure_function_index"
+             datatype="float"
+             ucd="src.var.index">
+        <DESCRIPTION>
+          Index of the first-order structure function in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="structure_function_index_scatter"
+             datatype="float"
+             ucd="stat.stdev">
+        <DESCRIPTION>
+          Standard deviation of the index of the structure function
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="qso_variability"
+             datatype="float"
+             ucd="src.var">
+        <DESCRIPTION>
+          Quasar variability metric in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="non_qso_variability"
+             datatype="float"
+             ucd="src.var">
+        <DESCRIPTION>
+          Non-quasar variability metric in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="beyond1std"
+             datatype="float"
+             ucd="src.var">
+        <DESCRIPTION>
+          Percentage of points beyond one standard deviation from the magnitude weighted mean
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ratio_mid20"
+             datatype="float"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Flux percentile ratio mid20
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ratio_mid35"
+             datatype="float"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Flux percentile ratio mid35
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ratio_mid50"
+             datatype="float"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Flux percentile ratio mid50
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ratio_mid65"
+             datatype="float"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Flux percentile ratio mid65
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ratio_mid80"
+             datatype="float"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Flux percentile ratio mid80
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="linear_trend"
+             datatype="float"
+             ucd="phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Slope of a linear fit to the light-curve in magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_slope"
+             datatype="float"
+             ucd="phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Maximum absolute magnitude slope between two consecutive observations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fraction_obs_near_median_mag"
+             datatype="float"
+             ucd="phot.mag;arith.ratio">
+        <DESCRIPTION>
+          Fraction of photometric FoV measurements within the one tenth of the total range of magnitude above and below the median magnitude in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pair_slope_trend"
+             datatype="float"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Ratio between all pairs of consecutive magnitude measurements that have positive slope minus those that have negative slope, and the total number of pairs
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_deviation_over_median_mag"
+             datatype="float"
+             ucd="phot.mag;arith.ratio">
+        <DESCRIPTION>
+          Maximum absolute deviation from the median magnitude over the median magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="stetson_k"
+             datatype="float"
+             ucd="src.var;stat.value">
+        <DESCRIPTION>
+          Stetson K index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="stetson_l"
+             datatype="float"
+             ucd="src.var;stat.value">
+        <DESCRIPTION>
+          Stetson L index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_variance"
+             datatype="float"
+             ucd="src.var;stat.value">
+        <DESCRIPTION>
+          Variability index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="range_cumulative_sum"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Range of cumulative sum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="trimmed_range_over_median_flux"
+             datatype="float"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Ratio of the difference between the 95th and 5th percentiles over the median flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="eta_e"
+             datatype="float"
+             ucd="src.var;stat.value">
+        <DESCRIPTION>
+          Powerful index for quantifying variability
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="anderson_darling"
+             datatype="float"
+             ucd="src.var">
+        <DESCRIPTION>
+          Anderson-Darling statistical test
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_skew"
+             datatype="float"
+             ucd="src.var;stat.value">
+        <DESCRIPTION>
+          Robust measure of skew in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="half_range_g"
+             datatype="float"
+             ucd="src.var;stat.value"
+             unit="mag">
+        <DESCRIPTION>
+          Half the difference between the median of the maximum 5% and the median of the minimum 5% magnitudes
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

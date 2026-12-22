@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="epoch_photometry_ccd">
+      <DESCRIPTION>
+        The epoch photometry table at CCD level contains the light curve for a given object in band G (both SM and AF CCDs) as stored in the Datalink Massive data base.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier (unique within a particular Data Release)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="transit_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Transit unique identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sm_obs_time"
+             datatype="double"
+             ucd="time.epoch"
+             utype="spec:Spectrum.Data.TimeAxis.Value"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          SM observing time
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sm_flux"
+             datatype="float"
+             ucd="phot.flux;stat.mean"
+             utype="spec:Spectrum.Data.SpectralAxis.Value"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          SM flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sm_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          SM flux error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sm_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt">
+        <DESCRIPTION>
+          SM flux divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sm_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          SM Vega magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="af_obs_time"
+             datatype="double"
+             arraysize="*"
+             ucd="time.epoch"
+             utype="spec:Spectrum.Data.TimeAxis.Value"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          CCD-level G band observing time
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="af_flux"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.flux;stat.mean"
+             utype="spec:Spectrum.Data.SpectralAxis.Value"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          CCD-level G band fluxes for AF
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="af_flux_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;phot.flux;em.opt"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          CCD-level G band flux error for AF
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="af_flux_over_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.snr;phot.flux;em.opt">
+        <DESCRIPTION>
+          CCD-level G band flux divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="af_mag"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          CCD-level G band Vega magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="transit_acq_flags"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Transit-level information on the on-board acquisition
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ccd_acq_flags"
+             datatype="int"
+             arraysize="*"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          CCD-level information on the on-board acquisition
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="transit_proc_flags"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Transit-level information on the processing results
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ccd_proc_flags"
+             datatype="int"
+             arraysize="*"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          CCD-level information on the processing results
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ccd_proc_geom"
+             datatype="int"
+             arraysize="*"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          CCD-level information on the processing geometry used
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_ccd_proc_flags"
+             datatype="int"
+             arraysize="*"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          CCD-level information on PhotPipe processing
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

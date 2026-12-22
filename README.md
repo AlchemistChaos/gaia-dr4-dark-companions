@@ -1,25 +1,34 @@
-# Gaia DR4 Dark Compact-Object Search, Precessing Triple `TIC 134100174`, `HIP 18880` & `G1970`, EB Mass-Ratio Calibration & 142-Table ESA Audit (`v1.4.0`)
+# Gaia DR4 Archive Audit, Hierarchical Precessing Triples (`TIC 134100174` & `TIC 34040424`), `HIP 11526`, `HIP 18880` & Compact-Object Search (`v1.5.0`)
 
 [![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25403307.svg)](https://doi.org/10.5281/zenodo.25403307)
 [![License: CC BY 4.0](https://img.shields.io/badge/Data%20%26%20Docs-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 
-**Author:** River Baig ([ORCID: 0009-0007-9272-9577](https://orcid.org/0009-0007-9272-9577), Independent Researcher)  
-**Release Version:** `v1.4.0` (`2026-12-22 UTC`; Concept DOI [`10.5281/zenodo.25403307`](https://doi.org/10.5281/zenodo.25403307); ESA Gaia Helpdesk Ticket `GAIASD-1345`)  
-**Full Errata & Retraction Logs:** [`CORRECTION_HISTORY_v1.4.0.md`](CORRECTION_HISTORY_v1.4.0.md) | [`CORRECTION_HISTORY_v1.3.1.md`](CORRECTION_HISTORY_v1.3.1.md)  
+**Author:** River Tamoor Baig ([ORCID: 0009-0007-9272-9577](https://orcid.org/0009-0007-9272-9577), Independent Researcher, `@AlchemistChaos`)  
+**Release Version:** `v1.5.0` (`2026-12-22 UTC`; Concept DOI [`10.5281/zenodo.25403307`](https://doi.org/10.5281/zenodo.25403307))  
+**Codex 6.3 Max Final Sign-Off Verdicts (`3/3 SIGN_OFF`):** [`arXiv Archive Audit`](peer_review/codex63_arxiv_final_signoff.md) | [`Wave 10A (AAS85651 + TIC 34040424)`](peer_review/codex63_wave10A_final_signoff.md) | [`Wave 10B (HIP 11526)`](peer_review/codex63_hip11526_final_signoff.md)  
+**Errata & Retraction Logs:** [`CORRECTION_HISTORY_v1.4.0.md`](CORRECTION_HISTORY_v1.4.0.md) | [`CORRECTION_HISTORY_v1.3.1.md`](CORRECTION_HISTORY_v1.3.1.md)  
 **Interactive Explorer:** [alchemistchaos.github.io/gaia-dr4-dark-companions](https://alchemistchaos.github.io/gaia-dr4-dark-companions/) (`docs/index.html`, zero external CDN dependencies)
 
 ---
 
-## Quick Verification (< 5 Seconds Fail-Closed Offline / Live Against ESA CDN77)
+## Quick Verification (< 10 Seconds Fail-Closed Offline / Live Against ESA CDN77)
 
 ```bash
-# 100% offline, strictly FAIL-CLOSED [6/6] verification (validates 100% of repo SHA-256 digests,
-# all 4 required official ESA MD5-checked shards, 14-orbit Delta chi2 = +3,166,037.03 RV proof,
-# 23,495 exact int64 firewall IDs with BOTH KIC 6448982 and HIP 83714 / 4U 1700+24 positive controls,
-# Wave 4 posterior tolerances, HIP 18880 stored-solution likelihood replay on raw Gaia DR4 Parquets,
-# and all v1.4.0 Wave 8A-Rescue / Wave 9A / 9B / 9C / ESA 142-table receipts):
+# 100% offline, strictly FAIL-CLOSED [7/7] verification (validates 100% of repo SHA-256 digests,
+# all 4 official ESA MD5-checked shards, 14-orbit Delta chi2 = +3,166,037.03 RV proof,
+# 23,495 exact int64 firewall IDs, Wave 4 posteriors, HIP 18880 likelihood replay,
+# all v1.4.0 Wave 8A-Rescue / 9A / 9B / 9C receipts, dr4_client_sanitize.py across all 142/142
+# raw Gaia DR4 XML headers [6,076 fields], Wave 10A AAS85651 & TIC 34040424 [14/14 PR #8 files],
+# Wave 10B HIP 11526 [7/7 PR #9 files], and Codex 6.3 Max 3/3 SIGN_OFF verdicts):
 python3 verify_release_offline.py
+
+# 100% offline self-test of the fail-closed Gaia DR4 epoch sanitizer:
+python3 manuscript_arxiv_astro_ph_IM/dr4_client_sanitize.py
+
+# 100% offline regeneration of all 5 ApJS/A&A vector PDF figures for the arXiv astro-ph.IM paper
+# (uses all 16 bundled figure inputs, including lossless 6-column hgca_dr4_master.parquet):
+python3 outputs/publication/arxiv_gaia_dr4_audit/build_arxiv_figures.py
 
 # Fast live XML-header check against ESA Gaia DR4 CDN77 (<3 s, <1 MB):
 python3 esa_bug_evidence/reproduce_dr4_tperi_bug.py --xml-only
@@ -27,54 +36,41 @@ python3 esa_bug_evidence/reproduce_dr4_tperi_bug.py --xml-only
 
 ---
 
-## New & Dual-Red-Team-Verified in `v1.4.0` (Wave 9 Complete Release + Fail-Closed Verification)
+## New & Audited in `v1.5.0` (Wave 10A + Wave 10B + Pass-4 arXiv Package)
 
-Every Wave 9 discovery, retraction, and manuscript passed independent **Dual Red-Team verification (Codex 6.3 Max + AGY)** and is logged transparently in [`CORRECTION_HISTORY_v1.4.0.md`](CORRECTION_HISTORY_v1.4.0.md):
+All three `v1.5.0` packages achieved unanimous **`SIGN_OFF`** from independent read-only Codex 6.3 Max verification (with the arXiv package further upgraded in Pass 4 to include the machine-readable `dr4_metadata_rules.json` and typed `dr4_client_sanitize.py`):
 
-### 1. Flagship Discovery (`Wave 9B` / Option A): `TIC 134100174` (`Gaia DR4 5407740790666066816`) — Rapid Eclipse-Depth Evolution in a Compact Precessing Triple + Candidate Wide Fourth Companion
-- **Gaia DR4 3D Triple Orbit:** `G = 9.685`, `d = 123.70 ± 0.12 pc`, `P_in = 40.42 d` (`0.960 + 0.809 M☉`), `P_out = 847.0 d` (`+0.503 M☉`), `i_mut = 44.42°` (`L_in/L_out = 0.350`, `119` raw AL transits at `49.8 μas` RMS, `19` SB2 RVs).
-- **Exposure-Integrated TESS Evolution (`2019–2026`, `9` sectors):** Exact 9-point exposure-integrated (`1800s/600s/200s`) modeling (`χ² = 772.4` on `N = 860` pts; conditional `R_1 = 1.015, R_2 = 0.779 R☉`) traces near-central `45.1%` primary (`2019` Sec 9, `T_14 = 10.78 h`, `b = 0.063 R☉`) → narrowed partial primary (`2021` Sec 36 CCD-border rescue, `T_14 = 8.88 h`, `b = 1.018 R☉`; constant-$b$ null killed at `Δχ² = +1,491` independent of dilution) → `9.2 ppt` grazing secondary (`2023` Sec 63, `T_14 = 3.38 h`, primary undetected) → nondetections across all 7 retrospective `2025–2026` windows (`0.40–5.90 ppt` conditional). Live `TESS-SPOC` aperture-photocenter offsets (`Sec 9 < 0.34"`, `Sec 63 < 1.85"` reg / `< 2.14"` mean-diff) strongly disfavor resolved contaminants (registered diff-image PRF needed for unresolved blends).
-- **Candidate Wide Fourth Star (`(2+1)+1` Quadruple):** Direct Gaia DR4 verification of `5407740756303394560` at `58.286"` (`7,210 AU`, `Δϖ_corr = +0.66σ`, `Δv_tan = 75.7 ± 16.7 m/s`, `0/2,357` local broad-box matches; RV unmeasured).
-- **Active Southern Observing Alert (`Gaia DR4 5335816203220025216`):** Corrected `22.2 d` (`12.3–27.2 d`; strict 4-timestamp `~15 d`) Dec 2026 – Feb 2027 transit window.  
-  → [Letter Submission Bundle (`ApJL`/arXiv)](manuscript_letter_tic134100174/) | [Wave 9B Stage 2 Rebuild, Scripts & Alert](wave9_discoveries/track9B_tic134100174_precessing_triple/)
+### 1. Pass-4 `arXiv (astro-ph.IM)` 142-Table ESA Gaia DR4 Archive Audit + Complete 142-Header Archive + Machine-Readable Rules & Fail-Closed Client Sanitizer
+- **22-page, 5-figure, 5-table publication-ready manuscript & preview PDF:** [`manuscript_arxiv_astro_ph_IM/Gaia_DR4_Archive_Audit_Preview.pdf`](manuscript_arxiv_astro_ph_IM/Gaia_DR4_Archive_Audit_Preview.pdf) & [`arxiv_gaia_dr4_audit_submit.tar.gz`](manuscript_arxiv_astro_ph_IM/arxiv_gaia_dr4_audit_submit.tar.gz) (SHA-256 prefix `3bff0f149a3797ba`; preview `3039e00197d5eb79`).
+- **Complete 142-Product Raw VOParquet XML Archive (`6,076` column declarations):** All 142 raw XML headers bundled in [`code/wave6/trackD/xml_headers/`](code/wave6/trackD/xml_headers/) (`2.1 MB`), paired with all 16 figure inputs (a lossless 6-column `115,167`-row `hgca_dr4_master.parquet` projection is bundled in git for 100% offline figure reproduction, while the full 229-column `108 MB` `hgca_dr4_master_full229cols.parquet` is attached directly to GitHub Release `v1.5.0`).
+- **Machine-Readable Rules ([`dr4_metadata_rules.json`](manuscript_arxiv_astro_ph_IM/dr4_metadata_rules.json), SHA-256 `0411f5824ed13ee1`) & Standalone Fail-Closed Typed Helper ([`dr4_client_sanitize.py`](manuscript_arxiv_astro_ph_IM/dr4_client_sanitize.py), SHA-256 `98c48ead13125d80`):** Release-gated (`release="gaiadr4"`), exact `(table, column)` allowlists with zero shifted `*_error*` fields (`6,030 UNREVIEWED, 2 OBMT_NS, 1 CANDIDATE_OBMT_UNCONFIRMED, 36 OK, 3 QUARANTINE, 4 NO_ORIGIN` across all `6,076` declarations in the 142 headers), header-change fail-closed checks (`HEADER_CHANGED`), RV-only `0.0` sentinel masking, and site-specific Gaiacentric TCB/UTC routing.
 
-### 2. Reworked Gaia DR4 `EclipsingBinary` Mass-Ratio Calibration (`Wave 9C` / Option C2)
-- Morphology- and solver-stratified calibration of all **`1,182,252`** photometric `EclipsingBinary` rows against **`100` Gaia SB2 (`EB100`)**, **`68` strictly disjoint SB9**, and **`40` joint `EclipsingSpectroSB2`** binaries (explicitly retracting `v1.3.1`'s `85.4%` danger-zone & `f_2 > f_1` claims — see [`CORRECTION_HISTORY_v1.4.0.md`](CORRECTION_HISTORY_v1.4.0.md)):
-  - **`103,099` (`8.72%`) unfitted `S1S2*` template seeds (`mass_ratio_error IS NULL`):** only `43,084` unique `q` values repeating up to `394×` (`20/67 = 29.9%` fail `> 2×` in `EB100`, supplying `7/10` worst `9×–30×` errors).
-  - **Fitted detached `Mass*` (`286,034` rows):** still fail `> 2×` in **`12/27` (`44.4%`)** `EB100` and **`7/18` (`38.9%`)** disjoint `SB9` with severe formal-error undercoverage (`5.24×` median detached, `14.63×` all-morph, `61.4×` on `BG Ind / HIP 108478`).
-  - **Exploratory deep contact-like (`≥ 0.35 mag`, `58.3%` archive proxy):** **`0/18` (`0.0%`, 95% CI `≤ 17.6%`)** vs `5/11` shallow (`p = 0.0039`), consistent with Terrell & Wilson (2005); joint `EclipsingSpectroSB2` achieves **`0/40` (`0.0%`)**.
-  - **Out-of-sample ranking (`EB100 → disjoint SB9`):** `log10(q_phot_fold)` alone achieves `ROC AUC = 0.809` (`AP = 0.748`) while overpredicting probability (`49.4%` vs `23.5%`); `f_2 > f_1` collapses (`AUC = 0.476, p = 0.77`).  
-  → [AAS `RNAAS` Calibration Bundle](manuscript_rnaas_eb_mass_ratio/) | [Reworked Calibration Script, CSV & Receipt](wave9_eb_mass_ratio_reliability/)
+### 2. Wave 10A — `TIC 34040424` Simultaneous 3-Body Photodynamics (Skydex PR #8) & *ApJL* Referee Defense for `TIC 134100174` (`AAS85651`)
+- **`TIC 34040424` (`TYC 6988-542-1` / `Gaia DR4 2334050846881528576`, `G = 10.698`, `d = 185.5 pc`):** Eight-year TESS SPOC 2-min eclipse turnaround across Sectors 2, 29, 69, 96, 107 (`b/R_1 = 0.859 → 0.714 → 0.204 → 0.287 → 0.532`, model-free `w_40 = 3.37 → 4.79 → 6.73 → 6.57 → 5.75 h`, steady `7.053 ± 0.064 ppt` secondaries, `+1.217 d` eclipse-separation shift modulo `20.8561399 d`, `65.7-min` ETVs), pixel-level SPOC TPF localization (`r = 0.025"–0.065"` on primaries; two tested resolved neighbors disfavored by `Δχ² ≥ +147`), and hard-constrained simultaneous `DOP853` (`rtol = 1e-10`, verified at `1e-12`) 3-body photodynamical fit (`M3_pro_cross_lt90`: `χ²_data = 86.74 / 99` nominal DOF, `rχ² = 0.876`, primary RMS `0.24 min`, `i_mut = 16.20 ± 0.32°` consistent with Gaia DR4 `K2A0` row `719`, three model-inferred `90°` roots in `2024`, predicted primary eclipse turn-off after `~2028-12-10 TDB`). All 14/14 Skydex PR #8 reproduction files are bundled verbatim (huge raw MAST `.fits` TPFs are omitted from git and re-fetched on demand by `s6a_fetch_tic34040424_tpfs_and_dr4.py`).  
+  → [Wave 10A Dossier](research/wave10A_tic134100174_defense_and_triples_survey.md) | [`TIC 34040424` Code, Receipts & NPZ](code/wave10/tess_precessing_triples_survey/)
+- **`AAS85651` (`TIC 134100174`) *ApJL* Revision-1 Referee Defense Package:** Bryson-style empirical shifted-template TPF localization (`p2`), hard in-solve `f_3 >= 0` uniform `rtol = 1e-10` joint photodynamical refit (`p3c`: `M0 χ² = 149.571` vs hard-boundary `M2 χ² = 2,298.283`, free-jitter `Δ(-2 ln L) = +149.51 / +149.45`, `80/80` Sector 10 concealment, sampled 320-yr re-emergence forecast), and untouched submitted *ApJL* archive (`manuscript_letter_tic134100174/`).  
+  → [`AAS85651` Defense Package](code/wave10/tic134100174_referee_prep/)
 
-### 3. Overlooked High-Mass & LPV Gaia DR4 BH Leads (`Wave 9A` / Option B)
-- **Leading Unresolved Candidate — `Gaia DR4 1970157234485553024` (`G1970`, Cygnus, `PASS_WITH_CAVEATS`):** Rescued from Gaia's `LPV` veto (`P = 971.61 d`, `e = 0.372`, `i = 91.41°`, `M_2 = 2.27–3.40 M☉`, `α_obs = 0.954 ± 0.028`, `Δχ² = +9.47/+31.81` at `l_G = 0.10/0.15`; direct CDN77 DR4 XP rules out single B9V/A0V by `2.2–4.8×`, while compact multiples & LPV/grazing eclipses stay open for 2027–2028 follow-up).
-- **Deprioritized Southern Massive-Giant Leads:** `G5865` (`5865217647344332928`, likely hot composite: exceeds `15/15` positive controls in `405–430 nm` DR4 XP `1.635×` & `14/15` in `430–460 nm`, SkyMapper `u-v = +0.10`, `l_G = 0.085`, `Δχ² = -14.82`); `HIP 54499` (true `P = 10.74 yr` crushing `5.23 yr` alias `Δχ² = +6,310`, mild DR4-ZP luminous preference `Δχ² = -6.44` to `-7.67`); `HIP 50576` (weak orbital light constraint).  
-  → [Wave 9A Full Dossier, Scripts, 2027 Follow-Up Plan & Receipts](wave9_discoveries/track9A_highmass_impostors/)
-
-### 4. Approved `HIP 18880` `RNAAS` Draft v4 & Upgraded 142-Table ESA Gaia DR4 Archive Audit
-- **`HIP 18880` (`HD 25140` / `470429112263179520`):** Approved `RNAAS` Draft v4 (`P = 35.90 yr`, `M_2 = 5.76–6.11 M☉`, continuous `Δχ² = 9` dark floors `4.33–4.71 M☉`, `26/27` giant+B zero-SB2 control calibration, offline `rt7` replay certified). Note: NASA Cycle 23 Dual-Anonymous Peer Review (DAPR) files and private correspondence are intentionally excluded from this public archive.  
-  → [Approved `RNAAS` Draft v4 Bundle](manuscript_rnaas_hip18880/) | [Packet #06](target_packets/PACKET_06_HIP18880_HD25140_WideBH_Candidate.md) | [Offline `rt7` Reproducer & Raw Epochs](wave8_discoveries/track8A_hip18880_wide_bh/)
-- **Upgraded `arXiv (astro-ph.IM)` 142-Table ESA DR4 Audit (`GAIASD-1345`):** Synced `97/20/16/7/2 = 142` ledger CSV + `13/13` assertions + archived live ESA TAP schema receipt (`live_esa_tap_schema_receipt.json`) + `1,360/1,360` exact `VariMicrolensing` `5,197.500000 d` (`≤ 20.12 μs`) Data Model contradiction + `RvCombinedOrbitalSolutions` `38/163` epoch-wrapping discrepancy.  
-  → [Upgraded `arXiv` Bundle & Verification Suite](manuscript_arxiv_astro_ph_IM/) | [Synced 142-Table Audit Ledger](wave6_discoveries/track6D_142table_archive_audit/)
+### 3. Wave 10B — `HIP 11526` (`HD 15305` / `Gaia DR4 131473694870545152`, Skydex PR #9) & All-Sky Short-Period NSS × HGCA Survey
+- **`HIP 11526` (`135 pc`, `G = 8.463`, `F1–F2V` `γ Dor`-like pulsator — `PASS_WITH_CAVEATS`):** Coordinate-specific joint Gaia DR4 (`52` clean AL transits, `23` RVs) + Brandt HGCA multi-branch modeling (`0.8–6.0 M☉`) yields `χ²_min = 68.440` (`M_3 = 2.184 M☉, P = 52.05 yr`), `Δχ²(1.45 M☉) = +64.25` (`8.02σ`), continuous verified `3σ ≥ 1.868 M☉` (`1.858 M☉` finer DR3 epochs; `1.874 M☉ / 8.06σ` zero-RV; conditional `2.73–3.28σ` without `pm_HIP`), open upper tail to `3.0–4.2 M☉` (including a corrected short-period `37 yr, 3.0 M☉` branch at `84.8 mas, PA 173.5°`), `N = 48` variability-induced photocenter motion (`VIM`: `f_const = +0.00161 ± 0.00196`, `3σ < 0.0075`), and consistent `3.0 Gyr` MIST companion matrix distinguishing single NS/mass-gap BH, cool double WD, and hybrid `1.30 M☉ WD + 2 × 0.45 M☉` (`ΔK_s = 3.14`) architectures for 2027 all-PA speckle/AO and spectroscopic follow-up. Also catalogs 8 clean sub-Chandrasekhar hierarchical triples (`PASS_NEW_TRIPLE`) and 5 luminous/downgraded systems across the 14 elite finalists.  
+  → [Wave 10B Dossier](research/wave10B_dark_outer_tertiaries.md) | [2027 Observing Brief](outputs/publication/hip11526_ao_package/HIP11526_2027_OBSERVING_BRIEF.md) | [Track 10B Scripts & Receipts](code/wave10/track10B_dark_tertiaries/) | [Red-Team 10B](code/wave10/redteam_10B/)
 
 ---
 
 ## Honest 3-Tier Script Reproducibility Matrix
 
-To avoid any ambiguity about what executes out-of-the-box from this repository versus what requires live public archives or multi-GB Gaia DR4 mirrors:
-
 | Tier | Reproducibility Scope | Scripts & Commands | Notes |
 | :---: | :--- | :--- | :--- |
-| **Tier 1** | **100% Offline-Executable** (zero network calls; all inputs bundled in this repo) | `verify_release_offline.py` (`[6/6]` fail-closed suite); `wave8_discoveries/track8A_hip18880_wide_bh/rt7_verify_codex_hip18880.py` (certifies identical scientific values after excluding provenance UTC timestamps); `swift_hip18880/verify_swift_uvot_safety_and_snr.py` | Tested cleanly from a fresh unzip of this release in `< 1 min`. |
-| **Tier 2** | **Live Public Network Reproducers** (queries official ESA Gaia CDN77 / ESAC TAP / VizieR / MAST directly, no proprietary data) | `esa_bug_evidence/reproduce_dr4_tperi_bug.py` (`--xml-only` or full); `wave9_discoveries/track9B_tic134100174_precessing_triple/s6a_fetch_stage2_verification.py`; `swift_hip18880/verify_swift_uvot_safety_and_snr.py --live` | Re-fetches public ESA/MAST/VizieR products on demand; frozen outputs are archived alongside each script. |
-| **Tier 3** | **Archival Multi-GB Mirror Provenance Scripts** (read multi-GB local Gaia DR4 Parquet tables & intermediate survey caches omitted from this 40 MB repo; all final JSON/CSV receipts & figures are bundled verbatim and verified by Tier 1) | `wave8_discoveries/track8A_rescue_classIII_null/{step1,step4,step9}*.py`; `wave8_discoveries/track8C_appeals_court_lamost_ucac5/step3{a,b}*.py`; `wave9_discoveries/track9A_highmass_impostors/step{3a..5}*.py`; `wave9_discoveries/track9B_tic134100174_precessing_triple/s6{b,c}*.py`; `wave9_eb_mass_ratio_reliability/step3_reworked_eb_calibration.py`; `manuscript_arxiv_astro_ph_IM/verify_codex_archive_upgrades.py`; figure build scripts | Retained verbatim (with local machine paths scrubbed) for full methodological transparency; reproducing from scratch requires mirroring the public ESA Gaia DR4 bulk Parquet tables (`nss_two_body_orbit`, `nss_multiple_orbits`, `rvs_two_body_orbit`, etc.). |
+| **Tier 1** | **100% Offline-Executable** (zero network calls; all inputs bundled in this repo) | `verify_release_offline.py` (`[7/7]` fail-closed suite); `manuscript_arxiv_astro_ph_IM/dr4_client_sanitize.py`; `outputs/publication/arxiv_gaia_dr4_audit/build_arxiv_figures.py`; `wave8_discoveries/track8A_hip18880_wide_bh/rt7_verify_codex_hip18880.py` | Verified cleanly from a fresh unzip of this release (`v1.5.0`) with zero network access. |
+| **Tier 2** | **Live Public Network Reproducers** (queries official ESA Gaia CDN77 / ESAC TAP / VizieR / MAST directly, no proprietary data) | `esa_bug_evidence/reproduce_dr4_tperi_bug.py`; `code/wave10/tess_precessing_triples_survey/s6a_fetch_tic34040424_tpfs_and_dr4.py`; `code/wave10/tic134100174_referee_prep/p1_fetch_spoc_tpfs_and_asas.py`; `code/wave10/track10B_dark_tertiaries/step6a_bd29_419_antiscoop_and_galex.py`; `wave9_discoveries/track9B_tic134100174_precessing_triple/s6a_fetch_stage2_verification.py` | Re-fetches public ESA/MAST/VizieR products (including large raw MAST SPOC `.fits` TPFs omitted from git); compact frozen receipts and light-curve Parquets are archived alongside each script. |
+| **Tier 3** | **Archival Multi-GB Mirror Provenance Scripts** (read multi-GB local Gaia DR4 Parquet tables or raw SPOC `.fits` TPFs omitted from git; all final JSON/CSV/NPZ receipts & figures are bundled verbatim and verified by Tier 1) | `code/wave10/tess_precessing_triples_survey/{s6b,s6c,s6c_global_polish,s6d}*.py`; `code/wave10/tic134100174_referee_prep/{p2,p3c,p4}*.py`; `code/wave10/track10B_dark_tertiaries/{step6,step7}*.py`; `code/wave10/redteam_10B/rt10b_3_*.py`; Wave 8 / Wave 9 screening & calibration scripts | Retained verbatim (with local machine paths scrubbed to portable relative roots) for full methodological transparency. Note: NASA Cycle 23 Dual-Anonymous Peer Review (DAPR) files and private correspondence are strictly excluded from this public archive. |
 
 ---
 
-## Preserved `v1.0.1`–`v1.3.1` Deliverables
-- `Wave 8A-Rescue` `38/38` orbit-modeled low-mass wide-BH null + `4U 1700+24` blind recovery (`wave8_discoveries/track8A_rescue_classIII_null/`), `Wave 8B` 1.29M-orbit spectroscopic audit, `Wave 8C` LAMOST/UCAC5 Appeals Court, Targets #01–#06, Wave 6/7 GAMS/VCC/`_supp` refutations, 32-target 2027–2029 self-lensing ephemeris, 4 official ESA MD5-verified Parquet shards, verbatim Red-Team / Referee / Codex 6.3 Max audit reports, and zero-CDN interactive HTML explorer (`docs/index.html`).
+## Preserved `v1.0.1`–`v1.4.0` Deliverables
+- `Wave 9B` (`TIC 134100174` Stage 2 rebuild & submitted *ApJL* letter bundle `manuscript_letter_tic134100174/`), `Wave 9C` (reworked `1.18M` Gaia DR4 `EclipsingBinary` mass-ratio calibration + `RNAAS` bundle `manuscript_rnaas_eb_mass_ratio/`), `Wave 9A` (`G1970` survivor & `G5865`/`HIP 54499`/`HIP 50576` impostors), `HIP 18880` approved `RNAAS` Draft v4 (`manuscript_rnaas_hip18880/`), `Wave 8A-Rescue` `38/38` low-mass wide-BH null + `4U 1700+24` blind recovery, `Wave 8B`/`8C`, Targets #01–#06, Wave 6/7 refutations, 4 official ESA MD5-verified Parquet shards, and zero-CDN interactive HTML explorer (`docs/index.html`).
 
 ---
 
 ## Generative AI & Verification Disclosure
-See [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md). Research design, verification gates, retractions, and accountability are solely by River Baig; supervised multi-agent workflows powered by Google Antigravity and independent read-only Codex 6.3 Max audits assisted with code generation, orbit fitting, adversarial verification, and drafting.
+See [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md). Research design, verification gates, retractions, and sole human accountability are by **River Tamoor Baig** (`ORCID: 0009-0007-9272-9577`); supervised multi-agent workflows powered by Google Antigravity and independent read-only Codex 6.3 Max audits assisted with code generation, orbit fitting, adversarial verification, and drafting.

@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="ap_emission">
+      <DESCRIPTION>
+        This table contains the astrophysical properties of emission-line stars, active stars,
+        and pre-main sequence mass-accreting stars, as derived by the ESP-CS and ESP-ELS
+        modules from the Apsis processing chain.
+        These properties comprise H-alpha emission and Ca triplet chromospheric emission,
+        classification of emission-line stars, and astrophysical parameters of
+        pre-main sequence mass accreting stars.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_espels"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Adopted ELS class label from ESP-ELS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_espels_classlabel"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Quality flag of the adopted ELS class label from ESP-ELS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_espels_mode"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Processing mode adopted by ESP-ELS to derive the class label
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_espels_wcstar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from ESP-ELS of being a Wolf-Rayet star of type WC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_espels_wnstar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from ESP-ELS of being a Wolf-Rayet star of type WN
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_espels_bestar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from ESP-ELS of being a Be Star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_espels_ttauristar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from ESP-ELS of being a T Tauri Star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_espels_herbigstar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from ESP-ELS of being a Herbig Ae/Be Star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_espels_dmestar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from ESP-ELS of being an active M dwarf Star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_espels_pne"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from ESP-ELS of being a planetary nebula
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Chromospheric activity index from ESP-CS, measured on the calcium triplet using RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_uncertainty"
+             datatype="float"
+             ucd="stat.error;spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Uncertainty in the chromospheric activity index from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_input"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code">
+        <DESCRIPTION>
+          Source of input stellar parameters for the computation of the activity index by ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t1_spec"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Activity index measured on the CaII (849.8nm) line by ESP-CS with input APs from GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t1_spec_uncertainty"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Uncertainty in the activity index measured on the CaII (849.8nm) with input APs from GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t2_spec"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Activity index measured on the CaII (854.2nm) line by ESP-CS with input APs from GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t2_spec_uncertainty"
+             datatype="float"
+             ucd="spect.index"
+             unit="mm">
+        <DESCRIPTION>
+          Uncertainty in the activity index measured on the CaII (854.2nm) with input APs from GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t3_spec"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Activity index measured on the CaII (866.2nm) line by ESP-CS with input APs from GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t3_spec_uncertainty"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Uncertainty in the activity index measured on the CaII (866.2nm) line with input APs from GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t1_phot"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Activity index measured on the CaII (849.8nm) line by ESP-CS with input APs from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t1_phot_uncertainty"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Uncertainty in the activity index measured on the CaII (849.8nm) with input APs from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t2_phot"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Activity index measured on the CaII (854.2nm) line by ESP-CS with input APs from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t2_phot_uncertainty"
+             datatype="float"
+             ucd="spect.index"
+             unit="mm">
+        <DESCRIPTION>
+          Uncertainty in the activity index measured on the CaII (854.2nm) with input APs from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t3_phot"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Activity index measured on the CaII (866.2nm) line by ESP-CS with input APs from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t3_phot_uncertainty"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Uncertainty in the activity index measured on the CaII (866.2nm) line with input APs from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t1_espcs"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Activity index measured on the CaII (849.8nm) line by ESP-CS with input APs from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t1_espcs_uncertainty"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Uncertainty in the activity index measured on the CaII (849.8nm) with input APs from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t2_espcs"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Activity index measured on the CaII (854.2nm) line by ESP-CS with input APs from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t2_espcs_uncertainty"
+             datatype="float"
+             ucd="spect.index"
+             unit="mm">
+        <DESCRIPTION>
+          Uncertainty in the activity index measured on the CaII (854.2nm) with input APs from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t3_espcs"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Activity index measured on the CaII (866.2nm) line by ESP-CS with input APs from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityindex_t3_espcs_uncertainty"
+             datatype="float"
+             ucd="spect.index"
+             unit="nm">
+        <DESCRIPTION>
+          Uncertainty in the activity index measured on the CaII (866.2nm) line with input APs from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Activity flux measured on the CaII triplet
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_uncertainty"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Uncertainty in activityfluxEspcs
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t1_spec"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Activity flux measured on the CaII (849.8nm) line by ESP-CS with input APs from GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t1_spec_uncertainty"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Uncertainty in the activity flux measured on the CaII (849.8nm) with input APs from GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t2_spec"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Activity flux measured on the CaII (854.2nm) line by ESP-CS with input APs from GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t2_spec_uncertainty"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Uncertainty in the activity flux measured on the CaII (854.2nm) with input APs from GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t3_spec"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Activity flux measured on the CaII (866.2nm) line by ESP-CS with input APs from GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t3_spec_uncertainty"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Uncertainty in the activity flux measured on the CaII (866.2nm) line with input APs from GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t1_phot"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Activity flux measured on the CaII (849.8nm) line by ESP-CS with input APs from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t1_phot_uncertainty"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Uncertainty in the activity flux measured on the CaII (849.8nm) with input APs from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t2_phot"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Activity flux measured on the CaII (854.2nm) line by ESP-CS with input APs from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t2_phot_uncertainty"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Uncertainty in the activity flux measured on the CaII (854.2nm) with input APs from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t3_phot"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Activity flux measured on the CaII (866.2nm) line by ESP-CS with input APs from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t3_phot_uncertainty"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Uncertainty in the activity flux measured on the CaII (866.2nm) line with input APs from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t1_espcs"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Activity flux measured on the CaII (849.8nm) line by ESP-CS with input APs from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t1_espcs_uncertainty"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Uncertainty in the activity flux measured on the CaII (849.8nm) with input APs from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t2_espcs"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Activity flux measured on the CaII (854.2nm) line by ESP-CS with input APs from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t2_espcs_uncertainty"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Uncertainty in the activity flux measured on the CaII (854.2nm) with input APs from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t3_espcs"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Activity flux measured on the CaII (866.2nm) line by ESP-CS with input APs from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="activityflux_t3_espcs_uncertainty"
+             datatype="float"
+             ucd="spect.index">
+        <DESCRIPTION>
+          Uncertainty in the activity flux measured on the CaII (866.2nm) line with input APs from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_espcs"
+             datatype="float"
+             ucd="phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Effective temperature from ESP-CS assuming a magnetospheric accretion model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_espcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Lower confidence level (16%) of effective temperature from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_espcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Upper confidence level (84%) of effective temperature from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_espcs"
+             datatype="float"
+             ucd="phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Surface gravity from ESP-CS assuming a magnetospheric accretion model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_espcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Lower confidence level (16% )of surface gravity from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_espcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Upper confidence level (84%) of surface gravity from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_espcs"
+             datatype="float"
+             ucd="phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Global iron abundance from ESP-CS assuming a magnetospheric accretion model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_espcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Lower confidence level (16%) of global iron abundance from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_espcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Upper confidence level (84%) of global iron abundance from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_espcs"
+             datatype="float"
+             ucd="phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Monochromatic extinction at 542.9 nm from ESP-CS assuming a magnetospheric accretion model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_espcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of monochromatic extinction at 542.9 nm from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_espcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of monochromatic extinction at 542.9 nm from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accrfillfactor_espcs"
+             datatype="float"
+             ucd="arith.factor;stat.filling">
+        <DESCRIPTION>
+          Filling factor of the hot spot due to mass accretion from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accrfillfactor_espcs_lower"
+             datatype="float"
+             ucd="arith.factor;stat.filling;stat.value">
+        <DESCRIPTION>
+          Lower confidence level (16%) of filling factor of the hot spot due to mass accretion from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accrfillfactor_espcs_upper"
+             datatype="float"
+             ucd="arith.factor;stat.filling;stat.value">
+        <DESCRIPTION>
+          Upper confidence level (84%) of filling factor of the hot spot due to mass accretion from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="massaccrrate_espcs"
+             datatype="float"
+             ucd="arith.rate;phys.mass"
+             unit="solMass.yr**-1">
+        <DESCRIPTION>
+          Log10 of Mass accretion rate from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="massaccrrate_espcs_lower"
+             datatype="float"
+             ucd="arith.rate;phys.mass;stat.value"
+             unit="solMass.yr**-1">
+        <DESCRIPTION>
+          Lower confidence level (16%) of Log10 of mass accretion rate from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="massaccrrate_espcs_upper"
+             datatype="float"
+             ucd="arith.rate;phys.mass;stat.value"
+             unit="solMass.yr**-1">
+        <DESCRIPTION>
+          Upper confidence level(84%) of Log10 of mass accretion rate from ESP-CS
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

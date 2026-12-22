@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="qso_candidates">
+      <DESCRIPTION>
+        This table contains parameters derived from various modules dedicated to the classification and characterisation of sources considered as QSO candidates. Together with those, the QSOs used to define the Gaia-CRF4 are also listed in this table.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier (unique within a particular Data Release)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gaia_crf_source"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicative of whether the source was used define the Gaia-CRF4
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vari_best_class_name"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Name of photometric variability best class as listed in Gaia source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vari_best_class_prob"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from the variability classification result corresponding to the variability best class, when available
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fractional_variability_g"
+             datatype="float"
+             ucd="src.var.amplitude;em.opt">
+        <DESCRIPTION>
+          Fractional variability in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="structure_function_index"
+             datatype="float"
+             ucd="src.var.index">
+        <DESCRIPTION>
+          Index of the first-order structure function in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="structure_function_index_scatter"
+             datatype="double"
+             ucd="stat.stdev">
+        <DESCRIPTION>
+          Standard deviation of the index of the structure function
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="qso_variability"
+             datatype="float"
+             ucd="src.var">
+        <DESCRIPTION>
+          Quasar variability metric in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="non_qso_variability"
+             datatype="float"
+             ucd="src.var">
+        <DESCRIPTION>
+          Non-quasar variability metric in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vari_agn_membership_score"
+             datatype="double"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Membership score (0=lowest,1=highest) of source to be of AGN type
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_combmod_quasar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-Combmod of being a quasar (data used: BP/RP spectrum, photometry, astrometry)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_combmod_galaxy"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-Combmod of being a galaxy (data used: BP/RP spectrum, photometry, astrometry)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its Combmod classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc_alpha"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its CombmodAlpha classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc_supp"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its CombmodSupp classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc_allos"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its Allosmod classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc_spec"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its Specmod classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc_spec_supp"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its SpecmodSupp classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc_joint"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by DSC based on the probability from its Specmod and Allosmod classifiers
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_dsc"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag reporting the DSC processing status per source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_oa"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by OA in the neuron that represents the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_uca"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by UCA in the neuron that represents the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redshift_qsoc"
+             datatype="float"
+             ucd="src.redshift">
+        <DESCRIPTION>
+          Redshift from QSOC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redshift_qsoc_lower"
+             datatype="float"
+             ucd="stat.value;src.redshift">
+        <DESCRIPTION>
+          Redshift lower confidence level from QSOC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redshift_qsoc_upper"
+             datatype="float"
+             ucd="stat.value;src.redshift">
+        <DESCRIPTION>
+          Redshift upper confidence level from QSOC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redshiftalt_qsoc"
+             datatype="float"
+             ucd="src.redshift">
+        <DESCRIPTION>
+          Alternative redshift from QSOC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redshiftalt_qsoc_lower"
+             datatype="float"
+             ucd="src.redshift;stat.param">
+        <DESCRIPTION>
+          Alternative redshift lower confidence level from QSOC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redshiftalt_qsoc_upper"
+             datatype="float"
+             ucd="src.redshift;stat.param">
+        <DESCRIPTION>
+          Alternative redshift upper confidence level from QSOC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redshift_qsoc_logprob"
+             datatype="double"
+             ucd="src.redshift;stat.param">
+        <DESCRIPTION>
+          Log-probability of redshiftQsoc
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redshiftalt_qsoc_logprob"
+             datatype="double"
+             ucd="src.redshift;stat.param">
+        <DESCRIPTION>
+          Log-probability of redshiftaltQsoc
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redshift_qsoc_prob"
+             datatype="double"
+             ucd="src.redshift;stat.param">
+        <DESCRIPTION>
+          The probability that the redshift stands within its confidence intervals
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redshiftalt_qsoc_prob"
+             datatype="double"
+             ucd="src.redshift;stat.param">
+        <DESCRIPTION>
+          The probability that the alternative redshift stands within its confidence intervals
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ccfratio_qsoc"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Value of the cross-correlation function used to derive the redshift from QSOC, relative to its maximum value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zscore_qsoc"
+             datatype="float"
+             ucd="stat.value;src.redshift">
+        <DESCRIPTION>
+          Redshift zscore from QSOC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_qsoc"
+             datatype="long"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Processing flags from QSOC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gmag_qsoc"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          The absolute G magnitude of the quasar
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gmag_qsoc_lower"
+             datatype="float"
+             ucd="phys.magAbs;stat.param"
+             unit="mag">
+        <DESCRIPTION>
+          The absolute G magnitude of the quasar lower confidence level
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gmag_qsoc_upper"
+             datatype="float"
+             ucd="phys.magAbs;stat.param"
+             unit="mag">
+        <DESCRIPTION>
+          The absolute G magnitude of the quasar upper confidence level
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_transits_af"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of AF transits used for the morphological analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_transits_sm"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of SM transits used for the morphological analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="angular_coverage_af"
+             datatype="float"
+             ucd="instr.tel;instr.fov">
+        <DESCRIPTION>
+          Angular coverage of AF transits used for the morphological analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="angular_coverage_sm"
+             datatype="float"
+             ucd="instr.tel;instr.fov">
+        <DESCRIPTION>
+          Angular coverage of SM transits used for the morphological analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intensity_quasar"
+             datatype="double"
+             ucd="phot.flux;em.opt"
+             unit="'electron'.s**-1.pixel**-1">
+        <DESCRIPTION>
+          Fitted intensity of the quasar at its centre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intensity_quasar_error"
+             datatype="double"
+             ucd="stat.error;phot.flux;em.opt"
+             unit="'electron'.s**-1.pixel**-1">
+        <DESCRIPTION>
+          Error on the fitted intensity of the quasar at its centre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intensity_hostgalaxy"
+             datatype="double"
+             ucd="phot.flux;em.opt"
+             unit="'electron'.s**-1.pixel**-1">
+        <DESCRIPTION>
+          Fitted intensity of the host galaxy at the effective radius
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intensity_hostgalaxy_error"
+             datatype="double"
+             ucd="stat.error;phot.flux;em.opt"
+             unit="'electron'.s**-1.pixel**-1">
+        <DESCRIPTION>
+          Error on the fitted intensity of the host galaxy at effective radius
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_hostgalaxy"
+             datatype="double"
+             ucd="src.morph.param"
+             unit="mas">
+        <DESCRIPTION>
+          Fitted effective radius of the host galaxy
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_hostgalaxy_error"
+             datatype="double"
+             ucd="stat.error"
+             unit="mas">
+        <DESCRIPTION>
+          Error on the fitted effective radius of the host galaxy
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_sersic"
+             datatype="float"
+             ucd="src.morph.param">
+        <DESCRIPTION>
+          Fitted Sérsic index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_sersic_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Error on the fitted Sérsic index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ellipticity_hostgalaxy"
+             datatype="double"
+             ucd="src.ellipticity">
+        <DESCRIPTION>
+          Fitted ellipticity of the host galaxy
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ellipticity_hostgalaxy_error"
+             datatype="double"
+             ucd="stat.error;src.ellipticity">
+        <DESCRIPTION>
+          Error on the fitted ellipticity of the host galaxy
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="posangle_hostgalaxy"
+             datatype="double"
+             ucd="pos.posAng"
+             unit="deg">
+        <DESCRIPTION>
+          Fitted position angle of the host galaxy
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="posangle_hostgalaxy_error"
+             datatype="double"
+             ucd="stat.error;pos.posAng"
+             unit="deg">
+        <DESCRIPTION>
+          Error on the fitted position angle of the host galaxy
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="host_galaxy_detected"
+             datatype="boolean"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Flag indicating whether a host galaxy has been detected
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="l2_norm"
+             datatype="double"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          L2 norm for the fitted exponential + Sérsic profile
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="host_galaxy_flag"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicative of processing or scientific quality for the morphological parameters fitting
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_selection_flags"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Bit indicative of whether the input data from a given module met the source list eligibility criteria for the source of interest
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="synthetic_photometry_gspc">
+      <DESCRIPTION>
+        The Gaia Synthetic Photometry Catalogue (GSPC) is a catalogue of synthetic photometry generated from the Gaia BP/RP mean spectra in Data Release 4 and standardised using wide and reliable sets of external standard stars. Synthetic photometry is provided in a selection of photometric systems.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier (unique within a particular Data Release)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_jkc_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.U"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          U flux in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_jkc_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.U"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          Error on the U flux in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_jkc_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.U">
+        <DESCRIPTION>
+          U flux in the Johnson-Kron-Cousins system divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_jkc_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.U"
+             unit="mag">
+        <DESCRIPTION>
+          U magnitude in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_jkc_flag"
+             datatype="boolean"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicating if G mag and BP-RP colour of the source lie in the validated range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="b_jkc_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.B"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          B flux in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="b_jkc_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.B"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          Error on the B flux in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="b_jkc_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.B">
+        <DESCRIPTION>
+          B flux in the Johnson-Kron-Cousins system divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="b_jkc_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          B magnitude in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="b_jkc_flag"
+             datatype="boolean"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicating if G mag and BP-RP colour of the source lie in the validated range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="v_jkc_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.V"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          V flux in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="v_jkc_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.V"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          Error on the V flux in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="v_jkc_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.V">
+        <DESCRIPTION>
+          V flux in the Johnson-Kron-Cousins system divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="v_jkc_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          V magnitude in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="v_jkc_flag"
+             datatype="boolean"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicating if G mag and BP-RP colour of the source lie in the validated range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_jkc_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.R"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          R flux in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_jkc_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.R"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          Error on the R flux in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_jkc_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.R">
+        <DESCRIPTION>
+          R flux in the Johnson-Kron-Cousins system divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_jkc_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          R magnitude in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_jkc_flag"
+             datatype="boolean"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicating if G mag and BP-RP colour of the source lie in the validated range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="i_jkc_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.I"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          I flux in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="i_jkc_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.I"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          Error on the I flux in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="i_jkc_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.I">
+        <DESCRIPTION>
+          I flux in the Johnson-Kron-Cousins system divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="i_jkc_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.I"
+             unit="mag">
+        <DESCRIPTION>
+          I magnitude in the Johnson-Kron-Cousins system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="i_jkc_flag"
+             datatype="boolean"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicating if G mag and BP-RP colour of the source lie in the validated range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_sdss_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.U"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          u flux in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_sdss_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.U"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          Error on the u flux in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_sdss_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.U">
+        <DESCRIPTION>
+          u flux in the SDSS system divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_sdss_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.U"
+             unit="mag">
+        <DESCRIPTION>
+          u magnitude in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_sdss_flag"
+             datatype="boolean"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicating if G mag and BP-RP colour of the source lie in the validated range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_sdss_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.B"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          g flux in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_sdss_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.B"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          Error on the g flux in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_sdss_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.B">
+        <DESCRIPTION>
+          g flux in the SDSS system divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_sdss_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          g magnitude in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_sdss_flag"
+             datatype="boolean"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicating if G mag and BP-RP colour of the source lie in the validated range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_sdss_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.R"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          r flux in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_sdss_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.R"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          Error on the r flux in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_sdss_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.R">
+        <DESCRIPTION>
+          r flux in the SDSS system divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_sdss_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          r magnitude in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_sdss_flag"
+             datatype="boolean"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicating if G mag and BP-RP colour of the source lie in the validated range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="i_sdss_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.I"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          i flux in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="i_sdss_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.I"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          Error on the i flux in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="i_sdss_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.I">
+        <DESCRIPTION>
+          i flux in the SDSS system divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="i_sdss_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.I"
+             unit="mag">
+        <DESCRIPTION>
+          i magnitude in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="i_sdss_flag"
+             datatype="boolean"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicating if G mag and BP-RP colour of the source lie in the validated range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_sdss_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.I"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          z flux in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_sdss_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.I"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          Error on the z flux in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_sdss_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.I">
+        <DESCRIPTION>
+          z flux in the SDSS system divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_sdss_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.I"
+             unit="mag">
+        <DESCRIPTION>
+          z magnitude in the SDSS system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_sdss_flag"
+             datatype="boolean"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicating if G mag and BP-RP colour of the source lie in the validated range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f606w_acswfc_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.V"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          F606W flux in the HST ACS/WFC system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f606w_acswfc_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.V"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          Error on the F606W flux in the HST ACS/WFC system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f606w_acswfc_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.V">
+        <DESCRIPTION>
+          F606W flux in the HST ACS/WFC system divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f606w_acswfc_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          F606W magnitude in the HST ACS/WFC system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f606w_acswfc_flag"
+             datatype="boolean"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicating if G mag and BP-RP colour of the source lie in the validated range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f814w_acswfc_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.I"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          F814W flux in the HST ACS/WFC system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f814w_acswfc_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.I"
+             unit="W.m**-2.nm**-1">
+        <DESCRIPTION>
+          Error on the F814W flux in the HST ACS/WFC system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f814w_acswfc_flux_over_error"
+             datatype="float"
+             ucd="stat.snr;phot.flux;em.opt.I">
+        <DESCRIPTION>
+          F814W flux in the HST ACS/WFC system divided by its error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f814w_acswfc_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.I"
+             unit="mag">
+        <DESCRIPTION>
+          F814W magnitude in the HST ACS/WFC system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f814w_acswfc_flag"
+             datatype="boolean"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicating if G mag and BP-RP colour of the source lie in the validated range
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

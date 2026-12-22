@@ -1,0 +1,1828 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="ap_chem">
+      <DESCRIPTION>
+        This table contains the abundances of chemical elements of stars derived from mean RVS spectra by GSP-Spec as part of the Apsis processing chain.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of neutral iron [Fe/M] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of neutral iron [Fe/M] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of neutral iron [Fe/M] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Fe/M] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Fe/M] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Fe/M] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of neutral iron [Fe/M] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of neutral iron [Fe/M] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of neutral iron [Fe/M] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Silicon [Si/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of silicon [Si/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of silicon [Si/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Si/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_linescatter"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Si/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Si/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Silicon [Si/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Silicon [Si/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Silicon [Si/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Calcium [Ca/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Calcium [Ca/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Calcium [Ca/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Ca/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Ca/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Ca/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Calcium [Ca/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Calcium [Ca/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Calcium [Ca/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Titanium [Ti/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Titanium [Ti/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Titanium [Ti/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Ti/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Ti/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Ti/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Titanium [Ti/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Titanium [Ti/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Titanium [Ti/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Magnesium [Mg/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Magnesium [Mg/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Magnesium [Mg/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Mg/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Mg/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Mg/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Magnesium [Mg/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Magnesium [Mg/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Magnesium [Mg/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Neodymium [Nd/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Neodymium [Nd/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Neodymium [Nd/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Nd/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Nd/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Nd/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Neodymium [Nd/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Neodymium [Nd/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Neodymium [Nd/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of ionised iron [FeII/M] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of ionised iron [FeII/M] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of ionised iron [FeII/M] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [FeII/M] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [FeII/M] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [FeII/M] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of ionised iron [FeII/M] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of ionised iron [FeII/M] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of ionised iron [FeII/M] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Sulphur [S/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Sulphur [S/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Sulphur [S/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [S/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [S/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [S/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Sulphur [S/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Sulphur [S/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Sulphur [S/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Zirconium [Zr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Zirconium [Zr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Zirconium [Zr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Zr/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Zr/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Zr/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Zirconium [Zr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Zirconium [Zr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Zirconium [Zr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Nitrogen [N/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Nitrogen [N/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Nitrogen [N/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [N/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [N/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [N/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Nitrogen [N/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Nitrogen [N/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Nitrogen [N/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Chromium [Cr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Chromium [Cr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Chromium [Cr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Number of lines used for [Cr/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Cr/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Cr/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Chromium [Cr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Chromium [Cr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Chromium [Cr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Cerium [Ce/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Cerium [Ce/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Cerium [Ce/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Ce/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Ce/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Ce/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Cerium [Ce/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Cerium [Ce/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Cerium [Ce/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Nickel [Ni/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Nickel [Ni/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Nickel [Ni/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Ni/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Ni/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Ni/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Nickel [Ni/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Nickel [Ni/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Nickel [Ni/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Sodium [Na/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Sodium [Na/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Sodium [Na/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Na/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Na/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Na/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Sodium [Na/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Sodium [Na/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Sodium [Na/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Aluminum [Al/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Aluminum [Al/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Aluminum [Al/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Al/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Al/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Al/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Aluminum [Al/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Aluminum [Al/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Aluminum [Al/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Phosphorus [P/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Phosphorus [P/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Phosphorus [P/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [P/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [P/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [P/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Phosphorus [P/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of Phosphorus [P/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of Phosphorus [P/Fe] element [X3/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of neutral iron [Fe/M] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of neutral iron [Fe/M] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of Silicon [Si/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of silicon [Si/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of Calcium [Ca/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of Calcium [Ca/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of Titanium [Ti/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of Titanium [Ti/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of Magnesium [Mg/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of Magnesium [Mg/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of neodymium [Nd/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of Neodymium [Nd/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of ionised iron [FeII/M] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of ionised iron [FeII/M] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of Sulphur [S/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of Sulphur [S/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of Zirconium [Zr/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of Zirconium [Zr/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of Nitrogen [N/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of Nitrogen [N/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of Chromium [Cr/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of Chromium [Cr/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of Cerium [Ce/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of Cerium [Ce/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of Nickel [Ni/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of Nickel [Ni/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of Sodium [Na/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of Sodium [Na/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of Aluminum [Al/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of Aluminum [Al/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Z;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of Phosphorus [P/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the abundance of Phosphorus [P/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Chlorine [Cl/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Chlorine [Cl/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Chlorine [Cl/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Cl/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Cl/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Cl/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Chlorine [Cl/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Chlorine [Cl/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Chlorine [Cl/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Potassium [K/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Potassium [K/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Potassium [K/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [K/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [K/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [K/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Potassium [K/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Potassium [K/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Potassium [K/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Strontium [Sr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Strontium [Sr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Strontium [Sr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Sr/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Sr/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Sr/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Strontium [Sr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Strontium [Sr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Strontium [Sr/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Samarium [Sm/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Samarium [Sm/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Samarium [Sm/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Sm/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Sm/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Sm/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Samarium [Sm/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Samarium [Sm/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Samarium [Sm/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Hafnium [Hf/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Hafnium [Hf/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Hafnium [Hf/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Hf/Fe] abundance estimation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Hf/Fe] abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Hf/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of Hafnium [Hf/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec_calib_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the abundance of Hafnium [Hf/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec_calib_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the abundance of Hafnium [Hf/Fe] from GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

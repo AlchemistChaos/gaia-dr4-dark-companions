@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="vari_flaring_star">
+      <DESCRIPTION>
+        This table describes the flaring stars.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_segments"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_start_time"
+             datatype="double"
+             arraysize="*"
+             ucd="meta.dataset;time.start"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Times at which segments start
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_end_time"
+             datatype="double"
+             arraysize="*"
+             ucd="meta.dataset;time.end"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Times at which segments end
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_colour_mag_intercept"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Colour-Magnitude Intercept in segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_colour_mag_intercept_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;stat.fit.param">
+        <DESCRIPTION>
+          Colour-Magnitude Intercept uncertainty in segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_colour_mag_slope"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Colour-Magnitude Slope in segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_colour_mag_slope_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;stat.fit.param">
+        <DESCRIPTION>
+          Colour-Magnitude Slope uncertainty in segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_correlation_coefficient"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Correlation coefficient in segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_correlation_significance"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Correlation coefficient significance in segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_outliers"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of outliers
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="outliers_time"
+             datatype="double"
+             arraysize="*"
+             ucd="meta.dataset;time"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Times at which outliers occurs
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_quiet_g_mean"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Quiet State G magnitude in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_quiet_g_mean_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Error on quiet state G magnitude in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_quiet_bp_mean"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Quiet State BP magnitude in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_quiet_bp_mean_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Error on quiet state BP magnitude in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_quiet_rp_mean"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Quiet State RP magnitude in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_quiet_rp_mean_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Error on quiet state RP magnitude in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_flares"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of flares detected
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flares_time"
+             datatype="double"
+             arraysize="*"
+             ucd="time"
+             unit="d">
+        <DESCRIPTION>
+          Times at which flares occurred
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flares_g_amplitude"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          G Amplitude of flare events
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flares_g_amplitude_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.amplitude;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Error on the G amplitude of the flare events
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flares_bp_amplitude"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          BP Amplitude of flare events
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flares_bp_amplitude_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.amplitude;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Error on the BP amplitude of the flare events
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flares_rp_amplitude"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          RP Amplitude of flare events
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flares_rp_amplitude_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.amplitude;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Error on the RP amplitude of the flare events
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flares_bp_minus_rp_amplitude"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude;phot.color"
+             unit="mag">
+        <DESCRIPTION>
+          BP-RP amplitudes of the flare events
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flares_bp_minus_rp_amplitude_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.amplitude;phot.color"
+             unit="mag">
+        <DESCRIPTION>
+          BP-RP amplitude uncertainties
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reference_segment"
+             datatype="int"
+             arraysize="*"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Ordinal number of segments for detected flares
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reference_model"
+             datatype="int"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Model number used to compute quiet state
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="relative_flux_g"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Relative fluxes of flares in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="relative_flux_bp"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Relative fluxes of flares in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="relative_flux_rp"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Relative fluxes of flares in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absolute_flux_g"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.flux"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Absolute fluxes of flares in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absolute_flux_bp"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.flux"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Absolute fluxes of flares in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absolute_flux_rp"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.flux"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Absolute fluxes of flares in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

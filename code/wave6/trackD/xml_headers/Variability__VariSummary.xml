@@ -1,0 +1,1060 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="vari_summary">
+      <DESCRIPTION>
+        Summary table that provides the information on where a source can be found in the different Variability tables and statistical parameters of time series, using only transits not rejected.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_selected_g_fov"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total number of G FOV transits selected for variability analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_obs_time_g_fov"
+             datatype="double"
+             ucd="time.epoch;stat.mean"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Mean observation time for G FoV transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="time_duration_g_fov"
+             datatype="float"
+             ucd="time.duration"
+             unit="d">
+        <DESCRIPTION>
+          Time duration of the time series for G FoV transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_mag_g_fov"
+             datatype="float"
+             ucd="phot.mag;stat.min"
+             unit="mag">
+        <DESCRIPTION>
+          Minimum G FoV magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_mag_g_fov"
+             datatype="float"
+             ucd="phot.mag;stat.max"
+             unit="mag">
+        <DESCRIPTION>
+          Maximum G FoV magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_mag_g_fov"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Mean G FoV magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_flux_g_fov"
+             datatype="float"
+             ucd="phot.flux;stat.mean"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Mean G FoV flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_mag_g_fov"
+             datatype="float"
+             ucd="phot.mag;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          Median G FoV magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_flux_g_fov"
+             datatype="float"
+             ucd="phot.flux;stat.median"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Median G FoV flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="range_mag_g_fov"
+             datatype="float"
+             ucd="phot.mag;em.opt;arith.diff"
+             unit="mag">
+        <DESCRIPTION>
+          Difference between the highest and lowest G FoV magnitudes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="trimmed_range_mag_g_fov"
+             datatype="float"
+             ucd="phot.mag;em.opt;arith.diff"
+             unit="mag">
+        <DESCRIPTION>
+          Trimmed difference between the highest and lowest G FoV magnitudes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_mag_g_fov"
+             datatype="float"
+             ucd="stat.stdev;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Square root of the unweighted G FoV magnitude variance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_flux_g_fov"
+             datatype="float"
+             ucd="stat.stdev;phot.flux;em.opt"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Square root of the unweighted G FoV flux variance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="skewness_mag_g_fov"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt">
+        <DESCRIPTION>
+          Standardized unweighted G FoV magnitude skewness
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="skewness_flux_g_fov"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt">
+        <DESCRIPTION>
+          Standardized unweighted G FoV flux skewness
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kurtosis_mag_g_fov"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt">
+        <DESCRIPTION>
+          Standardized unweighted G FoV magnitude kurtosis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kurtosis_flux_g_fov"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt">
+        <DESCRIPTION>
+          Standardized unweighted G FoV flux kurtosis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mad_mag_g_fov"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Median Absolute Deviation (MAD) for G FoV transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abbe_mag_g_fov"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt">
+        <DESCRIPTION>
+          Abbe value for G FoV transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="iqr_mag_g_fov"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Interquartile range for G FoV transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="stetson_mag_g_fov"
+             datatype="float"
+             ucd="src.var.index">
+        <DESCRIPTION>
+          Stetson G FoV variability index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_over_rms_err_mag_g_fov"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          Signal-to-Noise G FoV estimate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="outlier_median_g_fov"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Greatest absolute deviation from the G FoV median normalized by the error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_selected_bp"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total number of BP observations selected for variability analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_obs_time_bp"
+             datatype="double"
+             ucd="time.epoch;stat.mean"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Mean observation time for BP observations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="time_duration_bp"
+             datatype="float"
+             ucd="time.duration"
+             unit="d">
+        <DESCRIPTION>
+          Time duration of the BP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_mag_bp"
+             datatype="float"
+             ucd="phot.mag;stat.min"
+             unit="mag">
+        <DESCRIPTION>
+          Minimum BP magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_mag_bp"
+             datatype="float"
+             ucd="phot.mag;stat.max"
+             unit="mag">
+        <DESCRIPTION>
+          Maximum BP magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_mag_bp"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Mean BP magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_flux_bp"
+             datatype="float"
+             ucd="phot.flux;stat.mean"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Mean BP flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_mag_bp"
+             datatype="float"
+             ucd="phot.mag;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          Median BP magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_flux_bp"
+             datatype="float"
+             ucd="phot.flux;stat.median"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Median BP flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="range_mag_bp"
+             datatype="float"
+             ucd="phot.mag;em.opt.B;arith.diff"
+             unit="mag">
+        <DESCRIPTION>
+          Difference between the highest and lowest BP magnitudes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="trimmed_range_mag_bp"
+             datatype="float"
+             ucd="phot.mag;em.opt.B;arith.diff"
+             unit="mag">
+        <DESCRIPTION>
+          Trimmed difference between the highest and lowest BP magnitudes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_mag_bp"
+             datatype="float"
+             ucd="stat.stdev;phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Square root of the unweighted BP magnitude variance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_flux_bp"
+             datatype="float"
+             ucd="stat.stdev;phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Square root of the unweighted BP flux variance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="skewness_mag_bp"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt.B">
+        <DESCRIPTION>
+          Standardized unweighted BP magnitude skewness
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="skewness_flux_bp"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B">
+        <DESCRIPTION>
+          Standardized unweighted BP flux skewness
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kurtosis_mag_bp"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt.B">
+        <DESCRIPTION>
+          Standardized unweighted BP magnitude kurtosis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kurtosis_flux_bp"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.B">
+        <DESCRIPTION>
+          Standardized unweighted BP flux kurtosis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mad_mag_bp"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Median Absolute Deviation (MAD) for BP observations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abbe_mag_bp"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt.B">
+        <DESCRIPTION>
+          Abbe value for BP observations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="iqr_mag_bp"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Interquartile BP magnitude range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="stetson_mag_bp"
+             datatype="float"
+             ucd="src.var.index">
+        <DESCRIPTION>
+          Stetson BP variability index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_over_rms_err_mag_bp"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          Signal-to-Noise BP estimate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="outlier_median_bp"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Greatest absolute deviation from the BP median normalized by the error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_selected_rp"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total number of RP observations selected for variability analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_obs_time_rp"
+             datatype="double"
+             ucd="time.epoch;stat.mean"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Mean observation time for RP observations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="time_duration_rp"
+             datatype="float"
+             ucd="time.duration"
+             unit="d">
+        <DESCRIPTION>
+          Time duration of the RP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_mag_rp"
+             datatype="float"
+             ucd="phot.mag;stat.min"
+             unit="mag">
+        <DESCRIPTION>
+          Minimum RP magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_mag_rp"
+             datatype="float"
+             ucd="phot.mag;stat.max"
+             unit="mag">
+        <DESCRIPTION>
+          Maximum RP magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_mag_rp"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Mean RP magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_flux_rp"
+             datatype="float"
+             ucd="phot.flux;stat.mean"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Mean RP flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_mag_rp"
+             datatype="float"
+             ucd="phot.mag;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          Median RP magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_flux_rp"
+             datatype="float"
+             ucd="phot.flux;stat.median"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Median RP flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="range_mag_rp"
+             datatype="float"
+             ucd="phot.mag;em.opt.R;arith.diff"
+             unit="mag">
+        <DESCRIPTION>
+          Difference between the highest and lowest RP magnitudes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="trimmed_range_mag_rp"
+             datatype="float"
+             ucd="phot.mag;em.opt.R;arith.diff"
+             unit="mag">
+        <DESCRIPTION>
+          Trimmed difference between the highest and lowest RP magnitudes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_mag_rp"
+             datatype="float"
+             ucd="stat.stdev;phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Square root of the unweighted RP magnitude variance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_flux_rp"
+             datatype="float"
+             ucd="stat.stdev;phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Square root of the unweighted RP flux variance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="skewness_mag_rp"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt.R">
+        <DESCRIPTION>
+          Standardized unweighted RP magnitude skewness
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="skewness_flux_rp"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R">
+        <DESCRIPTION>
+          Standardized unweighted RP flux skewness
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kurtosis_mag_rp"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt.R">
+        <DESCRIPTION>
+          Standardized unweighted RP magnitude kurtosis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kurtosis_flux_rp"
+             datatype="float"
+             ucd="stat.value;phot.flux;em.opt.R">
+        <DESCRIPTION>
+          Standardized unweighted RP flux kurtosis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mad_mag_rp"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Median Absolute Deviation (MAD) for RP observations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abbe_mag_rp"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt.R">
+        <DESCRIPTION>
+          Abbe value for RP observations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="iqr_mag_rp"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Interquartile RP magnitude range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="stetson_mag_rp"
+             datatype="float"
+             ucd="src.var.index">
+        <DESCRIPTION>
+          Stetson RP variability index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_over_rms_err_mag_rp"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          Signal-to-Noise RP estimate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="outlier_median_rp"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Greatest absolute deviation from the RP median normalized by the error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_selected_grvs"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total number of Grvs transits selected for variability analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_obs_time_grvs"
+             datatype="double"
+             ucd="time.epoch;stat.mean"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Mean observation time for Grvs transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="time_duration_grvs"
+             datatype="float"
+             ucd="time.duration"
+             unit="d">
+        <DESCRIPTION>
+          Time duration of the time series for Grvs transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_mag_grvs"
+             datatype="float"
+             ucd="phot.mag;stat.min"
+             unit="mag">
+        <DESCRIPTION>
+          Minimum Grvs magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_mag_grvs"
+             datatype="float"
+             ucd="phot.mag;stat.max"
+             unit="mag">
+        <DESCRIPTION>
+          Maximum Grvs magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_mag_grvs"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Mean Grvs magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_mag_grvs"
+             datatype="float"
+             ucd="phot.mag;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          Median Grvs magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="range_mag_grvs"
+             datatype="float"
+             ucd="phot.mag;em.opt;arith.diff"
+             unit="mag">
+        <DESCRIPTION>
+          Difference between the highest and lowest Grvs magnitudes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="trimmed_range_mag_grvs"
+             datatype="float"
+             ucd="phot.mag;em.opt;arith.diff"
+             unit="mag">
+        <DESCRIPTION>
+          Trimmed difference between the highest and lowest Grvs magnitudes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_mag_grvs"
+             datatype="float"
+             ucd="stat.stdev;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Square root of the unweighted Grvs magnitude variance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="skewness_mag_grvs"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt">
+        <DESCRIPTION>
+          Standardized unweighted Grvs magnitude skewness
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kurtosis_mag_grvs"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt">
+        <DESCRIPTION>
+          Standardized unweighted Grvs magnitude kurtosis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mad_mag_grvs"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Median Absolute Deviation (MAD) for Grvs transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abbe_mag_grvs"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt">
+        <DESCRIPTION>
+          Abbe value for Grvs transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="iqr_mag_grvs"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Interquartile range for Grvs transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="stetson_mag_grvs"
+             datatype="float"
+             ucd="src.var.index">
+        <DESCRIPTION>
+          Stetson Grvs variability index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_over_rms_err_mag_grvs"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          Signal-to-Noise Grvs estimate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="outlier_median_grvs"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Greatest absolute deviation from the Grvs median normalized by the error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_selected_gccd"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total number of G CCD selected for variability analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_obs_time_gccd"
+             datatype="double"
+             ucd="time.epoch;stat.mean"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Mean observation time for G CCD
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="time_duration_gccd"
+             datatype="float"
+             ucd="time.duration"
+             unit="d">
+        <DESCRIPTION>
+          Time duration of the time series for G CCD
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_mag_gccd"
+             datatype="float"
+             ucd="phot.mag;stat.min"
+             unit="mag">
+        <DESCRIPTION>
+          Minimum G CCD magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_mag_gccd"
+             datatype="float"
+             ucd="phot.mag;stat.max"
+             unit="mag">
+        <DESCRIPTION>
+          Maximum G CCD magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_mag_gccd"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Mean G CCD magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_mag_gccd"
+             datatype="float"
+             ucd="phot.mag;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          Median G CCD magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="range_mag_gccd"
+             datatype="float"
+             ucd="phot.mag;em.opt;arith.diff"
+             unit="mag">
+        <DESCRIPTION>
+          Difference between the highest and lowest G CCD magnitudes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="trimmed_range_mag_gccd"
+             datatype="float"
+             ucd="phot.mag;em.opt;arith.diff"
+             unit="mag">
+        <DESCRIPTION>
+          Trimmed difference between the highest and lowest G CCD magnitudes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_mag_gccd"
+             datatype="float"
+             ucd="stat.stdev;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Square root of the unweighted G CCD magnitude variance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="skewness_mag_gccd"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt">
+        <DESCRIPTION>
+          Standardized unweighted G CCD magnitude skewness
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kurtosis_mag_gccd"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt">
+        <DESCRIPTION>
+          Standardized unweighted G CCD magnitude kurtosis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mad_mag_gccd"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Median Absolute Deviation (MAD) for G CCD
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abbe_mag_gccd"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt">
+        <DESCRIPTION>
+          Abbe value for G CCD
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="iqr_mag_gccd"
+             datatype="float"
+             ucd="stat.value;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Interquartile range for G CCD
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_over_rms_err_mag_gccd"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          Signal-to-Noise G CCD estimate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="outlier_median_gccd"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Greatest absolute deviation from the G CCD median normalized by the error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="stetson_mag_g_bp"
+             datatype="float"
+             ucd="src.var.index">
+        <DESCRIPTION>
+          Two-band (G FoV and BP) Stetson variability index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="stetson_mag_g_rp"
+             datatype="float"
+             ucd="src.var.index">
+        <DESCRIPTION>
+          Two-band (G FoV and RP) Stetson variability index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="stetson_mag_bp_rp"
+             datatype="float"
+             ucd="src.var.index">
+        <DESCRIPTION>
+          Two-band (BP and RP) Stetson variability index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pearson_mag_g_bp"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Pearson correlation coefficient between G FoV and BP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pearson_mag_g_rp"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Pearson correlation coefficient between G FoV and RP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pearson_mag_bp_rp"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Pearson correlation coefficient between BP and RP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="spearman_g_bp"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Spearman rank correlation coefficient between G and BP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="spearman_g_rp"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Spearman rank correlation coefficient between G and RP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="spearman_bp_rp"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Spearman rank correlation coefficient between BP and RP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_classifier_result"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of classifier results
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_classifier_feature"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of classifier features
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_gvd_classifier_feature"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of GVD classifier features
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_unsupervised"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of unsupervised classification
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_rrlyrae"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of RR Lyrae stars
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_cepheid"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of Cepheids
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_planetary_transit"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of planetary transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_short_timescale"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of short timescales
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_long_period_variable"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of long-period variables
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_eclipsing_binary"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of eclipsing binaries
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_rotation_modulation"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of rotation modulation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_flaring_star"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of flaring stars
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_pms_oscillator"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of pre-main-sequence oscillators
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_agn"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of AGNs
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_yso"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of young stellar objects
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_microlensing"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of microlensing
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_vari_compact_companion"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Source is present in the variability table of compact companions
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

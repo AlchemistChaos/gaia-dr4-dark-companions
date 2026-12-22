@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""100% Offline, Fail-Closed Verification Suite for the Gaia DR4 Publication Data Release (v1.4.0).
+"""100% Offline, Fail-Closed Verification Suite for the Gaia DR4 Publication Data Release (v1.5.0).
 
 Every verification stage is strictly FAIL-CLOSED: any missing manifest, empty manifest,
-missing shard, missing receipt, JSON/CSV parse error, or out-of-tolerance value causes a
+missing shard, missing receipt, JSON/CSV/XML parse error, or out-of-tolerance value causes a
 non-zero exit code (sys.exit(1)).
 
 Verifies with ZERO network calls:
@@ -20,22 +20,32 @@ Verifies with ZERO network calls:
   5. Patched Wave 4 ZP+A_G posterior summary checks (clean_refit_summary_v2.json,
      all8_m2_sensitivity_matrix_v2.json, and 5788346533133183744_mcmc_summary.json — all
      required with explicit numerical tolerance assertions).
-  6. HIP 18880 (HD 25140) stored-solution likelihood replay (replaying the stored zero-cross-block
-     orbital parameters and 1988 falling CORAVEL branch through the bundled rt7 solver with linear
-     astrometric/parallax/gamma profiling against raw Gaia DR4 epoch Parquets + HGCA — noting
-     that rt7 repeatability certifies identical scientific values after excluding provenance UTC
-     timestamps) PLUS fail-closed validation of all v1.4.0 program receipts (Wave 8A-Rescue 38/38
-     ledger, reworked Wave 9C EB calibration 100/68 split + morphology + OOS AUC, synced 142-table
-     97/20/16/7/2 ESA ledger, live ESA TAP schema receipt, Wave 9A dual-redteam receipt, and
-     Wave 9B TIC 134100174 Stage 2 verified rebuild).
+  6. HIP 18880 (HD 25140) stored-solution likelihood replay PLUS fail-closed validation of all
+     v1.3.1/v1.4.0 program receipts (Wave 8A-Rescue 38/38 ledger, reworked Wave 9C EB calibration
+     100/68 split + morphology + OOS AUC, synced 142-table 97/20/16/7/2 ESA ledger, live ESA TAP
+     schema receipt, Wave 9A dual-redteam receipt, and Wave 9B TIC 134100174 Stage 2 rebuild).
+  7. Wave 10A, Wave 10B, and arXiv (astro-ph.IM) Pass-3 fail-closed verification:
+     (a) dr4_client_sanitize.py self-tests + exact 6,076-field classification across ALL 142/142
+         raw Gaia DR4 VOParquet XML headers (6,030 UNREVIEWED, 3 OBMT_NS, 36 OK, 3 QUARANTINE,
+         4 NO_ORIGIN), all 16 arXiv figure inputs, and Codex SHA-256 parity on tar/preview/helper;
+     (b) Wave 10A AAS85651 referee defense (p3c hard f3>=0 M0/M2 replay receipts + 80/80 Sec 10
+         concealment) and TIC 34040424 (14/14 PR #8 reproduce.files, s6b LD fit, s6c M3_pro_cross_lt90
+         fit + Codex SHA-256 parity);
+     (c) Wave 10B HIP 11526 (7/7 PR #9 reproduce.files, step6 multi-branch & VIM receipts + Codex
+         SHA-256 parity, step6a anti-scoop zero hits);
+     (d) Codex 6.3 Max unanimous SIGN_OFF verdicts and NASA DAPR privacy firewall check.
 """
 from __future__ import annotations
+
+import sys
+sys.dont_write_bytecode = True
 
 import hashlib
 import json
 import math
 import re
-import sys
+import xml.etree.ElementTree as ET
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -49,6 +59,52 @@ REQUIRED_ESA_SHARDS = (
     "NssMultipleOrbits_000_001_001.parquet",
     "NssTwoBodyOrbitSupp_000_001_001.parquet",
     "RvsTwoBodyOrbit_000_001_001.parquet",
+)
+
+PR8_REPRODUCE_FILES = (
+    "code/agy_alpha/infra/datalink_fetch.py",
+    "data/schemas/dza_healpix_tiles.csv",
+    "code/wave10/tess_precessing_triples_survey/s6a_fetch_tic34040424_tpfs_and_dr4.py",
+    "code/wave10/tess_precessing_triples_survey/s6b_tic34040424_tpf_and_eclipses.py",
+    "code/wave10/tess_precessing_triples_survey/s6c_tic34040424_photodyn_fit.py",
+    "code/wave10/tess_precessing_triples_survey/s6c_global_polish.py",
+    "code/wave10/tess_precessing_triples_survey/s6d_make_tic34040424_and_pr8_figures.py",
+    "code/wave10/tess_precessing_triples_survey/tess_lcs/tic_34040424_spoc2min_homogeneous.parquet",
+    "code/wave10/tess_precessing_triples_survey/gaia_2am_TIC_34040424.parquet",
+    "code/wave10/tess_precessing_triples_survey/s4c_homogeneous_spoc2min_receipt.json",
+    "code/wave10/tess_precessing_triples_survey/tic34040424_package/s6a_fetch_receipt.json",
+    "code/wave10/tess_precessing_triples_survey/tic34040424_package/s6b_tpf_and_ld_eclipses.json",
+    "code/wave10/tess_precessing_triples_survey/tic34040424_package/s6c_photodyn_fit.json",
+    "code/wave10/tess_precessing_triples_survey/tic34040424_package/tic34040424_photodyn_curves.npz",
+)
+
+PR9_REPRODUCE_FILES = (
+    "code/wave10/redteam_10B/rt10b_3_independent_orbits_and_resolved_window.py",
+    "code/wave10/track10B_dark_tertiaries/step6_hip11526_dual_audit_rebuild.py",
+    "code/wave10/track10B_dark_tertiaries/step6a_bd29_419_antiscoop_and_galex.py",
+    "code/wave10/track10B_dark_tertiaries/step7_rebuild_wave10b_plots.py",
+    "code/wave10/track10B_dark_tertiaries/cache/step6_hip11526_dual_audit_rebuild.json",
+    "code/wave10/track10B_dark_tertiaries/cache/step6a_bd29_419_antiscoop_and_galex.json",
+    "outputs/publication/hip11526_ao_package/HIP11526_2027_OBSERVING_BRIEF.md",
+)
+
+ARXIV_16_FIGURE_INPUTS = (
+    "outputs/data_release/esa_bug_evidence/targets_catalog.parquet",
+    "outputs/data_release/esa_bug_evidence/raw_epoch_rv.parquet",
+    "outputs/data_release/esa_bug_evidence/gate4_empirical_results.json",
+    "outputs/data_release/esa_bug_evidence/raw_epoch_astrometry.parquet",
+    "outputs/data_release/esa_bug_evidence/astrom_targets_catalog.parquet",
+    "code/wave6/trackD/empirical_verification_part2.json",
+    "code/wave6/trackD/esa_tap_bright_and_rpo.json",
+    "code/wave6/trackD/pv_and_dr3_dr4_scale_audit.json",
+    "code/wave6/trackD/allsky_bright_dr3_dr4_patch.json",
+    "code/wave6/trackD/cache/RvCombinedOrbitalSolutions.parquet",
+    "code/wave6/trackD/cache/RvConstrainedSingleSystems.parquet",
+    "code/wave6/trackD/cache/vari_microlensing_all_1360.parquet",
+    "code/wave6/trackD/cache/dr3_dr4_bright_allsky_clean.parquet",
+    "code/wave6/trackD/cache/dr3_dr4_g13_14_allsky_clean.parquet",
+    "code/wave6/trackD/cache/dr3_dr4_clean_matched.parquet",
+    "code/wave8/track8A/cache/hgca_dr4_master.parquet",
 )
 
 HEX64_RE = re.compile(r"^[0-9a-fA-F]{64}$")
@@ -72,6 +128,12 @@ def solve_kepler(M, e):
     return E
 
 
+def pascal_to_snake(name: str) -> str:
+    base = name.split("__", 1)[1] if "__" in name else name
+    s1 = re.sub(r"(.)([A-Z][a-z]+)", r"\1_\2", base)
+    return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", s1).lower()
+
+
 def require_file(rel_path: str) -> Path | None:
     p = BASE / rel_path
     if not p.is_file():
@@ -92,20 +154,20 @@ def require_json(rel_path: str):
 
 
 def main() -> None:
-    print("=== GAIA DR4 PUBLICATION DATA RELEASE (v1.4.0) — 100% OFFLINE FAIL-CLOSED VERIFICATION ===")
+    print("=== GAIA DR4 PUBLICATION DATA RELEASE (v1.5.0) — 100% OFFLINE FAIL-CLOSED VERIFICATION ===")
     ok = True
 
     # -------------------------------------------------------------------------
-    # [1/6] MANIFEST_SHA256.txt (FAIL-CLOSED on absent, empty, or malformed)
+    # [1/7] MANIFEST_SHA256.txt (FAIL-CLOSED on absent, empty, or malformed)
     # -------------------------------------------------------------------------
     man = require_file("MANIFEST_SHA256.txt")
     if man is None:
-        print("[1/6] MANIFEST_SHA256.txt: FAIL (manifest missing)")
+        print("[1/7] MANIFEST_SHA256.txt: FAIL (manifest missing)")
         ok = False
     else:
         raw_lines = [l.strip() for l in man.read_text(encoding="utf-8").splitlines() if l.strip()]
         if not raw_lines:
-            print("[1/6] MANIFEST_SHA256.txt: FAIL (manifest is empty)")
+            print("[1/7] MANIFEST_SHA256.txt: FAIL (manifest is empty)")
             ok = False
         else:
             n_ok = 0
@@ -134,14 +196,14 @@ def main() -> None:
                     man_ok = False
                 else:
                     n_ok += 1
-            print(f"[1/6] MANIFEST_SHA256.txt: {n_ok}/{len(raw_lines)} files verified bit-for-bit.")
+            print(f"[1/7] MANIFEST_SHA256.txt: {n_ok}/{len(raw_lines)} files verified bit-for-bit.")
             ok = ok and man_ok and (n_ok == len(raw_lines))
 
     # -------------------------------------------------------------------------
-    # [2/6] All 4 Required Official ESA CDN77 Parquet Shards (FAIL-CLOSED)
+    # [2/7] All 4 Required Official ESA CDN77 Parquet Shards (FAIL-CLOSED)
     # -------------------------------------------------------------------------
     shard_dir = BASE / "esa_bug_evidence" / "esa_official_shards"
-    print(f"[2/6] Official ESA VOParquet Shards ({len(REQUIRED_ESA_SHARDS)} required shards):")
+    print(f"[2/7] Official ESA VOParquet Shards ({len(REQUIRED_ESA_SHARDS)} required shards):")
     shards_ok = True
     for fname in REQUIRED_ESA_SHARDS:
         sp = shard_dir / fname
@@ -170,12 +232,12 @@ def main() -> None:
     ok = ok and shards_ok
 
     # -------------------------------------------------------------------------
-    # [3/6] Offline 14-Orbit Zero-Free-Parameter Keplerian RV Phase-Proof
+    # [3/7] Offline 14-Orbit Zero-Free-Parameter Keplerian RV Phase-Proof
     # -------------------------------------------------------------------------
     cat_p = require_file("esa_bug_evidence/targets_catalog.parquet")
     rvs_p = require_file("esa_bug_evidence/raw_epoch_rv.parquet")
     if cat_p is None or rvs_p is None:
-        print("[3/6] Offline 14-Orbit RV Proof: FAIL (missing catalog/RV parquet)")
+        print("[3/7] Offline 14-Orbit RV Proof: FAIL (missing catalog/RV parquet)")
         ok = False
     else:
         cat = pd.read_parquet(cat_p)
@@ -188,7 +250,7 @@ def main() -> None:
                 & (rvs["rv_validity_flag"] == True)
                 & (rvs["rv_outlier_probability"].fillna(0.0) < 0.25)
             ]
-            t_obs = sub["obs_time_rv"].values.astype(float)  # days since J2010.0 = JD 2455197.5
+            t_obs = sub["obs_time_rv"].values.astype(float)
             v_obs = sub["radial_velocity"].values.astype(float)
             ve = sub["radial_velocity_error"].values.astype(float)
             P = float(row["period"])
@@ -223,18 +285,18 @@ def main() -> None:
         dchi2 = chi2_a_tot - chi2_b_tot
         rv_ok = (len(cat) == 14) and (n_rv_tot == 531) and (n_win == 14) and (dchi2 > 3_160_000.0) and (chi2_b_tot < 950.0)
         print(
-            f"[3/6] Offline 14-Orbit Zero-Free-Param RV Proof ({n_rv_tot} RVs): "
+            f"[3/7] Offline 14-Orbit Zero-Free-Param RV Proof ({n_rv_tot} RVs): "
             f"chi2_XML={chi2_a_tot:,.2f} -> chi2_J2017.5={chi2_b_tot:,.2f} "
             f"(Delta_chi2=+{dchi2:,.2f}, {n_win}/{len(cat)} unanimous, pass={rv_ok})"
         )
         ok = ok and rv_ok
 
     # -------------------------------------------------------------------------
-    # [4/6] Unified Exclusion Firewall (STRICT dtype=str -> exact int64)
+    # [4/7] Unified Exclusion Firewall (STRICT dtype=str -> exact int64)
     # -------------------------------------------------------------------------
     fw_p = require_file("firewall/known_compact_objects.csv")
     if fw_p is None:
-        print("[4/6] Firewall: FAIL (missing known_compact_objects.csv)")
+        print("[4/7] Firewall: FAIL (missing known_compact_objects.csv)")
         ok = False
     else:
         fw = pd.read_csv(fw_p, dtype=str, keep_default_na=False)
@@ -246,27 +308,28 @@ def main() -> None:
                     if v.isdigit():
                         ids.add(int(v))
         pos_ctrl = 2077614911039516928 in ids
-        pos_ctrl_hip83714 = 4571810378118789760 in ids  # V934 Her / 4U 1700+24 (exact 19-digit int64 check)
+        pos_ctrl_hip83714 = 4571810378118789760 in ids
         c1 = 472003196296355712 not in ids
         c2 = 5788346533133183744 not in ids
         c3 = 1398283438516900096 not in ids
+        c_hip11526 = 131473694870545152 not in ids
         exact_id_count_ok = len(ids) == 23495
-        fw_ok = exact_id_count_ok and pos_ctrl and pos_ctrl_hip83714 and c1 and c2 and c3
+        fw_ok = exact_id_count_ok and pos_ctrl and pos_ctrl_hip83714 and c1 and c2 and c3 and c_hip11526
         print(
-            f"[4/6] Firewall ({len(fw):,d} rows, {len(ids):,d} exact int64 IDs): "
-            f"KIC 6448982 pos_ctrl={pos_ctrl} | HIP 83714 (4U 1700+24) pos_ctrl={pos_ctrl_hip83714} | "
-            f"472003_clear={c1} | 578834_clear={c2} | 139828_clear={c3} | pass={fw_ok}"
+            f"[4/7] Firewall ({len(fw):,d} rows, {len(ids):,d} exact int64 IDs): "
+            f"KIC 6448982={pos_ctrl} | HIP 83714={pos_ctrl_hip83714} | "
+            f"472003/578834/139828/HIP11526_clear={c1 and c2 and c3 and c_hip11526} | pass={fw_ok}"
         )
         ok = ok and fw_ok
 
     # -------------------------------------------------------------------------
-    # [5/6] Wave 4 Patched Posterior Summaries (FAIL-CLOSED + tolerances)
+    # [5/7] Wave 4 Patched Posterior Summaries (FAIL-CLOSED + tolerances)
     # -------------------------------------------------------------------------
     rf = require_json("posteriors_and_chains/clean_refit_summary_v2.json")
     all8 = require_json("posteriors_and_chains/all8_m2_sensitivity_matrix_v2.json")
     s57 = require_json("posteriors_and_chains/5788346533133183744_mcmc_summary.json")
     if rf is None or all8 is None or s57 is None:
-        print("[5/6] Wave 4 Posterior Summaries: FAIL (missing or unparseable JSON)")
+        print("[5/7] Wave 4 Posterior Summaries: FAIL (missing or unparseable JSON)")
         ok = False
     else:
         try:
@@ -299,7 +362,7 @@ def main() -> None:
                 and abs(float(jd57["inc_deg"][0]) - 8.0461) < 0.1
             )
             post_ok = c47_ok and c13_ok and c_all8_ok and c57_ok
-            print(f"[5/6] Wave 4 ZP+A_G Posterior Summaries (pass={post_ok}):")
+            print(f"[5/7] Wave 4 ZP+A_G Posterior Summaries (pass={post_ok}):")
             print(
                 f"  - 472003196296355712: P={r47['P_d'][0]:.1f} d, M2={r47['m2_msun'][0]:.3f} Msun "
                 f"(M1=1.50+/-0.25), l95={100*r47['l_95']:.2f}%, l_trip={100*r47['l_trip_corr']:.2f}% (ok={c47_ok})"
@@ -319,14 +382,11 @@ def main() -> None:
         ok = ok and post_ok
 
     # -------------------------------------------------------------------------
-    # [6/6] HIP 18880 Stored-Solution Likelihood Replay + All v1.4.0 Receipts
-    #       (Strictly FAIL-CLOSED: every advertised receipt MUST exist & pass!)
+    # [6/7] HIP 18880 Stored-Solution Likelihood Replay + All v1.3.1/v1.4.0 Receipts
     # -------------------------------------------------------------------------
-    print("[6/6] HIP 18880 Stored-Solution Likelihood Replay & v1.4.0 Fail-Closed Receipts:")
+    print("[6/7] HIP 18880 Stored-Solution Likelihood Replay & v1.3.1/v1.4.0 Fail-Closed Receipts:")
     stage6_ok = True
 
-    # 6a. HIP 18880 stored-solution likelihood replay (reuses bundled rt7 solver with
-    #     linear astrometric/parallax/gamma profiling against bundled raw Gaia DR4 Parquets + HGCA)
     hip_dir = BASE / "wave8_discoveries" / "track8A_hip18880_wide_bh"
     rt7_j = require_json("wave8_discoveries/track8A_hip18880_wide_bh/rt7_verify_codex_hip18880.json")
     rt7_py = require_file("wave8_discoveries/track8A_hip18880_wide_bh/rt7_verify_codex_hip18880.py")
@@ -349,7 +409,6 @@ def main() -> None:
             n_al, n_rv = len(ctx["t_a"]), len(ctx["t_r"])
             chi2_match = abs(c_eval - float(m_pub["chi2_tot"])) < 0.05 and abs(c_eval - 98.8048) < 0.05 and n_al == 72 and n_rv == 39
 
-            # Replay the fixed 1988 falling CORAVEL solution against raw epochs + CORAVEL covariance
             cor_1988_fall = [
                 r for r in rt7_j["A3_coravel_and_2027_spread"]["coravel_joint_table"]
                 if r["t_mid"] == 1988.0 and r["ordering"] == "falling"
@@ -382,21 +441,19 @@ def main() -> None:
 
             hip_ok = chi2_match and r3_01_ok and r3_03_ok and r3_05_ok and r3_06_ok
             print(
-                f"  - HIP 18880 likelihood replay ({n_al} AL, {n_rv} RV; linear nuisance profiling): "
+                f"  - HIP 18880 likelihood replay ({n_al} AL, {n_rv} RV): "
                 f"chi2={c_eval:.4f} (rchi2={c_eval/102:.2f}, AL_rms={info_eval['al_rms_uas']:.2f} uas, "
                 f"RV_rms={info_eval['rv_rms_kms']:.3f} km/s, match={chi2_match})"
             )
             print(
-                f"  - HIP 18880 Review #3 receipts (identical scientific values excluding UTC timestamps): "
-                f"R3-01(1988_fall replay dchi2={dchi2_cor88_replay:.4f})={r3_01_ok} | "
-                f"R3-03(3hr_1000ppm=6/8)={r3_03_ok} | R3-05(direct_xp=6rows)={r3_05_ok} | R3-06(26/27)={r3_06_ok}"
+                f"  - HIP 18880 Review #3 receipts: R3-01(dchi2={dchi2_cor88_replay:.4f})={r3_01_ok} | "
+                f"R3-03={r3_03_ok} | R3-05={r3_05_ok} | R3-06={r3_06_ok}"
             )
             stage6_ok = stage6_ok and hip_ok
         except Exception as exc:
             print(f"  - [FAIL] HIP 18880 likelihood replay error: {exc}")
             stage6_ok = False
 
-    # 6b. Wave 8A-Rescue 38/38 verified low-mass ledger (FAIL-CLOSED)
     l38 = require_json("wave8_discoveries/track8A_rescue_classIII_null/step9_all38_verified_ledger.json")
     if l38 is None:
         stage6_ok = False
@@ -406,7 +463,6 @@ def main() -> None:
         print(f"  - Wave 8A-Rescue 38/38 low-mass ledger: n={len(rows38)}/38 modeled, pass={l38_ok}")
         stage6_ok = stage6_ok and l38_ok
 
-    # 6c. Reworked Wave 9C EB calibration receipt (100/68 split, morphology, OOS AUC — FAIL-CLOSED)
     eb = require_json("wave9_eb_mass_ratio_reliability/step3_reworked_eb_calibration_receipt.json")
     if eb is None:
         stage6_ok = False
@@ -436,18 +492,13 @@ def main() -> None:
             )
             print(
                 f"  - Wave 9C Reworked EB Calibration: EB100={eb100_all['fail_2x']}/{eb100_all['n']}, "
-                f"SB9_disjoint={sb9_all['fail_2x']}/{sb9_all['n']}, unfitted_S1S2={arch['by_architecture']['unfitted_S1S2']['n']:,d}, "
-                f"fitted_det={eb100_dfm['fail_2x']}/{eb100_dfm['n']}&{sb9_dfm['fail_2x']}/{sb9_dfm['n']}, "
-                f"contact_depth={oc_split['deep_ge_0p35']['fail_2x']}/{oc_split['deep_ge_0p35']['n']}vs"
-                f"{oc_split['shallow_lt_0p35']['fail_2x']}/{oc_split['shallow_lt_0p35']['n']}, "
-                f"ESSB2={essb2['fail_2x']}/{essb2['n']}, OOS_AUC={oos_auc:.3f}, pass={eb_ok}"
+                f"SB9_disjoint={sb9_all['fail_2x']}/{sb9_all['n']}, OOS_AUC={oos_auc:.3f}, pass={eb_ok}"
             )
         except Exception as exc:
             print(f"  - [FAIL] Wave 9C EB calibration receipt error: {exc}")
             eb_ok = False
         stage6_ok = stage6_ok and eb_ok
 
-    # 6d. Synced 142-table ESA audit ledger (97/20/16/7/2 = 142 — FAIL-CLOSED)
     ledger_p = require_file("wave6_discoveries/track6D_142table_archive_audit/archive_142_tables_audit.csv")
     if ledger_p is None:
         stage6_ok = False
@@ -463,13 +514,12 @@ def main() -> None:
                 "ESA_KNOWN_ISSUE_REPRODUCED": 2,
             }
             esa142_ok = (len(df_142) == 142) and (vc == expected_vc)
-            print(f"  - Synced 142-table ESA ledger: rows={len(df_142)}, counts={vc}, pass={esa142_ok}")
+            print(f"  - Synced 142-table ESA ledger: rows={len(df_142)}, pass={esa142_ok}")
         except Exception as exc:
             print(f"  - [FAIL] 142-table ESA ledger error: {exc}")
             esa142_ok = False
         stage6_ok = stage6_ok and esa142_ok
 
-    # 6e. Archive upgrades receipt (1,360/1,360 exact microlensing identity — FAIL-CLOSED)
     e1 = require_json("manuscript_arxiv_astro_ph_IM/codex_archive_upgrades_receipt.json")
     if e1 is None:
         stage6_ok = False
@@ -482,16 +532,12 @@ def main() -> None:
                 and abs(float(ml["level0_diff_median_d"]) - 5197.5) < 1e-9
                 and float(ml["level0_max_abs_residual_d"]) < 1e-9
             )
-            print(
-                f"  - Archive upgrades receipt (E1 microlensing): {ml['n_finite_level0']}/{ml['n_total']} rows, "
-                f"max_res={ml['level0_max_abs_residual_d']:.2e} d, pass={e1_ok}"
-            )
+            print(f"  - Archive upgrades receipt (E1 microlensing): {ml['n_finite_level0']}/{ml['n_total']} rows, pass={e1_ok}")
         except Exception as exc:
             print(f"  - [FAIL] Archive upgrades receipt error: {exc}")
             e1_ok = False
         stage6_ok = stage6_ok and e1_ok
 
-    # 6f. Live ESA TAP schema receipt (FAIL-CLOSED)
     tap = require_json("manuscript_arxiv_astro_ph_IM/live_esa_tap_schema_receipt.json")
     if tap is None:
         stage6_ok = False
@@ -512,7 +558,6 @@ def main() -> None:
             tap_ok = False
         stage6_ok = stage6_ok and tap_ok
 
-    # 6g. Wave 9A dual-redteam verified receipt (FAIL-CLOSED)
     w9a = require_json("wave9_discoveries/track9A_highmass_impostors/step5_dual_redteam_verified.json")
     if w9a is None:
         stage6_ok = False
@@ -535,17 +580,12 @@ def main() -> None:
                 and float(h50["dark_m1_6p23"]["M2"]) > 3.5
                 and "MIST_fix" in w9a
             )
-            print(
-                f"  - Wave 9A dual-redteam receipt: G5865(l={g58['free_l']['l_val']:.4f}, dchi2={g58['free_l']['dchi2_vs_dark']:.2f}), "
-                f"G1970(P={g19['dark']['P_d']:.1f}d, M2={g19['dark']['M2']:.2f}), "
-                f"HIP54499(M2={h54['dark_m1_4p5']['M2']:.2f}), HIP50576(M2={h50['dark_m1_6p23']['M2']:.2f}), pass={w9a_ok}"
-            )
+            print(f"  - Wave 9A dual-redteam receipt: G5865/G1970/HIP54499/HIP50576 pass={w9a_ok}")
         except Exception as exc:
             print(f"  - [FAIL] Wave 9A receipt error: {exc}")
             w9a_ok = False
         stage6_ok = stage6_ok and w9a_ok
 
-    # 6h. Wave 9B TIC 134100174 Stage 2 verified rebuild receipt (FAIL-CLOSED)
     w9b = require_json("wave9_discoveries/track9B_tic134100174_precessing_triple/t2_stage2_verified_rebuild.json")
     if w9b is None:
         stage6_ok = False
@@ -567,17 +607,209 @@ def main() -> None:
                 and 8.5 < float(fnom["sec63s"]["depth_ppt"]) < 10.0
                 and isinstance(inj, dict) and len(inj) >= 8
             )
-            print(
-                f"  - Wave 9B TIC 134100174 Stage 2 rebuild: star4_sep={s4['sep_arcsec']:.3f}\", "
-                f"chi2_nom={fnom['chi2_total_data']:.2f} vs chi2_noevol={fnull['chi2_total_data']:.2f}, "
-                f"di/dt={fnom['didt_past90_degyr']:.4f} deg/yr, inj_sectors={len(inj)}, pass={w9b_ok}"
-            )
+            print(f"  - Wave 9B TIC 134100174 Stage 2 rebuild: pass={w9b_ok}")
         except Exception as exc:
             print(f"  - [FAIL] Wave 9B receipt error: {exc}")
             w9b_ok = False
         stage6_ok = stage6_ok and w9b_ok
 
     ok = ok and stage6_ok
+
+    # -------------------------------------------------------------------------
+    # [7/7] Wave 10A, Wave 10B & arXiv Pass-4 (142 Headers + Client Sanitizer)
+    # -------------------------------------------------------------------------
+    print("[7/7] Wave 10A, Wave 10B & arXiv Pass-4 Fail-Closed Verification:")
+    stage7_ok = True
+
+    # 7a. dr4_client_sanitize.py Pass-4 self-tests + 142-header 6,076-field audit + 16 figure inputs + Pass-4 SHA-256
+    san_p = require_file("outputs/publication/arxiv_gaia_dr4_audit/dr4_client_sanitize.py")
+    xml_dir = BASE / "code" / "wave6" / "trackD" / "xml_headers"
+    if san_p is None or not xml_dir.is_dir():
+        print("  - [FAIL] Missing outputs/publication/arxiv_gaia_dr4_audit/dr4_client_sanitize.py or code/wave6/trackD/xml_headers/")
+        stage7_ok = False
+    else:
+        try:
+            sys.path.insert(0, str(san_p.parent))
+            import dr4_client_sanitize as dcs
+
+            dcs._run_self_tests()
+            xml_files = sorted(xml_dir.glob("*.xml"))
+            ns = {"v": "http://www.ivoa.net/xml/VOTable/v1.3"}
+            counts: Counter[str] = Counter()
+            n_fields = 0
+            for xf in xml_files:
+                prod = xf.stem.split("__", 1)[-1]
+                sres = dcs.sanitize_dr4_xml(xf.read_text(encoding="utf-8", errors="replace"), product=prod)
+                assert sres.status in ("SANITIZED", "NO_RULE_FOR_PRODUCT")
+                root = ET.fromstring(sres.xml)
+                tname = root.find(".//v:TABLE", ns).attrib.get("name", "")
+                ts_map = {ts.attrib.get("ID"): ts.attrib for ts in root.findall(".//v:TIMESYS", ns)}
+                for el in root.findall(".//v:FIELD", ns):
+                    n_fields += 1
+                    col = el.attrib.get("name", "")
+                    ref = el.attrib.get("ref")
+                    ts = ts_map.get(ref, {}) if ref else {}
+                    res = dcs.convert_dr4_day_epoch(
+                        tname,
+                        col,
+                        1.0,
+                        release="gaiadr4",
+                        interface="voparquet",
+                        is_raw=True,
+                        declared_unit=el.attrib.get("unit") or None,
+                        declared_ref=ref,
+                        declared_origin=ts.get("timeorigin"),
+                        declared_timescale=ts.get("timescale"),
+                        declared_refposition=ts.get("refposition"),
+                    )
+                    counts[res.status] += 1
+            expected_counts = {
+                "UNREVIEWED": 6030,
+                "OBMT_NS": 2,
+                "OK": 36,
+                "QUARANTINE": 3,
+                "NO_ORIGIN": 4,
+                "CANDIDATE_OBMT_UNCONFIRMED": 1,
+            }
+            inputs_ok = all(require_file(rel) is not None for rel in ARXIV_16_FIGURE_INPUTS)
+            rules_p = require_file("manuscript_arxiv_astro_ph_IM/dr4_metadata_rules.json")
+            figs_ok = all(
+                require_file(f"manuscript_arxiv_astro_ph_IM/{fn}") is not None
+                for fn in (
+                    "fig1_tperi_proof.pdf",
+                    "fig2_bh1_and_rvcombined.pdf",
+                    "fig3_archive_defects_overview.pdf",
+                    "fig4_dr3_dr4_scale_shifts.pdf",
+                    "fig5_g13_ecliptic_and_hgca.pdf",
+                    "Gaia_DR4_Archive_Audit_Preview.pdf",
+                    "arxiv_gaia_dr4_audit_submit.tar.gz",
+                    "dr4_metadata_rules.json",
+                )
+            )
+            sha_arxiv_ok = (
+                rules_p is not None
+                and sha256_file(BASE / "manuscript_arxiv_astro_ph_IM/arxiv_gaia_dr4_audit_submit.tar.gz").startswith("3bff0f149a3797ba")
+                and sha256_file(BASE / "manuscript_arxiv_astro_ph_IM/Gaia_DR4_Archive_Audit_Preview.pdf").startswith("3039e00197d5eb79")
+                and sha256_file(san_p).startswith("98c48ead13125d80")
+                and sha256_file(rules_p).startswith("0411f5824ed13ee1")
+            )
+            arxiv_ok = (len(xml_files) == 142) and (n_fields == 6076) and (dict(counts) == expected_counts) and inputs_ok and figs_ok and sha_arxiv_ok
+            print(
+                f"  - arXiv Pass-4 & dr4_client_sanitize.py: {len(xml_files)}/142 XMLs, "
+                f"{n_fields} fields ({dict(counts)}), 16_inputs={inputs_ok}, pass4_sha={sha_arxiv_ok}, pass={arxiv_ok}"
+            )
+        except Exception as exc:
+            print(f"  - [FAIL] arXiv / dr4_client_sanitize verification error: {exc}")
+            arxiv_ok = False
+        stage7_ok = stage7_ok and arxiv_ok
+
+    # 7b. Wave 10A (AAS85651 Defense + TIC 34040424 / PR #8)
+    pr8_ok = all(require_file(rel) is not None for rel in PR8_REPRODUCE_FILES)
+    p3c = require_json("code/wave10/tic134100174_referee_prep/cache/p3c_calibrated_photodyn_rebuild.json")
+    s6b = require_json("code/wave10/tess_precessing_triples_survey/tic34040424_package/s6b_tpf_and_ld_eclipses.json")
+    s6c = require_json("code/wave10/tess_precessing_triples_survey/tic34040424_package/s6c_photodyn_fit.json")
+    if not pr8_ok or p3c is None or s6b is None or s6c is None:
+        print(f"  - [FAIL] Wave 10A missing required files/receipts (pr8_14={pr8_ok})")
+        stage7_ok = False
+    else:
+        try:
+            mir = p3c["mirror_branch_audit_physical_f3_nonneg"]
+            sec10 = p3c["oos_sec10_80draws_1e10"]
+            p3c_ok = (
+                abs(float(mir["M0_chi2_data_fixed_jit"]) - 149.571085) < 0.005
+                and abs(float(mir["M2_f3_nonneg_chi2_data_fixed_jit"]) - 2298.283092) < 0.05
+                and abs(float(mir["M2_two_stage_delta_neg2lnL"]) - 149.51066) < 0.05
+                and abs(float(mir["M2_alternating_delta_neg2lnL"]) - 149.45380) < 0.05
+                and int(sec10["n_fully_concealed_of_80"]) == 80
+            )
+            pdc = s6b["ld_primary_fits"]["pdc_free_ld"]
+            s6b_ok = (
+                float(s6b["ld_quadrature_max_err_ppm"]) <= 0.004
+                and int(pdc["dof"]) == 4309
+                and abs(float(pdc["red_chi2"]) - 0.9793) < 0.005
+                and abs(float(pdc["k_R2_over_R1"]) - 0.29821) < 0.001
+            )
+            bf = s6c["best_fit"]
+            s6c_sha_ok = (
+                sha256_file(BASE / "code/wave10/tess_precessing_triples_survey/tic34040424_package/s6c_photodyn_fit.json").startswith("e2c5a47376f17fb4")
+                and sha256_file(BASE / "code/wave10/tess_precessing_triples_survey/tic34040424_package/tic34040424_photodyn_curves.npz").startswith("4cebe4f48db677b2")
+            )
+            s6c_ok = (
+                s6c["best_branch"] == "M3_pro_cross_lt90"
+                and abs(float(bf["chi2_data"]) - 86.7408) < 0.01
+                and int(bf["dof_nominal"]) == 99
+                and abs(float(bf["i_mut_deg"]) - 16.20) < 0.1
+                and float(s6c["all_branch_comparison"]["M3_pro_nocross_gt90"]["chi2_data"]) > 500.0
+                and s6c_sha_ok
+            )
+            w10a_ok = pr8_ok and p3c_ok and s6b_ok and s6c_ok
+            print(
+                f"  - Wave 10A (AAS85651 + TIC 34040424): 14/14_PR8={pr8_ok}, p3c={p3c_ok}, "
+                f"s6b={s6b_ok}, s6c(chi2={bf['chi2_data']:.2f}, codex_sha={s6c_sha_ok})={s6c_ok}, pass={w10a_ok}"
+            )
+        except Exception as exc:
+            print(f"  - [FAIL] Wave 10A receipt error: {exc}")
+            w10a_ok = False
+        stage7_ok = stage7_ok and w10a_ok
+
+    # 7c. Wave 10B (HIP 11526 / PR #9)
+    pr9_ok = all(require_file(rel) is not None for rel in PR9_REPRODUCE_FILES)
+    h6 = require_json("code/wave10/track10B_dark_tertiaries/cache/step6_hip11526_dual_audit_rebuild.json")
+    h6a = require_json("code/wave10/track10B_dark_tertiaries/cache/step6a_bd29_419_antiscoop_and_galex.json")
+    if not pr9_ok or h6 is None or h6a is None:
+        print(f"  - [FAIL] Wave 10B missing required files/receipts (pr9_7={pr9_ok})")
+        stage7_ok = False
+    else:
+        try:
+            ptab = h6["profile_tabulated_M1_1.50"]
+            pfin = h6["profile_finer_dr3_M1_1.50"]
+            h6_sha_ok = sha256_file(
+                BASE / "code/wave10/track10B_dark_tertiaries/cache/step6_hip11526_dual_audit_rebuild.json"
+            ).startswith("f8285799aace2f25")
+            w10b_ok = (
+                pr9_ok
+                and str(h6["identity"]["gaia_dr4_source_id"]) == "131473694870545152"
+                and abs(float(ptab["chi2_min"]) - 68.440) < 0.01
+                and abs(float(ptab["M3_best_cont"]) - 2.1845) < 0.01
+                and abs(float(ptab["M3_3sig_continuous"]) - 1.8678) < 0.002
+                and abs(float(ptab["dchi2_at_145"]) - 64.246) < 0.05
+                and abs(float(pfin["M3_3sig_continuous"]) - 1.8584) < 0.002
+                and int(h6["vim_test"]["n_high_sn_vim"]) == 48
+                and len(h6a["skydex_hits"]) == 0
+                and h6_sha_ok
+            )
+            print(
+                f"  - Wave 10B (HIP 11526): 7/7_PR9={pr9_ok}, M3_3sig={ptab['M3_3sig_continuous']:.4f} Msun "
+                f"(finer={pfin['M3_3sig_continuous']:.4f}), VIM_N={h6['vim_test']['n_high_sn_vim']}, "
+                f"codex_sha={h6_sha_ok}, pass={w10b_ok}"
+            )
+        except Exception as exc:
+            print(f"  - [FAIL] Wave 10B receipt error: {exc}")
+            w10b_ok = False
+        stage7_ok = stage7_ok and w10b_ok
+
+    # 7d. Codex 6.3 Max Final Sign-Off Verdicts + NASA DAPR Firewall Check
+    verdicts_ok = True
+    for vf in (
+        "peer_review/codex63_arxiv_final_signoff.md",
+        "peer_review/codex63_wave10A_final_signoff.md",
+        "peer_review/codex63_hip11526_final_signoff.md",
+    ):
+        vp = require_file(vf)
+        if vp is None or "**SIGN_OFF**" not in vp.read_text(encoding="utf-8"):
+            print(f"  - [FAIL] Missing SIGN_OFF in {vf}")
+            verdicts_ok = False
+    dapr_clean = (
+        not (BASE / "swift_hip18880").exists()
+        and not (BASE / "outputs" / "publication" / "swift_hip18880").exists()
+        and not (BASE / "outputs" / "publication" / "outreach_geneva_coravel").exists()
+        and not (BASE / "GEMINI.md").exists()
+        and not (BASE / ".agents").exists()
+    )
+    print(f"  - Codex 6.3 Max 3/3 SIGN_OFF verdicts={verdicts_ok} | NASA DAPR firewall clean={dapr_clean}")
+    stage7_ok = stage7_ok and verdicts_ok and dapr_clean
+
+    ok = ok and stage7_ok
 
     print("\nALL OFFLINE CHECKS PASSED!" if ok else "\nONE OR MORE CHECKS FAILED!")
     sys.exit(0 if ok else 1)

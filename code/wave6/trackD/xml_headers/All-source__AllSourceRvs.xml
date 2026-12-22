@@ -1,0 +1,846 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="all_source_rvs">
+      <DESCRIPTION>
+        This table contains information derived from the Radial Velocity Spectrometer (RVS), including radial velocities, spectral line broadening, GRVS magnitude and related parameters, along with various flags and ancillary data.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_single_is_valid"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Radial velocity validity flag for the single star model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_invalid_reason"
+             datatype="long"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          The reason why the radial velocity is set as invalid
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_is_valid"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          vbroad validity flag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_invalid_reason"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          The reason why vbroad is set as invalid
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_is_valid"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Validity flag for the Grvs magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_invalid_reason"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          The reason why the Grvs magnitude is set as invalid
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="designation"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source designation (unique across all Data Releases)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="random_index_as"
+             datatype="long"
+             ucd="meta.code">
+        <DESCRIPTION>
+          Random index for use when selecting subsets
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_gaia_source"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating presence in the main Gaia source catalogue
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nb_transits_total"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total number of transits available
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_assumed_sb2"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          The star is assumed to be an SB2
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fraction_double_lined"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Ratio of occurrences of multiple components in radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fraction_emission_lines"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          ratio of occurrences of emission lines
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_single"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;em.opt.I"
+             utype="stc:AstroCoords.Velocity3D.Value3.C3"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity for the single star model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_single_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt;em.opt.I"
+             utype="stc:AstroCoords.Velocity3D.Error3.C3"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity error for the single star model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="raw_rad_vel_single_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          The uncertainty provided by the model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_single_method_used"
+             datatype="int"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Method used to obtain the radial velocity for the single star model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_nb_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of transits used to compute the radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_nb_deblended_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of valid transits that have undergone deblending
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_visibility_periods_used"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of visibility periods used to estimate the radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_expected_sig_to_noise"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          Expected signal to noise in spectrum used to obtain radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_single_outlier_probability"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability for radial velocity to be an outlier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_renormalised_gof"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          Radial velocity renormalised goodness of fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_chisq_pvalue"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          P-value for radial velocity constancy using a chi-squared criterion
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_template_teff"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="K">
+        <DESCRIPTION>
+          Teff of the template used to compute the radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_template_logg"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Logg of the template used to compute the radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_template_fe_h"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="'dex'">
+        <DESCRIPTION>
+          [Fe/H] of the template used to compute the radial velocityy
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_template_vsini"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          vsini of the template used to estimate the radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_atm_param_origin"
+             datatype="int"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Origin of the atmospheric parameters associated with the template
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_atm_param_gb_catalogue"
+             datatype="int"
+             ucd="meta.dataset">
+        <DESCRIPTION>
+          The catalogue from where the ground based params are extracted
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_atm_param_star_teff"
+             datatype="float"
+             ucd="phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Teff associated with the star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_atm_param_star_logg"
+             datatype="float"
+             ucd="phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          logg associated with the star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_atm_param_star_fe_h"
+             datatype="float"
+             ucd="phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Fe/H associated with the star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="redetermine_ap_hot_stars"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Are the template atmospheric parameters redetermined?
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_motion_corrected"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          The epoch radial velocities are corrected by astrometric motion
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_systemic_rv"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Indicates whether the source has a systemic radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_sys"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;em.opt.I"
+             utype="stc:AstroCoords.Velocity3D.Value3.C3"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity for the System
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_sys_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt;em.opt.I"
+             utype="stc:AstroCoords.Velocity3D.Error3.C3"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Systemic radial velocity error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_scan_angle"
+             datatype="float"
+             ucd="spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Spectroscopic barycentric velocity from the scan angle signal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_scan_angle_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Error on radial_velocity_scan_angle
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="scan_angle_signal_significance"
+             datatype="float"
+             ucd="stat.snr"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Scan angle signal significance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="scan_angle_signal_amplitude"
+             datatype="float"
+             ucd="pos.posAng"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Scan angle signal amplitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="scan_angle_signal_phase"
+             datatype="float"
+             ucd="pos.phaseAng"
+             unit="deg">
+        <DESCRIPTION>
+          Scan angle signal phase
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad"
+             datatype="float"
+             ucd="spect.line.broad;em.opt.I"
+             utype="stc:AstroCoords.Velocity3D.Value3.C3"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Spectral line broadening parameter
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_error"
+             datatype="float"
+             ucd="stat.error;spect.line.broad;em.opt.I"
+             utype="stc:AstroCoords.Velocity3D.Error3.C3"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Uncertainty on the spectral line broadening
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_nb_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of transits used to compute vbroad
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.I"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Integrated flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.I"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Error on the integrated flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.I"
+             utype="stc:AstroCoords.Velocity3D.Value3.C3"
+             unit="mag">
+        <DESCRIPTION>
+          Grvs magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt.I"
+             utype="stc:AstroCoords.Velocity3D.Error3.C3"
+             unit="mag">
+        <DESCRIPTION>
+          Grvs magnitude uncertainty
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_nb_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of transits used to compute Grvs
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="external_apparent_grvs"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Apparent Grvs obtained from non-RVS data
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="external_apparent_grvs_origin"
+             datatype="int"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Origin of externalApparentGrvs
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rvs_spec_sig_to_noise"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          Signal to noise ratio in the mean RVS spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_time_duration"
+             datatype="float"
+             ucd="time.duration"
+             unit="d">
+        <DESCRIPTION>
+          Time coverage of the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_nb_stat_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of transits of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_min"
+             datatype="float"
+             ucd="spect.dopplerVeloc;stat.min"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Minimum value of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_max"
+             datatype="float"
+             ucd="spect.dopplerVeloc;stat.max"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Maximum value of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_amplitude"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Amplitude of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_mean"
+             datatype="float"
+             ucd="spect.dopplerVeloc;stat.mean"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Mean value of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_median"
+             datatype="float"
+             ucd="spect.dopplerVeloc;stat.median"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Median value of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_median_error"
+             datatype="float"
+             ucd="stat.stdev;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Uncertainty on the median of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_mad"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Median absolute deviation of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_std_dev"
+             datatype="float"
+             ucd="stat.stdev;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard deviation of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_skewness"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Skewness of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_kurtosis"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Kurtosis of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_abbe_value"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Abbe value of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_interquartile_range"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Interquartile range of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_uwe"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc">
+        <DESCRIPTION>
+          Unit weight error of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_pc05"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          5th percentile of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_pc95"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          95th percentile of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_mean_of_errors"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Mean of the errors of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_mean_ccf_max"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc">
+        <DESCRIPTION>
+          Mean value of CCF maximum of the RV time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_nb_stat_transits_robust"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of transits of the RV time series after outlier removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_min_robust"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Minimum value of the RV time series after outliers removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_max_robust"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Maximum value of the RV time series after outliers removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_amplitude_robust"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Amplitude of the RV time series after outlier removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_mean_robust"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Mean value of the radial velocity after outlier removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_median_robust"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Median value of the radial velocity after outlier removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_std_dev_robust"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard deviation of the radial velocity after outlier removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_interquartile_range_robust"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Interquartile range of the radial velocity after outlier removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_uwe_robust"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Unit weight error of the radial velocity after outlier removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_pc05_robust"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          5th percentile of radial velocity values after outlier removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_pc95_robust"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          95th percentile of radial velocity values after outlier removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_mean_of_errors_robust"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Mean error of the radial velocity time series after outlier removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_mean_ccf_max_robust"
+             datatype="float"
+             ucd="stat.value;spect.dopplerVeloc">
+        <DESCRIPTION>
+          Mean of the CCF maximum values after outlier removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_mean"
+             datatype="float"
+             ucd="spect.line.broad;stat.mean"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Mean value of the vbroad time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_mad"
+             datatype="float"
+             ucd="stat.value;spect.line.broad"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Median absolute deviation of the vbroad time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_std_dev"
+             datatype="float"
+             ucd="stat.stdev;spect.line.broad"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard deviation of the vbroad time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_pc05"
+             datatype="float"
+             ucd="stat.value;spect.line.broad"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          5th percentile of the vbroad time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_pc95"
+             datatype="float"
+             ucd="stat.value;spect.line.broad"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          95th percentile of the vbroad time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_mean"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Mean value of the Grvs time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_median"
+             datatype="float"
+             ucd="stat.value;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Median value of the Grvs time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_mad"
+             datatype="float"
+             ucd="stat.value;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Median absolute deviation of the Grvs time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_std_dev"
+             datatype="float"
+             ucd="stat.stdev;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Standard deviation of the Grvs time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_pc05"
+             datatype="float"
+             ucd="stat.value;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          5th percentile of the Grvs time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_pc95"
+             datatype="float"
+             ucd="stat.value;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          95th percentile of the Grvs time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_amplitude_robust"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt;em.opt.I"
+             unit="mag">
+        <DESCRIPTION>
+          Amplitude of the Grvs time series after outlier removal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_nb_stat_transits_robust"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of transits of the Grvs time series after outlier removal
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

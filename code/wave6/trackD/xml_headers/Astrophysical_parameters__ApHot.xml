@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="ap_hot">
+      <DESCRIPTION>
+        This table contains the astrophysical parameters of hot stars derived by the ESP-HS module as part of the Apsis processing chain.
+        The parameters are derived from mean XP spectra, and when available, combined with the mean RVS spectra.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_esphs"
+             datatype="float"
+             ucd="phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Effective temperature from ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_esphs_uncertainty"
+             datatype="float"
+             ucd="stat.error;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Uncertainty on the effective temperature provided by ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_esphs"
+             datatype="float"
+             ucd="phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Surface gravity from ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_esphs_uncertainty"
+             datatype="float"
+             ucd="stat.error;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Uncertainty on the surface gravity provided by ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_esphs"
+             datatype="float"
+             ucd="phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          Global iron abundance derived by ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_esphs_uncertainty"
+             datatype="float"
+             ucd="stat.error;phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty on the global iron abundance derived by ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vsini_esphs"
+             datatype="float"
+             ucd="phys.veloc.rotat"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Projected rotational velocity from ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vsini_esphs_uncertainty"
+             datatype="float"
+             ucd="stat.error;phys.veloc.rotat"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Uncertainty on the projected rotational velocity provided by ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_esphs"
+             datatype="float"
+             ucd="phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Monochromatic extinction from ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_esphs_uncertainty"
+             datatype="float"
+             ucd="stat.error;phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the monochromatic extinction derived by ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ag_esphs"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Interstellar extinction in G band from ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ag_esphs_uncertainty"
+             datatype="float"
+             ucd="stat.error;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the interstellar extinction in the G band derived by ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebpminrp_esphs"
+             datatype="float"
+             ucd="phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Reddening in BP minus RP colour from ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebpminrp_esphs_uncertainty"
+             datatype="float"
+             ucd="stat.error;phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the E(BP-RP) reddening provided by ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_esphs"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Processing/quality flags of the ESP-HS parametrisation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="av_esphs"
+             datatype="float"
+             ucd="phys.magField"
+             unit="mag">
+        <DESCRIPTION>
+          Broadband interstellar extinction in the Johnson V band from ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="av_esphs_uncertainty"
+             datatype="float"
+             ucd="phys.magField"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the interstellar extinction in the Johnson V band provided by ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebminv_esphs"
+             datatype="float"
+             ucd="phys.magField"
+             unit="mag">
+        <DESCRIPTION>
+          Colour excess in Johnson B and V bands due to interstellar reddening from ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebminv_esphs_uncertainty"
+             datatype="float"
+             ucd="phys.magField"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the colour excess B minus V due to interstellar reddening measured by ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="delta_rv_esphs"
+             datatype="float"
+             ucd="spect.dopplerVeloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity offset from published value imposed during the fitting of the RVS spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="processmode_esphs"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code">
+        <DESCRIPTION>
+          Processing mode adopted by ESP-HS to derive the astrophysical parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rzeromag_esphs"
+             datatype="float"
+             ucd="phys">
+        <DESCRIPTION>
+          Total-to-selective extinction ratio to be used in the extinction curve
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rzeromag_esphs_uncertainty"
+             datatype="float"
+             ucd="phys">
+        <DESCRIPTION>
+          Uncertainty on the total-to-selective extinction ratio derived by ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rvmag_esphs"
+             datatype="float"
+             ucd="phys">
+        <DESCRIPTION>
+          Broadband total-to-selective extinction ratio in the Johnson V band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rvmag_esphs_uncertainty"
+             datatype="float"
+             ucd="phys">
+        <DESCRIPTION>
+          Uncertainty on the broadband total-to-selective extinction ratio measured by ESP-HS
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

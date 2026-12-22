@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="astrometric_satellite_detections">
+      <DESCRIPTION>
+        Detection of periodic signals (wobble) in the astrometric residuals for the minor planets in the astrometric satellite physical model table. The derived data for each time window of maximum 10 days are provided. The table contains parameters estimates for some known binary asteroids.
+      </DESCRIPTION>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="number_mp"
+             datatype="long"
+             ucd="meta.id.cross">
+        <DESCRIPTION>
+          Source number following MPC conventions
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius"
+             datatype="float"
+             ucd="phys.size.radius"
+             unit="km">
+        <DESCRIPTION>
+          Assumed radius of the minor body
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_error"
+             datatype="float"
+             ucd="stat.error;phys.size.radius"
+             unit="km">
+        <DESCRIPTION>
+          Error on the assumed radius
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="transit_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Transit Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="average_gaia_distance"
+             datatype="float"
+             ucd="pos.distance"
+             unit="AU">
+        <DESCRIPTION>
+          average distance of the target
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="average_g_mag"
+             datatype="float"
+             ucd="phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          average G magnitude of the target
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="average_apparent_diam"
+             datatype="float"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          apparent diameter of the target
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="wobble_period"
+             datatype="float"
+             ucd="time.period"
+             unit="h">
+        <DESCRIPTION>
+          period of the astrometric signal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="wobble_period_error"
+             datatype="float"
+             ucd="stat.stdev"
+             unit="h">
+        <DESCRIPTION>
+          Standard deviation of the wobble period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="confidence_interval_period"
+             datatype="float"
+             ucd="stat.error"
+             unit="h">
+        <DESCRIPTION>
+          confidence interval for the wobble period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="wobble_amplitude"
+             datatype="float"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          amplitude of the astrometric signal
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="wobble_amplitude_error"
+             datatype="float"
+             ucd="stat.stdev"
+             unit="mas">
+        <DESCRIPTION>
+          Standard deviation of the wobble amplitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="confidence_interval_amplitude"
+             datatype="float"
+             ucd="stat.error"
+             unit="mas">
+        <DESCRIPTION>
+          confidence interval for the wobble amplitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p_value"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          probability of noise-only detection
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="wobble_snr"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          singnal to noise ratio of the detected wobble
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

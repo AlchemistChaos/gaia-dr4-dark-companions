@@ -1,0 +1,813 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TABLE name="nss_resolved_pair_supp">
+      <DESCRIPTION>
+        This table contains supplementary resolved pairs of sources being physically bound, that were detected as missing from the main catalogue table for these items.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source Identifier for the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id_secondary"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source Identifier for the secondary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="solution_type"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.note">
+        <DESCRIPTION>
+          NSS model adopted
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="correlations"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Vector form of the upper triangle of the correlation matrix
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obj_func_value"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Value of the objective function at the solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="efficiency"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          The efficiency of the solution, measuring the total amount of correlation between the fitted parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags"
+             datatype="long"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Quality flags for the achieved NSS solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_used"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Availability and use of radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_jitter"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="mas">
+        <DESCRIPTION>
+          Uncorrelated astrometric jitter term
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_n_obs_al_primary"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total astrometric transit observations in AL considered for the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_n_good_obs_al_primary"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total astrometric transit observations in AL actually used for the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_n_obs_al_secondary"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total astrometric transit observations in AL considered for the secondary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_n_good_obs_al_secondary"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total astrometric transit observations in AL actually used for the secondary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_primary"
+             datatype="double"
+             ucd="pos.eq.ra;meta.main"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Right ascension of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_primary_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.ra"
+             utype="stc:AstroCoords.Position3D.Error3.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of right ascension of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_primary"
+             datatype="double"
+             ucd="pos.eq.dec;meta.main"
+             utype="stc:AstroCoords.Position3D.Value3.C2"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Declination of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_primary_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.dec"
+             utype="stc:AstroCoords.Position3D.Error3.C2"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of declination of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_primary_offset"
+             datatype="float"
+             ucd="pos.angDistance"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Offset in right ascension between the primary component and its reference position
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_primary_offset_error"
+             datatype="float"
+             ucd="stat.error;pos.angDistance"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of right ascension offset of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_primary_offset"
+             datatype="float"
+             ucd="pos.angDistance"
+             utype="stc:AstroCoords.Position3D.Value3.C2"
+             unit="mas">
+        <DESCRIPTION>
+          Offset in declination between the primary component and its reference position
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_primary_offset_error"
+             datatype="float"
+             ucd="stat.error;pos.angDistance"
+             utype="stc:AstroCoords.Position3D.Value3.C2"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of declination offset of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax"
+             datatype="double"
+             ucd="pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Parallax of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_error"
+             datatype="float"
+             ucd="stat.error;pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of parallax of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra_primary"
+             datatype="double"
+             ucd="pos.pm;pos.eq.ra"
+             utype="stc:AstroCoords.Velocity3D.Value3.C1"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in right ascension direction of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra_primary_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.ra"
+             utype="stc:AstroCoords.Velocity3D.Error3.C1"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error of proper motion in right ascension direction of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec_primary"
+             datatype="double"
+             ucd="pos.pm;pos.eq.dec"
+             utype="stc:AstroCoords.Velocity3D.Value3.C2"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in declination direction of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec_primary_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.dec"
+             utype="stc:AstroCoords.Velocity3D.Error3.C2"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error of proper motion in declination direction of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_diff"
+             datatype="float"
+             ucd="pos.angDistance"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="deg">
+        <DESCRIPTION>
+          Right ascension offset between the secondary and the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_diff_error"
+             datatype="float"
+             ucd="stat.error;pos.angDistance"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error on the right ascension offset between the secondary and the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_diff"
+             datatype="float"
+             ucd="pos.angDistance"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="deg">
+        <DESCRIPTION>
+          Declination offset between the secondary and the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_diff_error"
+             datatype="float"
+             ucd="stat.error;pos.angDistance"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error on the declination offset between the secondary and the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_offset_diff"
+             datatype="float"
+             ucd="pos.angDistance"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Difference in the offsets in right ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_offset_diff_error"
+             datatype="float"
+             ucd="stat.error;pos.angDistance"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of difference of right ascension offsets beween the secondary and primary sources
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_offset_diff"
+             datatype="float"
+             ucd="pos.angDistance"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Difference in the offsets in declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_offset_diff_error"
+             datatype="float"
+             ucd="stat.error;pos.angDistance"
+             utype="stc:AstroCoords.Position3D.Value3.C2"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of difference of declination offsets beween the secondary and primary sources
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra_diff"
+             datatype="float"
+             ucd="pos.eq.ra;pos.pm"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Difference in proper motion in right ascension between the secondary and the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra_diff_error"
+             datatype="float"
+             ucd="pos.eq.ra;pos.pm"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Standard error in the difference in proper motion in right ascension between the secondary and the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec_diff"
+             datatype="float"
+             ucd="pos.eq.dec;pos.pm"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Difference in proper motion in declination between the secondary and the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec_diff_error"
+             datatype="float"
+             ucd="pos.eq.dec;pos.pm"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Standard error in the difference in proper motion in declination between the secondary and the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_ra_primary"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Acceleration in RA of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_ra_primary_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error of Acceleration in RA of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_dec_primary"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Acceleration in DEC of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_dec_primary_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error of Acceleration in DEC of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_ra_diff"
+             datatype="float"
+             ucd="phys.acceleration"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Difference in acceleration in right ascension between the secondary and the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_ra_diff_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error of the difference in acceleration in right ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_dec_diff"
+             datatype="float"
+             ucd="phys.acceleration"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Difference in acceleration in declination between the secondary and the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_dec_diff_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error of the difference in acceleration in declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_ra_primary"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Time derivative of the accel. in RA of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_ra_primary_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Standard error of Time derivative of the acceleration (jerk) in right ascension of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_dec_primary"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Time derivative of the accel. in DEC of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_dec_primary_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Standard error of Time derivative of the acceleration (jerk) in declination of the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_ra_diff"
+             datatype="float"
+             ucd="phys.acceleration"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Difference in time derivative of the acceleration (jerk) in right ascension between the secondary and the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_ra_diff_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Standard error of the difference in the time derivative of the acceleration in right ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_dec_diff"
+             datatype="float"
+             ucd="phys.acceleration"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Difference in time derivative of the acceleration (jerk) in declination between the secondary and the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_dec_diff_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Standard error of the difference in the time derivative of the acceleration in declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="standard_dev_residual_al_primary"
+             datatype="double"
+             ucd="stat.stdev"
+             unit="mas">
+        <DESCRIPTION>
+          Standard deviation of the AL residuals for component 1
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="standard_dev_residual_al_secondary"
+             datatype="double"
+             ucd="stat.stdev"
+             unit="mas">
+        <DESCRIPTION>
+          Standard deviation of the AL residuals for component 2
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_barycentre"
+             datatype="double"
+             ucd="pos.eq.ra"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Barycentre right ascension at the reference epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_barycentre"
+             datatype="double"
+             ucd="pos.eq.dec"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Barycentre declination at the reference epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra_barycentre"
+             datatype="double"
+             ucd="pos.pm;pos.eq.ra"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Average proper motion of barycentre in right ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec_barycentre"
+             datatype="double"
+             ucd="pos.pm;pos.eq.dec"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Average proper motion of barycentre in declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fractional_mass_from_acceleration"
+             datatype="double"
+             ucd="phys.mass;arith.ratio">
+        <DESCRIPTION>
+          Fractional mass derived from the acceleration
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fractional_mass_from_derivative_acceleration"
+             datatype="double"
+             ucd="phys.mass;arith.ratio">
+        <DESCRIPTION>
+          Fractional mass derived from the derivative of the acceleration
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="separation"
+             datatype="float"
+             ucd="pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Angular separation at the reference epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="separation_au"
+             datatype="double"
+             ucd="pos.distance"
+             unit="AU">
+        <DESCRIPTION>
+          Linear separation at the reference epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bic"
+             datatype="double"
+             ucd="stat.param">
+        <DESCRIPTION>
+          BIC of the solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_used_primary"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of used (binned CCD) along-scan transits used for the primary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_used_secondary"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of used (binned CCD) along-scan transits used for the secondary source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_outliers"
+             datatype="int"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Number of outliers of the solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="chi2_with_astrometric_jitter"
+             datatype="double"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          chi2 with astrometric jitter for the solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="curvature_relative_motion"
+             datatype="double"
+             ucd="stat.fit.param"
+             unit="mas**-1">
+        <DESCRIPTION>
+          Curvature of the relative motion
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="curvature_relative_motion_significance"
+             datatype="double"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Significance of the relative-motion curvature
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gof_without_astrometric_jitter"
+             datatype="double"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          Goodness of fit without astrometric jitter
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gof_with_astrometric_jitter"
+             datatype="double"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          Goodness of fit with astrometric jitter
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="delta_bic_not_retained_models"
+             datatype="double"
+             arraysize="*"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Delta BIC with respect to the other (non-adopted) models
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="physical_flags"
+             datatype="boolean"
+             arraysize="*"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Physical flags characterising the solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tuwe_primary"
+             datatype="double"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Transit unit-weight error for the primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tuwe_secondary"
+             datatype="double"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Transit unit-weight error for the secondary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="perspective_accel_in_primary"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Set if the input data of the primary component has been modified to account for the perspective acceleration correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="perspective_accel_in_secondary"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Set if the input data of the secondary component has been modified to account for the perspective acceleration correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_significance"
+             datatype="double"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          Significance of the parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="total_mass_from_separation_au"
+             datatype="double"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Total mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="primary_inv_companion_mass_low_lim"
+             datatype="double"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Lower limit on mass of invisible companion to primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="secondary_inv_companion_mass_low_lim"
+             datatype="double"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Lower limit on mass of invisible companion to secondary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accelerations_angle"
+             datatype="double"
+             ucd="pos.angDistance"
+             unit="deg">
+        <DESCRIPTION>
+          Angle between primary and secondary acceleration vectors at the reference epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="position_angle"
+             datatype="double"
+             ucd="pos.posAng"
+             unit="deg">
+        <DESCRIPTION>
+          Position angle of the secondary as seen from the primary at the reference epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_vector_acceleration_angle"
+             datatype="double"
+             ucd="pos.angDistance"
+             unit="deg">
+        <DESCRIPTION>
+          Angle between separation vector and acceleration vector (of primary) at the reference epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_primary_used_in_astrometry"
+             datatype="double"
+             ucd="spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity used for perspective acceleration correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_secondary_used_in_astrometry"
+             datatype="double"
+             ucd="spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity used for perspective acceleration correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="significance_of_additional_parameters"
+             datatype="double"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          significance of parameters added in the present model
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

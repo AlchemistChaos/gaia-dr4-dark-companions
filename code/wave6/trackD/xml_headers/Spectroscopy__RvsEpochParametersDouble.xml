@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="rvs_epoch_parameters_double">
+      <DESCRIPTION>
+        This table contains epoch-level RVS data, providing transit-level information on radial velocity, spectral line broadening, and Grvs magnitudes for double-lined transits. These are transits whose RVS spectra display two distinct sets of spectral lines, consistent with two stellar components, allowing two radial velocities to be measured per transit.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="transit_id"
+             datatype="long"
+             ucd="meta.id.assoc">
+        <DESCRIPTION>
+          Transit identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_assumed_sb2"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag for transits of stars assumed SB2
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_primary"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity in the barycentric frame for the primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_primary_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Error on the radial velocity for the primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_validity_flag_primary"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Radial velocity validity flag for the primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_secondary"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity in the barycentric frame for the secondary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_secondary_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Error on the radial velocity for the secondary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_validity_flag_secondary"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Radial velocity validity flag for the secondary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="is_reordered"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating whether the primary/secondary velocities have been swapped
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rad_vel_bary_corr"
+             datatype="float"
+             ucd="spect.dopplerVeloc;arith.diff"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Barycentric correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_time_bary_corr"
+             datatype="long"
+             ucd="time.epoch;arith.diff"
+             unit="ns">
+        <DESCRIPTION>
+          Barycentric correction of observing time
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_time_rv"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Observing time
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="els_probability"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability of having emission lines
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_single"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity in the barycentric frame for the single star model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_single_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Error on the radial velocity for the single star model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_single_validity_flag"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Radial velocity validity flag for the single star model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="template_teff_primary"
+             datatype="float"
+             ucd="phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Teff of the template used for the primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="template_logg_primary"
+             datatype="float"
+             ucd="phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          logg of the template used for the primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="template_fe_h_primary"
+             datatype="float"
+             ucd="phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          Fe/H of the template used for the primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="template_teff_secondary"
+             datatype="float"
+             ucd="phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Teff of the template used for the secondary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="template_logg_secondary"
+             datatype="float"
+             ucd="phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Logg of the template used for the secondary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="template_fe_h_secondary"
+             datatype="float"
+             ucd="phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          Fe/H of the template used for the secondary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_primary"
+             datatype="float"
+             ucd="spect.line.broad;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Spectral line broadening for the primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_primary_error"
+             datatype="float"
+             ucd="stat.error;spect.line.broad;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Uncertainty on the spectral line broadening for the primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_validity_flag_primary"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Spectral line broadening validity flag for the primary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_secondary"
+             datatype="float"
+             ucd="spect.line.broad;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Spectral line broadening for the secondary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_secondary_error"
+             datatype="float"
+             ucd="stat.error;spect.line.broad;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Uncertainty on the spectral line broadening for the secondary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vbroad_validity_flag_secondary"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Spectral line broadening validity flag for the secondary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.I"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          total flux in the whole system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.I"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Error on the total flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.I"
+             unit="mag">
+        <DESCRIPTION>
+          Grvs magnitude of the system
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_mag_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt.I"
+             unit="mag">
+        <DESCRIPTION>
+          Grvs magnitude error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_zero_point"
+             datatype="float"
+             ucd="arith.zp;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Grvs zero point for this transit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_validity_flag"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Grvs validity flag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grvs_invalid_reason"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          The reason why the Grvs is set as invalid
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="expected_sig_to_noise"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          Signal to noise expected
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_systematic_corr"
+             datatype="float"
+             ucd="spect.dopplerVeloc;arith.diff"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Correction applied to the radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="covariance_v1_v2"
+             datatype="double"
+             ucd="stat.covariance;spect.dopplerVeloc.opt"
+             unit="km**2.s**-2">
+        <DESCRIPTION>
+          Covariance between primary and secondary radial velocities
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

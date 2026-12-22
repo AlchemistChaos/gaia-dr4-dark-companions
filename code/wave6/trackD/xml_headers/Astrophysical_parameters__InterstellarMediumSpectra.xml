@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_GALACTIC" epoch="2017.5" system="GALACTIC" refposition="BARYCENTER"/>
+    <TABLE name="interstellar_medium_spectra">
+      <DESCRIPTION>
+        This table contains the stacked interstellar medium RVS spectra derived by DIB-Spec as part of the Apsis processing chain.
+        The spectra are derived for each 3D bin, classified by central Galactic longitude, central Galactic latitude, and distance.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="healpix"
+             datatype="int"
+             ucd="pos.healpix">
+        <DESCRIPTION>
+          Pixel number determined by a level 6 HEALPix scheme
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lc"
+             datatype="float"
+             ucd="pos.galactic.lon"
+             unit="deg"
+             ref="ref_GALACTIC">
+        <DESCRIPTION>
+          Central galactic longitude of voxel
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bc"
+             datatype="float"
+             ucd="pos.galactic.lat"
+             unit="deg"
+             ref="ref_GALACTIC">
+        <DESCRIPTION>
+          Central galactic latitude of voxel
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dc"
+             datatype="float"
+             ucd="pos.distance"
+             unit="kpc">
+        <DESCRIPTION>
+          Central heliocentric distance of voxel
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lambda"
+             datatype="float"
+             ucd="em.wl"
+             unit="angstrom">
+        <DESCRIPTION>
+          Wavelength in vacuum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flux"
+             datatype="float"
+             ucd="phot.flux">
+        <DESCRIPTION>
+          Normalised flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flux_uncertainty"
+             datatype="float"
+             ucd="stat.error;phot.flux">
+        <DESCRIPTION>
+          Uncertainty of the normalised flux
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

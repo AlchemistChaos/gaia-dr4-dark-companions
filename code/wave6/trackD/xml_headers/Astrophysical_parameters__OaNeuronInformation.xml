@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="oa_neuron_information">
+      <DESCRIPTION>
+        This is the table hosting the content of a Self-Organised Map calculated from a dataset composed of outliers processed by the Apsis OA module, using normalised BP/RP spectra as input. Each entry corresponds to parameters estimated for one particular neuron of the map.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="som_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Self-Organised Map identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="neuron_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Neuron identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="neuron_row_index"
+             datatype="int"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Row index of the neuron in the Self-Organised Map lattice
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="neuron_column_index"
+             datatype="int"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Column index of the neuron in the Self-Organised Map lattice
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of sources populating the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Astronomical class estimated for the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="centroid_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Identifier of the Gaia source that minimizes the classification distance to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="centroid_distance"
+             datatype="float"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Squared Euclidean distance between the centroid XP spectrum and the neuron XP prototype
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="template_distance"
+             datatype="float"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Squared Euclidean distance between the reference XP template and the neuron XP prototype
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_mag_mean"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Mean of the G-band magnitudes for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_mag_std_dev"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Standard deviation of the G-band magnitudes for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_mag_min"
+             datatype="float"
+             ucd="phot.mag;stat.min"
+             unit="mag">
+        <DESCRIPTION>
+          Minimum G-band magnitude value for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_mag_max"
+             datatype="float"
+             ucd="phot.mag;stat.max"
+             unit="mag">
+        <DESCRIPTION>
+          Maximum G-band magnitude value for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_mag_mean"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Mean of the BP-band magnitudes for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_mag_std_dev"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Standard deviation of the BP-band magnitudes for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_mag_min"
+             datatype="float"
+             ucd="phot.mag;stat.min"
+             unit="mag">
+        <DESCRIPTION>
+          Minimum BP-band magnitude value for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_mag_max"
+             datatype="float"
+             ucd="phot.mag;stat.max"
+             unit="mag">
+        <DESCRIPTION>
+          Maximum BP-band magnitude value for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_mag_mean"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Mean of the RP-band magnitudes for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_mag_std_dev"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Standard deviation of the RP-band magnitudes for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_mag_min"
+             datatype="float"
+             ucd="phot.mag;stat.min"
+             unit="mag">
+        <DESCRIPTION>
+          Minimum RP-band magnitude value for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_mag_max"
+             datatype="float"
+             ucd="phot.mag;stat.max"
+             unit="mag">
+        <DESCRIPTION>
+          Maximum RP-band magnitude value for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm_ra_mean"
+             datatype="float"
+             ucd="pos.pm;stat.mean"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Mean value of the proper motion in right ascension for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm_ra_std_dev"
+             datatype="float"
+             ucd="stat.error;pos.pm"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard deviation of the proper motion in right ascension for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm_ra_min"
+             datatype="float"
+             ucd="pos.pm;stat.min"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Minimum value of the proper motion in right ascension for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm_ra_max"
+             datatype="float"
+             ucd="pos.pm;stat.max"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Maximum value of the proper motion in right ascension for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm_dec_mean"
+             datatype="float"
+             ucd="pos.pm;stat.mean"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Mean value of the proper motion in declination for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm_dec_std_dev"
+             datatype="float"
+             ucd="stat.error;pos.pm"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard deviation of the proper motion in declination for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm_dec_min"
+             datatype="float"
+             ucd="pos.pm;stat.min"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Minimum value of the proper motion in declination for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm_dec_max"
+             datatype="float"
+             ucd="pos.pm;stat.max"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Maximum value of the proper motion in declination for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_mean"
+             datatype="float"
+             ucd="pos.parallax.trig;stat.mean"
+             unit="mas">
+        <DESCRIPTION>
+          Mean parallax value for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_std_dev"
+             datatype="float"
+             ucd="stat.error;pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Standard deviation of the parallax values for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_min"
+             datatype="float"
+             ucd="pos.parallax.trig;stat.min"
+             unit="mas">
+        <DESCRIPTION>
+          Minimum parallax value for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_max"
+             datatype="float"
+             ucd="pos.parallax.trig;stat.max"
+             unit="mas">
+        <DESCRIPTION>
+          Maximum parallax value for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_latitude_mean"
+             datatype="float"
+             ucd="pos.galactic.lat;stat.mean"
+             unit="deg">
+        <DESCRIPTION>
+          Mean galactic latitude for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_latitude_std_dev"
+             datatype="float"
+             ucd="stat.error;pos.galactic.lat"
+             unit="deg">
+        <DESCRIPTION>
+          Standard deviation of the galactic latitude values for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_latitude_min"
+             datatype="float"
+             ucd="pos.galactic.lat;stat.min"
+             unit="deg">
+        <DESCRIPTION>
+          Minimum galactic latitude for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_latitude_max"
+             datatype="float"
+             ucd="pos.galactic.lat;stat.max"
+             unit="deg">
+        <DESCRIPTION>
+          Maximum galactic latitude for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intra_neuron_distance_mean"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Mean value of the squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intra_neuron_distance_std_dev"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Standard deviation of the squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intra_neuron_distance_min"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Minimum squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intra_neuron_distance_max"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Maximum squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inter_neuron_distance_mean"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Mean value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inter_neuron_distance_std_dev"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Standard deviation of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inter_neuron_distance_min"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Minimum value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inter_neuron_distance_max"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Maximum value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="template_name"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Name of the template used to describe the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_percentile25"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          25th percentile value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_percentile50"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          50th percentile value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_percentile68"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          68th percentile value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_percentile75"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          75th percentile value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_percentile95"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          95th percentile value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_fwhm"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Full Width at Half Maximum value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_skew"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Skewness value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_kurtosis"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Kurtosis value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_i_q_r"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Inter-Quartile Range value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_fwhm_norm"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Normalized FWHM value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="quality_category"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Quality category assigned to the neuron, where 0 corresponds to the most homogeneous neurons and 6 to the most heterogeneous ones
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_transits_mean"
+             datatype="float"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Mean value of the number of  BP transits for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_transits_std_dev"
+             datatype="float"
+             ucd="stat.stdev">
+        <DESCRIPTION>
+          Standard deviation of the number of BP transits for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_transits_min"
+             datatype="float"
+             ucd="meta.number;stat.min">
+        <DESCRIPTION>
+          Minimum value of the number of BP transits for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_transits_max"
+             datatype="float"
+             ucd="meta.number;stat.max">
+        <DESCRIPTION>
+          Maximum value of the number of BP transits for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_transits_mean"
+             datatype="float"
+             ucd="meta.number;stat.mean">
+        <DESCRIPTION>
+          Mean value of the number of  RP transits for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_transits_std_dev"
+             datatype="float"
+             ucd="stat.stdev">
+        <DESCRIPTION>
+          Standard deviation of the number of RP transits for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_transits_min"
+             datatype="float"
+             ucd="meta.number;stat.min">
+        <DESCRIPTION>
+          Minimum value of the number of RP transits for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_transits_max"
+             datatype="float"
+             ucd="meta.number;stat.max">
+        <DESCRIPTION>
+          Maximum value of the number of RP transits for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ruwe_mean"
+             datatype="float"
+             ucd="stat.weight;stat.mean">
+        <DESCRIPTION>
+          Mean value of the renormalised unit weight error for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ruwe_std_dev"
+             datatype="float"
+             ucd="stat.stdev">
+        <DESCRIPTION>
+          Standard deviation of the renormalised unit weight error for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ruwe_min"
+             datatype="float"
+             ucd="stat.weight;stat.min">
+        <DESCRIPTION>
+          Minimum value of the renormalised unit weight error for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ruwe_max"
+             datatype="float"
+             ucd="stat.weight;stat.max">
+        <DESCRIPTION>
+          Maximum value of the renormalised unit weight error for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bprp_colour_mean"
+             datatype="float"
+             ucd="phot.color;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Mean of the BP minus RP colours for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bprp_colour_std_dev"
+             datatype="float"
+             ucd="stat.stdev"
+             unit="mag">
+        <DESCRIPTION>
+          Standard deviation of the BP minus RP colours for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bprp_colour_min"
+             datatype="float"
+             ucd="phot.color;stat.min"
+             unit="mag">
+        <DESCRIPTION>
+          Minimum BP minus RP colour value for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bprp_colour_max"
+             datatype="float"
+             ucd="phot.color;stat.max"
+             unit="mag">
+        <DESCRIPTION>
+          Maximum BP minus RP colour value for the sources that belong to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

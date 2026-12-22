@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="rvs_two_body_orbit">
+      <DESCRIPTION>
+        This table stores the binary solutions derived from the analysis performed by the Line Integral Analysis (LIA) modules.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_nb_combined_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          number of combined transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_nb_deblended_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          number of valid transits that have undergone deblending
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="center_of_mass_velocity"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity of the centre of mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="center_of_mass_velocity_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error of the velocity of the centre of mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_amplitude_primary"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Semi-amplitude of the centre of mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_amplitude_primary_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error on the semi-amplitude of the centre of mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="period"
+             datatype="double"
+             ucd="time.period"
+             unit="d">
+        <DESCRIPTION>
+          Orbital period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="period_error"
+             datatype="float"
+             ucd="stat.error;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Standard error of the orbital period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_periastron"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_periastron_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Standard error on periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="center_of_mass_vel_semi_ampl_corr"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Correlation between the velocity and the semi-amplitude of the centre of mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_line_integral"
+             datatype="float"
+             ucd="stat.param;meta.modelled">
+        <DESCRIPTION>
+          Maximum line integral
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_line_integral_error"
+             datatype="float"
+             ucd="stat.error;meta.modelled">
+        <DESCRIPTION>
+          Standard error of the maximum line integral
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="eccentricity"
+             datatype="double"
+             ucd="src.orbital.eccentricity">
+        <DESCRIPTION>
+          Eccentricity of the orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="eccentricity_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.eccentricity">
+        <DESCRIPTION>
+          Standard error of eccentricity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arg_periastron"
+             datatype="double"
+             ucd="src.orbital.periastron"
+             unit="deg">
+        <DESCRIPTION>
+          Argument of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arg_periastron_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.periastron"
+             unit="deg">
+        <DESCRIPTION>
+          Standard error of argument of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inclination"
+             datatype="double"
+             ucd="src.orbital.inclination"
+             unit="deg">
+        <DESCRIPTION>
+          Orbital inclination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inclination_error"
+             datatype="float"
+             ucd="stat.error;src.orbital.inclination"
+             unit="deg">
+        <DESCRIPTION>
+          Standard error of orbital inclination
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

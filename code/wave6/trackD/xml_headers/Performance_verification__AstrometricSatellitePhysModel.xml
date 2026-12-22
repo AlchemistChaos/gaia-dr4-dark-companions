@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ECLIPTIC" epoch="2017.5" system="ECLIPTIC" refposition="BARYCENTER"/>
+    <TABLE name="astrometric_satellite_phys_model">
+      <DESCRIPTION>
+        List of candidate binary minor planets as detected by the analysis of orbital fit residuals. It provides the derived physical parameters. There can be multiple entries for the same object when different solutions of equivalent significance are found.
+      </DESCRIPTION>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_number"
+             datatype="int"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Identifier of the physical model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="number_mp"
+             datatype="long"
+             ucd="meta.id.cross">
+        <DESCRIPTION>
+          Source number following MPC conventions
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pole_long"
+             datatype="float"
+             ucd="pos.ecliptic.lon"
+             unit="deg"
+             ref="ref_ECLIPTIC">
+        <DESCRIPTION>
+          Rotational pole ecliptic longitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pole_lat"
+             datatype="float"
+             ucd="pos.ecliptic.lat"
+             unit="deg"
+             ref="ref_ECLIPTIC">
+        <DESCRIPTION>
+          Rotational pole ecliptic latitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="weight"
+             datatype="int"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Number of compatible solutions merged
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rel_separation1"
+             datatype="float"
+             ucd="phys.size;arith.ratio">
+        <DESCRIPTION>
+          average relative separation for the first interval
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rel_separation1_error"
+             datatype="float"
+             ucd="stat.error;phys.size;arith.ratio">
+        <DESCRIPTION>
+          error on the average relative separation, first interval
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rel_separation2"
+             datatype="float"
+             ucd="phys.size;arith.ratio">
+        <DESCRIPTION>
+          average relative separation for the second interval
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rel_separation2_error"
+             datatype="float"
+             ucd="stat.error;phys.size;arith.ratio">
+        <DESCRIPTION>
+          error on the average relative separation, second interval
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="average_rel_separation"
+             datatype="float"
+             ucd="pos.distance">
+        <DESCRIPTION>
+          Separation relative to the primary component radius
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="average_rel_separation_error"
+             datatype="float"
+             ucd="stat.error;pos.distance">
+        <DESCRIPTION>
+          Error on the relative separation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_rel_separation"
+             datatype="float"
+             ucd="pos.distance">
+        <DESCRIPTION>
+          Minimium relative separation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_rel_separation"
+             datatype="float"
+             ucd="pos.distance">
+        <DESCRIPTION>
+          Maximum relative sepration
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="k1"
+             datatype="float"
+             ucd="phys.size.radius;arith.ratio">
+        <DESCRIPTION>
+          size ratio satellite/primary, first interval
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="k1error"
+             datatype="float"
+             ucd="stat.error;phys.size.radius;arith.ratio">
+        <DESCRIPTION>
+          error on the size ratio, first interval
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="k2"
+             datatype="float"
+             ucd="phys.size.radius;arith.ratio">
+        <DESCRIPTION>
+          size ratio satellite/primary, second interval
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="k2error"
+             datatype="float"
+             ucd="stat.error;phys.size.radius;arith.ratio">
+        <DESCRIPTION>
+          erorr on size ratio, second interval
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_k1"
+             datatype="float"
+             ucd="phys.size.radius;arith.ratio">
+        <DESCRIPTION>
+          minimum size ratio satellite/primary, first interval
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_k1"
+             datatype="float"
+             ucd="phys.size.radius;arith.ratio">
+        <DESCRIPTION>
+          maximum size ratio satellite/primary, first interval
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_k2"
+             datatype="float"
+             ucd="phys.size.radius;arith.ratio">
+        <DESCRIPTION>
+          minimum size ratio satellite/primary, second interval
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_k2"
+             datatype="float"
+             ucd="phys.size.radius;arith.ratio">
+        <DESCRIPTION>
+          maximum size ratio satellite/primary, second interval
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

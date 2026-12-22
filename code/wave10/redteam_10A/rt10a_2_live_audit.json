@@ -1,0 +1,566 @@
+{
+  "sorted_neighbors": {
+    "TIC_34040424": {
+      "target": {
+        "G": 10.68491,
+        "Plx": 5.3714,
+        "pmRA": 82.064,
+        "pmDE": -1.86
+      },
+      "n_2am": 17,
+      "n_lt_30as": 1,
+      "closest_as": 13.34,
+      "sum_nb_flux_ratio_42as": 0.0004,
+      "sum_nb_flux_ratio_63as": 0.0011,
+      "dr3_veb_2am": [],
+      "close30": [
+        {
+          "Source": "2334050846880688768",
+          "_r": 13.344,
+          "_p": 318.9,
+          "Gmag": 21.006762,
+          "dG": 10.321851999999998,
+          "flux_ratio": 7.434627264107715e-05,
+          "max_100pct_beb_ppt": 0.07434074568373021,
+          "VarFlag": "NOT_AVAILABLE"
+        }
+      ],
+      "bright60": [],
+      "comoving": []
+    },
+    "TIC_415469752": {
+      "target": {
+        "G": 13.22267,
+        "Plx": 11.1614,
+        "pmRA": 84.65,
+        "pmDE": 21.468
+      },
+      "n_2am": 300,
+      "n_lt_30as": 12,
+      "closest_as": 7.25,
+      "sum_nb_flux_ratio_42as": 0.6365,
+      "sum_nb_flux_ratio_63as": 3.8879,
+      "dr3_veb_2am": [
+        {
+          "_r": "72.510",
+          "Source": "2007619691588357632",
+          "Freq": "0.1436917185884803994",
+          "Rank": "0.52663684"
+        },
+        {
+          "_r": "89.771",
+          "Source": "2007619721639430784",
+          "Freq": "1.6112231332979385368",
+          "Rank": "0.57244426"
+        }
+      ],
+      "close30": [
+        {
+          "Source": "2007619996517347840",
+          "_r": 28.323,
+          "_p": 151.5,
+          "Gmag": 18.445507,
+          "dG": 5.222836999999998,
+          "flux_ratio": 0.00814451448444838,
+          "max_100pct_beb_ppt": 8.078717254751295,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619996517351296",
+          "_r": 13.323,
+          "_p": 228.2,
+          "Gmag": 17.51018,
+          "dG": 4.2875099999999975,
+          "flux_ratio": 0.019275071601121702,
+          "max_100pct_beb_ppt": 18.910569029068455,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619996517352192",
+          "_r": 12.909,
+          "_p": 277.5,
+          "Gmag": 18.678078,
+          "dG": 5.4554079999999985,
+          "flux_ratio": 0.006574107478809658,
+          "max_100pct_beb_ppt": 6.531170859616071,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619996517599232",
+          "_r": 25.929,
+          "_p": 222.6,
+          "Gmag": 20.068487,
+          "dG": 6.845817,
+          "flux_ratio": 0.0018267251159377715,
+          "max_100pct_beb_ppt": 1.8233942758178778,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007620000819330816",
+          "_r": 14.364,
+          "_p": 14.8,
+          "Gmag": 20.171148,
+          "dG": 6.948477999999998,
+          "flux_ratio": 0.001661914970648705,
+          "max_100pct_beb_ppt": 1.6591575918082135,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007620000819341056",
+          "_r": 27.022,
+          "_p": 226.4,
+          "Gmag": 19.977467,
+          "dG": 6.754797,
+          "flux_ratio": 0.001986466292061295,
+          "max_100pct_beb_ppt": 1.9825280668833658,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007620000819343488",
+          "_r": 16.247,
+          "_p": 219.4,
+          "Gmag": 19.66854,
+          "dG": 6.445869999999999,
+          "flux_ratio": 0.002640292244302781,
+          "max_100pct_beb_ppt": 2.633339458553745,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007620000819358208",
+          "_r": 24.93,
+          "_p": 187.1,
+          "Gmag": 18.909143,
+          "dG": 5.6864729999999994,
+          "flux_ratio": 0.005313868464394601,
+          "max_100pct_beb_ppt": 5.2857805219691985,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007620000821483520",
+          "_r": 8.395,
+          "_p": 257.4,
+          "Gmag": 20.607586,
+          "dG": 7.3849160000000005,
+          "flux_ratio": 0.0011118177418008126,
+          "max_100pct_beb_ppt": 1.1105829759444157,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007620000821492608",
+          "_r": 7.252,
+          "_p": 118.2,
+          "Gmag": 21.083195,
+          "dG": 7.860524999999999,
+          "flux_ratio": 0.0007174472908615775,
+          "max_100pct_beb_ppt": 0.7169329292737406,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007620000821493888",
+          "_r": 8.195,
+          "_p": 97.9,
+          "Gmag": 20.564848,
+          "dG": 7.3421780000000005,
+          "flux_ratio": 0.0011564551646700842,
+          "max_100pct_beb_ppt": 1.1551193209655435,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007620000826010240",
+          "_r": 20.58,
+          "_p": 207.7,
+          "Gmag": 17.117044,
+          "dG": 3.894373999999999,
+          "flux_ratio": 0.027685374335008384,
+          "max_100pct_beb_ppt": 26.93954300256823,
+          "VarFlag": "NOT_AVAILABLE"
+        }
+      ],
+      "bright60": [
+        {
+          "Source": "2007619622868882560",
+          "_r": 44.287,
+          "_p": 237.6,
+          "Gmag": 16.905523,
+          "dG": 3.682852999999998,
+          "flux_ratio": 0.03364021788301714,
+          "max_100pct_beb_ppt": 32.545384071756764,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619687279706240",
+          "_r": 50.932,
+          "_p": 260.7,
+          "Gmag": 17.9319,
+          "dG": 4.709229999999998,
+          "flux_ratio": 0.013070975481265837,
+          "max_100pct_beb_ppt": 12.902329449381753,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619790358915584",
+          "_r": 45.949,
+          "_p": 165.1,
+          "Gmag": 15.047037,
+          "dG": 1.8243669999999987,
+          "flux_ratio": 0.1863173077077387,
+          "max_100pct_beb_ppt": 157.05520478981316,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619790358954880",
+          "_r": 41.288,
+          "_p": 169.4,
+          "Gmag": 16.498259,
+          "dG": 3.275589,
+          "flux_ratio": 0.04895131917795839,
+          "max_100pct_beb_ppt": 46.666912260828774,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619794667591296",
+          "_r": 56.125,
+          "_p": 187.1,
+          "Gmag": 17.641354,
+          "dG": 4.418683999999999,
+          "flux_ratio": 0.01708151552441335,
+          "max_100pct_beb_ppt": 16.794637660488817,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619824718653184",
+          "_r": 55.84,
+          "_p": 143.5,
+          "Gmag": 18.125818,
+          "dG": 4.903147999999998,
+          "flux_ratio": 0.010933036550308563,
+          "max_100pct_beb_ppt": 10.814797968831128,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619824718660480",
+          "_r": 51.849,
+          "_p": 83.5,
+          "Gmag": 17.888147,
+          "dG": 4.665476999999999,
+          "flux_ratio": 0.013608466859378106,
+          "max_100pct_beb_ppt": 13.425762811101363,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619829020681728",
+          "_r": 33.62,
+          "_p": 126.9,
+          "Gmag": 14.394474,
+          "dG": 1.1718039999999998,
+          "flux_ratio": 0.3398430556661683,
+          "max_100pct_beb_ppt": 253.64392809215911,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619829023375360",
+          "_r": 51.822,
+          "_p": 103.8,
+          "Gmag": 18.090647,
+          "dG": 4.867977,
+          "flux_ratio": 0.011292996667949499,
+          "max_100pct_beb_ppt": 11.166889027372024,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619829027332992",
+          "_r": 53.403,
+          "_p": 104.4,
+          "Gmag": 12.133919,
+          "dG": -1.0887510000000002,
+          "flux_ratio": 2.7258402495190266,
+          "max_100pct_beb_ppt": 731.604166300718,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619996517346560",
+          "_r": 47.301,
+          "_p": 221.3,
+          "Gmag": 17.765097,
+          "dG": 4.542427,
+          "flux_ratio": 0.015241552276678262,
+          "max_100pct_beb_ppt": 15.012734892990832,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619996517346816",
+          "_r": 37.017,
+          "_p": 193.2,
+          "Gmag": 17.060305,
+          "dG": 3.837634999999999,
+          "flux_ratio": 0.029170642848590073,
+          "max_100pct_beb_ppt": 28.34383496195549,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619996517351296",
+          "_r": 13.323,
+          "_p": 228.2,
+          "Gmag": 17.51018,
+          "dG": 4.2875099999999975,
+          "flux_ratio": 0.019275071601121702,
+          "max_100pct_beb_ppt": 18.910569029068455,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007619996518551680",
+          "_r": 34.662,
+          "_p": 192.0,
+          "Gmag": 17.769596,
+          "dG": 4.546925999999999,
+          "flux_ratio": 0.015178526038853418,
+          "max_100pct_beb_ppt": 14.951583046263625,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007620000826006400",
+          "_r": 36.232,
+          "_p": 233.6,
+          "Gmag": 15.713672,
+          "dG": 2.491002,
+          "flux_ratio": 0.10083219003622593,
+          "max_100pct_beb_ppt": 91.59633134720357,
+          "VarFlag": "NOT_AVAILABLE"
+        },
+        {
+          "Source": "2007620000826010240",
+          "_r": 20.58,
+          "_p": 207.7,
+          "Gmag": 17.117044,
+          "dG": 3.894373999999999,
+          "flux_ratio": 0.027685374335008384,
+          "max_100pct_beb_ppt": 26.93954300256823,
+          "VarFlag": "NOT_AVAILABLE"
+        }
+      ],
+      "comoving": []
+    }
+  },
+  "aliases_and_antiscoop": {
+    "TIC_34040424": {
+      "vizier_hits": {
+        "TIC82": [
+          {
+            "TIC": "34040424",
+            "HIP": "",
+            "TYC": "6988-00542-1",
+            "UCAC4": "311-265761",
+            "2MASS": "23551616-2751415",
+            "GAIA": "2334050846881528576",
+            "Tmag": "10.242",
+            "Rcont": "0.0009",
+            "Teff": "5761.0",
+            "Rad": "1.122",
+            "Mass": "1.031",
+            "Dist": "174.8570"
+          }
+        ]
+      },
+      "sesame_ids": [],
+      "exofop": {
+        "status": 200,
+        "has_toi": false,
+        "toi_matches": [],
+        "ctoi_matches": [],
+        "tce_mentioned": false
+      },
+      "all_vizier_interesting": [
+        "#Title: Double and Multiples: Component solutions -COMP",
+        "#Title: Cepheid stars identified in table VariableSummary as classification=\"CEP\"",
+        "#Title: RRLyrae stars identified in table VariableSummary as classification=\"RRLYR\" (Rrlyrae)",
+        "#Title: Long Period Variable stars (vari\\_long\\_period_variable)",
+        "#Title: Variability classification results of all classifiers, identified by the classifierName column (vari\\_classifier_result)",
+        "#Title: Orbital parameters in Milky-Way-like potentials (Mackereth+, 2018)",
+        "#Title: Non-single-star orbital models for sources compatible with combined astrometric + single lined spectroscopic orbital model (nss_two_body_orbit) (17-10-2022 version)",
+        "#Title: Non-single-star orbital models for sources compatible with Eclipsing binary model (nss_two_body_orbit)",
+        "#Title: Non-single-star orbital models for sources compatible with Combined eclipsing binary + spectroscopic orbital model (nss_two_body_orbit)",
+        "#Title: Non-single-star orbital models for sources compatible with Orbital model for an astrometric binary with Campbell orbital elements (nss_two_body_orbit) (17-10-2022 version)",
+        "#Title: Non-single-star orbital models for sources compatible with Alternative orbital model mainly for low S/N systems with Campbell orbital elements (nss_two_body_orbit) (17-10-2022 version)",
+        "#Title: Non-single-star orbital models for sources compatible with Alternative orbital model mainly for low S/N systems, with a subset containing suffix 'Validated' with Campbell orbital elements (nss_two_body_orbit) (17-10-2022 version)",
+        "#Title: Non-single-star orbital models for sources compatible with Orbital model for a priori known systems with Campbell orbital elements (nss_two_body_orbit) (17-10-2022 version)",
+        "#Title: Non-single-star orbital models for sources compatible with Orbital model for a priori known systems, with a subset containing suffix 'Validated' with Campbell orbital elements (nss_two_body_orbit) (17-10-2022 version)",
+        "#Title: Non-single-star orbital models for sources compatible with Single Lined Spectroscopic binary model (nss_two_body_orbit)",
+        "#Title: Non-single-star orbital models for sources compatible with Single Lined Spectroscopic binary model with circular orbit (nss_two_body_orbit)",
+        "#Title: Non-single-star orbital models for sources compatible with Double Lined Spectroscopic binary model (nss_two_body_orbit)",
+        "#Title: Non-single-star orbital models for sources compatible with Double Lined Spectroscopic binary model with circular orbit (nss_two_body_orbit)",
+        "#Title: Non-single-star astrometric models for sources having a non-linear proper motion which is compatible with an acceleration solution, Acceleration model with 7 parameters (nss_acceleration_astro 7)",
+        "#Title: Non-single-star astrometric models for sources having a non-linear proper motion which is compatible with an acceleration solution, Acceleration model with 9 parameters (nss_acceleration_astro 9)",
+        "#Title: Non-single-star orbital models for spectroscopic binaries compatible with single lined first degree trend (nss_non_linear_spectro, 1)",
+        "#Title: Non-single-star orbital models for spectroscopic binaries compatible with single lined second degree trend (nss_non_linear_spectro, 2)",
+        "#Title: Non-single-star models for sources compatible with an Variability Induced Mover (vim) solution (nss_vin_fl)",
+        "#Title: Masses derived from the non-single stars (NSS) solutions with orbital parameters in tables for nss_two_body_orbit (binary_masses)",
+        "#Title: Long Period Variable stars (vari\\_long\\_period_variable)",
+        "#Title: Epoch radial velocity data points for a subset of variable stars (vari\\_epoch\\_radial_velocity)",
+        "#Title: Northern Sky Variability Survey (NSVS) (Wozniak+, 2004)",
+        "#Title: TESS Input Catalog - v8.0 (TIC-8) (Stassun+, 2019)",
+        "#Title: Transiting Exoplanet Survey Satellite (TESS) Input Catalog - v8.0 (TIC-8), outpout (on a total of 1,727,987,580 sources)",
+        "#Title: TESS Input Catalog version 8.2 (TIC v8.2) (Paegert+, 2021)",
+        "#Title: Transiting Exoplanet Survey Satellite (TESS) Input Catalog - v8.2 (TIC-8.2), outpout (on a total of 1,727,987,580 sources)",
+        "#Title: TESS Ten Thousand Catalog: Eclipsing Binaries (Kostov+, 2025)",
+        "#Title: Parameters of the 7936 new eclipsing binary stars (EBs)",
+        "#Title: Comparison between the correct period measured from TESS and literature periods for 2065 known EBs",
+        "#Title: Flare events in TESS 2min cadence light curves (Wang+, 2025)",
+        "#Title: Star parameters of TESS objects",
+        "#Title: List of HPX-grid FITS binary tables",
+        "#Title: TESS planet candidates classification (Osborn+, 2020)",
+        "#Title: TESS flare events and physical parameters (Yang+, 2023)",
+        "#Title: Stellar parameters of all targets observed by TESS in its 1-30 sectors",
+        "#Title: Stellar variability in Gaia DR3 (Maiz Apellaniz+, 2023)",
+        "#Title: ESMORGA, Gaia astrometric binaries masses (Perez-Couto+, 2024)",
+        "#Title: *Catalog of orbital parameters for 49530 binaries",
+        "#Title: Exoplanet yields around FGK stars (Boettner+, 2024)",
+        "#Title: Gaia orbital and accelerated sources (Bashi+, 2024)",
+        "#Title: Gaia orbital sources sorted by {DELTA}K",
+        "#Title: TEQUILA catalog of TESS images variables (Ogunwale+, 2025)",
+        "#Title: Binary component masses from Gaia (Bailer-Jones+, 2026)",
+        "#Title: Binary component masses",
+        "#Title: A catalog of cool dwarf targets for the TESS (Muirhead+, 2018)",
+        "#Title: The TESS Input Catalog and Candidate Target List (Stassun+, 2018)",
+        "#Title: 2min TESS data vetting with Exominer++ (Valizadegan+, 2025)",
+        "#Title: Scores and dispositions of TESS+Kepler-Aggregation model for Unknown (UNK) TCEs",
+        "#Title: Scores and dispositions of TESS+Kepler-Aggregation model for TOIs that could be matched to TCEs using ephemeris matching procedure in 4.1.",
+        "#Title: List of 50 new CTOIs",
+        "#Title: FGK targets GaiaDR2/TESS matches (Deacon+, 2019)",
+        "#Title: Matched Gaia detections for TESS CTL objects",
+        "#Title: Study of Gaia binaries with compact companions (Shahaf+, 2023)",
+        "#Title: 15000 ellipsoidal binary candidates in TESS (Green+, 2023)",
+        "#Title: Results for all TESS input targets",
+        "#Title: TESS SPOC FFI Main Sequence Target Sample (Doyle+, 2024)",
+        "#Title: Main Sequence TESS-SPOC FFI targets"
+      ],
+      "terms_searched": [
+        "34040424",
+        "2334050846881528576",
+        "TYC 6988-542-1",
+        "23551616-2751415"
+      ],
+      "arxiv_hits": {},
+      "zenodo_hits": {
+        "34040424": [
+          {
+            "err": "HTTPSConnectionPool(host='zenodo.org', port=443): Read timed out. (read timeout=20)"
+          }
+        ]
+      }
+    },
+    "TIC_415469752": {
+      "vizier_hits": {
+        "TIC82": [
+          {
+            "TIC": "415469752",
+            "HIP": "",
+            "TYC": "",
+            "UCAC4": "737-086504",
+            "2MASS": "22294355+5720432",
+            "GAIA": "2007620000826008320",
+            "Tmag": "12.138",
+            "Rcont": "0.5621",
+            "Teff": "3594.0",
+            "Rad": "0.598",
+            "Mass": "0.587",
+            "Dist": "91.2898"
+          }
+        ]
+      },
+      "sesame_ids": [],
+      "exofop": {
+        "status": 200,
+        "has_toi": false,
+        "toi_matches": [],
+        "ctoi_matches": [],
+        "tce_mentioned": false
+      },
+      "all_vizier_interesting": [
+        "#Title: Cepheid stars identified in table VariableSummary as classification=\"CEP\"",
+        "#Title: RRLyrae stars identified in table VariableSummary as classification=\"RRLYR\" (Rrlyrae)",
+        "#Title: Long Period Variable stars (vari\\_long\\_period_variable)",
+        "#Title: Variability classification results of all classifiers, identified by the classifierName column (vari\\_classifier_result)",
+        "#Title: Orbital parameters in Milky-Way-like potentials (Mackereth+, 2018)",
+        "#Title: Gaia DR3 Part 4. Variability (Gaia Collaboration, 2022)",
+        "#Title: Information on where a source_id can be found in the different Variability tables and statistical parameters of time series, using only transits not rejected (11754237 sources) (vari_summary)",
+        "#Title: Variability classification results of all classifiers (vari_classifier_result)",
+        "#Title: Properties of the eclipsing binaries resulting from the variability analysis (vari_eclipsing_binary)",
+        "#Title: Epoch radial velocity data points for a sub-set of variable stars (vari_epoch_radial_velocity)",
+        "#Title: Long Period Variable stars (vari_long_period_variable)",
+        "#Title: Planetary Transit candidate events, updated version 30-Mar-2023 (vari_planetary_transit)",
+        "#Title: Masses derived from the non-single stars (NSS) solutions with orbital parameters in tables for nss_two_body_orbit (binary_masses)",
+        "#Title: Northern Sky Variability Survey (NSVS) (Wozniak+, 2004)",
+        "#Title: TESS Input Catalog - v8.0 (TIC-8) (Stassun+, 2019)",
+        "#Title: Transiting Exoplanet Survey Satellite (TESS) Input Catalog - v8.0 (TIC-8), outpout (on a total of 1,727,987,580 sources)",
+        "#Title: TESS Input Catalog version 8.2 (TIC v8.2) (Paegert+, 2021)",
+        "#Title: Transiting Exoplanet Survey Satellite (TESS) Input Catalog - v8.2 (TIC-8.2), outpout (on a total of 1,727,987,580 sources)",
+        "#Title: LAMOST LRS Multiple Epoch Catalog",
+        "#Title: LAMOST LRS Catalog of Cataclysmic Variable Stars",
+        "#Title: LAMOST LRS Multiple Epoch Catalog",
+        "#Title: LAMOST MRS Multiple Epoch Catalog",
+        "#Title: AAVSO International Variable Star Index VSX (Watson+, 2006-)",
+        "#Title: Variable Star indeX, Version 2026-10-18 (\\originalcolumnnames)",
+        "#Title: All periodic variables space ranked by their anomaly scores computed in the Cartesian latent space",
+        "#Title: All periodic variables space ranked by their anomaly scores computed in the Spherical latent space",
+        "#Title: CDIPS. I. LCs from TESS sectors 6 and 7 (Bouma+, 2019)",
+        "#Title: Catalog of ultrawide binary stars from Gaia DR2 (Tian+, 2020)",
+        "#Title: Catalog of all candidate wide binaries (a<1pc) selected from Gaia DR2 in the solar neighborhood with distances d<4kpc",
+        "#Title: The ZTF catalog of periodic variable stars (Chen+, 2020)",
+        "#Title: ZTF variables catalog",
+        "#Title: ZTF suspected variables catalog",
+        "#Title: TESS Eclipsing Binary stars. I. Sectors 1-26 (Prsa+, 2022)",
+        "#Title: The Eclipsing Binary stars (TESS-EBs) catalog",
+        "#Title: TESS Ten Thousand Catalog: Eclipsing Binaries (Kostov+, 2025)",
+        "#Title: Parameters of the 7936 new eclipsing binary stars (EBs)",
+        "#Title: Comparison between the correct period measured from TESS and literature periods for 2065 known EBs",
+        "#Title: Flare events in TESS 2min cadence light curves (Wang+, 2025)",
+        "#Title: Star parameters of TESS objects",
+        "#Title: List of HPX-grid FITS binary tables",
+        "#Title: Large-amplitude variables in Gaia DR2 (Mowlavi+, 2021)",
+        "#Title: Catalog of large amplitude variables from Gaia DR2",
+        "#Title: TESS flare events and physical parameters (Yang+, 2023)",
+        "#Title: Stellar parameters of all targets observed by TESS in its 1-30 sectors",
+        "#Title: Gaia DR3. Cross-match with known variable objects (Gavras+, 2023)",
+        "#Title: Stellar variability in Gaia DR3 (Maiz Apellaniz+, 2023)",
+        "#Title: TESS OBAF-type eclipsing binaries (IJspeert+, 2024)",
+        "#Title: TESS OBAF catalogue",
+        "#Title: TESS_OBAF_EB_catalogue (partial)",
+        "#Title: Exoplanet yields around FGK stars (Boettner+, 2024)",
+        "#Title: Stellar flare morphology with TESS (Seli+, 2025)",
+        "#Title: TEQUILA catalog of TESS images variables (Ogunwale+, 2025)",
+        "#Title: Variability properties of TIC sources with KELT (Oelkers+, 2018)",
+        "#Title: Astrometric Information (table 2) , Magnitude Information (table 3) and Variability Information (table 4) for KELT Variables",
+        "#Title: Variability Upper Limits for Non-Variable Sources in the TESS Input Catalog",
+        "#Title: A catalog of cool dwarf targets for the TESS (Muirhead+, 2018)",
+        "#Title: The TESS Input Catalog and Candidate Target List (Stassun+, 2018)",
+        "#Title: A first catalog of variable stars measured by ATLAS (Heinze+, 2018)",
+        "#Title: *ATLAS catalog of candidate variable stars",
+        "#Title: O2 levels in Nearby Transiting Exoplanets (Hardegree-Ullman+, 2023)",
+        "#Title: 2min TESS data vetting with Exominer++ (Valizadegan+, 2025)",
+        "#Title: Scores and dispositions of TESS+Kepler-Aggregation model for Unknown (UNK) TCEs",
+        "#Title: Scores and dispositions of TESS+Kepler-Aggregation model for TOIs that could be matched to TCEs using ephemeris matching procedure in 4.1.",
+        "#Title: List of 50 new CTOIs",
+        "#Title: FGK targets GaiaDR2/TESS matches (Deacon+, 2019)",
+        "#Title: Matched Gaia detections for TESS CTL objects",
+        "#Title: 15000 ellipsoidal binary candidates in TESS (Green+, 2023)",
+        "#Title: Results for all TESS input targets",
+        "#Title: TESS SPOC FFI Main Sequence Target Sample (Doyle+, 2024)",
+        "#Title: Main Sequence TESS-SPOC FFI targets"
+      ],
+      "terms_searched": [
+        "415469752",
+        "2007620000826008320",
+        "22294355+5720432"
+      ],
+      "arxiv_hits": {},
+      "zenodo_hits": {}
+    },
+    "skydex": {
+      "llms_len": 651002,
+      "llms_matches": [],
+      "n_prs": 35,
+      "pr_matches": []
+    }
+  },
+  "elapsed_s": 241.3
+}

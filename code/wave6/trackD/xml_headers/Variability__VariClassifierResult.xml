@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="vari_classifier_result">
+      <DESCRIPTION>
+        Table with supervised variability classification results of all classifiers.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classifier_name"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.title">
+        <DESCRIPTION>
+          Classifier name used to produce this result
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classifier_best_class_name"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Name of the best class from this classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classifier_best_class_prob"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability of the best class from this classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="used_in_training"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Whether this source was used as a training instance for this classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_acep"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an anomalous Cepheid
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_acv"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an Alpha2 Canum Venaticorum-type star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_acyg"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an Alpha Cygni-type star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_agn"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an Active Galactic Nucleus (including Quasars and Blazars).
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_arrd"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an anomalous double-mode RR Lyrae star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_bcep"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a Beta Cephei-type star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_be_gcas"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a B-type emission line or Gamma Cassiopeiae-type star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_blap"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a blue large-amplitude pulsator
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_blazar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a blazar
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_cep"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a Cepheid
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_cp"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a chemically peculiar variable star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_cv"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a cataclysmic variable
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_dcep"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a Delta Cephei-type star (classical Cepheid)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_dsct_sxphe"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a Delta Scuti or SX Phoenicis-type star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_ea_eb"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a Beta Persei (Algol) or Beta Lyrae-type eclipsing binary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_ecl"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an eclipsing binary of type Beta Persei (Algol), Beta Lyrae, or W Ursae Majori
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_ell"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a rotating ellipsoidal star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_ep"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a star with a transiting planet
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_ew"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a W Ursae Majoris-type eclipsing binary
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_galaxy"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a galaxy
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_gdor"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a Gamma Doradus-type star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_hb"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a heartbeat star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_l"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a slow, irregular or insufficiently studied variable star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_lpv"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a Long-Period Variable star of type semiregular, omicron Ceti (Mira), Small Amplitude Red Giant, or long secondary period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_m"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an Omicron Ceti-type star (Mira).
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_microlensing"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a star with a microlensing event
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_n"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a nova
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_other"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being some other type, possibly unknown; see documentation for classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_rcb"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an R Coronae Borealis-type star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_rr"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an RR Lyrae star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_rrab"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an RR Lyrae star in fundamental-mode pulsation.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_rrc"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an RR Lyrae star in first overtone pulsation.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_rrd"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an RR Lyrae star in double-mode pulsation.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_rs"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an RS Canum Venaticorum-type star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_rv"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an RV Tauri-type variable star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_s"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a short timescale variable
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_sdb"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a subdwarf B-type variable star, such as V361 Hydrae or V1093 Herculis type
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_sdor"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an S Doradus-type star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_sn"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a supernova
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_solarlike"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a star with solar-like variability due to flares, spots, or rotational modulation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_spb"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a slowly pulsating B-type star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_sxari"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being an SX Arietis-type star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_syst"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a symbiotic variable star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_t2cep"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a Type II Cepheid
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_wd"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a White Dwarf of type ZZ Ceti (DAV, ZZA), V777 Herculis (DBV, ZZB), GW Virginis (DOV, ZZO), or non-pulsating
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_wr"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a Wolf-Rayet star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_yso"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a Young Stellar Object
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="prob_zzlep"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Classifier probability of source being a ZZ Leporis-type star
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

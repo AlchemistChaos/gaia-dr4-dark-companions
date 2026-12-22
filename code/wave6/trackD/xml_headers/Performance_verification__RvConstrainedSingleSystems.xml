@@ -1,0 +1,802 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="rv_constrained_single_systems">
+      <DESCRIPTION>
+        This table gives detailed information on all the RvConstrained orbital solutions obtained for known single-planet systems presented in the Gaia DR4 performance verification paper `Gaia Data Release 4: the Exoplanet Candidate Catalogue'.
+      </DESCRIPTION>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="solution_type"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.note">
+        <DESCRIPTION>
+          NSS model adopted
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fit_bic"
+             datatype="float"
+             ucd="stat.fit">
+        <DESCRIPTION>
+          Bayesian information criterion (BIC) of the solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dev_ra"
+             datatype="float"
+             ucd="pos.eq.ra"
+             unit="mas"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Right Ascension deviation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dev_ra_error_p"
+             datatype="float"
+             ucd="stat.error;pos.eq.ra"
+             unit="mas">
+        <DESCRIPTION>
+          Upper error of Right Ascension deviation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dev_ra_error_m"
+             datatype="float"
+             ucd="stat.error;pos.eq.ra"
+             unit="mas">
+        <DESCRIPTION>
+          Lower error of Right Ascension deviation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dev_dec"
+             datatype="float"
+             ucd="pos.eq.dec"
+             unit="mas"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Declination deviation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dev_dec_error_p"
+             datatype="float"
+             ucd="stat.error;pos.eq.dec"
+             unit="mas">
+        <DESCRIPTION>
+          Upper error of Declination deviation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dev_dec_error_m"
+             datatype="float"
+             ucd="stat.error;pos.eq.dec"
+             unit="mas">
+        <DESCRIPTION>
+          Lower error of Declination deviation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax"
+             datatype="float"
+             ucd="pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_error_p"
+             datatype="float"
+             ucd="stat.error;pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Upper error of parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_error_m"
+             datatype="float"
+             ucd="stat.error;pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Lower error of parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra"
+             datatype="double"
+             ucd="pos.pm;pos.eq.ra"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in Right Ascension direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra_error_p"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.ra"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Upper error of proper motion in Right Ascension direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra_error_m"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.ra"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Lower error of proper motion in Right Ascension direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec"
+             datatype="double"
+             ucd="pos.pm;pos.eq.dec"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in Declination direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec_error_p"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.dec"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Upper error of proper motion in Declination direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec_error_m"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.dec"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Lower error of proper motion in Declination direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_ra"
+             datatype="float"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_ra_error_p"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Upper error of acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_ra_error_m"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Lower error of acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_dec"
+             datatype="float"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Acceleration in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_dec_error_p"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Upper error of acceleration in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_dec_error_m"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Lower error of acceleration in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="deriv_accel_ra"
+             datatype="float"
+             ucd="phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Acceleration time derivative in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="deriv_accel_ra_error_p"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Upper error of acceleration time derivative in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="deriv_accel_ra_error_m"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Lower error of acceleration time derivative in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="deriv_accel_dec"
+             datatype="float"
+             ucd="phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Acceleration time derivative in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="deriv_accel_dec_error_p"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Upper error of acceleration time derivative in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="deriv_accel_dec_error_m"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Lower error of acceleration time derivative in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a_thiele_innes"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Thiele-Innes element A
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a_thiele_innes_error_p"
+             datatype="float"
+             ucd="stat.error;src.orbital"
+             unit="mas">
+        <DESCRIPTION>
+          Upper error of Thiele-Innes element A
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a_thiele_innes_error_m"
+             datatype="float"
+             ucd="stat.error;src.orbital"
+             unit="mas">
+        <DESCRIPTION>
+          Lower error of Thiele-Innes element A
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="b_thiele_innes"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Thiele-Innes element B
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="b_thiele_innes_error_p"
+             datatype="float"
+             ucd="stat.error;src.orbital"
+             unit="mas">
+        <DESCRIPTION>
+          Upper error of Thiele-Innes element B
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="b_thiele_innes_error_m"
+             datatype="float"
+             ucd="stat.error;src.orbital"
+             unit="mas">
+        <DESCRIPTION>
+          Lower error of Thiele-Innes element B
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f_thiele_innes"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Thiele-Innes element F
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f_thiele_innes_error_p"
+             datatype="float"
+             ucd="stat.error;src.orbital"
+             unit="mas">
+        <DESCRIPTION>
+          Upper error of Thiele-Innes element F
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="f_thiele_innes_error_m"
+             datatype="float"
+             ucd="stat.error;src.orbital"
+             unit="mas">
+        <DESCRIPTION>
+          Lower error of Thiele-Innes element F
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_thiele_innes"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="mas">
+        <DESCRIPTION>
+          Thiele-Innes element G
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_thiele_innes_error_p"
+             datatype="float"
+             ucd="stat.error;src.orbital"
+             unit="mas">
+        <DESCRIPTION>
+          Upper error of Thiele-Innes element G
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_thiele_innes_error_m"
+             datatype="float"
+             ucd="stat.error;src.orbital"
+             unit="mas">
+        <DESCRIPTION>
+          Lower error of Thiele-Innes element G
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="period"
+             datatype="double"
+             ucd="time.period"
+             unit="d">
+        <DESCRIPTION>
+          Orbital period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="period_error_p"
+             datatype="float"
+             ucd="stat.error;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Upper error of orbital period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="period_error_m"
+             datatype="float"
+             ucd="stat.error;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Lower error of orbital period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_periastron"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_periastron_error_p"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Upper error of periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_periastron_error_m"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Lower error of periastron epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="eccentricity"
+             datatype="double"
+             ucd="src.orbital.eccentricity">
+        <DESCRIPTION>
+          eccentricity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="eccentricity_error_p"
+             datatype="float"
+             ucd="stat.error;src.orbital.eccentricity">
+        <DESCRIPTION>
+          Upper error of eccentricity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="eccentricity_error_m"
+             datatype="float"
+             ucd="stat.error;src.orbital.eccentricity">
+        <DESCRIPTION>
+          Lower error of eccentricity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis"
+             datatype="double"
+             ucd="src.orbital;phys.angSize.smajAxis"
+             unit="mas">
+        <DESCRIPTION>
+          Astrometric semi-major axis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis_error_p"
+             datatype="float"
+             ucd="stat.error;phys.angSize.smajAxis"
+             unit="mas">
+        <DESCRIPTION>
+          Upper error of astrometric semi-major axis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis_error_m"
+             datatype="float"
+             ucd="stat.error;phys.angSize.smajAxis"
+             unit="mas">
+        <DESCRIPTION>
+          Lower error of astrometric semi-major axis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="argument_periastron"
+             datatype="double"
+             ucd="src.orbital.periastron"
+             unit="rad">
+        <DESCRIPTION>
+          Argument of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="argument_periastron_error_p"
+             datatype="float"
+             ucd="stat.error;src.orbital.periastron"
+             unit="rad">
+        <DESCRIPTION>
+          Upper error of argument of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="argument_periastron_error_m"
+             datatype="float"
+             ucd="stat.error;src.orbital.periastron"
+             unit="rad">
+        <DESCRIPTION>
+          Lower error of argument of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="longitude_node"
+             datatype="double"
+             ucd="src.orbital.node"
+             unit="rad">
+        <DESCRIPTION>
+          Longitude of ascending node
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="longitude_node_error_p"
+             datatype="float"
+             ucd="stat.error;src.orbital.node"
+             unit="rad">
+        <DESCRIPTION>
+          Upper error of longitude of ascending node
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="longitude_node_error_m"
+             datatype="float"
+             ucd="stat.error;src.orbital.node"
+             unit="rad">
+        <DESCRIPTION>
+          Lower error of longitude of ascending node
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inclination"
+             datatype="double"
+             ucd="src.orbital.inclination"
+             unit="rad">
+        <DESCRIPTION>
+          Inclination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inclination_error_p"
+             datatype="float"
+             ucd="stat.error;src.orbital.inclination"
+             unit="rad">
+        <DESCRIPTION>
+          Upper error of inclination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inclination_error_m"
+             datatype="float"
+             ucd="stat.error;src.orbital.inclination"
+             unit="rad">
+        <DESCRIPTION>
+          Lower error of inclination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_jitter"
+             datatype="double"
+             ucd="stat.fit.param"
+             unit="mas">
+        <DESCRIPTION>
+          Astrometric jitter
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_jitter_error_p"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="mas">
+        <DESCRIPTION>
+          Upper error of astrometric jitter
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_jitter_error_m"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="mas">
+        <DESCRIPTION>
+          Lower error of astrometric jitter
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="combination_method"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code">
+        <DESCRIPTION>
+          Combination of NSS solutions used
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m1"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Primary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m2_lower"
+             datatype="float"
+             ucd="phys.mass;stat.value"
+             unit="jupiterMass">
+        <DESCRIPTION>
+          Secondary mass assuming zero flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_name"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Common name of primary star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_plan"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of long-period giant planets orbiting the primary star
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="param_ids"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Letter identifier of the planet
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="param_ads_codes"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.bib">
+        <DESCRIPTION>
+          Planetary parameter reference ADS code
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="k_rv"
+             datatype="double"
+             ucd="phys.veloc"
+             unit="m.s**-1">
+        <DESCRIPTION>
+          RV semi-amplitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="k_rv_error_p"
+             datatype="float"
+             ucd="stat.error;phys.veloc"
+             unit="m.s**-1">
+        <DESCRIPTION>
+          Upper error of RV semi-amplitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="k_rv_error_m"
+             datatype="float"
+             ucd="stat.error;phys.veloc"
+             unit="m.s**-1">
+        <DESCRIPTION>
+          Lower error of RV semi-amplitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p_rv"
+             datatype="double"
+             ucd="time.period"
+             unit="d">
+        <DESCRIPTION>
+          RV orbital period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p_rv_error_p"
+             datatype="float"
+             ucd="stat.error;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Upper error of RV orbital period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p_rv_error_m"
+             datatype="float"
+             ucd="stat.error;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Lower error of RV orbital period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t0_rv"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          RV epoch of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t0_rv_error_p"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Upper error of RV epoch of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="t0_rv_error_m"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Lower error of RV epoch of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="e_rv"
+             datatype="double"
+             ucd="src.orbital.eccentricity">
+        <DESCRIPTION>
+          RV eccentricity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="e_rv_error_p"
+             datatype="float"
+             ucd="stat.error;src.orbital.eccentricity">
+        <DESCRIPTION>
+          Upper error of RV eccentricity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="e_rv_error_m"
+             datatype="float"
+             ucd="stat.error;src.orbital.eccentricity">
+        <DESCRIPTION>
+          Lower error of RV eccentricity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arg_per_rv"
+             datatype="double"
+             ucd="src.orbital.periastron"
+             unit="rad">
+        <DESCRIPTION>
+          RV argument of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arg_per_rv_error_p"
+             datatype="float"
+             ucd="stat.error;src.orbital.periastron"
+             unit="rad">
+        <DESCRIPTION>
+          Upper error of RV argument of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arg_per_rv_error_m"
+             datatype="float"
+             ucd="stat.error;src.orbital.periastron"
+             unit="rad">
+        <DESCRIPTION>
+          Lower error of RV argument of periastron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m_star_rv"
+             datatype="double"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          RV primary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m_plan_rv"
+             datatype="double"
+             ucd="phys.mass"
+             unit="jupiterMass">
+        <DESCRIPTION>
+          RV companion mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m_plan_rv_prov"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta">
+        <DESCRIPTION>
+          RV companion mass provenance: mass or mass*sin(i)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a0_rv"
+             datatype="double"
+             ucd="phys.angSize.smajAxis"
+             unit="mas">
+        <DESCRIPTION>
+          Astrometric semi-major axis derived from RV parameters
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

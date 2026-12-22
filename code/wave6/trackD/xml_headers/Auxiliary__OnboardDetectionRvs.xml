@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TABLE name="onboard_detection_rvs">
+      <DESCRIPTION>
+        This table is derived from the Auxiliary Science Data 7 (ASD7) telemetry packets, a.k.a. object logs, for the RVS data. It contains all RVS observations, regardless of whether the data got deleted on board, got lost in transmission to the ground, or otherwise. This table is the only record of the lost and/or unused observations.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="transit_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Transit Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="res_ref_time"
+             datatype="int"
+             ucd="time.epoch;arith.diff"
+             unit="50ns">
+        <DESCRIPTION>
+          Residual (high-resolution) reference time
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_rvs_class"
+             datatype="int"
+             ucd="obs.param">
+        <DESCRIPTION>
+          Sampling class
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rvs_offset"
+             datatype="int"
+             ucd="instr.offset">
+        <DESCRIPTION>
+          RVS offset
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rvs_priority"
+             datatype="int"
+             ucd="obs.param">
+        <DESCRIPTION>
+          Priority of the observation used by the VPU
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rvs_mag"
+             datatype="int"
+             ucd="phot.mag;em.opt">
+        <DESCRIPTION>
+          Special onboard RVS magnitude estimate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rotation_phase"
+             datatype="int"
+             ucd="obs.param">
+        <DESCRIPTION>
+          Satellite rotation phase, i.e. sun azimuth
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_low_precision"
+             datatype="float"
+             ucd="pos.eq.ra"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Rough right ascension of window centre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_low_precision"
+             datatype="float"
+             ucd="pos.eq.dec"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Rough declination of window centre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="virtual_object_flag"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating virtual objects
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

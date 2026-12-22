@@ -1,0 +1,1204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="ap_rvs_epoch">
+      <DESCRIPTION>
+        This table contains the astrophysical parameters, and in some cases the abundances, derived from the epoch RVS spectra for RRLyrae and Cepheids by GSP-Spec as part of the Apsis processing chain.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="transit_id"
+             datatype="long"
+             ucd="meta.id.assoc">
+        <DESCRIPTION>
+          Transit Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="observation_time"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Barycentric light-travel time corrected timestamp for each observation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="delta_rv_gspspec"
+             datatype="double"
+             ucd="phys.veloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity deviation from CU6 solution from GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec"
+             datatype="float"
+             ucd="phys.temperature.effective;stat.median"
+             unit="K">
+        <DESCRIPTION>
+          Effective temperature from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          16th percentile of effective temperature from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          84th percentile of effective temperature from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec"
+             datatype="float"
+             ucd="phys.gravity;stat.median"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          16th percentile of the logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          84th percentile of the logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Global metallicity [M/H] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of global metallicity [M/H] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of global metallicity [M/H] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec"
+             datatype="float"
+             ucd="phys.abund;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of alpha-elements [alpha/Fe] with respect to iron from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of alpha-elements [alpha/Fe] with respect to iron from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of alpha-elements [alpha/Fe] with respect to iron from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of neutral iron [Fe/M] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of neutral iron [Fe/M] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of neutral iron [Fe/M] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Fe/M] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Fe/M] abundance determined from epoch RVS spectra using N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fem_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Fe/M] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Silicon [Si/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of silicon [Si/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of silicon [Si/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Si/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_linescatter"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Si/Fe] abundance determined from epoch RVS spectra using N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sife_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Si/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Calcium [Ca/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Calcium [Ca/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Calcium [Ca/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Ca/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Ca/Fe] abundance determined from epoch RVS spectra using N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cafe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Ca/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Titanium [Ti/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Titanium [Ti/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Titanium [Ti/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Ti/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Ti/Fe] abundance determined from epoch RVS spectra using N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tife_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Ti/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Magnesium [Mg/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Magnesium [Mg/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Magnesium [Mg/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Mg/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Mg/Fe] abundance determined from epoch RVS spectra using N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mgfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Mg/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of neodymium [Nd/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of neodymium [Nd/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of neodymium [Nd/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Nd/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Nd/Fe] abundance determined from epoch RVS spectra using N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Nd/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of ionised iron [FeII/M] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of ionised iron [FeII/M] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of ionised iron [FeII/M] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [FeII/M] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [FeII/M] abundance determined from epoch RVS spectra using N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feiim_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [FeII/M] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Sulphur [S/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Sulphur [S/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Sulphur [S/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [S/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [S/Fe] abundance determined from epoch RVS spectra using N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [S/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Zirconium [Zr/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Zirconium [Zr/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Zirconium [Zr/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Zr/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Zr/Fe] abundance determined from epoch RVS spectra using N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zrfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Zr/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Nitrogen [N/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Nitrogen [N/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Nitrogen [N/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [N/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [N/Fe] abundance determined from epoch RVS spectra using N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [N/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Chromium [Cr/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Chromium [Cr/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Chromium [Cr/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Number of lines used for [Cr/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Cr/Fe] abundance determined from epoch RVS spectra using N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="crfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Cr/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Cerium [Ce/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Cerium [Ce/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Cerium [Ce/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Ce/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.error;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Ce/Fe] abundance determined from epoch RVS spectra using N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cefe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Ce/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Nickel [Ni/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Nickel [Ni/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Nickel [Ni/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Ni/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Ni/Fe] abundance using N lines of the element using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nife_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Ni/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Aluminum [Al/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Aluminum [Al/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Aluminum [Al/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Al/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Al/Fe] abundance using N lines of the element using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Al/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Chlorine [Cl/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Chlorine [Cl/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Chlorine [Cl/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Cl/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Cl/Fe] abundance using N lines of the element using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Cl/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Hafnium [Hf/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Hafnium [Hf/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Hafnium [Hf/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Hf/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Hf/Fe] abundance using N lines of the element using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hffe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Hf/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Potassium [K/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Potassium [K/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Potassium [K/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [K/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [K/Fe] abundance using N lines of the element using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [K/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Sodium [Na/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Sodium [Na/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Sodium [Na/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Na/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Na/Fe] abundance using N lines of the element using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nafe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Na/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Phosphorus [P/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Phosphorus [P/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Phosphorus [P/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [P/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [P/Fe] abundance using N lines of the element using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [P/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Samarium [Sm/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Samarium [Sm/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Samarium [Sm/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Sm/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Sm/Fe] abundance using N lines of the element using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="smfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Sm/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec"
+             datatype="float"
+             ucd="phys.abund.Z;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of Strontium [Sr/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations, applied to the individual N lines of the element
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of the abundance of Strontium [Sr/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of the abundance of Strontium [Sr/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec_nlines"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of lines used for [Sr/Fe] abundance estimation from epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec_linescatter"
+             datatype="float"
+             ucd="stat.value;phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          Uncertainty estimation of [Sr/Fe] abundance using N lines of the element using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="srfe_gspspec_ulim"
+             datatype="float"
+             ucd="phys.abund.Z;stat.min"
+             unit="'dex'">
+        <DESCRIPTION>
+          Minimum value of [Sr/Fe] that can be measured.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_gspspec"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Catalogue flags for the GSP-Spec MatisseGauguin analysis of epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logchisq_gspspec"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Logarithm of the goodness-of-fit for the GSP-Spec MatisseGauguin epoch parameters
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

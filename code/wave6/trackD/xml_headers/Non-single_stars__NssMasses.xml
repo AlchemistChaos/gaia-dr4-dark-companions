@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="nss_masses">
+      <DESCRIPTION>
+        Table of masses derived from the non-single stars (NSS) solutions with orbital parameters.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m1"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Primary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m1_lower"
+             datatype="float"
+             ucd="phys.mass;stat.value"
+             unit="solMass">
+        <DESCRIPTION>
+          Lower confidence level (16th percentile) of the primary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m1_upper"
+             datatype="float"
+             ucd="phys.mass;stat.value"
+             unit="solMass">
+        <DESCRIPTION>
+          Upper confidence level (84th percentile) of the primary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m2"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Secondary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m2_lower"
+             datatype="float"
+             ucd="phys.mass;stat.value"
+             unit="solMass">
+        <DESCRIPTION>
+          Lower confidence level (16th percentile) of the secondary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m2_upper"
+             datatype="float"
+             ucd="phys.mass;stat.value"
+             unit="solMass">
+        <DESCRIPTION>
+          Upper confidence level (84th percentile) of the secondary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fluxratio"
+             datatype="float"
+             ucd="phys.luminosity;arith.ratio">
+        <DESCRIPTION>
+          Flux ratio of the secondary to the primary in the G-band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fluxratio_lower"
+             datatype="float"
+             ucd="stat.value;phys.luminosity;arith.ratio">
+        <DESCRIPTION>
+          Lower value of the flux ratio
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fluxratio_upper"
+             datatype="float"
+             ucd="stat.value;phys.luminosity;arith.ratio">
+        <DESCRIPTION>
+          Upper value of the flux ratio
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="combination_method"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code">
+        <DESCRIPTION>
+          Combination of NSS solutions used
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m1_ref"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Reference for the primary mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flag"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Flag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="exoplanet_candidate_hrd_proba"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Exoplanet candidate mass range probability
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lowmass_candidate_hrd_proba"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Brown dwarf candidate mass limit probability
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="correlations"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          correlations
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

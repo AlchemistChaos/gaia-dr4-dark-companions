@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="mcmc_samples_gsp_phot">
+      <DESCRIPTION>
+        This is the DataLink table hosting Markov Chain Monte Carlo (MCMC) samples for the posterior probability distribution of all parameters derived from the General Stellar Parametrizer from Photometry (GSP-Phot).
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Unique source identifier (unique within a particular Data Release)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nsamples"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of samples in the chain from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          MCMC samples for effective temperature from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for monochromatic extinction from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          MCMC samples for surface gravity from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.abund.Z"
+             unit="'dex'">
+        <DESCRIPTION>
+          MCMC samples for the metallicity from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ag"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for extinction in G band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abp"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.absorption;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for extinction in BP band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arp"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.absorption;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for extinction in RP band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="av"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for extinction in Johnson V band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aj"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for extinction in 2MASS J band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ah"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for extinction in 2MASS H band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aks"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for extinction in 2MASS Ks band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw1"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for extinction in WISE W1 band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw2"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for extinction in WISE W2 band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_g"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for absolute magnitude in G band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_j"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for absolute magnitude in 2MASS J band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_h"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for absolute magnitude in 2MASS H band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_ks"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for absolute magnitude in 2MASS Ks band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w1"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for absolute magnitude in WISE W1 band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w2"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for absolute magnitude in WISE W2 band from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distancepc"
+             datatype="float"
+             arraysize="*"
+             ucd="pos.distance"
+             unit="pc">
+        <DESCRIPTION>
+          MCMC samples for distance from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebpminrp"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          MCMC samples for reddening in BP minus RP colour from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="log_pos"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          MCMC samples for the log-posterior from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="log_lik"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.likelihood">
+        <DESCRIPTION>
+          MCMC samples for the log-likelihood from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          MCMC samples for stellar radius from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass"
+             datatype="float"
+             arraysize="*"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          MCMC samples for stellar mass from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logage"
+             datatype="float"
+             arraysize="*"
+             ucd="time.age"
+             unit="yr">
+        <DESCRIPTION>
+          MCMC samples for logarithmic age from GSP-Phot
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

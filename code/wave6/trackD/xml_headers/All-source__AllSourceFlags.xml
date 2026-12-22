@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="all_source_flags">
+      <DESCRIPTION>
+        This table compiles flags of interest for each source published in the Gaia catalogue. It allows in particular to perform cuts in queries targetting the products served through the DataLink protocol (e.g. spectra or epoch data).
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="designation"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source designation (unique across all Data Releases)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="random_index_as"
+             datatype="long"
+             ucd="meta.code">
+        <DESCRIPTION>
+          Random index for use when selecting subsets
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_gaia_source"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating presence in the main Gaia source catalogue
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_variable_flag"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code;src.var">
+        <DESCRIPTION>
+          Photometric variability flag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_variable_score"
+             datatype="float"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Photometric variability score between 0 and 1
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_variable_best_class"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Photometric best variability class
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_qso_candidates"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating presence in the QSO candidates table
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_galaxy_candidates"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating presence in the galaxy candidates table
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lens_num_components"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of components found in the lens candidates table
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="non_single_star"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating presence in the various Non-Single Star tables
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sea_env_flag"
+             datatype="int"
+             ucd="meta.code">
+        <DESCRIPTION>
+          Flag indicating the nature of the source environment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_xp"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of mean BP/RP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_all_source_rvs_rv"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of mean RV obtained from RVS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_all_source_rvs_vbroad"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of mean vbroad obtained from RVS
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_rvs"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of mean RVS spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_epoch_astrometry"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of epoch astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_epoch_image"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of epoch images
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_epoch_photometry"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of epoch photometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_epoch_rv"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of epoch radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_epoch_xp"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of epoch BP/RP spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_epoch_rvs"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of epoch RVS spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_mcmc_gspphot"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of GSP-Phot MCMC samples
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_ap_class"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag for class astrophysical parameters from a Gaia-only processing
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_ap_class_ir"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag for class astrophysical parameters from a Gaia+IR processing
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_ap_xp"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of XP astrophysical parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_ap_xp_supp"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag for supplementary astrophysical parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_ap_rvs"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of RVS astrophysical parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_ap_chem"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating the availability of chemo astrophysical parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_ap_emission"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag for emission star astrophysical parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_ap_hot"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag for hot star astrophysical parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_ap_rvs_epoch"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag for RVS epoch astrophysical parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="in_ap_xp_epoch"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag for XP epoch astrophysical parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_residual_image"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating presence of reconstructed 2d image data
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

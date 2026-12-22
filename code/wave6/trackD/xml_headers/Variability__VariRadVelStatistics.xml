@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="vari_rad_vel_statistics">
+      <DESCRIPTION>
+        Statistical parameters of radial velocity time series.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_selected_rv"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total number of radial velocity transits selected for variability analysis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_obs_time_rv"
+             datatype="double"
+             ucd="time.epoch;stat.mean"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Mean observation time for radial velocity transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="time_duration_rv"
+             datatype="float"
+             ucd="time.duration"
+             unit="d">
+        <DESCRIPTION>
+          Time duration of the time series for radial velocity transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;stat.min"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Minimum radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;stat.max"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Maximum radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;stat.mean"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Mean radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;stat.median"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Median radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="range_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;arith.diff"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Difference between the highest and lowest radial velocity transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="trimmed_range_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;arith.diff"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Trimmed difference between the highest and lowest radial velocity transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_rv"
+             datatype="float"
+             ucd="stat.stdev;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Square root of the unweighted radial velocity variance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="skewness_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;stat.param">
+        <DESCRIPTION>
+          Standardized unweighted radial velocity skewness
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kurtosis_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;stat.param">
+        <DESCRIPTION>
+          Standardized unweighted radial velocity kurtosis
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mad_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Median Absolute Deviation (MAD) for radial velocity transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abbe_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;stat.param">
+        <DESCRIPTION>
+          Abbe value for radial velocity transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="iqr_rv"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Interquartile range for radial velocity transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="stetson_rv"
+             datatype="float"
+             ucd="src.var.index">
+        <DESCRIPTION>
+          Stetson radial velocity variability index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_over_rms_err_rv"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          Signal-to-Noise radial velocity estimate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="outlier_median_rv"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Greatest absolute deviation from the radial velocity median normalized by the error
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

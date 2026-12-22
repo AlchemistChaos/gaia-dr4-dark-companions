@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TABLE name="crowded_field_epoch_astrometry">
+      <DESCRIPTION>
+        This table provides the epoch astrometry, i.e.~the individual astrometric measurements for the sources treated in the special crowded-field processing.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="transit_id"
+             datatype="long"
+             ucd="meta.id.assoc">
+        <DESCRIPTION>
+          Transit Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra0"
+             datatype="double"
+             ucd="pos.eq.ra"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Right ascension of reference point
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec0"
+             datatype="double"
+             ucd="pos.eq.dec"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Declination of reference point
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="agis_source_excess_noise"
+             datatype="float"
+             ucd="stat.param"
+             unit="mas">
+        <DESCRIPTION>
+          the unscaled AGIS Source Excess Noise
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_time_tcb"
+             datatype="long"
+             arraysize="*"
+             ucd="time.epoch"
+             unit="ns">
+        <DESCRIPTION>
+          effective observing time as TCB
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_time_bary_corr"
+             datatype="float"
+             ucd="time.epoch;arith.diff"
+             unit="ns">
+        <DESCRIPTION>
+          barycentric correction to effective observing time as TCB
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="scan_pos_angle"
+             datatype="double"
+             arraysize="*"
+             ucd="pos.posAng"
+             unit="deg">
+        <DESCRIPTION>
+          Position angle of the scan
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="zeta"
+             datatype="float"
+             ucd="instr.offset;pos.posAng"
+             unit="deg">
+        <DESCRIPTION>
+          across-scan field angle zeta of the reference point (ra0, dec0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_factor_al"
+             datatype="float"
+             ucd="obs.param">
+        <DESCRIPTION>
+          Parallax factor AL
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_factor_ac"
+             datatype="float"
+             ucd="obs.param">
+        <DESCRIPTION>
+          Parallax factor AC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="colour_factor_al"
+             datatype="float"
+             arraysize="*"
+             ucd="arith.factor;phot.color">
+        <DESCRIPTION>
+          colour factor AL
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="colour_factor_ac"
+             datatype="float"
+             arraysize="*"
+             ucd="arith.factor;phot.color">
+        <DESCRIPTION>
+          colour factor AC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nu_eff_used_in_astrometry"
+             datatype="float"
+             ucd="em.wavenumber;em.opt"
+             unit="um**-1">
+        <DESCRIPTION>
+          colour (i.e. effective wavenumber) used in AGIS (and in IPD)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nu_eff_error"
+             datatype="float"
+             ucd="stat.error;em.wavenumber;em.opt"
+             unit="um**-1">
+        <DESCRIPTION>
+          standard error of nuEffUsedInAstrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="centroid_pos_al"
+             datatype="double"
+             arraysize="*"
+             ucd="pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Local plane coordinate (w) of image centroid AL
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="centroid_pos_ac"
+             datatype="double"
+             arraysize="*"
+             ucd="pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Local plane coordinate (z) of image centroid AC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="calculated_pos_ac"
+             datatype="double"
+             arraysize="*"
+             ucd="pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Calculated Local plane coordinate (z)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="centroid_pos_error_al"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          standard error of AL centroid position
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="centroid_pos_error_ac"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          standard error of AC centoid position
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="used_by_agis_al"
+             datatype="boolean"
+             arraysize="*"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          whether the CCD transit was used in AL by AGIS-DR4
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="used_by_agis_ac"
+             datatype="boolean"
+             arraysize="*"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          whether the CCD transit was used in AC by AGIS-DR4
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="transit_proc_flags"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Transit-level information on the processing results
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ccd_proc_flags"
+             datatype="int"
+             arraysize="*"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          CCD-level information on the processing results
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ipd_error_al"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          standard error of CrowdedField IPD centroid AL
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ipd_error_ac"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          standard error of CrowdedField IPD centroid AC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          G Magnitude, either from CU5 or from on-board estimate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ac_rate"
+             datatype="float"
+             ucd="obs.param"
+             unit="pixel.s**-1">
+        <DESCRIPTION>
+          source image AC rate for the transit time
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sub_pixel_coord"
+             datatype="float"
+             arraysize="*"
+             ucd="obs.param"
+             unit="pixel">
+        <DESCRIPTION>
+          Subpixel coordinate AL
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mu"
+             datatype="float"
+             arraysize="*"
+             ucd="obs.param"
+             unit="pixel">
+        <DESCRIPTION>
+          Ac coordinate of the image (or window centre) on a CCD
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="image_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Unique crowded field image identifier
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

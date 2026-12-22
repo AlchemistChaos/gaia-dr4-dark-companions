@@ -1,0 +1,106 @@
+{
+  "TIC_34040424": {
+    "tic": 34040424,
+    "path": "code/wave10/tess_precessing_triples_survey/tess_lcs/tic_34040424_spoc2min_homogeneous.parquet",
+    "n_sectors": 5,
+    "mb": 9.78,
+    "sectors_meta": {
+      "2": {
+        "CAMERA": 1,
+        "CCD": 2,
+        "TESSMAG": 10.24240017,
+        "CROWDSAP": 0.99909,
+        "FLFRCSAP": 0.88922,
+        "EXPTIME_S": 120.0
+      },
+      "29": {
+        "CAMERA": 1,
+        "CCD": 2,
+        "TESSMAG": 10.24240017,
+        "CROWDSAP": 0.99876,
+        "FLFRCSAP": 0.87374,
+        "EXPTIME_S": 120.0
+      },
+      "69": {
+        "CAMERA": 1,
+        "CCD": 2,
+        "TESSMAG": 10.24240017,
+        "CROWDSAP": 0.99812,
+        "FLFRCSAP": 0.90374,
+        "EXPTIME_S": 120.0
+      },
+      "96": {
+        "CAMERA": 1,
+        "CCD": 2,
+        "TESSMAG": 10.24240017,
+        "CROWDSAP": 0.99402,
+        "FLFRCSAP": 0.91062,
+        "EXPTIME_S": 120.0
+      },
+      "107": {
+        "CAMERA": 1,
+        "CCD": 4,
+        "TESSMAG": 10.24240017,
+        "CROWDSAP": 0.9979,
+        "FLFRCSAP": 0.88684,
+        "EXPTIME_S": 120.0
+      }
+    }
+  },
+  "TIC_415469752": {
+    "tic": 415469752,
+    "path": "code/wave10/tess_precessing_triples_survey/tess_lcs/tic_415469752_spoc2min_homogeneous.parquet",
+    "n_sectors": 6,
+    "mb": 11.55,
+    "sectors_meta": {
+      "16": {
+        "CAMERA": 1,
+        "CCD": 1,
+        "TESSMAG": 12.13759995,
+        "CROWDSAP": 0.68357,
+        "FLFRCSAP": 0.70494,
+        "EXPTIME_S": 120.0
+      },
+      "17": {
+        "CAMERA": 3,
+        "CCD": 1,
+        "TESSMAG": 12.13759995,
+        "CROWDSAP": 0.60758,
+        "FLFRCSAP": 0.7244,
+        "EXPTIME_S": 120.0
+      },
+      "24": {
+        "CAMERA": 4,
+        "CCD": 2,
+        "TESSMAG": 12.13759995,
+        "CROWDSAP": 0.70388,
+        "FLFRCSAP": 0.78328,
+        "EXPTIME_S": 120.0
+      },
+      "57": {
+        "CAMERA": 3,
+        "CCD": 1,
+        "TESSMAG": 12.13759995,
+        "CROWDSAP": 0.62748,
+        "FLFRCSAP": 0.68946,
+        "EXPTIME_S": 120.0
+      },
+      "77": {
+        "CAMERA": 4,
+        "CCD": 3,
+        "TESSMAG": 12.13759995,
+        "CROWDSAP": 0.77574,
+        "FLFRCSAP": 0.707,
+        "EXPTIME_S": 120.0
+      },
+      "83": {
+        "CAMERA": 3,
+        "CCD": 2,
+        "TESSMAG": 12.13759995,
+        "CROWDSAP": 0.67193,
+        "FLFRCSAP": 0.66987,
+        "EXPTIME_S": 120.0
+      }
+    }
+  }
+}

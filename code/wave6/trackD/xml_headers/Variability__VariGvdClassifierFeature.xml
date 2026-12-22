@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="vari_gvd_classifier_feature">
+      <DESCRIPTION>
+        Table with features used by the General Variability Detection (GVD) classifiers.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reduced_chi_squared_mag_g_fov_pval"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          G mag reduced chi-squared right-tailed p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="stetson_mag_g_fov_pval"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          G mag single-band Stetson right-tailed p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="outlier_median_g_fov_pval"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          G mag outlier median right-tailed p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="outlier_median_bp_rp_pval"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          BP-RP colour mag outlier median right-tailed p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="iqr_mag_g_fov_pval"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          G mag IQR right-tailed p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="log_qso_var"
+             datatype="float"
+             ucd="src.var">
+        <DESCRIPTION>
+          Quasar variability metric
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="spearman_bp_rp_pval"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Spearman rank correlation right-tailed p-value between BP and RP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pearson_bp_rp"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Pearson correlation coefficient between BP and RP time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="log_range_mag_g_fov"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Log10 of the difference between the highest and the lowest G mag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_mag_bp_minus_rp"
+             datatype="float"
+             ucd="phot.color;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          BP-RP colour mag using the medians of each band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_mag_g_fov"
+             datatype="float"
+             ucd="phot.mag;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          Median of G magnitudes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_mag_rp"
+             datatype="float"
+             ucd="phot.mag;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          Median of RP magnitudes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="std_dev_mag_bp_over_rp"
+             datatype="float"
+             ucd="stat.stdev;arith.ratio">
+        <DESCRIPTION>
+          Ratio of the standard deviations in BP and RP mag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="log_std_dev_mag_g_ccd"
+             datatype="float"
+             ucd="stat.stdev;phot.mag">
+        <DESCRIPTION>
+          Log10 of the standard deviation of per-CCD G mag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="log_std_dev_mag_g_fov"
+             datatype="float"
+             ucd="stat.stdev;phot.mag">
+        <DESCRIPTION>
+          Log10 of the standard deviation of per-FoV G mag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kurtosis_mag_g_fov_right_pval"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          G mag right-tailed kurtosis p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="kurtosis_mag_g_fov_left_pval"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          G mag left-tailed kurtosis p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="skewness_mag_g_fov_right_pval"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          G mag right-tailed skewness p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="skewness_mag_g_fov_left_pval"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          G mag left-tailed skewness p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="skewness_flux_g_fov_left_pval"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          G flux left-tailed skewness p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abbe_mag_g_fov_right_pval"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          G mag right-tailed Abbe p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abbe_mag_g_fov_left_pval"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          G mag left-tailed Abbe p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="is_primary"
+             datatype="float"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flags photometric processing primary sources
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gvd_probability"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          GVD probability
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="stetson_mag_bp_rp_pval"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          BP vs RP double-band Stetson right-tailed p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="outlier_median_g_rp_pval"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          G-RP colour mag outlier median right-tailed p-value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="non_qso_prob"
+             datatype="float"
+             ucd="src.var">
+        <DESCRIPTION>
+          Non-quasar variability metric
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="spearman_g_ipd"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Spearman rank correlation coefficient between G and IPD time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abbe_folded_mag_g_fov"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          G-mag folded Abbe value
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

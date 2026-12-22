@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="vari_short_timescale">
+      <DESCRIPTION>
+        This table describes the short-timescale sources.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="amplitude_estimate"
+             datatype="float"
+             ucd="src.var.amplitude;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Amplitude estimate of all per-CCD G-band photometry (95th quantile - 5th quantile)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="number_of_fov_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of FoV transits with more than 7 CCD measurements after time series cleaning
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_of_fov_abbe_values"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Mean of per-FoV Abbe values derived from per-CCD G-band photometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="variogram_num_points"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of selected timescale(s) derived from the variogram
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="variogram_char_timescales"
+             datatype="float"
+             arraysize="*"
+             ucd="time"
+             unit="d">
+        <DESCRIPTION>
+          Characteristic timescale(s) of variability
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="variogram_values"
+             datatype="double"
+             arraysize="*"
+             ucd="stat.value"
+             unit="mag**2">
+        <DESCRIPTION>
+          Variogram values associated with the characteristic timescale(s) of variability
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="frequency"
+             datatype="double"
+             ucd="src.var.pulse"
+             unit="d**-1">
+        <DESCRIPTION>
+          Frequency search result for either G CCD, G FoV, BP or RP photometry
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

@@ -1,21 +1,23 @@
 cff-version: 1.2.0
-message: "If you use this dataset, verification code, or ESA Gaia DR4 schema disclosure, please cite this release."
-title: "Gaia DR4 Dark Compact-Object Search, Precessing Triple TIC 134100174, HIP 18880 & G1970, EB Mass-Ratio Calibration & 142-Table ESA Audit (v1.4.0)"
+message: "If you use this dataset, verification code, client sanitizer, or ESA Gaia DR4 schema disclosure, please cite this release."
+title: "Gaia DR4 Archive Audit, Hierarchical Precessing Triples (TIC 134100174 & TIC 34040424), HIP 11526, HIP 18880 & Compact-Object Search (v1.5.0)"
 type: dataset
-version: "1.4.0"
+version: "1.5.0"
 doi: "10.5281/zenodo.25403307"
 date-released: "2026-12-22"
 license: CC-BY-4.0
 authors:
   - family-names: "Baig"
-    given-names: "River"
+    given-names: "River Tamoor"
     orcid: "https://orcid.org/0009-0007-9272-9577"
     affiliation: "Independent Researcher"
     alias: "AlchemistChaos"
 keywords:
   - "Gaia DR4"
   - "Hipparcos"
+  - "TIC 34040424"
   - "TIC 134100174"
+  - "HIP 11526"
   - "HIP 18880"
   - "black holes"
   - "astrometry"
@@ -28,19 +30,20 @@ keywords:
   - "IVOA"
   - "TESS"
 abstract: >-
-  Frozen, 100% offline-reproducible, Dual-Red-Team-verified archive (v1.4.0)
-  from an ESA Gaia DR4 compact-object search, hierarchical-triple precession
-  study, eclipsing-binary mass-ratio calibration, and 142-table archive
-  metadata audit (ESA Ticket GAIASD-1345). Includes: (1) complete v1.3.1 ->
-  v1.4.0 correction & retraction log; (2) TIC 134100174 (5407740790666066816)
-  rapid TESS eclipse-depth evolution and candidate wide fourth star with ApJL
-  letter bundle; (3) morphology-stratified calibration of 1.18M Gaia DR4
-  EclipsingBinary mass ratios vs 168 SB2s (103k unfitted S1S2* seeds, 39-44%
-  fitted detached Mass* failures, exploratory 0/18 deep contact-like split)
-  with AAS RNAAS bundle; (4) Wave 9A audit rescuing LPV candidate G1970
-  (1970157234485553024) and deprioritizing G5865, HIP 54499, and HIP 50576;
-  (5) approved HIP 18880 AAS RNAAS Draft v4 bundle and offline rt7 replay;
-  (6) upgraded arXiv (astro-ph.IM) 142-table ESA DR4 audit (97/20/16/7/2
-  synced ledger, archived live ESA TAP schema receipt, exact 1,360-row
-  VariMicrolensing 5,197.500000 d identity); and (7) strictly fail-closed
-  [6/6] offline verification suite.
+  Frozen, 100% offline-verifiable, unanimously Codex-6.3-Max-signed-off
+  archive (v1.5.0) from an ESA Gaia DR4 archive metadata audit,
+  hierarchical-triple photodynamical survey, and compact-object
+  search. Adds to v1.4.0: (1) Pass-4 arXiv (astro-ph.IM) 22-page, 5-figure
+  Gaia DR4 archive audit bundle, ALL 142 raw Gaia DR4 VOParquet XML headers
+  (6,076 column declarations), machine-readable dr4_metadata_rules.json,
+  standalone fail-closed typed client sanitizer dr4_client_sanitize.py, and
+  all 16 figure inputs for 100% offline figure regeneration; (2) Wave 10A simultaneous 3-body photodynamical analysis of
+  TIC 34040424 (Gaia DR4 2334050846881528576: 8-yr TESS eclipse turnaround,
+  +1.217 d separation shift, 65.7-min ETVs, pixel-level SPOC TPF localization)
+  and finalized ApJL Revision-1 referee defense for TIC 134100174 (AAS85651);
+  (3) Wave 10B all-sky short-period NSS x HGCA search identifying HIP 11526
+  (Gaia DR4 131473694870545152: nearby 135 pc F1-F2V gamma Dor-like pulsator
+  with a dynamically massive 3-sigma >= 1.868 Msun, optically faint outer
+  companion system, N=48 VIM limit, and 2027 observing brief) plus 8 new
+  sub-Chandrasekhar hierarchical triples; and (4) strictly fail-closed [7/7]
+  offline verification suite.

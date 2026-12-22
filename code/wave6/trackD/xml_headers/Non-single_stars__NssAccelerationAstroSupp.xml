@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TABLE name="nss_acceleration_astro_supp">
+      <DESCRIPTION>
+        This table contains supplementary sources having a non-linear proper motion, that were detected as missing from the main catalogue table for these items.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="solution_type"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.note">
+        <DESCRIPTION>
+          NSS model adopted
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="correlations"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Vector form of the upper triangle of the correlation matrix
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obj_func_value"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Value of the objective function at the solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gof"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          Goodness of fit in the Hipparcos sense
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="significance"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          The significance of the solution (i.e. how worth keeping a model is)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="efficiency"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Significance of the solution (i.e. how worth keeping a model is)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags"
+             datatype="long"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Quality flag for the achieved NSS solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_used"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Availability and use of radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_jitter"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="mas">
+        <DESCRIPTION>
+          Uncorrelated astrometric jitter term
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_used_in_astrometry"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;em.opt.I"
+             utype="stc:AstroCoords.Velocity3D.Value3.C3"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Assumed radial velocity of the source used in the astrometric solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_n_obs_al"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total astrometric CCD observations in AL considered
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_n_good_obs_al"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Total astrometric CCD observations in AL actually used
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra"
+             datatype="double"
+             ucd="pos.eq.ra;meta.main"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Right ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.ra"
+             utype="stc:AstroCoords.Position3D.Error3.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of right ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec"
+             datatype="double"
+             ucd="pos.eq.dec;meta.main"
+             utype="stc:AstroCoords.Position3D.Value3.C2"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.dec"
+             utype="stc:AstroCoords.Position3D.Error3.C2"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax"
+             datatype="double"
+             ucd="pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_error"
+             datatype="float"
+             ucd="stat.error;pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra"
+             datatype="double"
+             ucd="pos.pm;pos.eq.ra"
+             utype="stc:AstroCoords.Velocity3D.Value3.C1"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in right ascension direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.ra"
+             utype="stc:AstroCoords.Velocity3D.Error3.C1"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error of proper motion in right ascension direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec"
+             datatype="double"
+             ucd="pos.pm;pos.eq.dec"
+             utype="stc:AstroCoords.Velocity3D.Value3.C2"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in declination direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.dec"
+             utype="stc:AstroCoords.Velocity3D.Error3.C2"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error of proper motion in declination direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pseudocolour"
+             datatype="double"
+             ucd="em.wavenumber"
+             unit="um**-1">
+        <DESCRIPTION>
+          Astrometrically determined pseudo-colour of the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pseudocolour_error"
+             datatype="float"
+             ucd="stat.error;em.wavenumber"
+             unit="um**-1">
+        <DESCRIPTION>
+          Standard error of the pseudo-colour of the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_ra"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_ra_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error of Acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_dec"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Acceleration in DEC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_dec_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error of Acceleration in DEC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_ra"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Time derivative of the accel. in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_ra_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Standard error of Time derivative of the acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_dec"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Time derivative of the accel. in DEC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_dec_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Standard error of Time derivative of the acceleration in DEC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ref_flux_g"
+             datatype="float"
+             ucd="phot.flux;em.opt"
+             unit="k'electron'.s**-1">
+        <DESCRIPTION>
+          Reference flux in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flux_factor_cms_vim"
+             datatype="double"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Fcms / <Fg> flux factor
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flux_factor_cms_vim_error"
+             datatype="float"
+             ucd="stat.error;phot.flux">
+        <DESCRIPTION>
+          Standard error of reference flux factor
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="d_ra_var_bary"
+             datatype="double"
+             ucd="pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Offset in RA of the variable star with respect to the barycentre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="d_ra_var_bary_error"
+             datatype="float"
+             ucd="stat.error;pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of Offset in RA of the variable star with respect to the barycentre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="d_dec_var_bary"
+             datatype="double"
+             ucd="pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Offset in DEC of the variable star with respect to the barycentre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="d_dec_var_bary_error"
+             datatype="float"
+             ucd="stat.error;pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of Offset in DEC of the variable star with respect to the barycentre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm_ra_var_bary"
+             datatype="double"
+             ucd="pos.pm;pos.eq.ra"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion of the variable star in RA with respect to the barycentre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm_ra_var_bary_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.ra"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error of Proper motion of the variable star in RA with respect to the barycentre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm_dec_var_bary"
+             datatype="double"
+             ucd="pos.pm;pos.eq.dec"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion of the variable star in DEC with respect to the barycentre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm_dec_var_bary_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.dec"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error of Proper motion of the variable star in DEC with respect to the barycentre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_ra_var"
+             datatype="double"
+             ucd="stat.fit.param;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Time derivative of the acceleration of the variable star in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_ra_var_error"
+             datatype="float"
+             ucd="stat.fit.param;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Standard error of Time derivative of the acceleration of the variable star in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_dec_var"
+             datatype="double"
+             ucd="stat.fit.param;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Time derivative of the acceleration of the variable star in DEC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_acceleration_dec_var_error"
+             datatype="float"
+             ucd="stat.fit.param;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Standard error of Time derivative of the acceleration of the variable star in DEC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_rho"
+             datatype="double"
+             ucd="stat.fit.param;phys.acceleration">
+        <DESCRIPTION>
+          Coefficient relating, at catalogue epoch, the radius vector to the acceleration
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="acceleration_rho_error"
+             datatype="float"
+             ucd="stat.fit.param;phys.acceleration">
+        <DESCRIPTION>
+          Standard error of the coefficient relating, at catalogue epoch, the radius vector to the acceleration
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ruwe"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Renormalised unit weight error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_chi2_al"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          AL chi-square value
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_excess_noise"
+             datatype="float"
+             ucd="stat.value"
+             unit="mas">
+        <DESCRIPTION>
+          Rescaled Excess noise of the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="matched_observations_used"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Matched FOV transits used in the AGIS solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="visibility_periods_available"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of visibility periods available
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="visibility_periods_used"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of visibility periods used
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_sigma5d_max"
+             datatype="float"
+             ucd="stat;pos.errorEllipse">
+        <DESCRIPTION>
+          The longest semi-major axis of the 5-d error ellipsoid
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="blended"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Source update flag indicating use of blended transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nu_eff_used_in_astrometry"
+             datatype="float"
+             ucd="em.wavenumber;em.opt"
+             unit="um**-1">
+        <DESCRIPTION>
+          Effective wavenumber of the source used in the astrometric solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tuwe"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Transit unit-weight error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tuwe_uncertainty_rescaled"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Have the transit-binned uncertainties been multiplied by the TUWE?
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

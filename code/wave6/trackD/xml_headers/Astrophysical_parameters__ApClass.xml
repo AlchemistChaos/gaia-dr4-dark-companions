@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="ap_class">
+      <DESCRIPTION>
+        This table contains the classification probabilities and parameters of sources derived by DSC, OA, and UCA from the Apsis processing chain.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_combmod_quasar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-Combmod of being a quasar using BP/RP spectra, photometry, and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_combmod_galaxy"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-Combmod of being a galaxy using BP/RP spectra, photometry, and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_combmod_star"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-Combmod of being a star using BP/RP spectra, photometry, and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_specmod_quasar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-Specmod of being a quasar using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_specmod_galaxy"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-Specmod of being a galaxy using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_specmod_star"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-Specmod of being a star using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_allosmod_quasar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-Allosmod of being a quasar using photometry and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_allosmod_galaxy"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-Allosmod of being a galaxy  using photometry and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_allosmod_star"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-Allosmod of being a star  using photometry and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_combmodalpha_quasar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-CombmodAlpha of being a quasar using BP/RP spectra, photometry, and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_combmodalpha_galaxy"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-CombmodAlpha of being a galaxy using BP/RP spectra, photometry, and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_combmodalpha_star"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-CombmodAlpha of being a star using BP/RP spectra, photometry, and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_specmodsupp_quasar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-SpecmodSupp of being a quasar using BP/RP spectra, photometry, and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_specmodsupp_galaxy"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-SpecmodSupp of being a galaxy using BP/RP spectra, photometry, and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_specmodsupp_star"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-SpecmodSupp of being a star using BP/RP spectra, photometry, and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_combmodsupp_quasar"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-CombmodSupp of being a quasar using BP/RP spectra, photometry, and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_combmodsupp_galaxy"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-CombmodSupp of being a galaxy using BP/RP spectra, photometry, and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classprob_dsc_combmodsupp_star"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability from DSC-CombmodSupp of being a star using BP/RP spectra, photometry, and astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_dsc_joint"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class label from DSC based on the probabilities of both the Specmod and Allosmod classifiers
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_dsc"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flags indicating the processing status and scientific quality from DSC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_oa"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by OA in the neuron that represents the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="neuron_oa_id"
+             datatype="long"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Identifier of the OA SOM map neuron that represents the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="neuron_oa_dist"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Distance between the source XP spectra and the OA neuron XP prototype that represents the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="neuron_oa_dist_percentile_rank"
+             datatype="int"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Percentile rank according to the distance distribution of the OA neuron that represents the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_oa"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flags indicating the processing status and scientific quality from OA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel_uca"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Class assigned by UCA in the neuron that represents the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="som_uca_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Identifier of the UCA SOM map where the source belongs to
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="neuron_uca_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Identifier of the UCA SOM map neuron that represents the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="neuron_uca_dist"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Distance between the source XP spectra and the UCA neuron XP prototype that represents the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_uca"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flags indicating the processing status from  UCA
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_GALACTIC" epoch="2017.5" system="GALACTIC" refposition="BARYCENTER"/>
+    <TABLE name="interstellar_medium_params">
+      <DESCRIPTION>
+        This table contains the diffuse interstellar band parameters derived from stacked RVS spectra by the DIB-Spec module as part of the Apsis processing chain.
+        The parameters are derived for each 3D bin, classified by central Galactic longitude, central Galactic latitude, and distance.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="healpix"
+             datatype="int"
+             ucd="pos.healpix">
+        <DESCRIPTION>
+          Pixel number determined by a level 6 HEALPix scheme
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lc"
+             datatype="float"
+             ucd="pos.galactic.lon"
+             unit="deg"
+             ref="ref_GALACTIC">
+        <DESCRIPTION>
+          Central galactic longitude of voxel
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bc"
+             datatype="float"
+             ucd="pos.galactic.lat"
+             unit="deg"
+             ref="ref_GALACTIC">
+        <DESCRIPTION>
+          Central galactic latitude of voxel
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dc"
+             datatype="float"
+             ucd="pos.distance"
+             unit="kpc">
+        <DESCRIPTION>
+          Central heliocentric distance of voxel
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_targets"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of target stars in a voxel
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="snr"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          SNR of stacked ISM spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ew8621"
+             datatype="float"
+             ucd="spect.line.eqWidth"
+             unit="nm">
+        <DESCRIPTION>
+          Equivalent width of the DIB at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ew8621_lower"
+             datatype="float"
+             ucd="spect.line.eqWidth;stat.value"
+             unit="nm">
+        <DESCRIPTION>
+          Lower confidence level (16%) of DIB equivalent width at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ew8621_upper"
+             datatype="float"
+             ucd="spect.line.eqWidth;stat.value"
+             unit="nm">
+        <DESCRIPTION>
+          Upper confidence level (84%) of DIB equivalent width at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags8621"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Quality flag of DIB parameters at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p08621"
+             datatype="float"
+             ucd="stat.value;spect.line">
+        <DESCRIPTION>
+          Depth of the DIB profile at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p08621_lower"
+             datatype="float"
+             ucd="stat.value;spect.line">
+        <DESCRIPTION>
+          Lower confidence level (16%) of p0 parameter at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p08621_upper"
+             datatype="float"
+             ucd="stat.value;spect.line">
+        <DESCRIPTION>
+          Upper confidence level (84%) of p0 parameter at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p18621"
+             datatype="float"
+             ucd="stat.value;spect.line"
+             unit="nm">
+        <DESCRIPTION>
+          Central wavelength (in vacuum) of the DIB profile at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p18621_lower"
+             datatype="float"
+             ucd="stat.value;spect.line"
+             unit="nm">
+        <DESCRIPTION>
+          Lower confidence level (16%) of p1 parameter at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p18621_upper"
+             datatype="float"
+             ucd="stat.value;spect.line"
+             unit="nm">
+        <DESCRIPTION>
+          Upper confidence level (84%) of p1 parameter at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p28621"
+             datatype="float"
+             ucd="stat.value;spect.line"
+             unit="nm">
+        <DESCRIPTION>
+          Gaussian width of the DIB profile at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p28621_lower"
+             datatype="float"
+             ucd="stat.value;spect.line"
+             unit="nm">
+        <DESCRIPTION>
+          Lower confidence level (16%) of p2 parameter at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p28621_upper"
+             datatype="float"
+             ucd="stat.value;spect.line"
+             unit="nm">
+        <DESCRIPTION>
+          Upper confidence level (84%) of p2 parameter at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ew8648"
+             datatype="float"
+             ucd="spect.line.eqWidth"
+             unit="nm">
+        <DESCRIPTION>
+          Equivalent width of the DIB at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ew8648_lower"
+             datatype="float"
+             ucd="spect.line.eqWidth;stat.value"
+             unit="nm">
+        <DESCRIPTION>
+          Lower confidence level (16%) of DIB equivalent width at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ew8648_upper"
+             datatype="float"
+             ucd="spect.line.eqWidth;stat.value"
+             unit="nm">
+        <DESCRIPTION>
+          Upper confidence level (84%) of DIB equivalent width at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags8648"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Quality flag of DIB parameters at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p08648"
+             datatype="float"
+             ucd="stat.value;spect.line">
+        <DESCRIPTION>
+          Depth of the DIB profile at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p08648_lower"
+             datatype="float"
+             ucd="stat.value;spect.line">
+        <DESCRIPTION>
+          Lower confidence level (16%) of p0 parameter at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p08648_upper"
+             datatype="float"
+             ucd="stat.value;spect.line">
+        <DESCRIPTION>
+          Upper confidence level (84%) of p0 parameter at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p18648"
+             datatype="float"
+             ucd="stat.value;spect.line"
+             unit="nm">
+        <DESCRIPTION>
+          Central wavelength (in vacuum) of the DIB profile at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p18648_lower"
+             datatype="float"
+             ucd="stat.value;spect.line"
+             unit="nm">
+        <DESCRIPTION>
+          Lower confidence level (16%) of p1 parameter at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p18648_upper"
+             datatype="float"
+             ucd="stat.value;spect.line"
+             unit="nm">
+        <DESCRIPTION>
+          Upper confidence level (84%) of p1 parameter at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p28648"
+             datatype="float"
+             ucd="stat.value;spect.line"
+             unit="nm">
+        <DESCRIPTION>
+          Lorentzian width of the DIB profile at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p28648_lower"
+             datatype="float"
+             ucd="stat.value;spect.line"
+             unit="nm">
+        <DESCRIPTION>
+          Lower confidence level (16%) of p2 parameter at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p28648_upper"
+             datatype="float"
+             ucd="stat.value;spect.line"
+             unit="nm">
+        <DESCRIPTION>
+          Upper confidence level (84%) of p2 parameter at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dibcont_a0"
+             datatype="float"
+             ucd="stat.fit.param;spect.continuum">
+        <DESCRIPTION>
+          Slope a0 of the global continuum fit of the full stacked ISM spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dibcont_a0_lower"
+             datatype="float"
+             ucd="stat.fit.param;spect.continuum">
+        <DESCRIPTION>
+          Lower confidence level (16%) of the slope a0 of the global continuum fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dibcont_a0_upper"
+             datatype="float"
+             ucd="stat.fit.param;spect.continuum">
+        <DESCRIPTION>
+          Upper confidence level (84%) of the slope a0 of the global continuum fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dibcont_a1"
+             datatype="float"
+             ucd="stat.fit.param;spect.continuum">
+        <DESCRIPTION>
+          Intercept a1 of the global continuum fit of the full stacked ISM spectrum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dibcont_a1_lower"
+             datatype="float"
+             ucd="stat.fit.param;spect.continuum">
+        <DESCRIPTION>
+          Lower confidence level (16%) of the intercept a1 of the global continuum fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dibcont_a1_upper"
+             datatype="float"
+             ucd="stat.fit.param;spect.continuum">
+        <DESCRIPTION>
+          Upper cofidence level (84%) of the intercept a1 of the global continuum fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ew8621int"
+             datatype="float"
+             ucd="spect.line.eqWidth"
+             unit="nm">
+        <DESCRIPTION>
+          Integrated equivalent width of DIB at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ew8621int_lower"
+             datatype="float"
+             ucd="spect.line.eqWidth;stat.value"
+             unit="nm">
+        <DESCRIPTION>
+          Lower confidence level (16%) of integrated equivalent width of DIB at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ew8621int_upper"
+             datatype="float"
+             ucd="spect.line.eqWidth;stat.value"
+             unit="nm">
+        <DESCRIPTION>
+          Upper confidence level (84%) of integrated equivalent width of DIB at 862.1 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ew8648int"
+             datatype="float"
+             ucd="spect.line.eqWidth"
+             unit="nm">
+        <DESCRIPTION>
+          Integrated equivalent width of DIB at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ew8648int_lower"
+             datatype="float"
+             ucd="spect.line.eqWidth;stat.value"
+             unit="nm">
+        <DESCRIPTION>
+          Lower confidence level (16%) of integrated equivalent width of DIB at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ew8648int_upper"
+             datatype="float"
+             ucd="spect.line.eqWidth;stat.value"
+             unit="nm">
+        <DESCRIPTION>
+          Upper confidence level (84%) of integrated equivalent width of DIB at 864.8 nm
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

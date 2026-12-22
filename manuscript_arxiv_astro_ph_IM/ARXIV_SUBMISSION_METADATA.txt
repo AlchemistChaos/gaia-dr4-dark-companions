@@ -4,26 +4,27 @@ ARXIV SUBMISSION METADATA (READY TO PASTE INTO https://arxiv.org/submit)
 
 UPLOAD FILE:
   outputs/publication/arxiv_gaia_dr4_audit_submit.tar.gz
-  (Contains ONLY: main.tex, fig1_tperi_proof.pdf, fig2_archive_defects_overview.pdf, fig3_dr3_dr4_scale_shifts.pdf)
+  (Contains ONLY: main.tex, fig1_tperi_proof.pdf, fig2_bh1_and_rvcombined.pdf,
+   fig3_archive_defects_overview.pdf, fig4_dr3_dr4_scale_shifts.pdf,
+   fig5_g13_ecliptic_and_hgca.pdf)
 
 PRIMARY CATEGORY:
   astro-ph.IM (Instrumentation and Methods for Astrophysics)
 
 CROSS-LIST CATEGORIES:
   astro-ph.SR (Solar and Stellar Astrophysics)
-  [Optional: astro-ph.GA (Astrophysics of Galaxies)]
 
 TITLE (Plain LaTeX for arXiv form):
-An Archive-Wide Forensic Audit of ESA Gaia Data Release 4 VOParquet and TAP Metadata: Malformed XML Headers, Time-Origin Contradictions, Unit Errors, and the $G = 13.0$ CCD Window-Class Shift in ipd_gof_harmonic_amplitude
+Time Origins, Metadata Defects, and Bright-Star IPD Shifts in ESA Gaia DR4 VOParquet and TAP Products
 
 AUTHORS:
-River Baig (ORCID: 0009-0007-9272-9577)
+River Tamoor Baig (ORCID: 0009-0007-9272-9577)
 
 COMMENTS:
-10 pages, 3 figures, 4 tables. All verbatim XML extracts, synced 142-table audit ledger, 80-pair DR3-to-DR4 scale benchmark, archived live ESA TAP schema responses, and offline verification suites archived in release v1.4.0 under Zenodo Concept DOI https://doi.org/10.5281/zenodo.25403307 (mirrored at https://github.com/AlchemistChaos/gaia-dr4-dark-companions).
+22 pages, 5 figures, 6 tables (including Appendix Table A1). Classification CSV, 80-pair scale-shift CSV, 14 example DR4 XML headers, four verified orbital shards, selected live ESA TAP schema responses, and core RV/astrometry verification artifacts (5 of 16 current figure inputs) archived in Zenodo release v1.4.0 (https://doi.org/10.5281/zenodo.25517120; Concept DOI https://doi.org/10.5281/zenodo.25403307; full 142-header archive, all 16 figure inputs, dr4_metadata_rules.json, and standalone ASCII helper dr4_client_sanitize.py planned for companion v1.5.0).
 
-ABSTRACT (1,823 chars -- standard MathJax-safe LaTeX, zero custom macros, under arXiv's 1,920-char cap):
-I present a deterministic forensic audit of all 142 public ESA Gaia Data Release 4 (DR4) IVOA VOParquet tables (6,076 columns), cross-checked against live ESA TAP metadata and DR4 Known Issues through 2026 December 22. While 97 tables pass all automated XML, epoch, unit, time-system, and semantic-UCD checks and nearly all numerical values are sound, 23 tables contain unreported metadata defects that crash strict XML parsers or mis-assign epochs, units, or semantics in IVOA clients applying metadata verbatim. Across all 10 orbital tables (6,596,994 primary solutions, empirically verified via telemetry, sky positions, or phase ties), embedded XML binds t_periastron* to J2010.0 (JD 2455197.5) despite J2017.5 numerical epochs (+2,739.375 d; $\Delta\chi^2_{\mathrm{RV}}=+3,166,037.03$, Gaia BH1 astrometric RMS $1.586\rightarrow0.036$ mas), 1,188,430 eclipse times omit ref, and 6,725 full-JD rows incur a +6,722 yr double offset. Sixteen newly discovered defective tables include three malformed XML headers crashing parsers ($7.96\times10^6$ rows), four upstream TAP/XML unit errors ($73.4\times10^6$ rows/values), an exact +5,197.500000 d ($\le 20.12\,\mu\mathrm{s}$) level-0 origin split across all 1,360 VariMicrolensing events contradicting the Data Model's J2010.0 spec, and upstream UCD swaps (ApHot phys.magField on extinction in the $13.0\times10^6$-row table; ApXpSupp phys.size.radius on nine mass columns in the $999\times10^6$-row table). Across 5,691 clean (RUWE $<1.2$) stars over 12/12 HEALPix-0 pixels, ipd_gof_harmonic_amplitude $>0.15$ drops $3.05\times$ from $G\in[7,13)$ to $[13,14)$ (46.3% vs. 15.2%), alongside a $7.3\times$ ecliptic-latitude contrast (62.5% vs. 8.5% across $|\beta|=45^\circ$, verified on 66,689 disjoint HGCA stars), and I report inverse-probability-weighted GSP-Phot shifts.
+ABSTRACT (1,626 chars -- standard MathJax-safe LaTeX, zero custom macros, <= 245 words & under arXiv's 1,920-char cap):
+In ESA Gaia DR4 VOParquet bulk files, embedded VOTable 1.5 XML binds all 10 orbital catalogs (6,596,994 primary solutions; 5,732,880 sources) to J2010.0 (JD 2455197.5), contradicting the Data Model and numerical evidence for J2017.5 (JD 2457936.875; +2,739.375 d). Evaluating |wrap(2739.375/P)| shows 80.4% of primary solutions ($5.31\times10^6$; $4.65\times10^6$ sources) shift by $>0.10$ cycles and 50.8% by $>0.25$ cycles under literal XML parsing. Across 14 benchmark radial-velocity binaries, J2017.5 improves $\chi^2_{\mathrm{RV}}$ by $+3.17\times10^6$ ($+1.58\times10^5$ excluding the top two systems); for Gaia BH1, along-scan RMS falls $44.4\times$ (1.586 to 0.036 mas) after fitting five nuisance parameters at each origin. Across all 142 public DR4 bulk products (6,076 columns), 23 carry defects absent from ESA's 2026 December 22 Known Issues list (plus 20 advisories, 2 Known-Issue-only products, and 97 residual products), and 29/66 (43.9%) of all TIMESYS-bound columns are misbound. Other defects include $1.19\times10^6$ eclipse rows omitting ref, up to 6,725 full-JD rows risking a +6,722 yr double offset, three XML parse crashes ($7.96\times10^6$ product rows), four TAP/XML unit-issue families ($71.4\times10^6$ established cells), a +5,197.5 d ($|\varepsilon|\le20.12\,\mu\mathrm{s}$) VariMicrolensing shift, and UCD swaps in ApHot and ApXpSupp. Separately, among 5,691 RUWE-selected DR3-DR4 matches, ipd_gof_harmonic_amplitude $>0.15$ drops $3.05\times$ from $G\in[7,13)$ to $[13,14)$ (46.3% vs. 15.2%) and declines steeply with $|\beta|$ ($7.31\times$ in Bright; $4.07\times$ across 66,689 HGCA stars).
 
 LICENSE RECOMMENDATION:
   CC BY 4.0 (Creative Commons Attribution 4.0 International -- standard for astronomy/data papers)

@@ -1,0 +1,1179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TABLE name="nearest_stars_dynamics">
+      <DESCRIPTION>
+        Enhanced astrometric model parameters of stars within 10 pc.
+      </DESCRIPTION>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="designation"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source designation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="common_name"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Common name source designation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_type"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Type of astrometric model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sys"
+             datatype="int"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Stellar system number
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="multiplicity"
+             datatype="int"
+             ucd="meta.code.multip">
+        <DESCRIPTION>
+          Stellar system multiplicity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="simbad"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.ref">
+        <DESCRIPTION>
+          SIMBAD source name
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gliese"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id.cross">
+        <DESCRIPTION>
+          Gliese catalog source name
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dr3_source_id"
+             datatype="long"
+             ucd="meta.id.cross">
+        <DESCRIPTION>
+          Source identifier in Gaia DR3
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hip"
+             datatype="int"
+             ucd="meta.id.cross">
+        <DESCRIPTION>
+          Hipparcos catalog source number
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="objtype"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Object stellar type
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sptype"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="src.spType">
+        <DESCRIPTION>
+          Spectral type
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="sptype_ref"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.ref">
+        <DESCRIPTION>
+          Reference for the stellar type
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ref_epoch"
+             datatype="double"
+             ucd="meta.ref;time.epoch"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="yr">
+        <DESCRIPTION>
+          Reference epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra"
+             datatype="double"
+             ucd="pos.eq.ra;meta.main"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Right Ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.ra"
+             utype="stc:AstroCoords.Position3D.Error3.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of right ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec"
+             datatype="double"
+             ucd="pos.eq.dec;meta.main"
+             utype="stc:AstroCoords.Position3D.Value3.C2"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.dec"
+             utype="stc:AstroCoords.Position3D.Error3.C2"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax"
+             datatype="double"
+             ucd="pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Bias-corrected parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_error"
+             datatype="float"
+             ucd="stat.error;pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tentative_parallax_bias"
+             datatype="double"
+             ucd="stat.error.sys;pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Parallax bias correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tentative_parallax_bias_error"
+             datatype="float"
+             ucd="stat.error.sys;pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of the parallax bias correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_pc"
+             datatype="double"
+             ucd="pos.distance"
+             unit="pc">
+        <DESCRIPTION>
+          Source distance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_pc_error"
+             datatype="float"
+             ucd="pos.distance"
+             unit="pc">
+        <DESCRIPTION>
+          Standard error of distance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra"
+             datatype="double"
+             ucd="pos.pm;pos.eq.ra"
+             utype="stc:AstroCoords.Velocity3D.Value3.C1"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in Right Ascension direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.ra"
+             utype="stc:AstroCoords.Velocity3D.Error3.C1"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error of proper motion in Right Ascension direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec"
+             datatype="double"
+             ucd="pos.pm;pos.eq.dec"
+             utype="stc:AstroCoords.Velocity3D.Value3.C2"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in Declination direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.dec"
+             utype="stc:AstroCoords.Velocity3D.Error3.C2"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error of proper motion in Declination direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm"
+             datatype="double"
+             ucd="pos.pm;pos.eq"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Total proper motion
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pm_error"
+             datatype="float"
+             ucd="pos.pm;pos.eq"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error of pm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vtan"
+             datatype="double"
+             ucd="phys.veloc.transverse"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Linear tangential source velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vtan_error"
+             datatype="float"
+             ucd="stat.error;phys.veloc.transverse"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error of linear tangential source velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pseudocolour"
+             datatype="double"
+             ucd="em.wavenumber"
+             unit="um**-1">
+        <DESCRIPTION>
+          Astrometrically estimated pseudocolour of the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pseudocolour_error"
+             datatype="float"
+             ucd="stat.error;em.wavenumber"
+             unit="um**-1">
+        <DESCRIPTION>
+          Standard error of the pseudocolour of the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_spect"
+             datatype="double"
+             ucd="spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Spectroscopic radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_spect_stat_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Statistical error of the spectroscopic radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_spect_sys_error"
+             datatype="float"
+             ucd="stat.error.sys;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Systematic error of the radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_spect_tot_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Total error of the radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_spect"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="m.s**-1.yr**-1">
+        <DESCRIPTION>
+          Radial acceleration from spectroscopic radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_spect_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="m.s**-1.yr**-1">
+        <DESCRIPTION>
+          Standard error on radial acceleration
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_spect_type"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Spectroscopic radial velocity type
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_rv_spec"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of spectroscopic radial velocity measurements
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_ref"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.ref">
+        <DESCRIPTION>
+          Reference of spectroscopic radial velocity measurements
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_astrom"
+             datatype="double"
+             ucd="spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Astrometric radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_astrom_error"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error on astrometric radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_ra"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_ra_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error of acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_ra_linear"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="m.s**-1.yr**-1">
+        <DESCRIPTION>
+          Linear acceleration in RA direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_ra_linear_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="m.s**-1.yr**-1">
+        <DESCRIPTION>
+          Standard error on the linear acceleration in RA direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_ra_snr"
+             datatype="float"
+             ucd="phys.acceleration">
+        <DESCRIPTION>
+          Signal-to-noise ratio of the acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_dec"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Acceleration in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_dec_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error of acceleration in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_dec_linear"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="m.s**-1.yr**-1">
+        <DESCRIPTION>
+          Linear acceleration in Dec direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_dec_linear_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="m.s**-1.yr**-1">
+        <DESCRIPTION>
+          Standard error on the linear acceleration in Dec direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_dec_snr"
+             datatype="float"
+             ucd="phys.acceleration">
+        <DESCRIPTION>
+          Signal-to-noise ratio of the acceleration in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_tan"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Acceleration in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_tan_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error on the acceleration in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_tan_linear"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="m.s**-1.yr**-1">
+        <DESCRIPTION>
+          Linear acceleration in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_tan_linear_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="m.s**-1.yr**-1">
+        <DESCRIPTION>
+          Standard error on the linear acceleration in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="accel_tan_snr"
+             datatype="float"
+             ucd="phys.acceleration">
+        <DESCRIPTION>
+          Signal-to-noise ratio of the acceleration in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_ra"
+             datatype="double"
+             ucd="arith.rate;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Time derivative of the acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_ra_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Standard error of Time derivative of the acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_ra_linear"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="m.s**-1.yr**-2">
+        <DESCRIPTION>
+          Linear jerk in RA direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_ra_linear_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="m.s**-1.yr**-2">
+        <DESCRIPTION>
+          Standard error on the linear jerk in RA direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_ra_snr"
+             datatype="float"
+             ucd="phys.acceleration">
+        <DESCRIPTION>
+          Signal-to-noise ratio of the jerk in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_dec"
+             datatype="double"
+             ucd="arith.rate;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Time derivative of the jerk in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_dec_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Standard error of time derivative of the acceleration in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_dec_linear"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="m.s**-1.yr**-2">
+        <DESCRIPTION>
+          Linear jerk in Dec direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_dec_linear_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="m.s**-1.yr**-2">
+        <DESCRIPTION>
+          Standard error on the linear jerk in Dec direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_dec_snr"
+             datatype="float"
+             ucd="phys.acceleration">
+        <DESCRIPTION>
+          Signal-to-noise ratio of the jerk in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_tan"
+             datatype="double"
+             ucd="arith.rate;phys.acceleration"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Time derivative of acceleration in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_tan_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="mas.yr**-3">
+        <DESCRIPTION>
+          Standard error on the time derivative acceleration in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_tan_linear"
+             datatype="double"
+             ucd="arith.rate;phys.acceleration"
+             unit="m.s**-1.yr**-2">
+        <DESCRIPTION>
+          Linear time derivative of acceleration in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_tan_linear_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="m.s**-1.yr**-2">
+        <DESCRIPTION>
+          Standard error on the linear time derivative acceleration in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="jerk_tan_snr"
+             datatype="float"
+             ucd="phys.acceleration">
+        <DESCRIPTION>
+          Signal-to-noise ratio of the jerk in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_n_obs"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of Gaia CCD measurement included in fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_jitter"
+             datatype="float"
+             ucd="stat.fit.param"
+             unit="mas">
+        <DESCRIPTION>
+          Astrometric jitter term
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="chi2"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Reduced chi2 of the astrometric fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="chi2_dr4"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Reduced chi2 for the Gaia DR4 epoch astrometry data
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="chi2_hip"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Reduced chi2 for the Hipparcos astrometry
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gof"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          Goodness-of-fit statistic of the solution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="persp_accel_ra"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Perspective acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="persp_accel_ra_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error on the perspective acceleration in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="persp_accel_dec"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Perspective acceleration in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="persp_accel_dec_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error on the perspective acceleration in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="persp_accel_tan"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Perspective acceleration in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="persp_accel_tan_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="mas.yr**-2">
+        <DESCRIPTION>
+          Standard error on the perspective acceleration in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="persp_accel_tan_linear"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="m.s**-1.yr**-1">
+        <DESCRIPTION>
+          Linear perspective acceleration in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="persp_accel_tan_linear_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="m.s**-1.yr**-1">
+        <DESCRIPTION>
+          Standard error on the linear perspective acceleration in tangential direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="persp_accel_rv"
+             datatype="double"
+             ucd="phys.acceleration"
+             unit="m.s**-1.yr**-1">
+        <DESCRIPTION>
+          Radial velocity perspective acceleration
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="persp_accel_rv_error"
+             datatype="float"
+             ucd="stat.error;phys.acceleration"
+             unit="m.s**-1.yr**-1">
+        <DESCRIPTION>
+          Standard error on the radial velocity perspective acceleration
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_parallax"
+             datatype="double"
+             ucd="arith.rate;pos.parallax"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Time derivative of parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_parallax_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error on the time derivative of the parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_distance"
+             datatype="double"
+             ucd="arith.rate;pos.distance"
+             unit="AU.yr**-1">
+        <DESCRIPTION>
+          Time derivative of the distance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="derivative_distance_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="AU.yr**-1">
+        <DESCRIPTION>
+          Standard error on the time derivative of the distance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_u"
+             datatype="double"
+             ucd="pos.cartesian.x;pos.galactic"
+             unit="pc">
+        <DESCRIPTION>
+          Galactic u coordinate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_u_error"
+             datatype="float"
+             ucd="stat.error;pos.cartesian.x;pos.galactic"
+             unit="pc">
+        <DESCRIPTION>
+          Standard error on the Galactic u coordinate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_v"
+             datatype="double"
+             ucd="pos.cartesian.y;pos.galactic"
+             unit="pc">
+        <DESCRIPTION>
+          Galactic v coordinate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_v_error"
+             datatype="float"
+             ucd="stat.error;pos.cartesian.y;pos.galactic"
+             unit="pc">
+        <DESCRIPTION>
+          Standard error on the Galactic v coordinate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_w"
+             datatype="double"
+             ucd="pos.cartesian.z;pos.galactic"
+             unit="pc">
+        <DESCRIPTION>
+          Galactic w coordinate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_w_error"
+             datatype="float"
+             ucd="stat.error;pos.cartesian.z;pos.galactic"
+             unit="pc">
+        <DESCRIPTION>
+          Standard error on the Galactic w coordinate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_vel_u"
+             datatype="double"
+             ucd="phys.veloc;pos.cartesian.x;pos.galactic"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Galactic U velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_vel_u_error"
+             datatype="float"
+             ucd="stat.error;phys.veloc;pos.cartesian.x;pos.galactic"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error on the Galactic U velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_vel_v"
+             datatype="double"
+             ucd="phys.veloc;pos.cartesian.y;pos.galactic"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Galactic V velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_vel_v_error"
+             datatype="float"
+             ucd="stat.error;phys.veloc;pos.cartesian.y;pos.galactic"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error on the Galactic V velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_vel_w"
+             datatype="double"
+             ucd="phys.veloc;pos.cartesian.z;pos.galactic"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Galactic W velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_vel_w_error"
+             datatype="float"
+             ucd="stat.error;phys.veloc;pos.cartesian.z;pos.galactic"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard error on the Galactic W velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hg_pmra"
+             datatype="double"
+             ucd="pos.pm;pos.eq.ra"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Hipparcos2-Gaia DR4 proper motion in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hg_pmra_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.ra"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error on Hipparcos2-Gaia DR4 proper motion in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hg_pmdec"
+             datatype="double"
+             ucd="pos.pm;pos.eq.dec"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Hipparcos2-Gaia DR4 proper motion in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hg_pmdec_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.dec"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error on Hipparcos2-Gaia DR4 proper motion in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hg_pma_ra"
+             datatype="double"
+             ucd="pos.pm;pos.eq.ra;arith.diff"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Hipparcos2-Gaia DR4 proper motion anomaly in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hg_pma_ra_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.ra;arith.diff"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error on Hipparcos2-Gaia DR4 proper motion anomaly in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hg_pma_dec"
+             datatype="double"
+             ucd="pos.pm;pos.eq.dec;arith.diff"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Hipparcos2-Gaia DR4 proper motion anomaly in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hg_pma_dec_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;pos.eq.dec;arith.diff"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error on Hipparcos2-Gaia DR4 proper motion anomaly in Dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hg_pma_norm"
+             datatype="double"
+             ucd="pos.pm;arith.diff"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Total Hipparcos2-Gaia DR4 proper motion anomaly
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hg_pma_norm_error"
+             datatype="float"
+             ucd="stat.error;pos.pm;arith.diff"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Standard error on total Hipparcos2-Gaia DR4 proper motion anomaly
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hg_pma_snr"
+             datatype="float"
+             ucd="stat.snr">
+        <DESCRIPTION>
+          Signal-to-noise ratio of total Hipparcos2-Gaia DR4 proper motion anomaly
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          G-band mean magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Integrated BP mean magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Integrated RP mean magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_rp"
+             datatype="float"
+             ucd="phot.color;em.opt.B;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          BP - RP colour
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="j_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          2MASS J-band magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="h_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          2MASS H-band magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="k_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          2MASS K-band magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass"
+             datatype="double"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Object mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_error"
+             datatype="float"
+             ucd="stat.error;phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Object mass uncertainty
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_ref"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.ref">
+        <DESCRIPTION>
+          Object mass reference
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius"
+             datatype="double"
+             ucd="phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Object radius
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_error"
+             datatype="float"
+             ucd="stat.error;phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Object radius uncertainty
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_ref"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.ref">
+        <DESCRIPTION>
+          Object radius reference
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff"
+             datatype="double"
+             ucd="phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Object effective temperature
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_error"
+             datatype="float"
+             ucd="stat.error;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Object effective temperature uncertainty
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_ref"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.ref">
+        <DESCRIPTION>
+          Object effective temperature reference
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="conv_shift"
+             datatype="double"
+             ucd="spect.dopplerVeloc.opt;arith.diff"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Convective shift radial velocity correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="conv_shift_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt;arith.diff"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Convective shift radial velocity correction uncertainty
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grav_shift"
+             datatype="double"
+             ucd="spect.dopplerVeloc.opt;arith.diff"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Gravitational shift radial velocity correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="grav_shift_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt;arith.diff"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Gravitational shift radial velocity correction uncertainty
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="correlations"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Vector form of the upper triangle of the correlation matrix (column-major ordered)
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="nss_orbital_alternative_validation_criteria_k1_a0">
+      <DESCRIPTION>
+        This table provides additional statistical criteria which allow for advanced filtering of the one-Keplerian orbital-alternative astrometric solutions.
+      </DESCRIPTION>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source Identifier (DR4)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="solution_type"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.note">
+        <DESCRIPTION>
+          NSS model adopted
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="solution_origin"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Origin of the solution in the archive
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_type"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Type of the selected model (K1A0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="strict_sample"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Whether the target belongs to the strict sample
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gold_sample"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Whether the target belongs to the gold sample
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gaia_candidate_id"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Gaia candidate ID in the format Gaia-ASOI-NNNNN
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="white_dwarf_candidate"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Whether the companion is a white dwarf candidate
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dbic_k0"
+             datatype="float"
+             ucd="stat.fit">
+        <DESCRIPTION>
+          min(BIC K0A*H*) - BIC model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dbic_k1"
+             datatype="float"
+             ucd="stat.fit">
+        <DESCRIPTION>
+          min(BIC K1A*H*) - BIC model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dbic_k1_hp"
+             datatype="float"
+             ucd="stat.fit">
+        <DESCRIPTION>
+          min(BIC K1A*H+) - BIC model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="periodogram_period"
+             datatype="float"
+             ucd="time.period"
+             unit="d">
+        <DESCRIPTION>
+          Period of the highest peak in the periodogram
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="periodogram_log10fap"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          False alarm probability (log10) of the periodogram
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reduced_chi2_with_jitter"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          Reduced chi2 of the model, including the jitter term in the uncertainties
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="reduced_chi2_without_jitter"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          Reduced chi2 of the model, without the jitter term in the uncertainties
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dfreq_h3"
+             datatype="double"
+             ucd="stat.value"
+             unit="d**-1">
+        <DESCRIPTION>
+          Frequency difference between the highest peaks in the periodogram
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="scanangle_ampl_h3"
+             datatype="float"
+             ucd="stat.param"
+             unit="mas">
+        <DESCRIPTION>
+          Fitted amplitude of the scan-angle 3rd harmonics in the model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="scanangle_ampl_h3_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="mas">
+        <DESCRIPTION>
+          Uncertainty on the amplitude of the scan-angle 3rd harmonics
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis_h3"
+             datatype="float"
+             ucd="stat.param"
+             unit="mas">
+        <DESCRIPTION>
+          Semi-major axis of the Keplerian in the model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="semi_major_axis_h3_error"
+             datatype="float"
+             ucd="stat.error"
+             unit="mas">
+        <DESCRIPTION>
+          Uncertainty on the semi-major axis of the Keplerian in the scan-angle 3rd harmonics model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="spectral_range"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Colour-based spectral range over which the mixture model is built
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="tier"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Tier (companion mass range) to which the companion belongs
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="metallicity_conditionned"
+             datatype="boolean"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Whether the GSP-Spec metallicity has been used for this source to build the mixture model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p_dark"
+             datatype="float"
+             ucd="stat">
+        <DESCRIPTION>
+          Fraction of systems with the same magnitude shift from the main sequence
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="c_bright"
+             datatype="float"
+             ucd="stat">
+        <DESCRIPTION>
+          Fraction of systems fainter than the source that belong to the bright component of the mixture model- capped in the data-poor residual tails
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="spectral_type_eem"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Spectral Type from interpolation in EEM(G-Rp)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m1_g_rp_eem"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Primary mass from interpolation in EEM(G-Rp)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m1_origin"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.record">
+        <DESCRIPTION>
+          Origin of the primary mass used to compute dark-inversion companion mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="m2_dark"
+             datatype="float"
+             ucd="phys.mass"
+             unit="jupiterMass">
+        <DESCRIPTION>
+          Dark-inversion companion mass using photocentric mass function
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="p_dark_raw"
+             datatype="float"
+             ucd="stat">
+        <DESCRIPTION>
+          Fraction of systems with the same magnitude shift from the main sequence
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="c_bright_raw"
+             datatype="float"
+             ucd="stat">
+        <DESCRIPTION>
+          Fraction of systems fainter than the source that belong to the bright component
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

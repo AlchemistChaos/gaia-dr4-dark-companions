@@ -1,0 +1,1990 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="ap_xp_supp">
+      <DESCRIPTION>
+        This table contains the astrophysical parameters of stars derived from mean XP spectra by GSP-Phot as part of the Apsis processing chain.
+        Each source has been analysed with three different stellar librarires (MARCS, A, and OB), and all of these results are published in this table.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspphot_marcs"
+             datatype="float"
+             ucd="phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Effective temperature from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Lower confidence level (16%) of effective temperature from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Upper confidence level (84%) of effective temperature from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspphot_marcs"
+             datatype="float"
+             ucd="phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Surface gravity from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Lower confidence level (16%) of surface gravity from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Upper confidence level (84%) of surface gravity from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspphot_marcs"
+             datatype="float"
+             ucd="phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Global metallicity from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Lower confidence level (16%) of global metallicity from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Upper confidence level (84%) of global metallicity from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_gspphot_marcs"
+             datatype="float"
+             ucd="phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Iron abundance from GSP-Phot Aeneas for MARCS library best library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Upper confidence level (84%) of iron abundance from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Lower confidence level (16%) of iron abundance from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_gspphot_marcs"
+             datatype="float"
+             ucd="pos.distance"
+             unit="pc">
+        <DESCRIPTION>
+          Distance from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;pos.distance"
+             unit="pc">
+        <DESCRIPTION>
+          Lower confidence level (16%) of distance from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;pos.distance"
+             unit="pc">
+        <DESCRIPTION>
+          Upper confidence level (84%) of distance from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_gspphot_marcs"
+             datatype="float"
+             ucd="phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction parameter from GSP-Phot for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction parameter from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction parameter from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ag_gspphot_marcs"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in G band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ag_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in G band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ag_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in G band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abp_gspphot_marcs"
+             datatype="float"
+             ucd="phys.absorption;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in BP band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abp_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in BP band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abp_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in BP band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arp_gspphot_marcs"
+             datatype="float"
+             ucd="phys.absorption;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in RP band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arp_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in RP band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arp_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in RP band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="av_gspphot_marcs"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in Johnson V band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="av_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in Johnson V band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="av_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in Johnson V band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aj_gspphot_marcs"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in 2MASS J band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aj_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in 2MASS J band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aj_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in 2MASS J band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ah_gspphot_marcs"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in 2MASS H band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ah_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in 2MASS H band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ah_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in 2MASS H band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aks_gspphot_marcs"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in 2MASS Ks band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aks_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in 2MASS Ks band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aks_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in 2MASS Ks band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw1_gspphot_marcs"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in WISE W1 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw1_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in WISE W1 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw1_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in WISE W1 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw2_gspphot_marcs"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in WISE W2 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw2_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in WISE W2 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw2_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in WISE W2 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebpminrp_gspphot_marcs"
+             datatype="float"
+             ucd="phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Reddening in BP minus RP colour from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebpminrp_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of reddening in BP minus RP colour from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebpminrp_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of reddening in BP minus RP colour from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebminv_gspphot_marcs"
+             datatype="float"
+             ucd="phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Reddening in B minus V colour from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebminv_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of reddening in B minus V colour from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebminv_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of reddening in B minus V colour from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_g_gspphot_marcs"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in G band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_g_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in G band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_g_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in G band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_j_gspphot_marcs"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in 2MASS J band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_j_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_j_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_h_gspphot_marcs"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in 2MASS H band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_h_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_h_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_ks_gspphot_marcs"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_ks_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_ks_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w1_gspphot_marcs"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in WISE W1 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w1_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w1_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w2_gspphot_marcs"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in WISE W2 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w2_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w2_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_gspphot_marcs"
+             datatype="float"
+             ucd="phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Radius from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Lower confidence level (16%) of radius from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Upper confidence level (84%) of radius from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_gspphot_marcs"
+             datatype="float"
+             ucd="phys.size.radius"
+             unit="solMass">
+        <DESCRIPTION>
+          Mass from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solMass">
+        <DESCRIPTION>
+          Lower confidence level (16%) of mass from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solMass">
+        <DESCRIPTION>
+          Upper confidence level (84%) of mass from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="age_gspphot_marcs"
+             datatype="float"
+             ucd="stat.value;time.age"
+             unit="Gyr">
+        <DESCRIPTION>
+          Age from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="age_gspphot_marcs_lower"
+             datatype="float"
+             ucd="stat.value;time.age"
+             unit="Gyr">
+        <DESCRIPTION>
+          Lower confidence level (16%) of age from GSP-Phot Aeneas  for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="age_gspphot_marcs_upper"
+             datatype="float"
+             ucd="stat.value;time.age"
+             unit="Gyr">
+        <DESCRIPTION>
+          Upper confidence level (84%) of age from GSP-Phot Aeneas for MARCS library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logposterior_gspphot_marcs"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          mean log-posterior of MCMC of GSP-Phot Aeneas MCMC for MARCS library
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="loglikelihood_gspphot_marcs"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          mean likelihood of MCMC of GSP-Phot Aeneas MCMC for MARCS library
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logpost_spread_gspphot_marcs"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          maximum minus minimum of log-posterior throughout MCMC chain for MARCS library
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mcmcaccept_gspphot_marcs"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          MCMC acceptance rate of GSP-Phot Aeneas MCMC for MARCS library
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspphot_ob"
+             datatype="float"
+             ucd="phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Effective temperature from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Lower confidence level (16%) of effective temperature from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Upper confidence level (84%) of effective temperature from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspphot_ob"
+             datatype="float"
+             ucd="phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Surface gravity from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Lower confidence level (16%) of surface gravity from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Upper confidence level (84%) of surface gravity from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_gspphot_ob"
+             datatype="float"
+             ucd="phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Iron abundance from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Lower confidence level (16%) of iron abundance from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Upper confidence level (84%) of iron abundance from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_gspphot_ob"
+             datatype="float"
+             ucd="pos.distance"
+             unit="pc">
+        <DESCRIPTION>
+          Distance from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;pos.distance"
+             unit="pc">
+        <DESCRIPTION>
+          Lower confidence level (16%) of distance from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;pos.distance"
+             unit="pc">
+        <DESCRIPTION>
+          Upper confidence level (84%) of distance from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_gspphot_ob"
+             datatype="float"
+             ucd="phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction parameter from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction parameter from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction parameter from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ag_gspphot_ob"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in G band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ag_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in G band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ag_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in G band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abp_gspphot_ob"
+             datatype="float"
+             ucd="phys.absorption;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in BP band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abp_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in BP band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abp_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in BP band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arp_gspphot_ob"
+             datatype="float"
+             ucd="phys.absorption;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in RP band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arp_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in RP band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arp_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in RP band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="av_gspphot_ob"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in Johnson V band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="av_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in Johnson V band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="av_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in Johnson V band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aj_gspphot_ob"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in 2MASS J band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aj_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in 2MASS J band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aj_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in 2MASS J band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ah_gspphot_ob"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in 2MASS H band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ah_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in 2MASS H band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ah_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in 2MASS H band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aks_gspphot_ob"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in 2MASS Ks band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aks_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in 2MASS Ks band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aks_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in 2MASS Ks band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw1_gspphot_ob"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in WISE W1 band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw1_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in WISE W1 band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw1_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in WISE W1 band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw2_gspphot_ob"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in WISE W2 band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw2_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in WISE W2 band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw2_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in WISE W2 band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebpminrp_gspphot_ob"
+             datatype="float"
+             ucd="phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Reddening in BP minus RP colour from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebpminrp_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of reddening in BP minus RP colour from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebpminrp_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of reddening in BP minus RP colour from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebminv_gspphot_ob"
+             datatype="float"
+             ucd="phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Reddening in B minus V colour from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebminv_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of reddening in B minus V colour from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebminv_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of reddening in B minus V colour from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_g_gspphot_ob"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in G band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_g_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in G band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_g_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in G band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_j_gspphot_ob"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in 2MASS J band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_j_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_j_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_h_gspphot_ob"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in 2MASS H band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_h_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_h_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_ks_gspphot_ob"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_ks_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_ks_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w1_gspphot_ob"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in WISE W1 band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w1_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w1_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w2_gspphot_ob"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in WISE W2 band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w2_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w2_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_gspphot_ob"
+             datatype="float"
+             ucd="phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Radius from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Lower confidence level (16%) of radius from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Upper confidence level (84%) of radius from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_gspphot_ob"
+             datatype="float"
+             ucd="phys.size.radius"
+             unit="solMass">
+        <DESCRIPTION>
+          Mass from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solMass">
+        <DESCRIPTION>
+          Lower confidence level (16%) of mass from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solMass">
+        <DESCRIPTION>
+          Upper confidence level (84%) of mass from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="age_gspphot_ob"
+             datatype="float"
+             ucd="stat.value;time.age"
+             unit="Gyr">
+        <DESCRIPTION>
+          Age from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="age_gspphot_ob_lower"
+             datatype="float"
+             ucd="stat.value;time.age"
+             unit="Gyr">
+        <DESCRIPTION>
+          Lower confidence level (16%) of age from GSP-Phot Aeneas  for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="age_gspphot_ob_upper"
+             datatype="float"
+             ucd="stat.value;time.age"
+             unit="Gyr">
+        <DESCRIPTION>
+          Upper confidence level (84%) of age from GSP-Phot Aeneas for OB library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logposterior_gspphot_ob"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          mean log-posterior of MCMC of GSP-Phot Aeneas MCMC for OB library
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="loglikelihood_gspphot_ob"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          mean likelihood of MCMC of GSP-Phot Aeneas MCMC for OB library
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logpost_spread_gspphot_ob"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          maximum minus minimum of log-posterior throughout MCMC chain for OB library
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mcmcaccept_gspphot_ob"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          MCMC acceptance rate of GSP-Phot Aeneas MCMC for OB library
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspphot_a"
+             datatype="float"
+             ucd="phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Effective temperature from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Lower confidence level (16%) of effective temperature from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Upper confidence level (84%) of effective temperature from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspphot_a"
+             datatype="float"
+             ucd="phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Surface gravity from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Lower confidence level (16%) of surface gravity from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Upper confidence level (84%) of surface gravity from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_gspphot_a"
+             datatype="float"
+             ucd="phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Iron abundance from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Lower confidence level (16%) of iron abundance from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Upper confidence level (84%) of iron abundance from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_gspphot_a"
+             datatype="float"
+             ucd="pos.distance"
+             unit="pc">
+        <DESCRIPTION>
+          Distance from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;pos.distance"
+             unit="pc">
+        <DESCRIPTION>
+          Lower confidence level (16%) of distance from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;pos.distance"
+             unit="pc">
+        <DESCRIPTION>
+          Upper confidence level (84%) of distance from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_gspphot_a"
+             datatype="float"
+             ucd="phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction parameter from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction parameter from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="azero_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction parameter from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ag_gspphot_a"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in G band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ag_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in G band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ag_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in G band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abp_gspphot_a"
+             datatype="float"
+             ucd="phys.absorption;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in BP band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abp_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in BP band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abp_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in BP band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arp_gspphot_a"
+             datatype="float"
+             ucd="phys.absorption;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in RP band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arp_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in RP band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="arp_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in RP band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="av_gspphot_a"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in Johnson V band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="av_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in Johnson V band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="av_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in Johnson V band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aj_gspphot_a"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in 2MASS J band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aj_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in 2MASS J band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aj_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in 2MASS J band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ah_gspphot_a"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in 2MASS H band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ah_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in 2MASS H band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ah_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in 2MASS H band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aks_gspphot_a"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in 2MASS Ks band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aks_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in 2MASS Ks band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aks_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in 2MASS Ks band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw1_gspphot_a"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in WISE W1 band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw1_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in WISE W1 band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw1_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in WISE W1 band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw2_gspphot_a"
+             datatype="float"
+             ucd="phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction in WISE W2 band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw2_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of extinction in WISE W2 band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="aw2_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.absorption;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of extinction in WISE W2 band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebpminrp_gspphot_a"
+             datatype="float"
+             ucd="phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Reddening in BP minus RP colour from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebpminrp_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of reddening in BP minus RP colour from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebpminrp_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of reddening in BP minus RP colour from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebminv_gspphot_a"
+             datatype="float"
+             ucd="phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Reddening in B minus V colour from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebminv_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of reddening in B minus V colour from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ebminv_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phot.color.excess;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of reddening in B minus V colour from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_g_gspphot_a"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in G band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_g_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in G band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_g_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in G band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_j_gspphot_a"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in 2MASS J band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_j_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_j_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_h_gspphot_a"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in 2MASS H band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_h_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_h_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_ks_gspphot_a"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_ks_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_ks_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w1_gspphot_a"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in WISE W1 band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w1_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w1_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w2_gspphot_a"
+             datatype="float"
+             ucd="phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude in WISE W2 band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w2_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="absmag_w2_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.magAbs;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_gspphot_a"
+             datatype="float"
+             ucd="phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Radius from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Lower confidence level (16%) of radius from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Upper confidence level (84%) of radius from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_gspphot_a"
+             datatype="float"
+             ucd="phys.size.radius"
+             unit="solMass">
+        <DESCRIPTION>
+          Mass from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solMass">
+        <DESCRIPTION>
+          Lower confidence level (16%) of mass from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solMass">
+        <DESCRIPTION>
+          Upper confidence level (84%) of mass from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="age_gspphot_a"
+             datatype="float"
+             ucd="stat.value;time.age"
+             unit="Gyr">
+        <DESCRIPTION>
+          Age from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="age_gspphot_a_lower"
+             datatype="float"
+             ucd="stat.value;time.age"
+             unit="Gyr">
+        <DESCRIPTION>
+          Lower confidence level (16%) of age from GSP-Phot Aeneas  for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="age_gspphot_a_upper"
+             datatype="float"
+             ucd="stat.value;time.age"
+             unit="Gyr">
+        <DESCRIPTION>
+          Upper confidence level (84%) of age from GSP-Phot Aeneas for A library using BP/RP spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logposterior_gspphot_a"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          mean log-posterior of MCMC of GSP-Phot Aeneas MCMC for A library
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="loglikelihood_gspphot_a"
+             datatype="float"
+             ucd="stat.fit.goodness">
+        <DESCRIPTION>
+          mean likelihood of MCMC of GSP-Phot Aeneas MCMC for A library
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logpost_spread_gspphot_a"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          maximum minus minimum of log-posterior throughout MCMC chain for A library
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mcmcaccept_gspphot_a"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          MCMC acceptance rate of GSP-Phot Aeneas MCMC for A library
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

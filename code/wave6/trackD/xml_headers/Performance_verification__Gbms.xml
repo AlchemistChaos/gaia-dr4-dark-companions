@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="gbms">
+      <DESCRIPTION>
+        The catalogue produced by the GDR4 Performance Verification Paper `The bottom of the main sequence'.
+      </DESCRIPTION>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier (unique within a particular Data Release)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_lo_geo"
+             datatype="float"
+             ucd="pos.distance;stat.param"
+             unit="pc">
+        <DESCRIPTION>
+          Percentile 16 of the geometric distance posterior distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_med_geo"
+             datatype="float"
+             ucd="pos.distance;stat.param"
+             unit="pc">
+        <DESCRIPTION>
+          Percentile 50 of the geometric distance posterior distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_hi_geo"
+             datatype="float"
+             ucd="pos.distance;stat.param"
+             unit="pc">
+        <DESCRIPTION>
+          Percentile 84 of the geometric distance posterior distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_quality_index"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Output of the Random Forest classifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dens_wd"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability density of the White Dwarf model at the source location
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="corrected_excess_flux"
+             datatype="float"
+             ucd="phot.flux;arith.ratio">
+        <DESCRIPTION>
+          Corrected excess flux in the BP+RP bands compared to the G band flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="corrected_excess_flux_sigma"
+             datatype="float"
+             ucd="stat.stdev">
+        <DESCRIPTION>
+          Standard deviation of excess fluxes at the G band of the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mg_r_med_geo"
+             datatype="float"
+             ucd="phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Absolute magnitude of the source calculated using the median geometric distance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="x_lo_geo"
+             datatype="float"
+             ucd="pos.cartesian.x;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 16 of the Galactocentric cartesian X coordinate (geometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="x_med_geo"
+             datatype="float"
+             ucd="pos.cartesian.x;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 50 of the Galactocentric cartesian X coordinate (geometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="x_hi_geo"
+             datatype="float"
+             ucd="pos.cartesian.x;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 84 of the Galactocentric cartesian X coordinate (geometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="y_lo_geo"
+             datatype="float"
+             ucd="pos.cartesian.y;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 16 of the Galactocentric cartesian Y coordinate (geometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="y_med_geo"
+             datatype="float"
+             ucd="pos.cartesian.y;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 50 of the Galactocentric cartesian Y coordinate (geometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="y_hi_geo"
+             datatype="float"
+             ucd="pos.cartesian.y;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 84 of the Galactocentric cartesian Y coordinate (geometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_lo_geo"
+             datatype="float"
+             ucd="pos.cartesian.z;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 16 of the Galactocentric cartesian Z coordinate (geometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_med_geo"
+             datatype="float"
+             ucd="pos.cartesian.z;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 50 of the Galactocentric cartesian Z coordinate (geometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_hi_geo"
+             datatype="float"
+             ucd="pos.cartesian.z;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 84 of the Galactocentric cartesian Z coordinate (geometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dr3_source_id"
+             datatype="long"
+             ucd="meta.id.cross">
+        <DESCRIPTION>
+          GDR3 source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_uncertainty"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity uncertainty
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="nongaia_radial_velocity_origin"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.note">
+        <DESCRIPTION>
+          Origin of the radial velocity value (if not from Gaia DR4)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_lo_kinegeo"
+             datatype="float"
+             ucd="pos.distance;stat.param"
+             unit="pc">
+        <DESCRIPTION>
+          Percentile 16 of the kinegeometric distance posterior distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_med_kinegeo"
+             datatype="float"
+             ucd="pos.distance;stat.param"
+             unit="pc">
+        <DESCRIPTION>
+          Percentile 50 of the kinegeometric distance posterior distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="r_hi_kinegeo"
+             datatype="float"
+             ucd="pos.distance;stat.param"
+             unit="pc">
+        <DESCRIPTION>
+          Percentile 84 of the kinegeometric distance posterior distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vra_lo_kinegeo"
+             datatype="float"
+             ucd="pos.pm;pos.eq.ra;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 16 of the kinegeometric RA velocity  posterior distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vra_med_kinegeo"
+             datatype="float"
+             ucd="pos.pm;pos.eq.ra;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 50 of the kinegeometric RA velocity  posterior distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vra_hi_kinegeo"
+             datatype="float"
+             ucd="pos.pm;pos.eq.ra;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 84 of the kinegeometric RA velocity  posterior distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vdec_lo_kinegeo"
+             datatype="float"
+             ucd="pos.pm;pos.eq.dec;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 16 of the kinegeometric Dec velocity  posterior distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vdec_med_kinegeo"
+             datatype="float"
+             ucd="pos.pm;pos.eq.dec;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 50 of the kinegeometric Dec velocity  posterior distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vdec_hi_kinegeo"
+             datatype="float"
+             ucd="pos.pm;pos.eq.dec;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 84 of the kinegeometric Dec velocity  posterior distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rvra_corr_kinegeo"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Correlation between distance and RA velocity in the kinegeometric posterior
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rvdec_corr_kinegeo"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Correlation between distance and Dec velocity in the kinegeometric posterior
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vravdec_corr_kinegeo"
+             datatype="float"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Correlation between RA and Dec velocities in the kinegeometric posterior
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="x_lo_kinegeo"
+             datatype="float"
+             ucd="pos.cartesian.x;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 16 of the Galactocentric cartesian X coordinate (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="x_med_kinegeo"
+             datatype="float"
+             ucd="pos.cartesian.x;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 50 of the Galactocentric cartesian X coordinate (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="x_hi_kinegeo"
+             datatype="float"
+             ucd="pos.cartesian.x;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 84 of the Galactocentric cartesian X coordinate (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="y_lo_kinegeo"
+             datatype="float"
+             ucd="pos.cartesian.y;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 16 of the Galactocentric cartesian Y coordinate (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="y_med_kinegeo"
+             datatype="float"
+             ucd="pos.cartesian.y;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 50 of the Galactocentric cartesian Y coordinate (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="y_hi_kinegeo"
+             datatype="float"
+             ucd="pos.cartesian.y;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 84 of the Galactocentric cartesian Y coordinate (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_lo_kinegeo"
+             datatype="float"
+             ucd="pos.cartesian.z;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 16 of the Galactocentric cartesian Z coordinate (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_med_kinegeo"
+             datatype="float"
+             ucd="pos.cartesian.z;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 50 of the Galactocentric cartesian Z coordinate (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_hi_kinegeo"
+             datatype="float"
+             ucd="pos.cartesian.z;stat.param"
+             unit="kpc">
+        <DESCRIPTION>
+          Percentile 84 of the Galactocentric cartesian Z coordinate (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_lo"
+             datatype="float"
+             ucd="phys.veloc;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 16 of the Galactocentric cartesian U velocity (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_med"
+             datatype="float"
+             ucd="phys.veloc;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 50 of the Galactocentric cartesian U velocity (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_hi"
+             datatype="float"
+             ucd="phys.veloc;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 84 of the Galactocentric cartesian U velocity (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="v_lo"
+             datatype="float"
+             ucd="phys.veloc;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 16 of the Galactocentric cartesian V velocity (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="v_med"
+             datatype="float"
+             ucd="phys.veloc;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 50 of the Galactocentric cartesian V velocity (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="v_hi"
+             datatype="float"
+             ucd="phys.veloc;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 84 of the Galactocentric cartesian V velocity (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="w_lo"
+             datatype="float"
+             ucd="phys.veloc;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 16 of the Galactocentric cartesian W velocity (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="w_med"
+             datatype="float"
+             ucd="phys.veloc;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 50 of the Galactocentric cartesian W velocity (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="w_hi"
+             datatype="float"
+             ucd="phys.veloc;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 84 of the Galactocentric cartesian W velocity (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="v_tan_lo"
+             datatype="float"
+             ucd="phys.veloc.transverse;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 16 of the tangential velocity (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="v_tan_med"
+             datatype="float"
+             ucd="phys.veloc.transverse;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 50 of the tangential velocity (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="v_tan_hi"
+             datatype="float"
+             ucd="phys.veloc.transverse;stat.param"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Percentile 84 of the tangential velocity (kinegeometric posterior)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="banyan_best_group_prob"
+             datatype="float"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Probability of the most probable group in Banyan Sigma
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="banyan_best_hyp"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.note">
+        <DESCRIPTION>
+          Most probable Bayesian hypothesis from Banyan Sigma
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pericentric_distance"
+             datatype="float"
+             ucd="pos.distance"
+             unit="kpc">
+        <DESCRIPTION>
+          Galactic orbit pericentric distance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="apocentric_distance"
+             datatype="float"
+             ucd="pos.distance"
+             unit="kpc">
+        <DESCRIPTION>
+          Galactic orbit apocentric distance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="eccentricity"
+             datatype="float"
+             ucd="src.orbital.eccentricity">
+        <DESCRIPTION>
+          Galactic orbit eccentricity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_vertical_excursion"
+             datatype="float"
+             ucd="pos.distance"
+             unit="kpc">
+        <DESCRIPTION>
+          Maximum vertical excursion in Galactic orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_angular_momentum"
+             datatype="float"
+             ucd="phys.angMomentum"
+             unit="kpc.km.s**-1">
+        <DESCRIPTION>
+          Galactic  orbit mean angular momentum
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_jacobi_energy"
+             datatype="float"
+             ucd="phys.energy"
+             unit="km**2.s**-2">
+        <DESCRIPTION>
+          Mean Jacobi energy of the Galactic orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="e_max"
+             datatype="float"
+             ucd="phys.energy;stat.max"
+             unit="km**2.s**-2">
+        <DESCRIPTION>
+          Maximum energy of the orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="e_min"
+             datatype="float"
+             ucd="phys.energy;stat.min"
+             unit="km**2.s**-2">
+        <DESCRIPTION>
+          Minimum energy of the orbit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="abridged"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag for selecting sources in the abridged version of the catalogue
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="clean"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag for selecting sources in the clean version of the catalogue
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inconsistent_ap"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag set for sources with effective temperatures and surface gravities out of range
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="scan_angle_spurious"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag set for sources potentially affected by scan angle spurious signals
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="from_nss"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag set for sources from NSS tables
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

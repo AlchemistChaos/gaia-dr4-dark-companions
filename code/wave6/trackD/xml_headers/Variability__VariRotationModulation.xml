@@ -1,0 +1,760 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="vari_rotation_modulation">
+      <DESCRIPTION>
+        This table describes the solar-like stars with rotational modulation.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_segments"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_start_time"
+             datatype="double"
+             arraysize="*"
+             ucd="meta.dataset;time.start"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Times at which segments start
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_end_time"
+             datatype="double"
+             arraysize="*"
+             ucd="meta.dataset;time.end"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Times at which segments end
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_colour_mag_intercept"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Colour-Magnitude Intercept in segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_colour_mag_intercept_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;stat.fit.param">
+        <DESCRIPTION>
+          Colour-Magnitude Intercept uncertainty in segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_colour_mag_slope"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Colour-Magnitude Slope in segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_colour_mag_slope_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;stat.fit.param">
+        <DESCRIPTION>
+          Colour-Magnitude Slope uncertainty in segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_correlation_coefficient"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Correlation coefficient in segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_correlation_significance"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Correlation coefficient significance in segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_outliers"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of outliers
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="outliers_time"
+             datatype="double"
+             arraysize="*"
+             ucd="meta.dataset;time"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d">
+        <DESCRIPTION>
+          Times at which outliers occurs
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rotation_period"
+             datatype="double"
+             arraysize="*"
+             ucd="phys.veloc.rotat;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Rotation period in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rotation_period_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;phys.veloc.rotat;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Rotation period uncertainty in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rotation_period_fap"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          FAP on rotation period in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="best_rotation_period"
+             datatype="double"
+             ucd="phys.veloc.rotat;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Best rotation period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="best_rotation_period_error"
+             datatype="float"
+             ucd="stat.error;phys.veloc.rotat;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Error on best rotation period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="best_rotation_period_fap"
+             datatype="double"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          Fap associated with the best rotation period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_valid_segments"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of segments considered valid for deriving the best rotation period
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_fit_amplitude"
+             datatype="float"
+             ucd="phot.mag;stat.min"
+             unit="mag">
+        <DESCRIPTION>
+          Minimum amplitude among all sinusoids fitted to individual segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_fit_amplitude"
+             datatype="float"
+             ucd="phot.mag;stat.max"
+             unit="mag">
+        <DESCRIPTION>
+          Maximum amplitude among all sinusoids fitted to individual segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mean_fit_amplitude"
+             datatype="float"
+             ucd="phot.mag;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Mean amplitude among all sinusoids fitted to individual segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_chi_square"
+             datatype="float"
+             ucd="stat.fit.chi2;stat.min">
+        <DESCRIPTION>
+          Minimum value of the chi-square statistics among all segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_chi_square"
+             datatype="float"
+             ucd="stat.fit.chi2;stat.max">
+        <DESCRIPTION>
+          Maximum value of the chi-square statistics  among all valid segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_phase_coverage"
+             datatype="float"
+             ucd="time.phase;stat.min">
+        <DESCRIPTION>
+          Minimum phase coverage among all valid segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_phase_coverage"
+             datatype="float"
+             ucd="time.phase;stat.max">
+        <DESCRIPTION>
+          Maximum phase coverage among all valid segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="min_residuals_over_amplitude"
+             datatype="float"
+             ucd="stat.fit.residual;stat.min">
+        <DESCRIPTION>
+          Minimum value of residuals over amplitude among all valid segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_residuals_over_amplitude"
+             datatype="float"
+             ucd="stat.fit.residual;stat.max">
+        <DESCRIPTION>
+          Maximum value of residuals over amplitude among all valid segments
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_g_unspotted"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          The unspotted G mags in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_g_unspotted_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          The unspotted G mag uncertainties in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_unspotted"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          The unspotted BP mag in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_unspotted_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          The unspotted BP mag uncertainties in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rp_unspotted"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          The unspotted RP mag in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rp_unspotted_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          The unspotted RP mag uncertainties in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_unspotted"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Unspotted G mag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_unspotted_error"
+             datatype="float"
+             ucd="stat.error;em.opt;phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          Unspotted G mag uncertainty
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_unspotted"
+             datatype="float"
+             ucd="phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Unspotted BP mag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_unspotted_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Unspotted BP mag uncertainty
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_unspotted"
+             datatype="float"
+             ucd="phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Unspotted RP mag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_unspotted_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Unspotted RP mag uncertainty
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_g_cos_term"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param"
+             unit="mag">
+        <DESCRIPTION>
+          Coefficient of cosine term of linear fit in segment in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_g_cos_term_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Errors on cosine terms in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_g_sin_term"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param"
+             unit="mag">
+        <DESCRIPTION>
+          Coefficient of sine term of linear fit in segment in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_g_sin_term_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Errors on sine terms in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_g_a0_term"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param"
+             unit="mag">
+        <DESCRIPTION>
+          Constant term (A0) of linear fit in segment in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_g_a0_term_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Errors on constant terms in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_cos_term"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param"
+             unit="mag">
+        <DESCRIPTION>
+          Coefficient of cosine term of linear fit in segment in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_cos_term_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Errors on cosine terms in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_sin_term"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param"
+             unit="mag">
+        <DESCRIPTION>
+          Coefficient of sine term of linear fit in segment in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_sin_term_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Errors on sine terms in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_a0_term"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param"
+             unit="mag">
+        <DESCRIPTION>
+          Constant term (A0) of linear fit in segment in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_a0_term_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Errors on constant terms in the BP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rp_cos_term"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param"
+             unit="mag">
+        <DESCRIPTION>
+          Coefficient of cosine term of linear fit in segment in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rp_cos_term_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Errors on cosine terms in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rp_sin_term"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param"
+             unit="mag">
+        <DESCRIPTION>
+          Coefficient of sine term of linear fit in segment in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rp_sin_term_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Errors on sine terms in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rp_a0_term"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param"
+             unit="mag">
+        <DESCRIPTION>
+          Constant term (A0) of linear fit in segment in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rp_a0_term_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Errors on constant terms in the RP band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_g_activity_index"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Activity Index in segment (computed in G band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_g_activity_index_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          error on Activity index in segment (computed in G band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_activity_index"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Activity Index in segment (computed in BP band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_activity_index_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          error on Activity index in segment (computed in BP band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rp_activity_index"
+             datatype="float"
+             arraysize="*"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Activity Index in segment (computed in RP band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rp_activity_index_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          error on Activity index in segment (computed in RP band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_activity_index_g"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          The maximum Activity Index in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_activity_index_g_error"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Error on maximum activity index in the G band
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_rp_corr_coeff"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.correlation">
+        <DESCRIPTION>
+          Pearson coefficient between BP and RP in segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_rp_corr_signif"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Significance associated with Pearson coefficient
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_rp_intercept"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param"
+             unit="mag">
+        <DESCRIPTION>
+          Intercept of regression fit of RP vs BP magnitudes in the segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_rp_intercept_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error"
+             unit="mag">
+        <DESCRIPTION>
+          Error on intercept of regression fit of RP vs BP magnitudes in the segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_rp_slope"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Slope of regression fit of RP vs BP magnitudes in the segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_rp_slope_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Error on slope of regression fit of RP vs BP magnitudes in the segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_model_reference_time"
+             datatype="double"
+             arraysize="*"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Time used as reference time for the period search procedure in the segment
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_g_chi_square"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Array of chisquares for linear models (G band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_bp_chi_square"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Array of chisquares for linear models (BP band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="segments_rp_chi_square"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Array of chisquares for linear models (RP band)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cycle_period"
+             datatype="float"
+             ucd="time.period"
+             unit="d">
+        <DESCRIPTION>
+          Period of the stellar cycle
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cycle_period_error"
+             datatype="float"
+             ucd="stat.error;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Error associated with the period from the stellar cycle
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="cycle_period_fap"
+             datatype="double"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          FAP associated with the period from the stellar cycle
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_period"
+             datatype="float"
+             ucd="time.period"
+             unit="d">
+        <DESCRIPTION>
+          Period detected in the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_period_error"
+             datatype="float"
+             ucd="stat.error;time.period"
+             unit="d">
+        <DESCRIPTION>
+          Error associated with the period from the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_period_fap"
+             datatype="double"
+             ucd="stat.probability">
+        <DESCRIPTION>
+          FAP associated with period from the radial velocity time series
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

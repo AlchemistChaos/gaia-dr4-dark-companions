@@ -1,0 +1,11 @@
+{
+  "elapsed_s": 3.2,
+  "n_total_short_nss_hgca": 11047,
+  "n_main_short_nss_hgca": 10774,
+  "n_reliable_plx": 5601,
+  "n_snr_net_gt10": 633,
+  "n_dv_net_gt3": 66,
+  "n_clean_no_wds5_mult_compact": 44,
+  "n_zero_wds15": 40,
+  "n_clean_chord_ge2": 44
+}

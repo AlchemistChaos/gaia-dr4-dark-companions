@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="onboard_sso_af_detection">
+      <DESCRIPTION>
+        Astrometric data of solar system objects, extrated from the onboard detection table for AF/XP, and completed with the informaition required to exploit them. The epoch astrometry presented here has is based on a preliminary attitude, whose uncertainty dominates the measurement errors. Special cases: Pluto/Charon and Kalliope/linus are separately identified at IAU number 134340 and 22; bundles for unmatched sources have empty denomination and their number does not correspond to the MPC convention.
+      </DESCRIPTION>
+      <FIELD name="number_mp"
+             datatype="long"
+             ucd="meta.id.cross">
+        <DESCRIPTION>
+          Source number following MPC conventions
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="type"
+             datatype="int"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Object type
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="denomination"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id.cross">
+        <DESCRIPTION>
+          object name
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="transit_id"
+             datatype="long"
+             ucd="meta.id.cross">
+        <DESCRIPTION>
+          Transit Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fov"
+             datatype="int"
+             ucd="instr.tel;instr.fov">
+        <DESCRIPTION>
+          Field of view
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch"
+             datatype="double"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          TCB epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra"
+             datatype="double"
+             ucd="pos.eq.ra"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          right ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec"
+             datatype="double"
+             ucd="pos.eq.dec"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="approx_g_mag"
+             datatype="double"
+             ucd="phot.mag"
+             unit="mag">
+        <DESCRIPTION>
+          approximate G magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="x_gaia_geocentric"
+             datatype="double"
+             ucd="pos.cartesian.x;pos.geocentric"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="AU">
+        <DESCRIPTION>
+          Geocentric x position of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="y_gaia_geocentric"
+             datatype="double"
+             ucd="pos.cartesian.y;pos.geocentric"
+             utype="stc:AstroCoords.Position3D.Value3.C2"
+             unit="AU">
+        <DESCRIPTION>
+          Geocentric y position of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_gaia_geocentric"
+             datatype="double"
+             ucd="pos.cartesian.z;pos.geocentric"
+             utype="stc:AstroCoords.Position3D.Value3.C3"
+             unit="AU">
+        <DESCRIPTION>
+          Geocentric z position of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vx_gaia_geocentric"
+             datatype="double"
+             ucd="phys.veloc;pos.geocentric;pos.cartesian.x"
+             utype="stc:AstroCoords.Velocity3D.Value3.C1"
+             unit="AU.d**-1">
+        <DESCRIPTION>
+          Geocentric x velocity of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vy_gaia_geocentric"
+             datatype="double"
+             ucd="phys.veloc;pos.geocentric;pos.cartesian.y"
+             utype="stc:AstroCoords.Velocity3D.Value3.C2"
+             unit="AU.d**-1">
+        <DESCRIPTION>
+          Geocentric y velocity of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vz_gaia_geocentric"
+             datatype="double"
+             ucd="phys.veloc;pos.geocentric;pos.cartesian.z"
+             utype="stc:AstroCoords.Velocity3D.Value3.C3"
+             unit="AU.d**-1">
+        <DESCRIPTION>
+          Geocentric z velocity of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

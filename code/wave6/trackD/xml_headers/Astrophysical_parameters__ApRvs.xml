@@ -1,0 +1,842 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="ap_rvs">
+      <DESCRIPTION>
+        This table contains the astrophysical parameters of stars derived from mean RVS spectra by GSP-Spec and FLAME as part of the Apsis processing chain.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec_calib"
+             datatype="float"
+             ucd="phys.temperature.effective;stat.median"
+             unit="K">
+        <DESCRIPTION>
+          Calibrated effective temperature from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec_lower_calib"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Calibrated 16th percentile of effective temperature from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec_upper_calib"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Calibrated 84th percentile of effective temperature from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec_calib"
+             datatype="float"
+             ucd="phys.gravity;stat.median"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Calibrated  logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec_lower_calib"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Calibrated 16th percentile of the logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec_upper_calib"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Calibrated 84th percentile of the logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated global metallicity [M/H] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec_lower_calib"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of global metallicity [M/H] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec_upper_calib"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of global metallicity [M/H] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec_calib"
+             datatype="float"
+             ucd="phys.abund;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated abundance of alpha-elements [alpha/Fe] with respect to iron from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec_lower_calib"
+             datatype="float"
+             ucd="stat.value;phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 16th percentile of [alpha/Fe] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec_upper_calib"
+             datatype="float"
+             ucd="stat.value;phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          Calibrated 84th percentile of [alpha/Fe] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec"
+             datatype="float"
+             ucd="phys.temperature.effective;stat.median"
+             unit="K">
+        <DESCRIPTION>
+          Effective temperature from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          16th percentile of effective temperature from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          84th percentile of effective temperature from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec"
+             datatype="float"
+             ucd="phys.gravity;stat.median"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          16th percentile of the logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          84th percentile of the logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Global metallicity [M/H] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of global metallicity [M/H] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of global metallicity [M/H] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec"
+             datatype="float"
+             ucd="phys.abund;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of alpha-elements [alpha/Fe] with respect to iron from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of [alpha/Fe] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of [alpha/Fe] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_gspspec"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.median"
+             unit="'dex'">
+        <DESCRIPTION>
+          Global iron abundance [Fe/H] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_gspspec_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          16th percentile of global iron abundance [Fe/H] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh_gspspec_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          84th percentile of global iron abundance [Fe/H] from GSP-Spec MatisseGauguin using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_gspspec"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Catalogue flags for GSP-Spec MatisseGauguin
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logchisq_gspspec"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Logarithm of the goodness-of-fit for the GSP-Spec MatisseGauguin parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="contpolyfit0_gspspec"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Independent term of the continuum normalization polynomial used by GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="contpolyfit1_gspspec"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Coefficient of the first degree term in the continuum normalization polynomial used by GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="contpolyfit2_gspspec"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Coefficient of the second degree term in the continuum normalization polynomial used by GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="contpolyfit3_gspspec"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Coefficient of the third degree term in the continuum normalization polynomial used by GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="contpolyfit4_gspspec"
+             datatype="float"
+             ucd="stat.fit.param">
+        <DESCRIPTION>
+          Coefficient of the fourth degree term in the continuum normalization polynomial used by GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_flame_spec"
+             datatype="float"
+             ucd="phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Radius of the star from FLAME using effective temperature from GSP-Spec and luminosity from FLAME
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_flame_spec_lower"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Lower confidence level (16%) of FLAME radius
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radius_flame_spec_upper"
+             datatype="float"
+             ucd="stat.value;phys.size.radius"
+             unit="solRad">
+        <DESCRIPTION>
+          Upper confidence level (84%) of FLAME radius
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lum_flame_spec"
+             datatype="float"
+             ucd="phys.luminosity"
+             unit="solLum">
+        <DESCRIPTION>
+          Luminosity of the star from FLAME using G band magnitude, extinction, parallax and a bolometric correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lum_flame_spec_lower"
+             datatype="float"
+             ucd="stat.value;phys.luminosity"
+             unit="solLum">
+        <DESCRIPTION>
+          Lower confidence level (16%) of FLAME luminosity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lum_flame_spec_upper"
+             datatype="float"
+             ucd="stat.value;phys.luminosity"
+             unit="solLum">
+        <DESCRIPTION>
+          Upper confidence level (84%) of FLAME luminosity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_flame_spec"
+             datatype="float"
+             ucd="phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Mass of the star from FLAME using stellar models, the FLAME luminosity and GSP-Spec parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_flame_spec_lower"
+             datatype="float"
+             ucd="stat.value;phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Lower confidence level (16%) of FLAME mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mass_flame_spec_upper"
+             datatype="float"
+             ucd="stat.value;phys.mass"
+             unit="solMass">
+        <DESCRIPTION>
+          Upper confidence level (84%) of FLAME mass
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="age_flame_spec"
+             datatype="float"
+             ucd="time.age"
+             unit="Gyr">
+        <DESCRIPTION>
+          Age of the star from FLAME using stellar models, see FLAME mass for details
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="age_flame_spec_lower"
+             datatype="float"
+             ucd="stat.value;time.age"
+             unit="Gyr">
+        <DESCRIPTION>
+          Lower confidence level (16%) of FLAME age
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="age_flame_spec_upper"
+             datatype="float"
+             ucd="stat.value;time.age"
+             unit="Gyr">
+        <DESCRIPTION>
+          Upper confidence level (84%) of FLAME age
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_flame_spec"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Flag indicating quality of parameters from FLAME
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="evolstage_flame_spec"
+             datatype="float"
+             ucd="src.class;time.phase">
+        <DESCRIPTION>
+          Evolutionary stage of the star from FLAME using stellar models, see FLAME mass for details
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="evolstage_flame_spec_lower"
+             datatype="float"
+             ucd="stat.value;time.phase">
+        <DESCRIPTION>
+          Lower confidence level (16%) of the FLAME evolutionary stage
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="evolstage_flame_spec_upper"
+             datatype="float"
+             ucd="stat.value;time.phase">
+        <DESCRIPTION>
+          Upper confidence level (84%) of the FLAME evolutionary stage
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gravredshift_flame_spec"
+             datatype="float"
+             ucd="src.redshift"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity correction due to the gravitational redshift from FLAME using GSP-Spec logg and FLAME radius
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gravredshift_flame_spec_lower"
+             datatype="float"
+             ucd="stat.value;src.redshift"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Lower confidence level (16%) of the FLAME parameter gravredshift
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="gravredshift_flame_spec_upper"
+             datatype="float"
+             ucd="stat.value;src.redshift"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Upper confidence level (84%) of the FLAME parameter gravredshift
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bc_flame_spec"
+             datatype="float"
+             ucd="phot.mag.bc"
+             unit="mag">
+        <DESCRIPTION>
+          Bolometric correction applied to derive the FLAME luminosity using GSP-Spec parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bc_flame_spec_lower"
+             datatype="float"
+             ucd="phot.mag.bc"
+             unit="mag">
+        <DESCRIPTION>
+          Lower confidence level (16%) of the FLAME bolometric correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bc_flame_spec_upper"
+             datatype="float"
+             ucd="phot.mag.bc"
+             unit="mag">
+        <DESCRIPTION>
+          Upper confidence level (84%) of the FLAME bolometric correction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_flame_model_spec"
+             datatype="float"
+             ucd="phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Model metallicity from FLAME using stellar models, see FLAME mass for details
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_flame_model_spec_lower"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.value"
+             unit="'dex'">
+        <DESCRIPTION>
+          Lower confidence level (16%) of the model metallicity from FLAME
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_flame_model_spec_upper"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.value"
+             unit="'dex'">
+        <DESCRIPTION>
+          Upper confidence level (84%) of the model metallicity from FLAME
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_flame_model_spec"
+             datatype="float"
+             ucd="phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Model surface gravity from FLAME
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_flame_model_spec_lower"
+             datatype="float"
+             ucd="phys.gravity;stat.value"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Lower confidence level (16%) of the model surface gravity from FLAME
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_flame_model_spec_upper"
+             datatype="float"
+             ucd="phys.gravity;stat.value"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Upper confidence level (84%) of the model surface gravity from FLAME
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_flame_model_spec"
+             datatype="float"
+             ucd="phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Model effective temperature from FLAME
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_flame_model_spec_lower"
+             datatype="float"
+             ucd="phys.temperature.effective;stat.value"
+             unit="K">
+        <DESCRIPTION>
+          Lower confidence level (16%) of the model effective temperature from FLAME
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_flame_model_spec_upper"
+             datatype="float"
+             ucd="phys.temperature.effective;stat.value"
+             unit="K">
+        <DESCRIPTION>
+          Upper confidence level (84%) of the model effective temperature from FLAME
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lum_flame_model_spec"
+             datatype="float"
+             ucd="phys.luminosity.fun"
+             unit="solLum">
+        <DESCRIPTION>
+          Model luminosity from FLAME
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lum_flame_model_spec_lower"
+             datatype="float"
+             ucd="phys.luminosity.fun;stat.value"
+             unit="solLum">
+        <DESCRIPTION>
+          Lower confidence level (16%) of the model luminosity from FLAME
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="lum_flame_model_spec_upper"
+             datatype="float"
+             ucd="phys.luminosity.fun;stat.value"
+             unit="solLum">
+        <DESCRIPTION>
+          Upper confidence level (84%) of the model luminosity from FLAME
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logposterior_flame_spec"
+             datatype="float"
+             ucd="stat.param;stat.median">
+        <DESCRIPTION>
+          Median log-posterior of the MCMC samples from FLAME inference on model parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec_ann"
+             datatype="float"
+             ucd="phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Effective temperature from GSP-Spec ANN using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec_ann_lower"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Lower confidence level (16%) of effective temperature from GSP-Spec ANN using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec_ann_upper"
+             datatype="float"
+             ucd="stat.value;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Upper confidence level (84%) of effective temperature from GSP-Spec ANN using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec_ann"
+             datatype="float"
+             ucd="phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Surface gravity from GSP-Spec ANN using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec_ann_lower"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Lower confidence level (16%) of surface gravity from GSP-Spec ANN using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec_ann_upper"
+             datatype="float"
+             ucd="stat.value;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Upper confidence level (84%) of surface gravity from GSP-Spec ANN using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec_ann"
+             datatype="float"
+             ucd="phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          Global metallicity from GSP-Spec ANN using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec_ann_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          Lower confidence level (16%) of global metallicity from GSP-Spec ANN using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec_ann_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          Upper confidence level (84%) of global metallicity  from GSP-Spec ANN using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec_ann"
+             datatype="float"
+             ucd="phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          Abundance of alpha-elements with respect to iron from GSP-Spec ANN using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec_ann_lower"
+             datatype="float"
+             ucd="stat.value;phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          Lower confidence level (16%) of [alpha/Fe] from GSP-Spec ANN using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec_ann_upper"
+             datatype="float"
+             ucd="stat.value;phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          Upper confidence level (84%) of [alpha/Fe] from GSP-Spec ANN using RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logchisq_gspspec_ann"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Logarithm of the goodness-of-fit for the GSP-Spec ANN parameters
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flags_gspspec_ann"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Catalogue flags for GSP-Spec ANN
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.temperature.effective;stat.mean"
+             unit="K">
+        <DESCRIPTION>
+          Mean effective temperature from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Standard deviation of the effective temperature from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.gravity;stat.mean"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Mean logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Standard deviation of the logarithm of the stellar surface gravity from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund.Fe;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean global metallicity [M/H] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of the global metallicity from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="mh_gspspec_epoch_ntransits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of transits used in the computation of the mean metallicity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.abund;stat.mean"
+             unit="'dex'">
+        <DESCRIPTION>
+          Mean abundance of [alpha/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.abund"
+             unit="'dex'">
+        <DESCRIPTION>
+          Standard deviation of [alpha/Fe] from GSP-Spec MatisseGauguin using epoch RVS spectra and Monte Carlo realisations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="alphafe_gspspec_epoch_ntransits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of transits used in the computation of the mean [alpha/Fe]
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_gspspec_epoch_mean"
+             datatype="float"
+             ucd="phys.veloc;stat.mean"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Mean radial velocity from GSP-Spec using epoch RVS spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rv_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.stdev;phys.veloc"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Standard deviation of the radial velocity of the epoch RVS spectra measured by GSP-Spec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logchisq_gspspec_epoch_mean"
+             datatype="float"
+             ucd="stat.fit.chi2;stat.mean">
+        <DESCRIPTION>
+          Mean logarithm of the goodness-of-fit for the GSP-Spec MatisseGauguin parameters from epoch spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logchisq_gspspec_epoch_std"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Standard deviation of the logarithm of the goodness-of-fit for the GSP-Spec MatisseGauguin parameters from epoch spectra
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

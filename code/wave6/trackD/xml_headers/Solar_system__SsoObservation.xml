@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="sso_observation">
+      <DESCRIPTION>
+        Solar System object observations. Each table line contains data obtained during the transit of the source on a single CCD, during a single transit. The corresponding epoch is provided. Data not varying within the transit are repeated identically for all single observations of that transit.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="transit_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Transit Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="observation_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Observation Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="fov"
+             datatype="int"
+             ucd="instr.tel;instr.fov">
+        <DESCRIPTION>
+          Field of view
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch"
+             datatype="double"
+             ucd="time.epoch"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Gaiacentric epoch TCB(Gaia)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch_error"
+             datatype="double"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Error in Gaiacentric epoch
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="epoch_utc"
+             datatype="double"
+             ucd="time.epoch"
+             utype="stc.AstroCoords.Time.TimeInstant"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Gaiacentric TCB epoch converted to UTC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra"
+             datatype="double"
+             ucd="pos.eq.ra"
+             utype="stc:AstroCoords.Position2D.Value2.C1"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Right ascension of the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec"
+             datatype="double"
+             ucd="pos.eq.dec"
+             utype="stc:AstroCoords.Position2D.Value2.C2"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Declination of the source
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_error_systematic"
+             datatype="double"
+             ucd="stat.error;pos.eq.ra"
+             utype="stc:AstroCoords.Position2D.Error2.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of right ascension, systematic
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_error_systematic"
+             datatype="double"
+             ucd="stat.error;pos.eq.dec"
+             utype="stc:AstroCoords.Position2D.Error2.C2"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of declination, systematic
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_dec_correlation_systematic"
+             datatype="double"
+             ucd="stat.correlation;pos.eq">
+        <DESCRIPTION>
+          Correlation of ra and dec errors, systematic
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_error_random"
+             datatype="double"
+             ucd="stat.error;pos.eq.ra"
+             utype="stc:AstroCoords.Position2D.Error2.C1"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of right ascension, random
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_error_random"
+             datatype="double"
+             ucd="stat.error;pos.eq.dec"
+             utype="stc:AstroCoords.Position2D.Error2.C2"
+             unit="mas">
+        <DESCRIPTION>
+          Standard error of declination, random
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_dec_correlation_random"
+             datatype="double"
+             ucd="stat.correlation;pos.eq">
+        <DESCRIPTION>
+          Correlation of ra and dec errors, random
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_mag"
+             datatype="double"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Calibrated G mag
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_mag_reduced"
+             datatype="double"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Magnitudes reduced at unit distance for the transit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_flux"
+             datatype="double"
+             ucd="phot.mag;stat.mean"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Average calibrated G flux for the transit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="g_flux_error"
+             datatype="double"
+             ucd="stat.error;phot.flux"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Error on the G flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Integrated BP flux value of the transit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Error on the integrated BP flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Integrated RP flux value of the transit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Error on the integrated RP flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bp_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Integrated BP magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="rp_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Integrated RP magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="x_gaia"
+             datatype="double"
+             ucd="pos.cartesian.x;pos.barycenter"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="AU">
+        <DESCRIPTION>
+          Barycentric x position of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="y_gaia"
+             datatype="double"
+             ucd="pos.cartesian.y;pos.barycenter"
+             utype="stc:AstroCoords.Position3D.Value3.C2"
+             unit="AU">
+        <DESCRIPTION>
+          Barycentric y position of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_gaia"
+             datatype="double"
+             ucd="pos.cartesian.z;pos.barycenter"
+             utype="stc:AstroCoords.Position3D.Value3.C3"
+             unit="AU">
+        <DESCRIPTION>
+          Barycentric z position of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vx_gaia"
+             datatype="double"
+             ucd="phys.veloc;pos.barycenter;pos.cartesian.x"
+             utype="stc:AstroCoords.Velocity3D.Value3.C1"
+             unit="AU.d**-1">
+        <DESCRIPTION>
+          Barycentric x velocity of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vy_gaia"
+             datatype="double"
+             ucd="phys.veloc;pos.barycenter;pos.cartesian.y"
+             utype="stc:AstroCoords.Velocity3D.Value3.C2"
+             unit="AU.d**-1">
+        <DESCRIPTION>
+          Barycentric y velocity of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vz_gaia"
+             datatype="double"
+             ucd="phys.veloc;pos.barycenter;pos.cartesian.z"
+             utype="stc:AstroCoords.Velocity3D.Value3.C3"
+             unit="AU.d**-1">
+        <DESCRIPTION>
+          Barycentric z velocity of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="x_gaia_geocentric"
+             datatype="double"
+             ucd="pos.cartesian.x;pos.geocentric"
+             utype="stc:AstroCoords.Position3D.Value3.C1"
+             unit="AU">
+        <DESCRIPTION>
+          Geocentric x position of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="y_gaia_geocentric"
+             datatype="double"
+             ucd="pos.cartesian.y;pos.geocentric"
+             utype="stc:AstroCoords.Position3D.Value3.C2"
+             unit="AU">
+        <DESCRIPTION>
+          Geocentric y position of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="z_gaia_geocentric"
+             datatype="double"
+             ucd="pos.cartesian.z;pos.geocentric"
+             utype="stc:AstroCoords.Position3D.Value3.C3"
+             unit="AU">
+        <DESCRIPTION>
+          Geocentric z position of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vx_gaia_geocentric"
+             datatype="double"
+             ucd="phys.veloc;pos.geocentric;pos.cartesian.x"
+             utype="stc:AstroCoords.Velocity3D.Value3.C1"
+             unit="AU.d**-1">
+        <DESCRIPTION>
+          Geocentric x velocity of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vy_gaia_geocentric"
+             datatype="double"
+             ucd="phys.veloc;pos.geocentric;pos.cartesian.y"
+             utype="stc:AstroCoords.Velocity3D.Value3.C2"
+             unit="AU.d**-1">
+        <DESCRIPTION>
+          Geocentric y velocity of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="vz_gaia_geocentric"
+             datatype="double"
+             ucd="phys.veloc;pos.geocentric;pos.cartesian.z"
+             utype="stc:AstroCoords.Velocity3D.Value3.C3"
+             unit="AU.d**-1">
+        <DESCRIPTION>
+          Geocentric z velocity of Gaia
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="position_angle_scan"
+             datatype="double"
+             ucd="pos.posAng"
+             unit="deg">
+        <DESCRIPTION>
+          Position angle of the scanning direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phase_angle"
+             datatype="float"
+             ucd="pos.phaseAng"
+             unit="deg">
+        <DESCRIPTION>
+          Phase angle
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_outcome_ccd"
+             datatype="long"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Result of processing the CCDs
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="astrometric_outcome_transit"
+             datatype="long"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Result of processing the transit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="spectrophotometric_outcome_transit"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Information on the use of the transit in BP and RP
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="level_of_confidence"
+             datatype="int"
+             ucd="stat.likelihood">
+        <DESCRIPTION>
+          Level of confidence of the identification
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_orbit_residual"
+             datatype="double"
+             ucd="stat.fit.residual"
+             unit="mas">
+        <DESCRIPTION>
+          Position residual with respect to orbital fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_orbit_residual"
+             datatype="double"
+             ucd="stat.fit.residual"
+             unit="mas">
+        <DESCRIPTION>
+          Position residual with respect to orbital fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="al_orbit_residual"
+             datatype="double"
+             ucd="stat.fit.residual"
+             unit="mas">
+        <DESCRIPTION>
+          Position residual with respect to orbital fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ac_orbit_residual"
+             datatype="double"
+             ucd="stat.fit.residual"
+             unit="mas">
+        <DESCRIPTION>
+          Position residual with respect to orbital fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_rejected_by_fit"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag that indicates rejection of the observation in orbital fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="angular_size"
+             datatype="double"
+             ucd="phys.angSize"
+             unit="pixel">
+        <DESCRIPTION>
+          Gaiacentric angular size
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="angular_size_error"
+             datatype="double"
+             ucd="stat.error;phys.angSize"
+             unit="pixel">
+        <DESCRIPTION>
+          Gaiacentric angular size error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="al_pos_info"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Image parameters determination source model in along-scan direction
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ac_pos_info"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Image parameters determination source model in across-scan direction
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

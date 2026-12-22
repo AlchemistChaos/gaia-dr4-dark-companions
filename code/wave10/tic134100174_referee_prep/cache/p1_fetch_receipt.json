@@ -1,0 +1,114 @@
+{
+  "tpfs": {
+    "sec9": {
+      "sector": 9,
+      "method": "hlsp_tess_spoc_tp",
+      "files": [
+        {
+          "path": "code/wave10/tic134100174_referee_prep/cache/tic134100174_s0009_spoc_tp.fits",
+          "url": "https://archive.stsci.edu/hlsps/tess-spoc/s0009/target/0000/0001/3410/0174/hlsp_tess-spoc_tess_phot_0000000134100174-s0009_tess_v1_tp.fits",
+          "size_mb": 3.004,
+          "n_ext": 4,
+          "ext_names": [
+            "PRIMARY",
+            "PIXELS",
+            "APERTURE",
+            "TARGET COSMIC RAY"
+          ],
+          "n_cad": 1211,
+          "flux_shape": [
+            1211,
+            11,
+            11
+          ],
+          "has_wcs": true
+        }
+      ],
+      "hlsp_dir_listing": {
+        "tp": [
+          "hlsp_tess-spoc_tess_phot_0000000134100174-s0009_tess_v1_tp.fits"
+        ],
+        "lc": [
+          "hlsp_tess-spoc_tess_phot_0000000134100174-s0009_tess_v1_lc.fits"
+        ]
+      }
+    },
+    "sec63": {
+      "sector": 63,
+      "method": "hlsp_tess_spoc_tp",
+      "files": [
+        {
+          "path": "code/wave10/tic134100174_referee_prep/cache/tic134100174_s0063_spoc_tp.fits",
+          "url": "https://archive.stsci.edu/hlsps/tess-spoc/s0063/target/0000/0001/3410/0174/hlsp_tess-spoc_tess_phot_0000000134100174-s0063_tess_v1_tp.fits",
+          "size_mb": 28.1,
+          "n_ext": 4,
+          "ext_names": [
+            "PRIMARY",
+            "PIXELS",
+            "APERTURE",
+            "TARGET COSMIC RAY"
+          ],
+          "n_cad": 11463,
+          "flux_shape": [
+            11463,
+            11,
+            11
+          ],
+          "has_wcs": true
+        }
+      ],
+      "hlsp_dir_listing": {
+        "tp": [
+          "hlsp_tess-spoc_tess_phot_0000000134100174-s0063_tess_v1_tp.fits"
+        ],
+        "lc": [
+          "hlsp_tess-spoc_tess_phot_0000000134100174-s0063_tess_v1_lc.fits"
+        ]
+      }
+    }
+  },
+  "archival_photometry": {
+    "vizier_acvs_II_264": [],
+    "asas3_ids_found": [
+      "045914-6935.7",
+      "045914-6935.8",
+      "045914-6936.0"
+    ],
+    "asas3_downloaded": {
+      "asas_id": "045914-6935.7",
+      "path": "code/wave10/tic134100174_referee_prep/cache/asas3_045914-6935.7.parquet",
+      "n_obs": 695,
+      "n_grade_AB": 608,
+      "hjd_min": 2451868.69967,
+      "hjd_max": 2455166.66251,
+      "med_mag2": 11.5
+    },
+    "vizier_asassn_var_II_366": [],
+    "asassn_v1_lookup_status": 200,
+    "asassn_sp2_status": 404,
+    "tycho_epoch_I_239": [
+      {
+        "TYC": "8190   401 1",
+        "RAhms": "10 00 38.44",
+        "DEdms": "-48 58 35.5",
+        "Vmag": "9.80",
+        "RAICRS": "150.16015519",
+        "DEICRS": "-48.97651589",
+        "BTmag": "10.742",
+        "VTmag": "9.878",
+        "B-V": "0.758",
+        "_RA.icrs": "150.16018667",
+        "_DE.icrs": "-48.97663717"
+      }
+    ],
+    "omc_integral": [],
+    "prsa22_tesseb": [],
+    "borkovits_triples": [],
+    "vsx_B_vsx": [],
+    "gaia_dr4_epoch_phot_cached": {
+      "n_epochs": 114,
+      "g_mag_med": null,
+      "g_mag_max": null
+    }
+  }
+}

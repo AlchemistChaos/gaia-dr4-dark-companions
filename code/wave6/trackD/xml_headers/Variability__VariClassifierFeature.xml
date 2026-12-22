@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="vari_classifier_feature">
+      <DESCRIPTION>
+        Table with environment and period-search derived features used by the supervised variability classifiers.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_bp_minus_g_fov_r100_arcsec"
+             datatype="float"
+             ucd="phot.color;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          Median BP-G colour of all other sources within a 100 arcsecond radius of this source.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_bp_minus_rp_r100_arcsec"
+             datatype="float"
+             ucd="phot.color;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          Median BP-RP colour of all other sources within a 100 arcsecond radius of this source.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="median_g_fov_minus_rp_r100_arcsec"
+             datatype="float"
+             ucd="phot.color;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          Median G-RP colour of all other sources within a 100 arcsecond radius of this source.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_density_r100_arcsec"
+             datatype="float"
+             ucd="src.density">
+        <DESCRIPTION>
+          Source density in sources per square arcsecond measured within a 100 arcsecond radius of this source.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ls_frequency"
+             datatype="float"
+             ucd="src.var;time.period"
+             unit="d**-1">
+        <DESCRIPTION>
+          Top frequency from least squares period search in cycles per day.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ls_frequency_ls_power_g_fov"
+             datatype="float"
+             ucd="src.var.amplitude">
+        <DESCRIPTION>
+          Least squares periodogram power in the G band at top frequency from least squares period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ls_frequency_sde_g_fov"
+             datatype="float"
+             ucd="stat.snr;src.var.amplitude">
+        <DESCRIPTION>
+          Signal detection efficiency in the G band at top frequency from least squares period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ls_frequency_fap_log10_g_fov"
+             datatype="float"
+             ucd="stat.param;src.var.amplitude">
+        <DESCRIPTION>
+          Base-10 logarithm of false alarm probability in the G band at top frequency from least squares period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ls_frequency_lk_statistic_g_fov"
+             datatype="float"
+             ucd="stat.param;src.var.amplitude">
+        <DESCRIPTION>
+          Lafler-Kinman statistic in the G band at top frequency from least squares period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ls_frequency_ls_power_bp"
+             datatype="float"
+             ucd="stat.param;src.var.amplitude">
+        <DESCRIPTION>
+          Least squares periodogram power in the BP band at top frequency from least squares period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ls_frequency_lk_statistic_bp"
+             datatype="float"
+             ucd="stat.param;src.var.amplitude">
+        <DESCRIPTION>
+          Lafler-Kinman statistic in the BP band at top frequency from least squares period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ls_frequency_ls_power_rp"
+             datatype="float"
+             ucd="stat.param;src.var.amplitude">
+        <DESCRIPTION>
+          Least squares periodogram power in the RP band at top frequency from least squares period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ls_frequency_lk_statistic_rp"
+             datatype="float"
+             ucd="stat.param;src.var.amplitude">
+        <DESCRIPTION>
+          Lafler-Kinman statistic in the RP band at top frequency from least squares period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hybrid_frequency"
+             datatype="float"
+             ucd="src.var;time.period"
+             unit="d**-1">
+        <DESCRIPTION>
+          Top frequency from hybrid period search in cycles per day.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hybrid_frequency_ls_power_g_fov"
+             datatype="float"
+             ucd="stat.param;src.var.amplitude">
+        <DESCRIPTION>
+          Least squares periodogram power in the G band at top frequency from hybrid period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hybrid_frequency_lk_statistic_g_fov"
+             datatype="float"
+             ucd="stat.param;src.var.amplitude">
+        <DESCRIPTION>
+          Lafler-Kinman statistic in the G band at top frequency from hybrid period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hybrid_frequency_ls_power_bp"
+             datatype="float"
+             ucd="stat.param;src.var.amplitude">
+        <DESCRIPTION>
+          Least squares periodogram power in the BP band at top frequency from hybrid period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hybrid_frequency_lk_statistic_bp"
+             datatype="float"
+             ucd="stat.param;src.var.amplitude">
+        <DESCRIPTION>
+          Lafler-Kinman statistic in the BP band at top frequency from hybrid period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hybrid_frequency_ls_power_rp"
+             datatype="float"
+             ucd="stat.param;src.var.amplitude">
+        <DESCRIPTION>
+          Least squares periodogram power in the RP band at top frequency from hybrid period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hybrid_frequency_lk_statistic_rp"
+             datatype="float"
+             ucd="stat.param;src.var.amplitude">
+        <DESCRIPTION>
+          Lafler-Kinman statistic in the RP band at top frequency from hybrid period search.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_frequency"
+             datatype="float"
+             ucd="src.var;time.period"
+             unit="d**-1">
+        <DESCRIPTION>
+          Frequency used for modelling at dominant frequency, in cycles per day.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_a1_g_fov"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          A1 Fourier parameter of G-band model at dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_a1_error_g_fov"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Error of A1 Fourier parameter of G-band model at dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_a2_g_fov"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          A2 Fourier parameter of G-band model at dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_a2_error_g_fov"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Error of A2 Fourier parameter of G-band model at dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_a3_g_fov"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          A3 Fourier parameter of G-band model at dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_a3_error_g_fov"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Error of A3 Fourier parameter of G-band model at dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_r21_g_fov"
+             datatype="float"
+             ucd="stat.Fourier">
+        <DESCRIPTION>
+          Ratio A2/A1 of Fourier parameters of G-band model at dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_phi21_g_fov"
+             datatype="float"
+             ucd="stat.Fourier"
+             unit="rad">
+        <DESCRIPTION>
+          Phase offset phi2 - 2 * phi1 of Fourier parameters of G-band model at dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_r31_g_fov"
+             datatype="float"
+             ucd="stat.Fourier">
+        <DESCRIPTION>
+          Ratio A3/A1 of Fourier parameters of G-band model at dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_phi31_g_fov"
+             datatype="float"
+             ucd="stat.Fourier"
+             unit="rad">
+        <DESCRIPTION>
+          Phase offset phi3 - 3 * phi1 of Fourier parameters of G-band model at dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_half_frequency"
+             datatype="float"
+             ucd="src.var;time.period"
+             unit="d**-1">
+        <DESCRIPTION>
+          Frequency used for modelling at half the dominant frequency, in cycles per day.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_half_a1_g_fov"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          A1 Fourier parameter of G-band model at half dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_half_a1_error_g_fov"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Error of A1 Fourier parameter of G-band model at half dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_half_a2_g_fov"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          A2 Fourier parameter of G-band model at half dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_half_a2_error_g_fov"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Error of A2 Fourier parameter of G-band model at half dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_half_a3_g_fov"
+             datatype="float"
+             ucd="src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          A3 Fourier parameter of G-band model at half dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_half_a3_error_g_fov"
+             datatype="float"
+             ucd="stat.error;src.var.amplitude"
+             unit="mag">
+        <DESCRIPTION>
+          Error of A3 Fourier parameter of G-band model at half dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_half_r21_g_fov"
+             datatype="float"
+             ucd="stat.Fourier">
+        <DESCRIPTION>
+          Ratio A2/A1 of Fourier parameters of G-band model at half dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_half_phi21_g_fov"
+             datatype="float"
+             ucd="stat.Fourier"
+             unit="rad">
+        <DESCRIPTION>
+          Phase offset phi2 - 2 * phi1 of Fourier parameters of G-band model at half dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_half_r31_g_fov"
+             datatype="float"
+             ucd="stat.Fourier">
+        <DESCRIPTION>
+          Ratio A3/A1 of Fourier parameters of G-band model at half dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_half_phi31_g_fov"
+             datatype="float"
+             ucd="stat.Fourier"
+             unit="rad">
+        <DESCRIPTION>
+          Phase offset phi3 - 3 * phi1 of Fourier parameters of G-band model at half dominant frequency.
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

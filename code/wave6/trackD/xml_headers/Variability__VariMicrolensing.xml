@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="vari_microlensing">
+      <DESCRIPTION>
+        This table describes the microlensing events.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_g0"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          G-band magnitude baseline (level 0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_g0_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Error of G-band magnitude baseline (level 0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_bp0"
+             datatype="float"
+             ucd="phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          BP-band magnitude baseline (level 0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_bp0_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Error of BP-band magnitude baseline (level 0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_rp0"
+             datatype="float"
+             ucd="phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          RP-band magnitude baseline (level 0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_rp0_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Error of RP-band magnitude baseline (level 0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_u0"
+             datatype="double"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Impact parameter (level 0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_u0_error"
+             datatype="double"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Error of the impact parameter (level 0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_te"
+             datatype="float"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Event timescale (level 0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_te_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Error of event timescale (level 0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_tmax"
+             datatype="double"
+             ucd="time;stat.max"
+             unit="d">
+        <DESCRIPTION>
+          Time of maximum amplification (level 0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_tmax_error"
+             datatype="double"
+             ucd="stat.error"
+             unit="d">
+        <DESCRIPTION>
+          Error of time of maximum amplification (level 0)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_chi2"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Chi square of level 0 Paczynski fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski0_chi2_dof"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Reduced chi square of level 0 Paczynski fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_g0"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          G-band magnitude baseline (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_g0_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Error of G-band magnitude baseline (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_bp0"
+             datatype="float"
+             ucd="phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          BP-band magnitude baseline (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_bp0_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Error of BP-band magnitude baseline (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_rp0"
+             datatype="float"
+             ucd="phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          RP-band magnitude baseline (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_rp0_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Error of RP-band magnitude baseline (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_u0"
+             datatype="double"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Impact parameter (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_u0_error"
+             datatype="double"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Error of the impact parameter (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_te"
+             datatype="float"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Event timescale (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_te_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Error of event timescale (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_tmax"
+             datatype="double"
+             ucd="time;stat.max"
+             unit="d">
+        <DESCRIPTION>
+          Time of maximum amplification (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_tmax_error"
+             datatype="double"
+             ucd="stat.error;time"
+             unit="d">
+        <DESCRIPTION>
+          Error of time of maximum amplification (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_fs_g"
+             datatype="float"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Blending factor in G-band (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_fs_g_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Error of blending factor in G-band (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_fs_bp"
+             datatype="float"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Blending factor in BP-band (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_fs_bp_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Error of blending factor in BP-band (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_fs_rp"
+             datatype="float"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Blending factor in RP-band (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_fs_rp_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Error of blending factor in RP-band (level 1)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_chi2"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Chi square of level 1 Paczynski fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski1_chi2_dof"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Reduced chi square of level 1 Paczynski fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_g0"
+             datatype="float"
+             ucd="phot.mag;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          G-band magnitude baseline (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_g0_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Error of G-band magnitude baseline (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_bp0"
+             datatype="float"
+             ucd="phot.mag;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          BP-band magnitude baseline (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_bp0_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Error of BP-band magnitude baseline (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_rp0"
+             datatype="float"
+             ucd="phot.mag;stat.median"
+             unit="mag">
+        <DESCRIPTION>
+          RP-band magnitude baseline (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_rp0_error"
+             datatype="float"
+             ucd="stat.error;phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Error of RP-band magnitude baseline (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_u0"
+             datatype="double"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Impact parameter (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_u0_error"
+             datatype="double"
+             ucd="stat.error;stat.param">
+        <DESCRIPTION>
+          Error of the impact parameter (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_te"
+             datatype="float"
+             ucd="time.epoch"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Event timescale (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_te_error"
+             datatype="float"
+             ucd="stat.error;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Error of event timescale (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_tmax"
+             datatype="double"
+             ucd="time"
+             unit="d">
+        <DESCRIPTION>
+          Time of maximum amplification (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_tmax_error"
+             datatype="double"
+             ucd="stat.error;time"
+             unit="d">
+        <DESCRIPTION>
+          Error of time of maximum amplification (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_parallax_north"
+             datatype="float"
+             ucd="stat.param">
+        <DESCRIPTION>
+          North component of microlensing parallax (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_parallax_north_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Error of North component of microlensing parallax (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_parallax_east"
+             datatype="float"
+             ucd="stat.param">
+        <DESCRIPTION>
+          East component of microlensing parallax (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_parallax_east_error"
+             datatype="float"
+             ucd="stat.error">
+        <DESCRIPTION>
+          Error of East component of microlensing parallax (level 2)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_chi2"
+             datatype="float"
+             ucd="phot.flux;stat.param">
+        <DESCRIPTION>
+          Chi square of level 2 Paczynski fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_chi2_dof"
+             datatype="float"
+             ucd="stat.error;phot.flux;stat.param">
+        <DESCRIPTION>
+          Reduced chi square of level 2 Paczynski fit
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski2_t0_parallax"
+             datatype="double"
+             ucd="stat.param;time.epoch"
+             unit="d">
+        <DESCRIPTION>
+          Moment of time for which the geocentric parallax model was calculated
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_chi2"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Chi square of level 3 Paczynski linear fit to astrometric data
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_chi2_dof"
+             datatype="float"
+             ucd="stat.fit.chi2">
+        <DESCRIPTION>
+          Reduced chi square of level 3 Paczynski linear fit to astrometric data
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_delta_ra_source"
+             datatype="float"
+             ucd="pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Source position offset in RA from astrometric linear model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_delta_ra_source_error"
+             datatype="float"
+             ucd="stat.error;pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Error of source position offset in RA from astrometric linear model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_delta_dec_source"
+             datatype="float"
+             ucd="pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Source position offset in Dec from astrometric linear model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_delta_dec_source_error"
+             datatype="float"
+             ucd="stat.error;pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Error of source position offset in Dec from astrometric linear model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_varpi_source"
+             datatype="float"
+             ucd="pos.parallax"
+             unit="mas">
+        <DESCRIPTION>
+          Source parallax from astrometric linear model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_varpi_source_error"
+             datatype="float"
+             ucd="stat.error;pos.parallax"
+             unit="mas">
+        <DESCRIPTION>
+          Error of source parallax from astrometric linear model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_pmra_source"
+             datatype="float"
+             ucd="pos.pm"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Source proper motion in RA from astrometric linear model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_pmra_source_error"
+             datatype="float"
+             ucd="stat.error;pos.pm"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Error of source proper motion in RA from astrometric linear model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_pmdec_source"
+             datatype="float"
+             ucd="pos.pm"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Source proper motion in Dec from astrometric linear model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_pmdec_source_error"
+             datatype="float"
+             ucd="stat.error;pos.pm"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Error of source proper motion in Dec from astrometric linear model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_einstein_radius"
+             datatype="float"
+             ucd="pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Einstein radius from astrometric linear model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_einstein_radius_error"
+             datatype="float"
+             ucd="stat.error;pos.angDistance"
+             unit="mas">
+        <DESCRIPTION>
+          Error of the Einstein radius from astrometric linear model
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="paczynski3_flag_negative"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Flag indicating if the negative solution was used in astrometric linear model
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

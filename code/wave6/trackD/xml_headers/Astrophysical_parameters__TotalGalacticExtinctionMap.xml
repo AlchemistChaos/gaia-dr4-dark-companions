@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="total_galactic_extinction_map">
+      <DESCRIPTION>
+        This table provides the total Galactic extinction map of the extinction at a specific reference wavelength as a HEALPix map, appropriate for extragalactic sources.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="healpix_id"
+             datatype="long"
+             ucd="pos.healpix">
+        <DESCRIPTION>
+          HEALPix identification
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="healpix_level"
+             datatype="int"
+             ucd="pos.healpix">
+        <DESCRIPTION>
+          HEALPix level used
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a0_median"
+             datatype="float"
+             ucd="phys.absorption.coeff"
+             unit="mag">
+        <DESCRIPTION>
+          Median extinction parameter
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a0_uncertainty"
+             datatype="float"
+             ucd="stat.error;phys.absorption.coeff"
+             unit="mag">
+        <DESCRIPTION>
+          Uncertainty on the mean extinction parameter
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a0_min"
+             datatype="float"
+             ucd="phys.absorption.coeff;stat.min"
+             unit="mag">
+        <DESCRIPTION>
+          Minimum value of the extinction parameter used for the HEALPix of interest
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a0_max"
+             datatype="float"
+             ucd="phys.absorption.coeff;stat.max"
+             unit="mag">
+        <DESCRIPTION>
+          Maximum value of the extinction parameter used for the HEALPix of interest
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_tracers_used"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of tracers used
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="optimum_hpx_flag"
+             datatype="boolean"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Flag to indicate whether a given HEALPix level is the optimum (True) or not (False)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="status"
+             datatype="int"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          Exit status for TGE
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a0_mean"
+             datatype="float"
+             ucd="phys.absorption.coeff;stat.mean"
+             unit="mag">
+        <DESCRIPTION>
+          Mean extinction parameter
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a0_mean_absolute_deviation"
+             datatype="float"
+             ucd="phys.absorption.coeff"
+             unit="mag">
+        <DESCRIPTION>
+          Mean Absolute Deviation of the extinction parameter
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a0_mode"
+             datatype="float"
+             ucd="phys.absorption.coeff"
+             unit="mag">
+        <DESCRIPTION>
+          Mode of the distribution of the extinction parameter
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

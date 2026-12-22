@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TABLE name="gaia_source_simulation">
+      <DESCRIPTION>
+        Table of sources realised according to the Gaia Object Generator (GOG) simulation. Observed attributes are given with simulated observational uncertainties.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Long Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="random_index"
+             datatype="long"
+             ucd="meta.code">
+        <DESCRIPTION>
+          Random index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra"
+             datatype="double"
+             ucd="pos.eq.ra"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Right Ascension
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.ra"
+             unit="mas">
+        <DESCRIPTION>
+          Right Ascension error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec"
+             datatype="double"
+             ucd="pos.eq.dec"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Declination
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_error"
+             datatype="float"
+             ucd="stat.error;pos.eq.dec"
+             unit="mas">
+        <DESCRIPTION>
+          Declination error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax"
+             datatype="float"
+             ucd="pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Parallax
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_error"
+             datatype="float"
+             ucd="stat.error;pos.parallax.trig"
+             unit="mas">
+        <DESCRIPTION>
+          Parallax error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra"
+             datatype="float"
+             ucd="pos.pm;pos.eq.ra"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in RA
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmra_error"
+             datatype="float"
+             ucd="stat.error;pos.pm"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Error in RA proper motion
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec"
+             datatype="float"
+             ucd="pos.pm;pos.eq.dec"
+             unit="mas.yr**-1"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Proper motion in dec
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmdec_error"
+             datatype="float"
+             ucd="stat.error;pos.pm"
+             unit="mas.yr**-1">
+        <DESCRIPTION>
+          Error in dec. proper motion
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_obs_al"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of AL observations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_outliers_al"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of outliers AL observations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_mean_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Mean G flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_mean_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Mean G flux error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_g_mean_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt"
+             unit="mag">
+        <DESCRIPTION>
+          Mean G magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_mean_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Mean BP flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_mean_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.B"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Mean BP flux error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_bp_mean_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.B"
+             unit="mag">
+        <DESCRIPTION>
+          Mean BP magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_mean_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Mean RP flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_mean_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.R"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Mean RP flux error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rp_mean_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.R"
+             unit="mag">
+        <DESCRIPTION>
+          Mean RP magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rvs_mean_flux"
+             datatype="float"
+             ucd="phot.flux;em.opt.I"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Mean RVS flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rvs_mean_flux_error"
+             datatype="float"
+             ucd="stat.error;phot.flux;em.opt.I"
+             unit="'electron'.s**-1">
+        <DESCRIPTION>
+          Mean RVS flux error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="phot_rvs_mean_mag"
+             datatype="float"
+             ucd="phot.mag;em.opt.I"
+             unit="mag">
+        <DESCRIPTION>
+          Mean RVS magnitude
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity"
+             datatype="float"
+             ucd="spect.dopplerVeloc.opt;em.opt.I"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="radial_velocity_error"
+             datatype="float"
+             ucd="stat.error;spect.dopplerVeloc.opt"
+             unit="km.s**-1">
+        <DESCRIPTION>
+          Radial velocity error
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="teff"
+             datatype="float"
+             ucd="phys.temperature.effective"
+             unit="K">
+        <DESCRIPTION>
+          Effective temperature
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="a0"
+             datatype="float"
+             ucd="phys.absorption;em.opt.V"
+             unit="mag">
+        <DESCRIPTION>
+          Extinction at 550 nm
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="feh"
+             datatype="float"
+             ucd="phys.abund.Fe"
+             unit="'dex'">
+        <DESCRIPTION>
+          Iron abundance
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="logg"
+             datatype="float"
+             ucd="phys.gravity"
+             unit="log(cm.s**-2)">
+        <DESCRIPTION>
+          Surface gravity
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

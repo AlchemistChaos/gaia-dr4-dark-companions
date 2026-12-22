@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="uca_neuron_information">
+      <DESCRIPTION>
+        This table provides information about the neurons that compose the pre-trained Self-Organised Maps used by the UCA module from the Apsis processing chain for the classification of BP/RP spectra. The input dataset was built using normalised BP/RP spectra.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="som_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Self-Organised Map identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="neuron_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Neuron identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="neuron_row_index"
+             datatype="int"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Row index of the neuron in the Self-Organised Map lattice
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="neuron_column_index"
+             datatype="int"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Column index of the neuron in the Self-Organised Map lattice
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="hits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of sources populating the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="classlabel"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.code.class">
+        <DESCRIPTION>
+          Astronomical class estimated for the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="centroid_id"
+             datatype="long"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Identifier of the Gaia source that minimizes the classification distance to the neuron
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="centroid_distance"
+             datatype="float"
+             ucd="meta.id">
+        <DESCRIPTION>
+          Squared Euclidean distance between the centroid XP spectrum and the neuron XP prototype
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intra_neuron_distance_mean"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Mean value of the squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intra_neuron_distance_std_dev"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Standard deviation of the squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intra_neuron_distance_min"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Minimum squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="intra_neuron_distance_max"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Maximum squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inter_neuron_distance_mean"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Mean value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inter_neuron_distance_std_dev"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Standard deviation of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inter_neuron_distance_min"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Minimum value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="inter_neuron_distance_max"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Maximum value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_percentile25"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          25th percentile value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_percentile50"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          50th percentile value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_percentile68"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          68th percentile value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_percentile75"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          75th percentile value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_percentile95"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          95th percentile value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_fwhm"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Full Width at Half Maximum value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_skew"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Skewness value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_kurtosis"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Kurtosis value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_i_q_r"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Inter-Quartile Range value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="distance_fwhm_norm"
+             datatype="float"
+             ucd="stat.value">
+        <DESCRIPTION>
+          Normalized FWHM value for the intra-neuron distance distribution
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="quality_category"
+             datatype="int"
+             ucd="meta.code.qual">
+        <DESCRIPTION>
+          Quality category assigned to the neuron, where 0 corresponds to the most homogeneous neurons and 6 to the most heterogeneous ones
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="rvs_mean_spectrum">
+      <DESCRIPTION>
+        This is the RVS mean sampled spectrum table. The spectra are normalized and sampled on a wavelength grid from 846 to 870 nm in 0.025 nm steps (961 elements). The vast majority of spectra are in the rest frame; a very small fraction (e.g., stars with emission lines) are not.
+      </DESCRIPTION>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier (unique within a particular Data Release)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flux"
+             datatype="float"
+             arraysize="*"
+             ucd="phot.flux;em.opt.I">
+        <DESCRIPTION>
+          Array of fluxes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="flux_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.error;phot.flux;em.opt.I">
+        <DESCRIPTION>
+          Array of uncertainties in flux
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="combined_transits"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of combined transits
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="combined_ccds"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of combined CCD spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="deblended_ccds"
+             datatype="int"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of deblended CCD spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="combined_ccd_in_index"
+             datatype="int"
+             arraysize="*"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Number of combined CCDs in index
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="index"
+             datatype="int"
+             arraysize="*"
+             ucd="meta.number">
+        <DESCRIPTION>
+          Index in the array of fluxes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="normalisation_method"
+             datatype="int"
+             ucd="meta.code">
+        <DESCRIPTION>
+          The method used for normalisation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="combination_method"
+             datatype="int"
+             ucd="meta.code">
+        <DESCRIPTION>
+          The method used to shift the CCD spectra
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="is_contaminated"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          True if this spectrum is contaminated
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="has_spikes"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          True if this spectrum shows spurious spikes
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="invalid_radial_velocity"
+             datatype="boolean"
+             ucd="meta.code.status">
+        <DESCRIPTION>
+          True if this source radial velocity is deemed invalid
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

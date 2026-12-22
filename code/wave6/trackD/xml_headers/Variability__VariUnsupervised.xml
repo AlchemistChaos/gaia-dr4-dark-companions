@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <TABLE name="vari_unsupervised">
+      <DESCRIPTION>
+        This table presents various features computed from the unsupervised classification and clustering from the variability analysis.
+      </DESCRIPTION>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="source_id"
+             datatype="long"
+             ucd="meta.id;meta.main">
+        <DESCRIPTION>
+          Unique source identifier
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="model_name"
+             datatype="unicodeChar"
+             arraysize="*"
+             ucd="meta.id;meta.modelled">
+        <DESCRIPTION>
+          Name of the model used to compute the latent space coordinates
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="latent_coordinates"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Latent space mean coordinates
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="latent_coordinates_error"
+             datatype="float"
+             arraysize="*"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Latent space coordinates standard deviations
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="visualization_coordinate1"
+             datatype="float"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Visualization space mean coordinate 1
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="visualization_coordinate1_error"
+             datatype="float"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Visualization space coordinate 1 standard deviation
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="visualization_coordinate2"
+             datatype="float"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Visualization space mean coordinate 2
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="visualization_coordinate2_error"
+             datatype="float"
+             ucd="stat.param">
+        <DESCRIPTION>
+          Visualization space coordinate 2 standard deviation
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

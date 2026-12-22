@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.5"
+         xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <PARAM name="RELEASE"
+           datatype="char"
+           arraysize="*"
+           value="Gaia DR4">
+    </PARAM>
+    <PARAM name="CITATION"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/credits">
+      <DESCRIPTION>How to cite and acknowledge Gaia: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HELP"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/archive">
+      <DESCRIPTION>Tutorials, documentation, and help: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="ISSUES"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+      <DESCRIPTION>Known issues in the data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="DATA"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia/data-access">
+      <DESCRIPTION>Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="TERMS"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+      <DESCRIPTION>Terms and conditions for use of Gaia data: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="HOME"
+           datatype="char"
+           arraysize="*"
+           value="https://www.cosmos.esa.int/web/gaia">
+      <DESCRIPTION>Gaia mission home: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="PUBLISHER"
+           datatype="char"
+           arraysize="*"
+           value="ESA/Gaia/DPAC">
+      <DESCRIPTION>Dataset publisher: </DESCRIPTION>
+    </PARAM>
+    <PARAM name="CREATOR"
+           datatype="char"
+           arraysize="*"
+           value="Gaia Collaboration">
+      <DESCRIPTION>Dataset creator: </DESCRIPTION>
+    </PARAM>
+    <COOSYS ID="ref_ICRS"     epoch="2017.5" system="ICRS"     refposition="BARYCENTER"/>
+    <TIMESYS ID="ref_JD_BARYCENTRIC" timeorigin="2455197.5" timescale="TCB" refposition="BARYCENTER"/>
+    <TABLE name="commanded_scan_law">
+      <DESCRIPTION>
+        This table provides a representation of the Gaia scanning law over the 66 month time period covered by the Gaia Data Release 4 including the Ecliptic Pole Scanning at the beginning of the mission. Note that this is the commanded attitude of the spacecraft, the actual attitude could deviate from it by up to about 30 arcsec.
+      </DESCRIPTION>
+      <FIELD name="jd_time"
+             datatype="double"
+             ucd="time.epoch"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Time [Julian Date in TCB at Gaia - 2455197.5]
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bjd_fov1"
+             datatype="double"
+             ucd="time.epoch"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Time [Julian Date in TCB at barycentre for FOV1 - 2455197.5]
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="bjd_fov2"
+             datatype="double"
+             ucd="time.epoch"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="d"
+             ref="ref_JD_BARYCENTRIC">
+        <DESCRIPTION>
+          Time [Julian Date in TCB at barycentre for FOV2 - 2455197.5]
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="obmt_time"
+             datatype="long"
+             ucd="time.epoch"
+             utype="stc:AstroCoords.Time.TimeInstant"
+             unit="ns">
+        <DESCRIPTION>
+          Time at Gaia (OBMT)
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_fov1"
+             datatype="float"
+             ucd="pos.eq.ra"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Right Ascension of FOV1 centre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_fov1"
+             datatype="float"
+             ucd="pos.eq.dec"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Declination of FOV1 centre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="heal_pix_fov1"
+             datatype="int"
+             ucd="pos.healpix">
+        <DESCRIPTION>
+          FOV1 HEALPix level 12
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="scan_angle_fov1"
+             datatype="float"
+             ucd="pos.angDistance"
+             unit="deg">
+        <DESCRIPTION>
+          Scan position angle of FOV1
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_factor_al_fov1"
+             datatype="float"
+             ucd="arith.factor;pos.parallax">
+        <DESCRIPTION>
+          FOV1 parallax factor AL
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_factor_ac_fov1"
+             datatype="float"
+             ucd="arith.factor;pos.parallax">
+        <DESCRIPTION>
+          FOV1 parallax factor AC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="ra_fov2"
+             datatype="float"
+             ucd="pos.eq.ra"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Right ascension of FOV2 centre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec_fov2"
+             datatype="float"
+             ucd="pos.eq.dec"
+             unit="deg"
+             ref="ref_ICRS">
+        <DESCRIPTION>
+          Declination of FOV2 centre
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="heal_pix_fov2"
+             datatype="int"
+             ucd="pos.healpix">
+        <DESCRIPTION>
+          FOV2 HEALPix level 12
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="scan_angle_fov2"
+             datatype="float"
+             ucd="pos.angDistance"
+             unit="deg">
+        <DESCRIPTION>
+          Scan position angle of FOV2
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_factor_al_fov2"
+             datatype="float"
+             ucd="arith.factor;pos.parallax">
+        <DESCRIPTION>
+          FOV2 parallax factor AL
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="parallax_factor_ac_fov2"
+             datatype="float"
+             ucd="arith.factor;pos.parallax">
+        <DESCRIPTION>
+          FOV2 parallax factor AC
+        </DESCRIPTION>
+      </FIELD>
+      <FIELD name="solution_id"
+             datatype="long"
+             ucd="meta.version">
+        <DESCRIPTION>
+          Solution Identifier
+        </DESCRIPTION>
+      </FIELD>
+      <!-- Metadata-only TABLE - no DATA element -->
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>
