@@ -36,7 +36,7 @@ from astropy.coordinates import BarycentricTrueEcliptic, SkyCoord
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parent
 TRACKD = REPO / "code/wave6/trackD"
 XML_DIR = TRACKD / "xml_headers"
 CACHE_D = TRACKD / "cache"
@@ -241,44 +241,39 @@ def verify_e2_xml_semantic_scan() -> Dict[str, Any]:
                (unit == "AU" and "angsize" in ul):
                 other_semantic_contradictions.append(rec)
 
-    # Check Dec 21/22 live ESA Known Issues receipt
-    ki_path = OUT_DIR / "esa_dr4_known_issues_20261221.txt"
+    # Check live Dec 22 ESA Known Issues receipt (preferring redteam_9C 2026-12-22 dump if present)
+    ki_22 = REPO / "code/wave9/redteam_9C/esa_dr4_known_issues_live_20261222.txt"
+    ki_path = ki_22 if ki_22.is_file() else (OUT_DIR / "esa_dr4_known_issues_20261221.txt")
     ki_txt = ki_path.read_text(encoding="utf-8") if ki_path.is_file() else (TRACKD / "esa_dr4_known_issues.txt").read_text(encoding="utf-8")
     ki_hits = {
         kw: int(ki_txt.lower().count(kw.lower()))
         for kw in ["magField", "av_esphs", "ebminv_esphs", "mass_gspphot", "ap_xp_supp", "phys.size.radius", "teff_flame_model", "lum_flame_model", "t0_parallax", "t_periastron"]
     }
 
-    # Live ESA ESAC TAP receipts captured during Track 9C verification
+    # Load archived raw live ESA ESAC TAP schema responses (fetched by fetch_live_tap_and_debcat.py; zero hardcoded confirmation dicts!)
+    tap_raw_path = OUT_DIR / "cache/live_esa_tap_schema_receipt.json"
+    tap_raw = json.loads(tap_raw_path.read_text(encoding="utf-8"))
+    tbl_sizes = {row[0]: int(row[1]) for row in tap_raw["tap_schema_tables_raw"]["data"]}
+    cols_by_tbl: Dict[str, List[Dict[str, Any]]] = {}
+    for tname, cname, dtype, unit, ucd in tap_raw["tap_schema_columns_raw"]["data"]:
+        cols_by_tbl.setdefault(tname, []).append({"column_name": cname, "datatype": dtype, "unit": unit, "ucd": ucd})
+
     esa_tap_verified = {
-        "gaiadr4.ap_hot": {
-            "row_count": 13045699,
-            "columns_phys_magField_in_tap": ["av_esphs", "av_esphs_uncertainty", "ebminv_esphs", "ebminv_esphs_uncertainty"],
-        },
-        "gaiadr4.ap_xp_supp": {
-            "row_count": 998978501,
-            "columns_phys_size_radius_on_solMass_in_tap": [
-                "mass_gspphot_marcs", "mass_gspphot_marcs_lower", "mass_gspphot_marcs_upper",
-                "mass_gspphot_ob", "mass_gspphot_ob_lower", "mass_gspphot_ob_upper",
-                "mass_gspphot_a", "mass_gspphot_a_lower", "mass_gspphot_a_upper",
-            ],
-        },
-        "gaiadr4.ap_xp": {
-            "row_count": 999939280,
-            "columns_bad_ucd_in_tap": {
-                "teff_flame_model": "phys.temperature.effective;src.redshift",
-                "lum_flame_model": "phys.luminosity.fun",
-            },
-        },
-        "gaiadr4.ap_rvs": {
-            "row_count": 35825564,
-            "columns_bad_ucd_in_tap": {
-                "lum_flame_model_spec": "phys.luminosity.fun",
-                "lum_flame_model_spec_lower": "phys.luminosity.fun;stat.value",
-                "lum_flame_model_spec_upper": "phys.luminosity.fun;stat.value",
-            },
-        },
+        "source_receipt": str(tap_raw_path.relative_to(REPO)),
+        "fetched_utc": tap_raw["fetched_utc"],
+        "endpoint": tap_raw["endpoint"],
+        "table_sizes": tbl_sizes,
+        "gaiadr4.ap_hot_phys_magField": [c["column_name"] for c in cols_by_tbl.get("gaiadr4.ap_hot", []) if c["ucd"] == "phys.magField"],
+        "gaiadr4.ap_xp_supp_solMass_phys_size_radius": [c["column_name"] for c in cols_by_tbl.get("gaiadr4.ap_xp_supp", []) if c["unit"] == "solMass" and "size.radius" in (c["ucd"] or "")],
+        "gaiadr4.ap_xp_ucds": {c["column_name"]: c["ucd"] for c in cols_by_tbl.get("gaiadr4.ap_xp", [])},
+        "gaiadr4.ap_rvs_ucds": {c["column_name"]: c["ucd"] for c in cols_by_tbl.get("gaiadr4.ap_rvs", [])},
+        "gaiadr4.ap_emission_t2_units": {c["column_name"]: c["unit"] for c in cols_by_tbl.get("gaiadr4.ap_emission", [])},
+        "gaiadr4.all_source_rvs_cols": cols_by_tbl.get("gaiadr4.all_source_rvs", []),
+        "gaiadr4.vari_agn_cols": cols_by_tbl.get("gaiadr4.vari_agn", []),
+        "gaiadr4.nss_multiple_orbits_arg2": cols_by_tbl.get("gaiadr4.nss_multiple_orbits", []) + cols_by_tbl.get("gaiadr4.nss_multiple_orbits_supp", []),
     }
+    assert len(esa_tap_verified["gaiadr4.ap_hot_phys_magField"]) == 4
+    assert len(esa_tap_verified["gaiadr4.ap_xp_supp_solMass_phys_size_radius"]) == 9
 
     print(f"  Scanned {len(xml_files)} XMLs / {total_fields} fields (TIMESYS tables={timesys_declared}, bound fields={timesys_bound}, stale COOSYS={coosys_non2017})")
     print(f"  ApHot phys.magField fields: {len(magfield_fields)} ({[f['column'] for f in magfield_fields]})")

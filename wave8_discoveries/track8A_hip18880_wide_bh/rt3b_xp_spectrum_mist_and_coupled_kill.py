@@ -23,8 +23,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[2]
-OUT = REPO / "code/wave8/redteam_8A"
+OUT = Path(__file__).resolve().parent
+_CAND_REPO = OUT.parents[2] if len(OUT.parents) >= 3 else OUT
+REPO = _CAND_REPO if (_CAND_REPO / "code/wave8/redteam_8A").is_dir() else OUT
 XP3_DIR = OUT / "xp_dr3_sampled"
 MIST_DIR = OUT / "mist_iso"
 

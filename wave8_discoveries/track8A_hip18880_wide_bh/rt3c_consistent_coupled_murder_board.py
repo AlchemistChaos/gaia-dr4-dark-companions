@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-OUT = (Path(__file__).resolve().parents[2] / "code/wave8/redteam_8A")
+OUT = Path(__file__).resolve().parent
 sys.path.insert(0, str(OUT))
 import rt3b_xp_spectrum_mist_and_coupled_kill as m3b
 

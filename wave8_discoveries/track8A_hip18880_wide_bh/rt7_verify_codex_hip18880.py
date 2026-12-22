@@ -7,6 +7,7 @@ Zero network calls, zero paid APIs, 100% sandbox-reproducible from local cached 
 """
 from __future__ import annotations
 
+import argparse
 import io
 import json
 import math
@@ -15,14 +16,19 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from astropy.timeseries import BoxLeastSquares, LombScargle
 from scipy.optimize import brentq, minimize
 from scipy.stats import f as f_dist
+try:
+    from astropy.timeseries import BoxLeastSquares, LombScargle
+except ImportError:
+    BoxLeastSquares = None
+    LombScargle = None
 
-REPO = Path(__file__).resolve().parents[2]
-RT8A = REPO / "code/wave8/redteam_8A"
+RT8A = Path(__file__).resolve().parent
 RAW = RT8A / "raw_epochs"
 CACHE7 = RT8A / "rt7_cache"
+_CAND_REPO = RT8A.parents[2] if len(RT8A.parents) >= 3 else RT8A
+REPO = _CAND_REPO if (_CAND_REPO / "code/wave8/track8A/cache").is_dir() else RT8A
 W8A = REPO / "code/wave8/track8A/cache"
 
 SID = 470429112263179520
@@ -292,12 +298,13 @@ def make_exact_solver(ctx: dict, use_cross_block: bool = False, cor_cfg: tuple[f
             if M2_fix is None: x0.append(np.log(seed_params["M2"]))
             starts.append(np.array(x0, dtype=float))
 
-        # Structured deterministic + random starts covering 30-90 yr and eccentricities
+        # Structured deterministic + random starts covering 30-90 yr, rising & falling CORAVEL branches
         preset = [
             (35.9, 0.78, 170.0, 4.5, 128.8, 227.5, 5.8),
             (38.0, 0.76, 172.0, 4.6, 128.0, 227.0, 6.0),
-            (35.7, 0.865, 168.0, 4.4, 130.0, 228.0, 6.4),
-            (34.5, 0.865, 168.0, 4.4, 130.0, 228.0, 6.0),
+            (37.5, 0.683, 159.3, 5.02, 121.5, 222.7, 5.56),
+            (34.5, 0.866, 194.0, 4.28, 141.5, 242.0, 6.20),
+            (33.5, 0.867, 191.0, 4.15, 139.0, 238.0, 5.80),
             (68.0, 0.52, 165.0, 4.6, 126.0, 226.0, 6.5),
         ]
         for i in range(n_starts):
@@ -339,7 +346,41 @@ def make_exact_solver(ctx: dict, use_cross_block: bool = False, cor_cfg: tuple[f
     return fit, eval_chi2
 
 
+def _load_mist_tracks(mist_dir: Path, cache7: Path, use_compact: bool = False) -> dict[float, pd.DataFrame]:
+    """Load MIST v1.2 tracks from mist_iso/*.track.eep (full repo) or rt7_cache/mist_tracks_compact.parquet (release bundle)."""
+    eep_files = sorted(mist_dir.glob("*.track.eep")) if (not use_compact and mist_dir.is_dir()) else []
+    if eep_files:
+        tracks = {}
+        for p in eep_files:
+            m0 = float(p.name[:5]) / 100.0
+            lns = p.read_text().splitlines()
+            cols = lns[11].lstrip("#").split()
+            tracks[m0] = pd.DataFrame(np.loadtxt(lns[12:]), columns=cols)
+        return tracks
+    compact_p = cache7 / "mist_tracks_compact.parquet"
+    if compact_p.is_file():
+        df_all = pd.read_parquet(compact_p)
+        return {float(m0): grp.reset_index(drop=True) for m0, grp in df_all.groupby("m_init", sort=True)}
+    raise FileNotFoundError(f"Neither {mist_dir}/*.track.eep nor {compact_p} found.")
+
+
+def _load_parquet_with_fallback(primary: Path, fallback: Path, columns: list[str] | None = None,
+                                use_compact: bool = False) -> pd.DataFrame:
+    if (not use_compact) and primary.is_file():
+        return pd.read_parquet(primary, columns=columns)
+    if fallback.is_file():
+        return pd.read_parquet(fallback, columns=columns)
+    raise FileNotFoundError(f"Neither {primary} nor {fallback} found.")
+
+
 def main():
+    ap = argparse.ArgumentParser(description="Independent offline verification suite for HIP 18880 (Codex A1-A7, HIP 97446, Swift).")
+    ap.add_argument("--out", type=Path, default=RT8A / "rt7_verify_codex_hip18880.json",
+                    help="Output JSON receipt path (defaults to rt7_verify_codex_hip18880.json next to this script).")
+    ap.add_argument("--use-compact-cache", action="store_true",
+                    help="Force loading compact rt7_cache fallback parquets instead of full repo catalogs (for release testing).")
+    args = ap.parse_args()
+
     t0 = time.time()
     out = {"generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
@@ -347,7 +388,12 @@ def main():
     # VERIFICATION A1: Brandt (2021) HGCA pmRAhipcross/pmDEhipcross & Zero-Cross-Block Orbit
     # =========================================================================
     print("=== [A1] Brandt HGCA pmRAhipcross/pmDEhipcross & Zero-Cross-Block Orbit ===", flush=True)
-    hg_df = pd.read_parquet(W8A / "hgca_edr3.parquet")
+    hg_df = _load_parquet_with_fallback(
+        W8A / "hgca_edr3.parquet",
+        CACHE7 / "hgca_edr3_cross_cols.parquet",
+        columns=["pmRAhipcross", "pmDEhipcross"],
+        use_compact=args.use_compact_cache,
+    )
     cra = pd.to_numeric(hg_df["pmRAhipcross"], errors="coerce")
     cde = pd.to_numeric(hg_df["pmDEhipcross"], errors="coerce")
     meta_txt = (CACHE7 / "brandt2021_hip18880_meta.tsv").read_text()
@@ -508,6 +554,10 @@ def main():
 
     c0 = f_zero_51["chi2_tot"]
     cor_table = []
+    # Branch-appropriate seeds ensure deterministic recovery of global minima across both rising and falling branches
+    # (specifically fixing the 1988 falling minimum at P=33.4769 yr, e=0.86749, M2=5.7708 Msun, dchi2=0.890 caught in R3-01).
+    seed_rise = {"P": 37.5, "e": 0.683, "w1_deg": 159.3, "tp_yr": 2022.52, "inc_deg": 121.5, "Om_deg": 222.7, "M2": 5.56}
+    seed_fall = {"P": 33.5, "e": 0.867, "w1_deg": 191.0, "tp_yr": 2021.65, "inc_deg": 139.0, "Om_deg": 238.0, "M2": 5.80}
     for tm, s_lbl, sgn in [
         (1986.0, "rising", +1.0), (1986.0, "falling", -1.0),
         (1987.0, "rising", +1.0), (1987.0, "falling", -1.0),
@@ -516,7 +566,8 @@ def main():
         (1994.0, "rising", +1.0),
     ]:
         fit_c, _ = make_exact_solver(ctx, use_cross_block=False, cor_cfg=(tm, sgn))
-        fc = fit_c(5.10, n_starts=14, seed=410 + int(tm), seed_params=f_zero_51)
+        branch_seed = seed_fall if s_lbl == "falling" else seed_rise
+        fc = fit_c(5.10, n_starts=14, seed=410 + int(tm), seed_params=branch_seed)
         f68c = fit_c(5.10, P_fix=68.0, n_starts=10, seed=450 + int(tm), seed_params=f_zero_p68)
         row = {
             "t_mid": tm, "ordering": s_lbl, "P": fc["P"], "e": fc["e"], "M2": fc["M2"],
@@ -572,14 +623,12 @@ def main():
 
     # Check self-consistent Av across Teff = 4850..5372 K using Casagrande+2014 / Bessell+1998 BCs
     sc_grid = []
-    # Load MIST tracks for CHeB mass mapping
+    # Load MIST tracks for CHeB mass mapping (full .eep directory or compact rt7_cache parquet)
     mist_dir = RT8A / "mist_iso"
+    mist_tracks_all = _load_mist_tracks(mist_dir, CACHE7, use_compact=args.use_compact_cache)
     mist_m, mist_logL = [], []
-    for p in sorted(mist_dir.glob("*.track.eep")):
-        m0 = float(p.name[:5]) / 100.0
-        lns = p.read_text().splitlines()
-        cols = lns[11].lstrip("#").split()
-        dfm = pd.DataFrame(np.loadtxt(lns[12:]), columns=cols)
+    for m0 in sorted(mist_tracks_all.keys()):
+        dfm = mist_tracks_all[m0]
         cheb = dfm[(dfm["phase"] == 3) & (dfm["log_Teff"] >= np.log10(4700)) & (dfm["log_Teff"] <= np.log10(5600))]
         if len(cheb):
             mist_m.append(m0)
@@ -782,7 +831,8 @@ def main():
                 trials += 1
                 fl_inj = fl59.copy()
                 ph = ((t59 - t59[0]) / p_inj + ph0) % 1.0
-                in_tr = np.abs(ph - 0.5) < (0.125 / p_inj)  # 3-hr box transit
+                # Half-width 0.0625 d = 3-hr full transit duration (fixed from 0.125 d = 6-hr bug caught in Review #3)
+                in_tr = np.abs(ph - 0.5) < (0.0625 / p_inj)  # 3-hr full-width box transit
                 fl_inj[in_tr] -= depth_ppm * 1e-6
                 fl_hp = fl_inj / pd.Series(fl_inj).rolling(win59, center=True, min_periods=max(3, win59 // 4)).median().to_numpy()
                 bls = BoxLeastSquares(t59, fl_hp)
@@ -869,10 +919,7 @@ def main():
     # 1. Extract coeval 80 Myr MIST v1.2 ZAMS/MS M_V for 2.0, 2.5, 2.75, 3.0 Msun!
     coeval_ms = {}
     for m0 in [2.0, 2.5, 3.0]:
-        p = mist_dir / f"00{int(m0*100):03d}M.track.eep"
-        lns = p.read_text().splitlines()
-        cols = lns[11].lstrip("#").split()
-        dfm = pd.DataFrame(np.loadtxt(lns[12:]), columns=cols)
+        dfm = mist_tracks_all[m0]
         ms = dfm[dfm["phase"] == 0]
         idx = (ms["star_age"] - 80e6).abs().idxmin()
         r = ms.loc[idx]
@@ -971,11 +1018,99 @@ def main():
         luminous_refits.append(rec)
         print(f"  TRUE luminous refit {label:38s}: l_G={l_g:.4f}, dyn={dchi2_dyn:+5.2f}, col={dchi2_col:+5.2f}, TOT={dchi2_tot:+6.2f} ({rec['sigma_equiv']:.2f}s)", flush=True)
 
+    # 3b. Direct Gaia DR3 XP_SAMPLED (336-460 nm red-slope-controlled) + True Luminous Orbit Refits (Codex R3-05!)
+    xp3_dir = RT8A / "xp_dr3_sampled"
+    gm_sids = set(int(x) for x in giants["source_id"])
+    xp_specs = {}
+    wl_xp3 = None
+    for p_xp in sorted(xp3_dir.glob("*_dr3_xpsamp.csv")):
+        s_xp = int(p_xp.name.split("_")[0])
+        df_xp = pd.read_csv(p_xp).sort_values("wavelength")
+        if wl_xp3 is None:
+            wl_xp3 = df_xp["wavelength"].to_numpy(dtype=float)
+        xp_specs[s_xp] = df_xp["flux"].to_numpy(dtype=float)
+
+    def _norm_nir_xp(f_arr):
+        return f_arr / m3b.band_flux(wl_xp3, f_arr, 750.0, 950.0)
+
+    def _calc_xp3_bands(fn_arr):
+        uv = -2.5 * np.log10(max(m3b.band_flux(wl_xp3, fn_arr, 336.0, 365.0), 1e-30))
+        bj = -2.5 * np.log10(max(m3b.band_flux(wl_xp3, fn_arr, 365.0, 405.0), 1e-30))
+        bl = -2.5 * np.log10(max(m3b.band_flux(wl_xp3, fn_arr, 405.0, 460.0), 1e-30))
+        red = -2.5 * np.log10(m3b.band_flux(wl_xp3, fn_arr, 630.0, 700.0) / m3b.band_flux(wl_xp3, fn_arr, 750.0, 950.0))
+        return np.array([uv, bj, bl]), red
+
+    f_hip_xp = xp_specs[SID]
+    f_nir_hip_xp = m3b.band_flux(wl_xp3, f_hip_xp, 750.0, 950.0)
+    xp_single_sids = [s for s in xp_specs if s in gm_sids and s != SID]
+    fn_singles_xp = np.array([_norm_nir_xp(xp_specs[s]) for s in xp_single_sids])
+    med_singles_xp = np.median(fn_singles_xp, axis=0)
+    f_giant_base_xp = med_singles_xp * f_nir_hip_xp
+
+    s_xp_vecs, s_xp_reds = zip(*[_calc_xp3_bands(fn) for fn in fn_singles_xp])
+    s_xp_vecs = np.array(s_xp_vecs)
+    X_xp_red = np.column_stack([np.ones(len(xp_single_sids)), s_xp_reds])
+    hip_xp_vec, hip_xp_red = _calc_xp3_bands(_norm_nir_xp(f_hip_xp))
+    x_hip_xp = np.array([1.0, hip_xp_red])
+    R_xp_cols, obs_xp_vec = [], []
+    for j in range(3):
+        b_xp = np.linalg.lstsq(X_xp_red, s_xp_vecs[:, j], rcond=None)[0]
+        R_xp_cols.append(s_xp_vecs[:, j] - X_xp_red @ b_xp)
+        obs_xp_vec.append(hip_xp_vec[j] - float(x_hip_xp @ b_xp))
+    obs_xp_vec = np.array(obs_xp_vec)
+    Cov_xp_inv = np.linalg.inv(np.cov(np.column_stack(R_xp_cols).T))
+    c2_xp_dark = float(obs_xp_vec @ Cov_xp_inv @ obs_xp_vec)
+    ix0_xp, _ = _calc_xp3_bands(med_singles_xp)
+    d_pc_xp = 1000.0 / 0.9198
+
+    direct_xp_coeval = []
+    coeval_specs = [
+        ("2x2.75_PM13_Av1p85_Rv2p8_T5033",      [2.75, 2.75], 1.85, 2.8, 0.00),
+        ("2x2.75_Coeval0p8_Av1p85_Rv2p8_T5033", [2.75, 2.75], 1.85, 2.8, 0.80),
+        ("2x2.75_Coeval0p8_Av1p50_Rv3p1_T5033", [2.75, 2.75], 1.50, 3.1, 0.80),
+        ("2x2.75_Coeval0p8_Av1p65_Rv3p1_T5250", [2.75, 2.75], 1.65, 3.1, 0.80),
+        ("2x2.50_Coeval0p75_Av1p50_Rv3p1_T5033",[2.50, 2.50], 1.50, 3.1, 0.75),
+        ("2x2.50_Coeval0p75_Av1p85_Rv2p8_T5033",[2.50, 2.50], 1.85, 2.8, 0.75),
+    ]
+    lum_by_model = {r["model"]: r for r in luminous_refits}
+    for label, cms, av_use, rv_use, mv_off in coeval_specs:
+        f_comp = np.zeros_like(wl_xp3)
+        for cm in cms:
+            f_comp += m3b.ms_spectrum_flux(wl_xp3, cm, d_pc_xp, av_use, rv=rv_use) * (10.0 ** (-0.4 * mv_off))
+        f_comp_nir = m3b.band_flux(wl_xp3, f_comp, 750.0, 950.0)
+        scale_g = max((f_nir_hip_xp - f_comp_nir) / f_nir_hip_xp, 0.1)
+        f_tot = scale_g * f_giant_base_xp + f_comp
+        ixt_xp, _ = _calc_xp3_bands(_norm_nir_xp(f_tot))
+        mod_xp = ixt_xp - ix0_xp
+        c2_xp_mod = float((obs_xp_vec - mod_xp) @ Cov_xp_inv @ (obs_xp_vec - mod_xp))
+        dchi2_xp = c2_xp_mod - c2_xp_dark
+        r_lum = lum_by_model[label]
+        dchi2_dyn = float(r_lum["dchi2_dyn_true_luminous"])
+        dchi2_tot_xp = dchi2_dyn + dchi2_xp
+        rec_xp = {
+            "model": label,
+            "l_G": r_lum["l_G"],
+            "dchi2_dyn": round(dchi2_dyn, 2),
+            "dchi2_direct_xp": round(dchi2_xp, 2),
+            "dchi2_tot": round(dchi2_tot_xp, 2),
+            "sigma_equiv": round(float(np.sqrt(max(dchi2_tot_xp, 0.0))), 2),
+        }
+        direct_xp_coeval.append(rec_xp)
+        print(f"  Direct DR3 XP + TRUE lum {label:38s}: l_G={r_lum['l_G']:.4f}, dyn={dchi2_dyn:+5.2f}, xp={dchi2_xp:+5.2f}, TOT={dchi2_tot_xp:+6.2f}", flush=True)
+
     # 4. BLIND CONTROL: HIP 97446 (HD 187299, G8Ib+B6/9V, 2020885024507500544) + 26/27 "+B" giant SB2 check!
-    master = pd.read_parquet(W8A / "hgca_dr4_master.parquet")
+    master_cols = ["HIP", "k22_sptype", "rv_nb_dr4", "fraction_double_lined", "in_sb9",
+                   "teff_gspspec_calib", "logg_gspspec_calib", "mh_gspspec_calib", "mass_flame_spec"]
+    master = _load_parquet_with_fallback(
+        W8A / "hgca_dr4_master.parquet",
+        CACHE7 / "hgca_dr4_master_rt7_cols.parquet",
+        columns=master_cols,
+        use_compact=args.use_compact_cache,
+    )
     # Check "+B" giants with >= 20 DR4 RV transits
     spt = master["k22_sptype"].fillna("").astype(str)
-    is_fgk_giant_b = spt.str.contains(r"[FGK].*(?:I|II|III).*\+B|\+B.*[FGK]", regex=True, case=False)
+    # Case-sensitive regex so lowercase 'k' in Am/Ap stars (e.g., kA0hA3(IV)SiSr+B9.5IV) is excluded -> exact 26/27!
+    is_fgk_giant_b = spt.str.contains(r"[FGK].*(?:I|II|III).*\+B|\+B.*[FGK]", regex=True, case=True)
     b_rv20 = master[is_fgk_giant_b & (master["rv_nb_dr4"] >= 20)]
     n_b_zero_sb2 = int((b_rv20["fraction_double_lined"].fillna(-1) == 0.0).sum())
     b_sb9 = b_rv20[b_rv20["in_sb9"] == True]
@@ -1037,6 +1172,7 @@ def main():
             "pure_ir_no_teff_delta": d97_0, "pure_ir_no_teff_z": z97_0,
             "dr4_xp_check": hip97_xp4,
         },
+        "direct_xp_plus_true_luminous_coeval": direct_xp_coeval,
     }
 
     # =========================================================================
@@ -1117,7 +1253,8 @@ def main():
         "zenodo_25122768": json.loads((CACHE7 / "fetch_final_status.json").read_text()).get("zenodo_25122768_exact"),
     }
 
-    out_path = RT8A / "rt7_verify_codex_hip18880.json"
+    out_path = args.out.resolve()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(sanitize(out), indent=2), encoding="utf-8")
     print(f"\nALL DONE in {time.time()-t0:.1f}s -> {out_path}", flush=True)
 

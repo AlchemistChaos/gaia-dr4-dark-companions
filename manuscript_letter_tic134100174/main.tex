@@ -1,0 +1,213 @@
+\pdfoutput=1
+\documentclass[twocolumn]{aastex631}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+
+\shorttitle{Eclipse Evolution in the Triple TIC~134100174}
+\shortauthors{Baig}
+
+\begin{document}
+
+\title{Rapid Eclipse-Depth Evolution in the \textit{Gaia} DR4 Hierarchical Triple TIC~134100174 and a Candidate Wide Fourth Companion}
+
+\author[0009-0007-9272-9577]{River Baig}
+\affiliation{Independent Researcher}
+\email{hi@rtk.dev}
+
+\begin{abstract}
+I report rapid eclipse-depth evolution and apparent eclipse cessation in the bright ($G=9.685$, $d=123.70\pm0.12\,\mathrm{pc}$) compact hierarchical triple TIC~134100174 (\textit{Gaia} DR4~5407740790666066816, TYC~8190-401-1, CPD$-$48~2905), together with a candidate wide comoving M4.5V--M5V fourth companion (\textit{Gaia} DR4~5407740756303394560; $58\farcs29$, $7{,}210\,\mathrm{AU}$, $\Delta\varpi_{\rm corr}=+0.66\sigma$, $\Delta v_{\rm tan}=75.7\pm16.7\,\mathrm{m\,s}^{-1}$ vs.\ projected upper bound $v_{\rm esc}=772\,\mathrm{m\,s}^{-1}$, zero broad-box matches among $2{,}357$ local stars with complete astrometry) forming a candidate $(2+1)+1$ quadruple. \textit{Gaia} DR4 solves the inner triple astrometrically and spectroscopically as a $P_{\rm in}=40.42\,\mathrm{d}$, $e_{\rm in}=0.165$ G+K binary ($0.960+0.809\,M_\odot$) orbited by a $0.503\,M_\odot$ tertiary at $P_{\rm out}=847.0\,\mathrm{d}$ (J2017.5 $i_{\rm mut}=44.42^\circ$, $L_{\rm in}/L_{\rm out}=0.350$). Nine \textit{TESS} sectors (2019--2026) catch primary eclipses evolving from a near-central $45.1\%$ dip ($T_{14}=10.78\,\mathrm{h}$, $|90^\circ-i_{\rm in}|=0.052^\circ$) in 2019 March to a narrowed $T_{14}=8.88\,\mathrm{h}$ event ($0.845^\circ$; constant-$b$ null rejected by $\Delta\chi^2=+1{,}491$ independent of CCD-border dilution) in 2021 March, followed by a primary nondetection and $9.2\,\mathrm{ppt}$ secondary eclipse ($1.840^\circ$) in 2023 March--April and nondetections across seven retrospective 2025--2026 windows (conditional sensitivities $0.40\text{--}5.90\,\mathrm{ppt}$). \textit{TESS}-SPOC centroid shifts strongly disfavor resolved field contaminants, while registered difference-image PRF modeling remains needed for absolute localization. Three-body \textit{Gaia} DR4 integrations conditioned at $i_{\rm in}(2017.5)=89.50^\circ$ ($+1.51\sigma$ from \textit{Gaia}'s $87.72^\circ\pm1.17^\circ$) are consistent with the expected precession and nutation ($\chi^2=0.14$ vs.\ linear $0.43$).
+\end{abstract}
+
+\keywords{Multiple star systems (1081) --- Trinary stars (1714) --- Eclipsing binary stars (444) --- Astrometric binary stars (79) --- Three-body problem (1695)}
+
+\section{Introduction}
+\label{sec:intro}
+
+Compact hierarchical triple stars with few-year outer orbits and substantial mutual inclination ($i_{\rm mut}\gtrsim30^\circ$) undergo rapid orbital-plane precession on human timescales \citep{Borkovits2015,Borkovits2016,Borkovits2022,Rappaport2022,Rappaport2023}. When an inner binary lies near edge-on ($i_{\rm in}\approx90^\circ$), secular torque from the inclined third star can switch eclipses on or off within years, turning the system into a precision probe of three-body mechanics, stellar radii, and dynamical masses \citep{Czavalinga2023,Kostov2024}. Historically, eclipse-depth-varying triples were found photometrically through \textit{Kepler} or \textit{TESS} eclipse timing variations, requiring light-curve inversion to infer the outer orbit \citep{Borkovits2016,Borkovits2022}.
+
+\textit{Gaia} Data Release~4 \citep[DR4;][]{GaiaDR42026}, extending DR3 \citep{GaiaDR32023} to $5.5\,\mathrm{yr}$, opens the inverse channel via \texttt{nss\_multiple\_orbits}: direct three-dimensional astrometric and spectroscopic triple solutions whose secular inclination drift $di_{\rm in}/dt$ can be computed from \textit{Gaia} alone and tested against archival \textit{TESS} photometry \citep{Ricker2015}.
+
+Here I present the bright southern system TIC~134100174 (\textit{Gaia} DR4~5407740790666066816, \textit{Gaia} DR2~5407740786353655552, TYC~8190-401-1, CPD$-$48~2905, CD$-$48~5213, UCAC4~206-036518, 2MASS~J10003846$-$4858359; $\alpha=150.160445^\circ$, $\delta=-48.977000^\circ$, $G=9.685$, $G_{\rm BP}-G_{\rm RP}=0.892$). Searching all resolved aliases across VizieR variable, binary, and compact-triple catalogs (VSX, GCVS, WDS, INT4, SB9, \citealt{Tokovinin2018}, \citealt{Prsa2022}, \textit{Gaia} DR3 VEB, \citealt{Borkovits2022}, \citealt{Rappaport2022,Rappaport2023}, \citealt{Czavalinga2023}, \citealt{Kostov2024}, \citealt{ElBadry2021}), GAMS, Skydex, arXiv, and Zenodo through 2026 December~22 yields no prior published discovery or eclipsing-triple characterization (the sole prior non-single listing is a single-orbit \textit{Gaia} DR3 \texttt{Orbital} entry for the $847\,\mathrm{d}$ outer wobble; live CDS/Harvard SIMBAD endpoints timed out during automated checks, so one manual SIMBAD/ADS check is noted prior to final acceptance). Alongside the 2019--2026 eclipse-depth collapse in nine \textit{TESS} sectors, \textit{Gaia} DR4 cone forensics reveal a candidate wide comoving M4.5V--M5V fourth companion at $58\farcs29$ ($7{,}210\,\mathrm{AU}$), making TIC~134100174 a candidate $(2+1)+1$ hierarchical quadruple.
+
+\section{\textit{Gaia} DR4 Architecture and Candidate Fourth Companion}
+\label{sec:gaia}
+
+\subsection{Inner Compact Triple and Raw Epoch Audit}
+\label{sec:gaia_inner}
+
+In \textit{Gaia} DR4 \texttt{nss\_multiple\_orbits}, TIC~134100174 carries two independent dual-orbit solutions at epoch J2017.5 ($\mathrm{JD}=2457936.875$; Table~\ref{tab:gaia_params}). The astrometric \texttt{OrbitalAlternativeMultiple} solution ($672$ good AL observations, $\mathrm{significance}=46.6$, $\mathrm{BIC}=-251.3$) resolves the outer photocenter orbit ($P_{\rm out}=846.97\pm0.43\,\mathrm{d}$, $e_{\rm out}=0.2403\pm0.0043$, $i_{\rm out}=55.37^\circ\pm0.18^\circ$, $a_{0,{\rm out}}=3.877\pm0.011\,\mathrm{mas}$) and inner photocenter orbit ($P_{\rm in}=40.4238\pm0.0091\,\mathrm{d}$, $e_{\rm in}=0.165\pm0.037$, $i_{\rm in}=87.72^\circ\pm1.17^\circ$, $a_{0,{\rm in}}=0.4350\pm0.0093\,\mathrm{mas}$). Applying the catalog \texttt{tentative\_parallax\_bias} ($-0.0571\,\mathrm{mas}$) to $\varpi_{\rm raw}=8.0268\pm0.0081\,\mathrm{mas}$ gives $\varpi_{\rm corr}=8.0839\pm0.0081\,\mathrm{mas}$ ($d=123.70\pm0.12\,\mathrm{pc}$).
+
+Independently, \texttt{SB2SB1} fits $24$ RVS epochs ($19$ double-lined \texttt{RvsEpochParametersDouble} plus $5$ blended single-lined epochs) with $K_1=34.76\pm0.90\,\mathrm{km\,s}^{-1}$, $K_2=41.23\pm0.82\,\mathrm{km\,s}^{-1}$ ($P_{\rm in}=40.4377\pm0.0093\,\mathrm{d}$, $e_{\rm in}=0.163\pm0.013$, $\omega_{\rm in}=292.2^\circ\pm6.3^\circ$), and $K_{\rm out}=5.55\pm0.55\,\mathrm{km\,s}^{-1}$ ($P_{\rm out}=839.7\pm2.0\,\mathrm{d}$, $\omega_{\rm out}=115.3^\circ\pm25.3^\circ$). Combining both in \texttt{nss\_masses} (\texttt{ORBITAL\_SB2} and \texttt{ORBITAL\_SB1\_M1}) yields dynamical masses $M_1=0.960\pm0.051\,M_\odot$, $M_2=0.809\pm0.049\,M_\odot$ ($r_{m_1,m_2}=0.857$; $G$-band light ratio $l_{21,G}=0.359\pm0.018$), and $M_3=0.503\pm0.060\,M_\odot$ ($r_{m_{12},m_3}=0.293$; $l_{3/(1+2),G}=0.013\pm0.022$). The photocenter scaling $q/(1+q)-l/(1+l)=+0.193$ predicts $a_{0,{\rm in}}=0.435\,\mathrm{mas}$, matching astrometry and confirming that the photocenter moves in phase with Star~1 (and with the inner barycenter on the outer orbit).
+
+\begin{deluxetable*}{lcc}
+\tablecaption{Verified \textit{Gaia} DR4 Properties of TIC~134100174 and Its Candidate Wide Fourth Companion \label{tab:gaia_params}}
+\tablehead{
+\colhead{Parameter} & \colhead{Inner Compact Triple (Aa+Ab)+B} & \colhead{Candidate Wide Companion C}
+}
+\startdata
+\textit{Gaia} DR4 \texttt{source\_id} & 5407740790666066816 & 5407740756303394560 \\
+R.A., Decl. (ICRS, J2017.5) & $150.160445^\circ$, $-48.977000^\circ$ & $150.144999^\circ$, $-48.989624^\circ$ \\
+$G$, $G_{\rm BP}-G_{\rm RP}$ (mag) & $9.685$, $0.892$ ($M_G=4.22$) & $17.542$, $3.070$ ($M_G=12.09$) \\
+$\varpi_{\rm raw}$ / $\varpi_{\rm corr}$ (mas) & $8.0268\pm0.0081$ / $8.0839\pm0.0081$ & $8.0601\pm0.0546$ / $8.1202\pm0.0546$ \\
+Distance $d_{\rm corr}$ (pc) & $123.70\pm0.12$ & $123.15\pm0.83$ \\
+$\mu_{\alpha*}$, $\mu_\delta$ ($\mathrm{mas\,yr}^{-1}$) & $+25.7607\pm0.0047$, $-66.3076\pm0.0047$ & $+25.8498\pm0.0278$, $-66.4011\pm0.0284$ \\
+Separation / $r_{\rm proj}$ / $\Delta v_{\rm tan}$ & \nodata & $58\farcs286$ ($\mathrm{PA}=218.8^\circ$) / $7{,}210\,\mathrm{AU}$ / $75.7\pm16.7\,\mathrm{m\,s}^{-1}$ \\
+Component masses ($M_\odot$) & $M_1=0.960\pm0.051$, $M_2=0.809\pm0.049$, $M_3=0.503\pm0.060$ & $M_4\approx0.15$ (M4.5V--M5V, $\mathrm{RUWE}=1.030$) \\
+Inner orbit (\texttt{OrbAltMult}) & \multicolumn{2}{c}{$P_{\rm in}=40.4238\pm0.0091\,\mathrm{d}$, $e_{\rm in}=0.165\pm0.037$, $i_{\rm in}=87.72^\circ\pm1.17^\circ$, $\Omega_{\rm in}=130.15^\circ\pm1.32^\circ$, $\omega_{\rm in}=289.95^\circ\pm14.72^\circ$} \\
+Outer orbit (\texttt{OrbAltMult}) & \multicolumn{2}{c}{$P_{\rm out}=846.97\pm0.43\,\mathrm{d}$, $e_{\rm out}=0.2403\pm0.0043$, $i_{\rm out}=55.37^\circ\pm0.18^\circ$, $\Omega_{\rm out}=97.42^\circ\pm0.26^\circ$, $\omega_{\rm out}=141.57^\circ\pm0.90^\circ$} \\
+J2017.5 mutual geometry & \multicolumn{2}{c}{$i_{\rm mut}=44.42^\circ$ prograde ($132.00^\circ$ retrograde), $L_{\rm in}/L_{\rm out}=0.350$, $a_{\rm in}=0.279\,\mathrm{AU}$, $a_{\rm out}=2.30\,\mathrm{AU}$} \\
+\enddata
+\tablecomments{Astrometric barycenter and orbital parameters from \textit{Gaia} DR4 \texttt{nss\_multiple\_orbits} (\texttt{OrbitalAlternativeMultiple}); parallax biases ($-0.0571$ and $-0.0601\,\mathrm{mas}$) from \texttt{gaia\_source}; masses from \texttt{nss\_masses}. $M_4$ is estimated from $M_G$ and $G_{\rm BP}-G_{\rm RP}$ on the \citet{Pecaut2013} main sequence; Star~C lacks a radial velocity measurement.}
+\end{deluxetable*}
+
+Raw \textit{Gaia} DR4 epoch inspection verifies both solutions. Fitting the $119$ \texttt{EpochAstrometry} AL transits at J2017.5 recovers the published orbit at $\mathrm{RMS}=49.8\,\mu\mathrm{as}$ ($\chi^2=108.8$). Although \texttt{SB2SB1} lists $\mathrm{gof}=18.96$, all $19$ \texttt{RvsEpochParametersDouble} rows carry \texttt{is\_reordered=True} (swapping the $-41.4$ and $+35.1\,\mathrm{km\,s}^{-1}$ columns). Accounting for this global swap leaves clean residuals ($\mathrm{RMS}_1=1.06$, $\mathrm{RMS}_2=1.38\,\mathrm{km\,s}^{-1}$, $\chi^2=233.9$), indicating $\sim1\,\mathrm{km\,s}^{-1}$ dynamical/blending scatter above formal $0.4\,\mathrm{km\,s}^{-1}$ errors. Evaluating all four fixed-label $(\Delta\omega_{\rm in},\Delta\omega_{\rm out})\in\{0^\circ,180^\circ\}^2$ branches of \texttt{OrbitalAlternativeMultiple} on the $19$ SB2 velocities gives $\chi^2=951.0$ for $(0^\circ,0^\circ)$ versus $4{,}270.6$ for $(180^\circ,0^\circ)$ ($\Delta\chi^2=+3{,}320$), $9{,}698.2$ for $(0^\circ,180^\circ)$ ($\Delta\chi^2=+8{,}747$), and $12{,}481.0$ for $(180^\circ,180^\circ)$ ($\Delta\chi^2=+11{,}530$). Subject to caveats on unmodeled RVS covariances and \texttt{is\_reordered} labels, the velocities strongly favor the prograde configuration (J2017.5 $i_{\rm mut}=44.42^\circ$). The $114$ \textit{Gaia} \texttt{EpochPhotometry} transits (2014--2019) contain no genuine eclipses (two 2014-August $G$-only dips have collapsed \texttt{g\_flux\_over\_error}$=22\text{--}47$, flat $BP/RP$, and non-eclipse phase $\Delta\phi=0.41$; one clean transit on 2014 December~31 near primary conjunction is flat at $\Delta G=-0.29\,\mathrm{mmag}$).
+
+\subsection{Candidate Wide Comoving Fourth Companion}
+\label{sec:star4}
+
+A $2'$ \textit{Gaia} neighbor audit around TIC~134100174 revealed a faint red candidate wide comoving companion, \textit{Gaia} DR4~5407740756303394560, at separation $58\farcs286$ ($\mathrm{PA}=218.8^\circ$, $r_{\rm proj}=7{,}210\,\mathrm{AU}$; Table~\ref{tab:gaia_params}; Figure~\ref{fig:centroids}). Its \textit{Gaia} DR4 \texttt{gaia\_source} record shows an isolated single-star solution ($\mathrm{RUWE}=1.030$, \texttt{ipd\_frac\_multi\_peak}$=0$) with $\varpi_{\rm corr}=8.1202\pm0.0546\,\mathrm{mas}$ ($d=123.15\pm0.83\,\mathrm{pc}$), matching the triple's $8.0839\pm0.0081\,\mathrm{mas}$ to $\Delta\varpi_{\rm corr}=+0.0362\pm0.0552\,\mathrm{mas}$ ($+0.66\sigma$).
+
+Its DR4 proper motion $(+25.8498\pm0.0278,-66.4011\pm0.0284)\,\mathrm{mas\,yr}^{-1}$ matches the triple's DR4 NSS barycenter to $\Delta\mu=0.1292\pm0.0285\,\mathrm{mas\,yr}^{-1}$, giving a projected relative speed of $\Delta v_{\rm tan}=75.7\pm16.7\,\mathrm{m\,s}^{-1}$. At $G=17.542$ and $G_{\rm BP}-G_{\rm RP}=3.070$, this candidate lies on the \citet{Pecaut2013} main sequence at $M_G=+12.09$ (Figure~\ref{fig:centroids}d), consistent with an M4.5V--M5V dwarf ($M_4\approx0.15\,M_\odot$). For $M_{\rm tot}\approx2.42\,M_\odot$ at projected separation $7{,}210\,\mathrm{AU}$, the projected escape speed is $v_{\rm esc,proj}=772\,\mathrm{m\,s}^{-1}$---which represents an upper bound on the true three-dimensional escape speed because the line-of-sight separation is unknown, and a radial velocity for the fourth star is currently unavailable to verify three-dimensional binding energy. As an empirical local control, among all $2{,}357$ other stars with complete five-parameter astrometry ($G<18.5$) in a $10'$ \textit{Gaia} DR3 cone, zero stars fall inside even the broad matching box $|\Delta\varpi|\le2.0\,\mathrm{mas}$ and $\Delta\mu\le20\,\mathrm{mas\,yr}^{-1}$ (Figure~\ref{fig:centroids}c; quantifying a formal chance-alignment probability awaits shifted-position sky controls). The pair is not cataloged in \citet{ElBadry2021}, where TIC~134100174 had \textit{Gaia} DR3 $\mathrm{RUWE}=11.91$ and $\varpi_{\rm DR3}=7.27\pm0.21\,\mathrm{mas}$.
+
+\section{Nine-Sector \textit{TESS} Photometry, Modeling, and Centroid Audit}
+\label{sec:tess}
+
+\subsection{Eclipse Evolution and Sector~36 CCD-Border Rescue}
+\label{sec:tess_lcs}
+
+\textit{TESS} observed TIC~134100174 across nine sectors from 2019 March to 2026 December ($61{,}798$ cadences): \textit{TESS}-SPOC Sectors~9, 10 ($1800\,\mathrm{s}$) and 63 ($200\,\mathrm{s}$), QLP Sectors~89, 90, 99 ($200\,\mathrm{s}$), and TESSCut FFI cutouts for Sectors~36 ($600\,\mathrm{s}$), 110, and 111 ($200\,\mathrm{s}$). Three eclipses are detected across 2019--2023, followed by nondetections across all seven retrospective 2025--2026 conjunction windows (Figure~\ref{fig:eclipses}; Table~\ref{tab:tess_epochs}).
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.96\textwidth]{fig1_tess_eclipse_evolution.pdf}
+\caption{Nine-sector \textit{TESS} light curves and exposure-integrated eclipse fits for TIC~134100174. (a)~2019 March~17 (Sector~9, SPOC $1800\,\mathrm{s}$): near-central $45.1\%$ primary eclipse ($b=0.063\,R_\odot$, $T_{14}=10.78\,\mathrm{h}$, RMS $0.23\,\mathrm{ppt}$). (b)~2021 March~13 (Sector~36, $600\,\mathrm{s}$): active CCD-border ($x=4$) rescue comparing the free-dilution fit ($b=1.018\,R_\odot$, $T_{14}=8.88\,\mathrm{h}$, $f_{\rm dil,36}=0.802$, red) against the constant-$b$ null ($b_{36}=b_9$, free dilution, dashed slate; $\Delta\chi^2=+1{,}491$). Inset shows the $11\times11$ difference image with active science edge $x=4.5$ (cyan dashed), WCS target $1.475\,\mathrm{px}$ off-edge (cyan star), and the $G=12.01$ neighbor's out-of-eclipse PSF core computed dynamically from the cached OOT cutout at $(2.32,4.85)$ (gold cross). (c)~2023 (Sector~63, SPOC $200\,\mathrm{s}$): apastron primary nondetection ($+3.2\,\mathrm{ppt}$ offset, conditional $95\%$ sensitivity $2.84\,\mathrm{ppt}$) while the periastron secondary is detected at $9.2\,\mathrm{ppt}$ ($T_{14}=3.38\,\mathrm{h}$, $|90^\circ-i_{\rm in}|=1.840^\circ$). (d)~All seven retrospective 2025--2026 windows (including Sector~99 primary, conditional $3.5\,\mathrm{h}$ sensitivities $0.40\text{--}5.63\,\mathrm{ppt}$); asterisk marks two despiked momentum-dump cadences in Sector~110, daggers mark the two sector-edge threshold excursions discussed in Section~\ref{sec:injrec}, and shading marks the $0.220\,\mathrm{d}$ Sector~110/111 switch gap ($35/41$ covered offsets).}
+\label{fig:eclipses}
+\end{figure*}
+
+No standard pipeline processed Sector~36 (2021 March) because WCS astrometry on the $11\times11$ cutout places TIC~134100174 at $(x,y)=(5.975,5.177)$---$1.475\,\mathrm{pixels}$ past the active science boundary at $x=4.5$ (columns $x\ge5$ are zero-filled). Its PSF wing illuminates active edge column $x=4$ ($y=4\text{--}7$), capturing the 2021 March~13 primary eclipse (Figure~\ref{fig:eclipses}b, inset). A nearby $G=12.01$ field star (\textit{Gaia} DR3~5407740825025805824, $72\farcs7$), whose out-of-eclipse PSF core in the cached $11\times11$ image has flux-weighted centroid $(2.32,4.85)$ (peak pixel $(3,5)$), adds constant flux primarily to $y=4\text{--}5$. Subtracting an assumed fixed background estimate of $181.7\,\mathrm{e}^-\,\mathrm{s}^{-1}\,\mathrm{px}^{-1}$ (measured from off-wing pixels $(3,1)$, $(3,9)$, and $(4,9)$) yields raw depths of $134.1\,\mathrm{ppt}$ on $y=4\text{--}7$ and $149.0\,\mathrm{ppt}$ on the cleaner nested upper strip $y=6\text{--}7$ ($98.8\,\mathrm{ppt}$ on unsubtracted $y=4\text{--}7$).
+
+\subsection{Exposure-Integrated Physical Eclipse Fit}
+\label{sec:eclipse_fit}
+
+To decouple genuine inclination evolution from Sector~36 dilution, I jointly fit Sector~9, Sector~36, and Sector~63 using quadratic limb-darkened disks ($u_1=0.35$, $u_2=0.25$; testing $(0.45,0.20)$ shifts $i_{\rm in}$ by $<0.008^\circ$) integrated over exact finite exposures ($1800\,\mathrm{s}$, $600\,\mathrm{s}$, $200\,\mathrm{s}$) via 9-point Gauss--Legendre quadrature. Fixing the inner orbital scale from \textit{Gaia} DR4 ($a_{\rm in}=59.95\,R_\odot$, $e_{\rm in}=0.1648$, $\omega_{\rm in}=289.95^\circ$) places primary conjunction near apastron ($r_{\rm pri}=69.03\,R_\odot$, $v_{\rm pri}=7.98\,R_\odot\,\mathrm{d}^{-1}$) and secondary conjunction $27\%$ closer near periastron ($r_{\rm sec}=50.52\,R_\odot$, $v_{\rm sec}=10.89\,R_\odot\,\mathrm{d}^{-1}$). Crowding is fixed to \textit{TESS}-SPOC values ($\texttt{CROWDSAP}=0.9565, 0.9548$), tertiary light to $l_{3,T}=0.025$, and Sector~36 target-flux dilution $f_{\rm dil,36}$ is left free.
+
+The fit achieves $\chi^2=772.4$ over $N=860$ points (Sector~9 RMS $0.233\,\mathrm{ppt}$, Sector~36 $1.648\,\mathrm{ppt}$, Sector~63 $0.556\,\mathrm{ppt}$) and yields conditional main-sequence radii $R_1=1.015\,R_\odot$, $R_2=0.779\,R_\odot$ ($R_1+R_2=1.794\,R_\odot$), and $l_{21,T}=0.353$ (consistent with $M_1=0.960\,M_\odot$, $M_2=0.809\,M_\odot$, and $l_{21,G}=0.359$; omitting weak priors changes parameters by $\le0.001$). The fitted impact parameters march monotonically away from $i_{\rm in}=90^\circ$:
+\begin{enumerate}
+    \item \textit{2019 March~17 (Sector~9, Pri):} $b_9=0.063\,R_\odot$, $|90^\circ-i_{\rm in}|=0.052^\circ$, $T_{14}=10.78\,\mathrm{h}$, depth $451.1\,\mathrm{ppt}$ (near-central).
+    \item \textit{2021 March~13 (Sector~36, Pri):} $b_{36}=1.018\,R_\odot$, $|90^\circ-i_{\rm in}|=0.845^\circ$, $T_{14}=8.88\,\mathrm{h}$, $f_{\rm dil,36}=0.802$. Freezing $b_{36}=b_9$ with arbitrary free $f_{\rm dil,36}$ fails sharply on the narrowed $8.88\,\mathrm{h}$ chord ($\Delta\chi^2=+1{,}491.0$, Sector~36 RMS $1.65\to4.13\,\mathrm{ppt}$; Figure~\ref{fig:eclipses}b). Across all three reductions of the two nested active-border apertures, $b_{36}$ remains stable: $1.0182\,R_\odot$ ($y=4\text{--}7$ fixed-sky, $f_{\rm dil}=0.802$), $1.0186\,R_\odot$ ($y=6\text{--}7$ nested strip, $f_{\rm dil}=0.889$), and $1.0196\,R_\odot$ (unsubtracted $y=4\text{--}7$, $f_{\rm dil}=0.595$).
+    \item \textit{2023 March--April (Sector~63):} The apastron primary is undetected (conditional $95\%$ sensitivity $2.84\,\mathrm{ppt}$) while the periastron secondary is detected at $9.2\,\mathrm{ppt}$ ($T_{14}=3.38\,\mathrm{h}$, $b_{63,{\rm sec}}=1.622\,R_\odot$, $|90^\circ-i_{\rm in}|=1.840^\circ$), implying $b_{63,{\rm pri}}=2.215\,R_\odot>R_1+R_2=1.794\,R_\odot$ under the model and directly accounting for the eccentric asymmetric turn-off.
+\end{enumerate}
+
+A descriptive linear fit across 2019--2023 gives $d|90^\circ-i_{\rm in}|/dt=+0.442^\circ\,\mathrm{yr}^{-1}$ if $i_{\rm in}$ crossed $90^\circ$ before 2019 March (or $+0.468^\circ\,\mathrm{yr}^{-1}$ if just after; independent smooth-quadrature fits place $b_9\approx0$ and shift the descriptive slope to $\sim0.456^\circ\,\mathrm{yr}^{-1}$, showing that systematic estimator and orbital-scale uncertainties of $\sim0.02^\circ\,\mathrm{yr}^{-1}$ dominate over formal fixed-model scatter). Discarding Sector~36 completely and fitting only \textit{TESS}-SPOC Sectors~9 and 63 yields identical slopes ($+0.442^\circ$ and $+0.468^\circ\,\mathrm{yr}^{-1}$).
+
+\begin{deluxetable*}{lcccccc}
+\tablecaption{Nine-Sector \textit{TESS} Eclipse Measurements and Conditional Post-Detrending Sensitivities for TIC~134100174 \label{tab:tess_epochs}}
+\tablehead{
+\colhead{Sector (Author, Cadence)} & \colhead{UTC Date} & \colhead{Event ($\mathrm{BTJD}$)} & \colhead{Depth (ppt)} & \colhead{$T_{14}$ (h)} & \colhead{Fitted $b$ ($R_\odot$) / $|90^\circ-i|$} & \colhead{Cond.\ 95\% Sens.\ ($3.5 / 7.0\,\mathrm{h}$)}
+}
+\startdata
+Sec~9 (SPOC, 1800\,s) & 2019 Mar 17 & Pri ($1559.51227$) & $451.1$ & $10.78$ & $0.063$ / $0.052^\circ$ & \nodata \\
+Sec~10 (SPOC, 1800\,s) & 2019 Apr 08 & Sec (gap $[1581.76,1584.74]$) & \nodata & \nodata & (see Sec.~\ref{sec:sec10}) & pre-gap flat \\
+Sec~36 (TESSCut, 600\,s) & 2021 Mar 13 & Pri ($2287.28720$) & $140.2$\tablenotemark{a} & $8.88$ & $1.018$ / $0.845^\circ$ & ($\Delta\chi^2=+1{,}491$ vs.\ $b_{36}=b_9$) \\
+Sec~63 (SPOC, 200\,s) & 2023 Mar 11 & Pri ($3014.91$) & Nondet. & \nodata & model $b=2.22$ & $2.84 / 2.95\,\mathrm{ppt}$ ($41/41$) \\
+Sec~63 (SPOC, 200\,s) & 2023 Apr 02 & Sec ($3037.06027$) & $9.2$ & $3.38$ & $1.622$ / $1.840^\circ$ & \nodata \\
+\hline
+\multicolumn{7}{c}{\textit{Retrospective 2025--2026 Windows (Omitted from 2019--2023 Shape Fit; Frozen OOT Thresholds)}} \\
+\hline
+Sec~89 (QLP, 200\,s) & 2025 Feb 17 & Sec ($3724.24$) & Nondet. & \nodata & model no ecl. & $1.96 / 2.94\,\mathrm{ppt}$ ($41/41$) \\
+Sec~89 (QLP, 200\,s) & 2025 Mar 08 & Pri ($3742.57$) & Nondet. & \nodata & model no ecl. & $1.45 / 0.98\,\mathrm{ppt}$ ($41/41$) \\
+Sec~90 (QLP, 200\,s) & 2025 Mar 30 & Sec ($3764.65$) & Nondet. & \nodata & model no ecl. & $0.98 / 0.98\,\mathrm{ppt}$ ($41/41$) \\
+Sec~99 (QLP, 200\,s) & 2026 Jan 07 & Sec ($4047.64$)\tablenotemark{b} & Nondet. & \nodata & model no ecl. & $0.40 / 0.40\,\mathrm{ppt}$ ($41/41$) \\
+Sec~99 (QLP, 200\,s) & 2026 Jan 25 & Pri ($4065.99$) & Nondet. & \nodata & model no ecl. & $5.63 / 5.90\,\mathrm{ppt}$ ($41/41$) \\
+Sec~110 (TESSCut, 200\,s) & 2026 Nov 04 & Pri ($4349.07$)\tablenotemark{c} & Nondet. & \nodata & model no ecl. & $1.16 / 1.00\,\mathrm{ppt}$ ($41/41$) \\
+Sec~110+111 (TESSCut) & 2026 Nov 26 & Sec ($4370.97$)\tablenotemark{d} & Nondet. & \nodata & model no ecl. & $1.71 / 0.72\,\mathrm{ppt}$ ($35/41, 37/41$) \\
+\enddata
+\tablecomments{Retrospective sensitivities are post-detrending, known-center template injection-recovery depths evaluated at frozen out-of-window thresholds across $41$ timing offsets in $t_{\rm pred}\pm0.50\,\mathrm{d}$ (covered fraction in parentheses); they are conditional sensitivities rather than blind end-to-end completeness bounds. Model predictions assume $R_1+R_2=1.794\,R_\odot$ and the conditioned inclination trajectory ($|90^\circ-i_{\rm in}|>2.04^\circ$ after 2023).}
+\tablenotetext{a}{Apparent model depth at free $f_{\rm dil,36}=0.802$ on $x=4, y=4\text{--}7$ ($b_{36}=1.018\text{--}1.020\,R_\odot$ across three reductions of two nested apertures).}
+\tablenotetext{b}{Frozen $3.5\,\mathrm{h}$ OOT threshold ($0.442\,\mathrm{ppt}$) is exceeded at window edge $\mathrm{BTJD}\,4047.1357$ ($0.725\,\mathrm{ppt}$, $0.76\,\mathrm{d}$ after sector start; raw QLP variation $\sim0.2\,\mathrm{ppt}$, non-eclipse baseline slope).}
+\tablenotetext{c}{Two adjacent momentum-dump cadences ($6.7\,\mathrm{min}$ at $\mathrm{BTJD}=4348.75$) removed via $6\sigma$ local-median filtering.}
+\tablenotetext{d}{Stitched Sector~110+111 window retains the $0.220\,\mathrm{d}$ switch gap $[4370.6665,4370.8862]$ ($35/41$ and $37/41$ covered offsets; all-offset 95\% sensitivity is not reached). Frozen $3.5\,\mathrm{h}$ threshold ($1.422\,\mathrm{ppt}$) is exceeded at $\mathrm{BTJD}\,4370.8692$ ($2.320\,\mathrm{ppt}$), centered inside the gap edge against a $-1.6\,\mathrm{ppt}$ Sector~111 start ramp.}
+\end{deluxetable*}
+
+\subsection{Live \textit{TESS}-SPOC Centroid Offsets and Contaminant Audit}
+\label{sec:centroids}
+
+To assess background eclipsing binary (BEB) contamination, I measured pointing-corrected (\texttt{MOM\_CENTR}$-$\texttt{POS\_CORR}) flux-weighted lost-light offsets relative to the out-of-eclipse aperture photocenter directly from the MAST \textit{TESS}-SPOC FITS files for Sectors~9 and 63 (Figure~\ref{fig:centroids}a,b). Regressing $(1-d)\Delta c$ against fractional dip $d(t)$ yields detector-frame offsets of $\Delta x=+0\farcs255\pm0\farcs003$, $\Delta y=+0\farcs195\pm0\farcs006$ ($r=0\farcs321$, $3\sigma<0\farcs34$) for Sector~9, and $\Delta x=-0\farcs013\pm0\farcs329$, $\Delta y=-0\farcs836\pm0\farcs339$ ($r=0\farcs836$, $3\sigma<1\farcs85$; mean-difference $3\sigma<2\farcs14$, or $\sim2\farcs06\text{--}2\farcs42$ across alternative baselines) for the $9.2\,\mathrm{ppt}$ Sector~63 secondary. Across the complete $2'$ \textit{Gaia} DR3 cone ($113$ stars $G<18.5$; TIC~v8.2 contamination $0.0288$; zero DR3 VEB matches), no star with $G<18.5$ lies within $15\farcs24$ (Figure~\ref{fig:centroids}a). Importantly, passband color matters: the brightest star within $60''$ ($53\farcs66$, $G=14.89$, $G_{\rm BP}-G_{\rm RP}=1.73$) has a maximum 100\% eclipse contribution of $8.07\,\mathrm{ppt}$ in \textit{Gaia} $G$ but $11.38\,\mathrm{ppt}$ in the redder $G_{\rm RP}$ passband (closer to \textit{TESS}) before aperture losses; however, its $53\farcs66$ separation lies $>22\times$ outside the measured Sector~63 centroid radius. The measured centroid shifts strongly disfavor resolved field contaminants. Absolute localization and unresolved blend exclusion require registered difference-image PRF modeling.
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.96\textwidth]{fig2_centroids_and_quadruple.pdf}
+\caption{Contaminant audit and candidate wide fourth companion \textit{Gaia} DR4~5407740756303394560. (a)~$2'$ \textit{Gaia} DR3 sky map ($G<18.5$, colored by $\log_{10}$ max $G$-band 100\% BEB depth) showing the $15\farcs24$ star-free zone (blue dashed), $21''$ \textit{TESS} pixel scale (dotted), the $53\farcs66$ neighbor ($G=14.89$; $8.1\,\mathrm{ppt}$ in $G$, $11.4\,\mathrm{ppt}$ in $RP$ before aperture losses, $>22\times$ outside centroid radius), and the candidate M5V fourth star at $58\farcs29$ ($7{,}210\,\mathrm{AU}$, gold diamond). (b)~Live \textit{TESS}-SPOC lost-light offsets relative to the out-of-eclipse aperture photocenter for Sector~9 ($3\sigma<0\farcs34$) and Sector~63 ($3\sigma<1\farcs85$ regression / $<2\farcs14$ mean-diff). (c)~$10'$ proper-motion diagram ($N=2{,}357$ stars with complete 5-parameter astrometry); zero field stars fall inside $|\Delta\varpi|\le2\,\mathrm{mas}$ and $\Delta\mu\le20\,\mathrm{mas\,yr}^{-1}$. Inset zooms inside the projected escape-speed upper bound $v_{\rm esc,proj}=772\,\mathrm{m\,s}^{-1}$ ($1.31\,\mathrm{mas\,yr}^{-1}$), showing $\Delta v_{\rm tan}=75.7\pm16.7\,\mathrm{m\,s}^{-1}$. (d)~\textit{Gaia} DR4 CMD placing the candidate fourth star on the \citet{Pecaut2013} main sequence ($M_G=12.09$, $G_{\rm BP}-G_{\rm RP}=3.07$) and summarizing the candidate $(2+1)+1$ hierarchy (J2017.5 $i_{\rm mut}=44.4^\circ$).}
+\label{fig:centroids}
+\end{figure*}
+
+\subsection{Retrospective 2025--2026 Nondetections and Excursion Audit}
+\label{sec:injrec}
+
+The 2025--2026 sectors (89, 90, 99, 110, 111) were withheld from the 2019--2023 shape fit and audited retrospectively across all seven predicted conjunctions (Table~\ref{tab:tess_epochs}; Figure~\ref{fig:eclipses}d). To evaluate conditional sensitivity without circular threshold inflation, I froze each detection threshold strictly from out-of-window data ($\max[4\sigma_{\rm OOT},\,P_{99.5,\rm OOT}+0.5\sigma_{\rm OOT}]$) and injected synthetic $3.5\,\mathrm{h}$ and $7.0\,\mathrm{h}$ templates post-detrending across $41$ timing offsets in $t_{\rm pred}\pm0.50\,\mathrm{d}$, evaluated at each known injected center. Six windows have $41/41$ covered offsets with conditional 95\% sensitivities spanning $0.40\text{--}5.90\,\mathrm{ppt}$ (weakest in Sector~99 primary at $5.63/5.90\,\mathrm{ppt}$). The final stitched Sector~110+111 window covers $35/41$ ($3.5\,\mathrm{h}$) and $37/41$ ($7.0\,\mathrm{h}$) offsets due to the $0.220\,\mathrm{d}$ sector-switch gap $[4370.6665,4370.8862]$, leaving all-offset 95\% sensitivity unachieved ($1.71/0.72\,\mathrm{ppt}$ on covered offsets).
+
+Two in-window scores exceed the frozen out-of-window thresholds and were inspected directly: (1)~Sector~99 secondary peaks at $0.725\,\mathrm{ppt}$ (vs.\ $0.442\,\mathrm{ppt}$ threshold) at $\mathrm{BTJD}\,4047.1357$, located at the $-0.50\,\mathrm{d}$ edge of the search window ($0.76\,\mathrm{d}$ after sector start), where raw QLP flux shifts by only $\sim0.2\,\mathrm{ppt}$ with no eclipse-like shape; and (2)~Sector~110+111 peaks at $2.320\,\mathrm{ppt}$ (vs.\ $1.422\,\mathrm{ppt}$ threshold) at $\mathrm{BTJD}\,4370.8692$, centered $0.017\,\mathrm{d}$ inside the switch gap against a $-1.6\,\mathrm{ppt}$ monotonic start-of-sector ramp in Sector~111. Neither represents a credible eclipse, consistent with model-predicted eclipse cessation after 2023.
+
+\section{Three-Body Dynamics and Sector~10 Timing Sensitivity}
+\label{sec:dynamics}
+
+\subsection{Three-Body \textit{N}-Body Propagation and Nutation Comparison}
+\label{sec:nbody}
+
+I integrated the Newtonian three-body equations in barycentric Cartesian coordinates using \texttt{DOP853} ($\mathrm{rtol}=10^{-11}$, $\mathrm{atol}=10^{-13}$, maximum energy drift $|\Delta E/E|\le3.1\times10^{-9}$ across all runs; nominal $3.09\times10^{-9}$). With $L_{\rm in}/L_{\rm out}=0.350$, TIC~134100174 lies in the finite-angular-momentum hierarchical regime rather than the test-particle Kozai--Lidov limit. Evaluating the physical astrometric mirror symmetry $(\Omega+\pi,\omega+\pi)$ confirms that the J2017.5 prograde ($i_{\rm mut}=44.42^\circ$) and retrograde ($132.00^\circ$) branches yield distinct inclination rates ($+0.393^\circ$ vs.\ $+0.368^\circ\,\mathrm{yr}^{-1}$ over 2019--2023) and opposite apsidal precession ($d\omega_1/dt=-0.82^\circ$ vs.\ $+1.10^\circ\,\mathrm{yr}^{-1}$).
+
+I unpacked the $28\times28$ correlation matrix in \texttt{OrbitalAlternativeMultiple} (verified against the Thiele--Innes-to-Campbell Jacobian to $\max|\Delta R|=0.000000$) and ran $200$ Monte Carlo realizations combining the $14\times14$ independent orbital covariance block with separately correlated \texttt{nss\_masses} draws ($r_{m_1,m_2}=0.857$, $r_{m_{12},m_3}=0.293$; no mass--orbit cross-covariances are published). Sampled at the three exact \textit{TESS} eclipse epochs, the unconstrained prograde ensemble yields a median signed drift of $di_{\rm in}/dt=+0.445^\circ\,\mathrm{yr}^{-1}$ (mean-baseline fit $+0.395\pm0.039^\circ\,\mathrm{yr}^{-1}$), but a median observable absolute-offset drift of $d|90^\circ-i_{\rm in}|/dt=-0.323^\circ\,\mathrm{yr}^{-1}$, because nominal \textit{Gaia} $i_{\rm in}(2017.5)=87.72^\circ\pm1.17^\circ$ lies below $90^\circ$ (only $60/200$ unconstrained draws have $d|90^\circ-i_{\rm in}|/dt>0$ over 2019--2023; $14/200$ pass $90^\circ$ before 2019.2).
+
+Scanning $i_{\rm in}(2017.5)$ within \textit{Gaia}'s astrometric error bar (Figure~\ref{fig:dynamics}c) shows that conditioning $i_{\rm in}(2017.5)=89.50^\circ$ ($+1.51\sigma$ above \textit{Gaia}) reproduces all three \textit{TESS} inclinations ($|90^\circ-i_{\rm in}|=0.079^\circ, 0.867^\circ, 1.842^\circ$ vs.\ observed $0.052^\circ, 0.845^\circ, 1.840^\circ$; $\chi^2=0.14$ for $0.08^\circ\text{--}0.12^\circ$ systematic floors; Figure~\ref{fig:dynamics}a) and exits the model eclipse zones before 2025 ($2.48^\circ$). A nearby branch crossing $90^\circ$ just after 2019 March ($89.40^\circ$, $+1.43\sigma$) also fits ($\chi^2=1.96$). Because a simple weighted linear drift across the three \textit{TESS} epochs gives $\chi^2=0.43$ ($\Delta\chi^2=0.29$), the three epochs are consistent with the expected secular precession and $P_{\rm out}/2\approx423.5\,\mathrm{d}$ outer-orbit nutation (predicted steps $0.788^\circ$ and $0.975^\circ$ vs.\ observed $0.793^\circ$ and $0.995^\circ$), but do not statistically resolve nutation over a linear trend.
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.96\textwidth]{fig3_nbody_dynamics_and_sec10.pdf}
+\caption{Three-body \textit{N}-body dynamics and Sector~10 anchor sensitivity. (a)~Inner inclination $i_{\rm in}(t)$ for the 200-draw unconstrained \textit{Gaia} DR4 ensemble ($14\times14$ orbital covariance plus separately correlated mass draws; blue bands, dashed median) versus the conditioned trajectory ($i_{\rm in}(2017.5)=89.50^\circ$, $+1.51\sigma$, solid red), which is consistent with all three \textit{TESS} epochs ($\chi^2=0.14$ vs.\ linear $0.43$) and exits the model primary (gold) and secondary-only (pink) eclipse zones before 2025 (green triangles). (b)~Sector~10 (2019 April~08) \texttt{QUALITY==0} SAP curve and $2.98\,\mathrm{d}$ downlink gap $[1581.7640,1584.7431]$ showing all three conditioned timing constructions: 2023-anchored ($\mathrm{BTJD}\,1581.976$, inside gap, green), direct \textit{N}-body ($1581.551$, pre-gap, purple dash-dot), and 2019-primary-anchored ($1581.253\pm0.52\,\mathrm{d}$, orange dotted), spanning a $0.723\,\mathrm{d}$ anchor spread. (c)~3-epoch \textit{TESS} inclination $\chi^2$ vs.\ $i_{\rm in}(2017.5)$ compared against the linear reference ($\chi^2=0.43$, dotted).}
+\label{fig:dynamics}
+\end{figure*}
+
+\subsection{Sector~10 (2019 April~08) Timing Sensitivity}
+\label{sec:sec10}
+
+Half an inner cycle after the Sector~9 primary, Sector~10 shows flat pre-gap photometry before its clean \texttt{QUALITY==0} downlink gap $[1581.7640, 1584.7431]$ ($2.98\,\mathrm{d}$). Complete concealment of a near-central $7.9\,\mathrm{h}$ secondary eclipse ($T_{14}/2\approx0.165\,\mathrm{d}$) without pre-gap ingress requires $t_{\rm mid}\ge1581.929$. Computing exact sky-plane conjunctions including outer light-travel time ($\mathrm{LTTE}=z_{12}/c$; peak-to-peak $6.88\,\mathrm{min}$, 2019$\to$2023 shift $+1.16\,\mathrm{min}$) on the conditioned $89.50^\circ$ prograde trajectory reveals strong anchor sensitivity (Figure~\ref{fig:dynamics}b):
+\begin{itemize}
+    \item \textit{Conditioned, 2023-anchored} (with empirical Sector~9$\to$36 period correction): $\mathrm{BTJD}\,1581.976$ (ingress $1581.811$), concealed inside the downlink gap.
+    \item \textit{Conditioned, direct \textit{N}-body timing} (unshifted J2017.5 \textit{Gaia} ephemeris): $\mathrm{BTJD}\,1581.551$, falling $5.1\,\mathrm{h}$ before gap onset.
+    \item \textit{Conditioned, 2019-primary-anchored}: $\mathrm{BTJD}\,1581.253$ (with $\pm0.52\,\mathrm{d}$ uncertainty propagated from \textit{Gaia}'s $\pm14.7^\circ$ $\omega_{\rm in}$ error).
+\end{itemize}
+Because the anchor choice shifts the predicted midpoint by $0.723\,\mathrm{d}$, the 2023-anchored solution demonstrates that gap concealment is dynamically feasible, but the alternative constructions prevent claiming a unique gap explanation or excluding the retrograde geometry from Sector~10 alone.
+
+\section{Discussion and Priority Follow-Up}
+\label{sec:disc}
+
+TIC~134100174 is a rare bright ($G=9.685$, $123.7\,\mathrm{pc}$) hierarchical triple---and candidate $(2+1)+1$ quadruple---in which \textit{Gaia} DR4 directly delivers the 3D astrometric+spectroscopic compact triple ($40.4\,\mathrm{d}\subset847\,\mathrm{d}$, J2017.5 $i_{\rm mut}=44.42^\circ$) while \textit{TESS} captures the inner binary evolving from near-central ($45.1\%$) eclipses to nondetection within five years. Its candidate wide M4.5V--M5V companion at $7{,}210\,\mathrm{AU}$ echoes the high outer multiplicity of close spectroscopic binaries \citep{Tokovinin2018}.
+
+Four focused follow-up steps will resolve all remaining caveats: (1)~\textit{registered difference-image PRF modeling} of the \textit{TESS} pixel files to establish absolute localization and exclude unresolved blends; (2)~\textit{unified photodynamical MCMC} jointly inverting the $119$ \textit{Gaia} AL transits, $24$ RVS epochs, and three \textit{TESS} eclipses to collapse $\sigma(\omega_{\rm in})$ below $1^\circ$, lock the Sector~10 timing, and predict eclipse re-emergence; (3)~2--4 high-resolution southern spectra ($R\gtrsim40{,}000$, e.g., CHIRON/FEROS/HARPS) across the $847\,\mathrm{d}$ cycle to resolve \textit{Gaia}'s \texttt{is\_reordered} blending scatter and measure $[\mathrm{Fe/H}]$; and (4)~a red spectrum of the candidate fourth star ($G=17.54$, expected $\gamma\approx-8.3\,\mathrm{km\,s}^{-1}$) to test physical binding, alongside archival southern survey checks (ASAS-3/KELT) for pre-2019 eclipse turn-on. Analysis code and receipts are archived with my \textit{Gaia} DR4 repository \citep[v1.3.1,][with TIC~134100174 scripts and tables staged for v1.4.0]{Baig2026}.
+
+\begin{acknowledgments}
+Supervised multi-agent workflows powered by Google Antigravity, an independent Codex review, and AI-assisted drafting supported data retrieval, orbital and \textit{N}-body analysis, independent red-team verification, and text editing; all scientific decisions and accountability are solely my own. This work uses public data from ESA \textit{Gaia}, NASA \textit{TESS} via MAST, and VizieR (CDS/CfA).
+\end{acknowledgments}
+
+\begin{thebibliography}{}
+\bibitem[Baig(2026)]{Baig2026} Baig, R. 2026, Gaia DR4 Dark Compact-Object Search, v1.3.1, Zenodo, doi:10.5281/zenodo.25511023 (Concept DOI:10.5281/zenodo.25403307; TIC~134100174 release staged for v1.4.0)
+\bibitem[Borkovits et al.(2015)]{Borkovits2015} Borkovits, T., Rappaport, S., Hajdu, T., \& Sztakovics, J. 2015, \mnras, 448, 946
+\bibitem[Borkovits et al.(2016)]{Borkovits2016} Borkovits, T., Hajdu, T., Sztakovics, J., et al. 2016, \mnras, 455, 4136
+\bibitem[Borkovits et al.(2022)]{Borkovits2022} Borkovits, T., Mitnyan, T., Rappaport, S.~A., et al. 2022, \mnras, 517, 2190
+\bibitem[Czavalinga et al.(2023)]{Czavalinga2023} Czavalinga, D.~R., Mitnyan, T., Rappaport, S.~A., et al. 2023, \aap, 670, A75
+\bibitem[El-Badry et al.(2021)]{ElBadry2021} El-Badry, K., Rix, H.-W., \& Heintz, T.~M. 2021, \mnras, 506, 2269
+\bibitem[Gaia Collaboration et al.(2023)]{GaiaDR32023} Gaia Collaboration, Vallenari, A., Brown, A.~G.~A., et al. 2023, \aap, 674, A1
+\bibitem[Gaia Collaboration et al.(2026)]{GaiaDR42026} Gaia Collaboration, Brown, A.~G.~A., Vallenari, A., et al. 2026, arXiv:2612.06191
+\bibitem[Kostov et al.(2024)]{Kostov2024} Kostov, V.~B., Powell, B.~P., Rappaport, S.~A., et al. 2024, \mnras, 527, 3995
+\bibitem[Pecaut \& Mamajek(2013)]{Pecaut2013} Pecaut, M.~J., \& Mamajek, E.~E. 2013, \apjs, 208, 9
+\bibitem[Pr\v{s}a et al.(2022)]{Prsa2022} Pr\v{s}a, A., Kochoska, A., Conroy, K.~E., et al. 2022, \apjs, 258, 16
+\bibitem[Rappaport et al.(2022)]{Rappaport2022} Rappaport, S.~A., Borkovits, T., Gagliano, R., et al. 2022, \mnras, 513, 4341
+\bibitem[Rappaport et al.(2023)]{Rappaport2023} Rappaport, S.~A., Borkovits, T., Gagliano, R., et al. 2023, \mnras, 521, 558
+\bibitem[Ricker et al.(2015)]{Ricker2015} Ricker, G.~R., Winn, J.~N., Vanderspek, R., et al. 2015, JATIS, 1, 014003
+\bibitem[Tokovinin(2018)]{Tokovinin2018} Tokovinin, A. 2018, \apjs, 235, 6
+\end{thebibliography}
+
+\end{document}

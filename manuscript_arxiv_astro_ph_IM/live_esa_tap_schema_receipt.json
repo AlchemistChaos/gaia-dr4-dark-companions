@@ -1,0 +1,367 @@
+{
+  "fetched_utc": "2026-12-22T04:09:34Z",
+  "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+  "tap_schema_tables_raw": {
+    "metadata": [
+      {
+        "name": "table_name",
+        "datatype": "char",
+        "xtype": null,
+        "arraysize": "*",
+        "description": null,
+        "unit": null,
+        "ucd": null,
+        "utype": null
+      },
+      {
+        "name": "size",
+        "datatype": "long",
+        "xtype": null,
+        "arraysize": null,
+        "description": null,
+        "unit": null,
+        "ucd": null,
+        "utype": null
+      }
+    ],
+    "data": [
+      [
+        "gaiadr4.all_source_rvs",
+        312247580
+      ],
+      [
+        "gaiadr4.ap_emission",
+        42249078
+      ],
+      [
+        "gaiadr4.ap_hot",
+        13045699
+      ],
+      [
+        "gaiadr4.ap_rvs",
+        35825564
+      ],
+      [
+        "gaiadr4.ap_xp",
+        999939280
+      ],
+      [
+        "gaiadr4.ap_xp_supp",
+        998978501
+      ],
+      [
+        "gaiadr4.nss_multiple_orbits",
+        16681
+      ],
+      [
+        "gaiadr4.nss_multiple_orbits_supp",
+        1153
+      ],
+      [
+        "gaiadr4.vari_agn",
+        1966371
+      ]
+    ]
+  },
+  "tap_schema_columns_raw": {
+    "metadata": [
+      {
+        "name": "table_name",
+        "datatype": "char",
+        "xtype": null,
+        "arraysize": "*",
+        "description": null,
+        "unit": null,
+        "ucd": null,
+        "utype": null
+      },
+      {
+        "name": "column_name",
+        "datatype": "char",
+        "xtype": null,
+        "arraysize": "*",
+        "description": null,
+        "unit": null,
+        "ucd": null,
+        "utype": null
+      },
+      {
+        "name": "datatype",
+        "datatype": "char",
+        "xtype": null,
+        "arraysize": "*",
+        "description": null,
+        "unit": null,
+        "ucd": null,
+        "utype": null
+      },
+      {
+        "name": "unit",
+        "datatype": "char",
+        "xtype": null,
+        "arraysize": "*",
+        "description": null,
+        "unit": null,
+        "ucd": null,
+        "utype": null
+      },
+      {
+        "name": "ucd",
+        "datatype": "char",
+        "xtype": null,
+        "arraysize": "*",
+        "description": null,
+        "unit": null,
+        "ucd": null,
+        "utype": null
+      }
+    ],
+    "data": [
+      [
+        "gaiadr4.all_source_rvs",
+        "grvs_mag_amplitude_robust",
+        "float",
+        "mag",
+        "stat.error;spect.dopplerVeloc.opt;em.opt.I"
+      ],
+      [
+        "gaiadr4.all_source_rvs",
+        "scan_angle_signal_amplitude",
+        "float",
+        "km.s**-1",
+        "pos.posAng"
+      ],
+      [
+        "gaiadr4.all_source_rvs",
+        "scan_angle_signal_significance",
+        "float",
+        "km.s**-1",
+        "stat.snr"
+      ],
+      [
+        "gaiadr4.ap_emission",
+        "activityindex_t2_espcs_uncertainty",
+        "float",
+        "mm",
+        "spect.index"
+      ],
+      [
+        "gaiadr4.ap_emission",
+        "activityindex_t2_phot_uncertainty",
+        "float",
+        "mm",
+        "spect.index"
+      ],
+      [
+        "gaiadr4.ap_emission",
+        "activityindex_t2_spec_uncertainty",
+        "float",
+        "mm",
+        "spect.index"
+      ],
+      [
+        "gaiadr4.ap_hot",
+        "av_esphs",
+        "float",
+        "mag",
+        "phys.magField"
+      ],
+      [
+        "gaiadr4.ap_hot",
+        "av_esphs_uncertainty",
+        "float",
+        "mag",
+        "phys.magField"
+      ],
+      [
+        "gaiadr4.ap_hot",
+        "ebminv_esphs",
+        "float",
+        "mag",
+        "phys.magField"
+      ],
+      [
+        "gaiadr4.ap_hot",
+        "ebminv_esphs_uncertainty",
+        "float",
+        "mag",
+        "phys.magField"
+      ],
+      [
+        "gaiadr4.ap_hot",
+        "rvmag_esphs",
+        "float",
+        null,
+        "phys"
+      ],
+      [
+        "gaiadr4.ap_hot",
+        "rzeromag_esphs",
+        "float",
+        null,
+        "phys"
+      ],
+      [
+        "gaiadr4.ap_rvs",
+        "lum_flame_model_spec",
+        "float",
+        "solLum",
+        "phys.luminosity.fun"
+      ],
+      [
+        "gaiadr4.ap_rvs",
+        "lum_flame_model_spec_lower",
+        "float",
+        "solLum",
+        "phys.luminosity.fun;stat.value"
+      ],
+      [
+        "gaiadr4.ap_rvs",
+        "lum_flame_model_spec_upper",
+        "float",
+        "solLum",
+        "phys.luminosity.fun;stat.value"
+      ],
+      [
+        "gaiadr4.ap_xp",
+        "lum_flame_model",
+        "float",
+        "solLum",
+        "phys.luminosity.fun"
+      ],
+      [
+        "gaiadr4.ap_xp",
+        "lum_flame_model_lower",
+        "float",
+        "solLum",
+        "phys.luminosity.fun;stat.value"
+      ],
+      [
+        "gaiadr4.ap_xp",
+        "lum_flame_model_upper",
+        "float",
+        "solLum",
+        "phys.luminosity.fun;stat.value"
+      ],
+      [
+        "gaiadr4.ap_xp",
+        "mass_gspphot",
+        "float",
+        "solMass",
+        "phys.mass"
+      ],
+      [
+        "gaiadr4.ap_xp",
+        "teff_flame_model",
+        "float",
+        "K",
+        "phys.temperature.effective;src.redshift"
+      ],
+      [
+        "gaiadr4.ap_xp_supp",
+        "mass_gspphot_a",
+        "float",
+        "solMass",
+        "phys.size.radius"
+      ],
+      [
+        "gaiadr4.ap_xp_supp",
+        "mass_gspphot_a_lower",
+        "float",
+        "solMass",
+        "stat.value;phys.size.radius"
+      ],
+      [
+        "gaiadr4.ap_xp_supp",
+        "mass_gspphot_a_upper",
+        "float",
+        "solMass",
+        "stat.value;phys.size.radius"
+      ],
+      [
+        "gaiadr4.ap_xp_supp",
+        "mass_gspphot_marcs",
+        "float",
+        "solMass",
+        "phys.size.radius"
+      ],
+      [
+        "gaiadr4.ap_xp_supp",
+        "mass_gspphot_marcs_lower",
+        "float",
+        "solMass",
+        "stat.value;phys.size.radius"
+      ],
+      [
+        "gaiadr4.ap_xp_supp",
+        "mass_gspphot_marcs_upper",
+        "float",
+        "solMass",
+        "stat.value;phys.size.radius"
+      ],
+      [
+        "gaiadr4.ap_xp_supp",
+        "mass_gspphot_ob",
+        "float",
+        "solMass",
+        "phys.size.radius"
+      ],
+      [
+        "gaiadr4.ap_xp_supp",
+        "mass_gspphot_ob_lower",
+        "float",
+        "solMass",
+        "stat.value;phys.size.radius"
+      ],
+      [
+        "gaiadr4.ap_xp_supp",
+        "mass_gspphot_ob_upper",
+        "float",
+        "solMass",
+        "stat.value;phys.size.radius"
+      ],
+      [
+        "gaiadr4.nss_multiple_orbits",
+        "arg_periastron2",
+        "double",
+        "km.s**-1",
+        "src.orbital.periastron"
+      ],
+      [
+        "gaiadr4.nss_multiple_orbits",
+        "arg_periastron2_error",
+        "float",
+        "km.s**-1",
+        "stat.error;src.orbital.periastron"
+      ],
+      [
+        "gaiadr4.nss_multiple_orbits_supp",
+        "arg_periastron2",
+        "double",
+        "km.s**-1",
+        "src.orbital.periastron"
+      ],
+      [
+        "gaiadr4.nss_multiple_orbits_supp",
+        "arg_periastron2_error",
+        "float",
+        "km.s**-1",
+        "stat.error;src.orbital.periastron"
+      ],
+      [
+        "gaiadr4.vari_agn",
+        "linear_trend",
+        "float",
+        "mag",
+        "phot.mag"
+      ],
+      [
+        "gaiadr4.vari_agn",
+        "max_slope",
+        "float",
+        "mag",
+        "phot.mag"
+      ]
+    ]
+  }
+}

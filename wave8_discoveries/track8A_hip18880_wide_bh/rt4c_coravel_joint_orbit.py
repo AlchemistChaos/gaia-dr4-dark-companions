@@ -17,9 +17,10 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 
-REPO = Path(__file__).resolve().parents[2]
-OUT = REPO / "code/wave8/redteam_8A"
+OUT = Path(__file__).resolve().parent
 RAW = OUT / "raw_epochs"
+_CAND_REPO = OUT.parents[2] if len(OUT.parents) >= 3 else OUT
+REPO = _CAND_REPO if (_CAND_REPO / "code/wave8/track8A/cache").is_dir() else OUT
 W8A = REPO / "code/wave8/track8A/cache"
 sys.path.insert(0, str(OUT))
 

@@ -412,44 +412,114 @@
       "t_periastron": 0
     },
     "esa_tap_upstream_confirmed": {
-      "gaiadr4.ap_hot": {
-        "row_count": 13045699,
-        "columns_phys_magField_in_tap": [
-          "av_esphs",
-          "av_esphs_uncertainty",
-          "ebminv_esphs",
-          "ebminv_esphs_uncertainty"
-        ]
+      "source_receipt": "code/wave9/track9C/cache/live_esa_tap_schema_receipt.json",
+      "fetched_utc": "2026-12-22T04:09:34Z",
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "table_sizes": {
+        "gaiadr4.all_source_rvs": 312247580,
+        "gaiadr4.ap_emission": 42249078,
+        "gaiadr4.ap_hot": 13045699,
+        "gaiadr4.ap_rvs": 35825564,
+        "gaiadr4.ap_xp": 999939280,
+        "gaiadr4.ap_xp_supp": 998978501,
+        "gaiadr4.nss_multiple_orbits": 16681,
+        "gaiadr4.nss_multiple_orbits_supp": 1153,
+        "gaiadr4.vari_agn": 1966371
       },
-      "gaiadr4.ap_xp_supp": {
-        "row_count": 998978501,
-        "columns_phys_size_radius_on_solMass_in_tap": [
-          "mass_gspphot_marcs",
-          "mass_gspphot_marcs_lower",
-          "mass_gspphot_marcs_upper",
-          "mass_gspphot_ob",
-          "mass_gspphot_ob_lower",
-          "mass_gspphot_ob_upper",
-          "mass_gspphot_a",
-          "mass_gspphot_a_lower",
-          "mass_gspphot_a_upper"
-        ]
+      "gaiadr4.ap_hot_phys_magField": [
+        "av_esphs",
+        "av_esphs_uncertainty",
+        "ebminv_esphs",
+        "ebminv_esphs_uncertainty"
+      ],
+      "gaiadr4.ap_xp_supp_solMass_phys_size_radius": [
+        "mass_gspphot_a",
+        "mass_gspphot_a_lower",
+        "mass_gspphot_a_upper",
+        "mass_gspphot_marcs",
+        "mass_gspphot_marcs_lower",
+        "mass_gspphot_marcs_upper",
+        "mass_gspphot_ob",
+        "mass_gspphot_ob_lower",
+        "mass_gspphot_ob_upper"
+      ],
+      "gaiadr4.ap_xp_ucds": {
+        "lum_flame_model": "phys.luminosity.fun",
+        "lum_flame_model_lower": "phys.luminosity.fun;stat.value",
+        "lum_flame_model_upper": "phys.luminosity.fun;stat.value",
+        "mass_gspphot": "phys.mass",
+        "teff_flame_model": "phys.temperature.effective;src.redshift"
       },
-      "gaiadr4.ap_xp": {
-        "row_count": 999939280,
-        "columns_bad_ucd_in_tap": {
-          "teff_flame_model": "phys.temperature.effective;src.redshift",
-          "lum_flame_model": "phys.luminosity.fun"
+      "gaiadr4.ap_rvs_ucds": {
+        "lum_flame_model_spec": "phys.luminosity.fun",
+        "lum_flame_model_spec_lower": "phys.luminosity.fun;stat.value",
+        "lum_flame_model_spec_upper": "phys.luminosity.fun;stat.value"
+      },
+      "gaiadr4.ap_emission_t2_units": {
+        "activityindex_t2_espcs_uncertainty": "mm",
+        "activityindex_t2_phot_uncertainty": "mm",
+        "activityindex_t2_spec_uncertainty": "mm"
+      },
+      "gaiadr4.all_source_rvs_cols": [
+        {
+          "column_name": "grvs_mag_amplitude_robust",
+          "datatype": "float",
+          "unit": "mag",
+          "ucd": "stat.error;spect.dopplerVeloc.opt;em.opt.I"
+        },
+        {
+          "column_name": "scan_angle_signal_amplitude",
+          "datatype": "float",
+          "unit": "km.s**-1",
+          "ucd": "pos.posAng"
+        },
+        {
+          "column_name": "scan_angle_signal_significance",
+          "datatype": "float",
+          "unit": "km.s**-1",
+          "ucd": "stat.snr"
         }
-      },
-      "gaiadr4.ap_rvs": {
-        "row_count": 35825564,
-        "columns_bad_ucd_in_tap": {
-          "lum_flame_model_spec": "phys.luminosity.fun",
-          "lum_flame_model_spec_lower": "phys.luminosity.fun;stat.value",
-          "lum_flame_model_spec_upper": "phys.luminosity.fun;stat.value"
+      ],
+      "gaiadr4.vari_agn_cols": [
+        {
+          "column_name": "linear_trend",
+          "datatype": "float",
+          "unit": "mag",
+          "ucd": "phot.mag"
+        },
+        {
+          "column_name": "max_slope",
+          "datatype": "float",
+          "unit": "mag",
+          "ucd": "phot.mag"
         }
-      }
+      ],
+      "gaiadr4.nss_multiple_orbits_arg2": [
+        {
+          "column_name": "arg_periastron2",
+          "datatype": "double",
+          "unit": "km.s**-1",
+          "ucd": "src.orbital.periastron"
+        },
+        {
+          "column_name": "arg_periastron2_error",
+          "datatype": "float",
+          "unit": "km.s**-1",
+          "ucd": "stat.error;src.orbital.periastron"
+        },
+        {
+          "column_name": "arg_periastron2",
+          "datatype": "double",
+          "unit": "km.s**-1",
+          "ucd": "src.orbital.periastron"
+        },
+        {
+          "column_name": "arg_periastron2_error",
+          "datatype": "float",
+          "unit": "km.s**-1",
+          "ucd": "stat.error;src.orbital.periastron"
+        }
+      ]
     }
   },
   "result_E3_ipw_and_ecliptic_latitude": {

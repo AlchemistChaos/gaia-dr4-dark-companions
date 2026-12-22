@@ -173,6 +173,8 @@ def sanitize(obj):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true", help="Re-query ESA Gaia TAP & VizieR live")
+    ap.add_argument("--out", type=Path, default=OUT / "swift_uvot_safety_and_snr.json",
+                    help="Output JSON path (defaults to swift_uvot_safety_and_snr.json next to this script).")
     args = ap.parse_args()
 
     # Load official SVO Swift/UVOT.UVM2 effective-area curve
@@ -405,8 +407,10 @@ def main():
         "cycle23_secondary_targets_audit": c23_audit,
     })
 
-    (OUT / "swift_uvot_safety_and_snr.json").write_text(json.dumps(out_json, indent=2), encoding="utf-8")
-    print(f"\nSaved strict JSON to {OUT / 'swift_uvot_safety_and_snr.json'}")
+    out_p = args.out.resolve()
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    out_p.write_text(json.dumps(out_json, indent=2), encoding="utf-8")
+    print(f"\nSaved strict JSON to {out_p}")
 
 
 if __name__ == "__main__":

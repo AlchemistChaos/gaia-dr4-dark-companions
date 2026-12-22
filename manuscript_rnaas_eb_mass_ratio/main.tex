@@ -1,0 +1,73 @@
+\documentclass[RNAAS]{aastex631}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\shorttitle{Gaia DR4 Eclipsing-Binary Mass-Ratio Calibration}
+\shortauthors{Baig}
+
+\begin{document}
+
+\title{Morphology-Stratified Calibration of Photometric Mass Ratios in Gaia DR4 \texttt{nss\_two\_body\_orbit} Eclipsing Binaries}
+
+\author[0009-0007-9272-9577]{River Baig}
+\affiliation{Independent Researcher}
+\email{hi@rtk.dev}
+
+\begin{abstract}
+Gaia Data Release~4 publishes 1,182,252 photometric \texttt{EclipsingBinary} mass ratios in \texttt{nss\_two\_body\_orbit}, cautioned by the Data Model as well constrained only for \texttt{EclipsingSpectroSB2}. Stratifying by architecture and morphology against 100 Gaia double-lined binaries and 68 disjoint SB9 binaries reveals three regimes. First, 103,099 unfitted \texttt{S1S2*} rows (\texttt{mass\_ratio\_error} null: 102,588 detached, 507 semi-detached, 4 contact-like) retain random template draws repeating up to $394\times$ and supply $7/10$ worst errors. Second, fitted detached \texttt{Mass*} rows fail $>2\times$ in $44\%$ ($12/27$) of Gaia SB2 and $39\%$ ($7/18$) of disjoint SB9 systems (all detached: $32/94$, $8/24$), with severe formal-error undercoverage (e.g., BG~Ind). Third, an exploratory deep-eclipse cut ($\ge0.35\,$mag) on SB9 contact-like binaries yields $0/18$ failures versus $5/11$ ($p=0.0039$), while \texttt{EclipsingSpectroSB2} yields $0/40$.
+\end{abstract}
+
+\keywords{Eclipsing binary stars (444) --- Spectroscopic binary stars (1557) --- Fundamental parameters of stars (555) --- Catalogs (205)}
+
+\section{Introduction}
+
+Gaia Data Release~4 \citep[DR4;][]{GaiaDR42026} provides 1,182,252 light-curve-only \texttt{EclipsingBinary} solutions and 429 joint \texttt{EclipsingSpectroSB2} solutions in \texttt{gaiadr4.nss\_two\_body\_orbit}. Although the DR4 Data Model notes that \texttt{mass\_ratio} ($q=M_2/M_1$) is well constrained only for \texttt{EclipsingSpectroSB2}, photometric rows populate \texttt{mass\_ratio} universally. Here I stratify the catalog by solver architecture and Roche morphology, measure empirical $>2\times$ failure rates against independent double-lined spectroscopic binaries (SB2s), and evaluate out-of-sample predictors of photometric $q$ reliability.
+
+\section{Archive Architecture and Ground-Truth Benchmarks}
+
+Classifying all 1,182,252 DR4 \texttt{EclipsingBinary} rows by Roche fill factors ($f_1,f_2$) and \texttt{subtype} reveals 689,041 ($58.3\%$) contact-like binaries ($f_1,f_2\ge0.99$; 677,308 or $57.3\%$ single-surface \texttt{MassS[12]T}), 104,589 ($8.9\%$) semi-detached (one $f\ge0.99$; 104,082 fitted), and 388,622 ($32.9\%$) detached ($f_1,f_2<0.99$; 286,034 fitted). Per DR4 Documentation Sections~11.7.4.1--11.7.4.2, when both initial fill factors fall below $0.7$, \texttt{mass\_ratio} is held fixed to the best-matched synthetic template (randomly drawn over $q\in[0.2,50]$, relabeled to $[0.02,50]$) with \texttt{mass\_ratio\_error} null. Across the archive, 103,099 rows ($8.7\%$: 102,588 detached, 507 semi-detached, 4 contact-like) are unfitted \texttt{S1S2*} seeds spanning only 43,084 unique values over $[0.02001,49.977]$, repeating identically up to $394\times$ ($q=0.045184$). In single-surface overcontact models, the lighter star fills more of its Roche lobe by common-equipotential geometry ($100.0\%$ in \texttt{MassS[12]T}; $99.3\%$ across all contact-like rows), precluding archive-wide extrapolation of detached fill-factor rules.
+
+Evaluating folded mass ratios $q_{\rm fold}=\min(q,1/q)$ and symmetric discrepancy $D=\max(q_{\rm phot,fold}/q_{\rm RV,fold},\,q_{\rm RV,fold}/q_{\rm phot,fold})$, I assemble two non-overlapping SB2 benchmarks:
+\begin{enumerate}
+\item \textit{EB100 ($N=100$):} DR4 \texttt{EclipsingBinary} rows matched by \texttt{source\_id} to separate DR4 \texttt{SB2} entries in \texttt{nss\_two\_body\_orbit} ($N=85$; 82 ordinary \texttt{SB2}) and \texttt{nss\_multiple\_orbits} ($N=15$) with $|\Delta P/P|<0.1\%$, $N_{\rm RV,2}\ge15$, and $\sigma(K_1/K_2)/(K_1/K_2)<5\%$ ($94\%$ detached: 67 \texttt{S1S2*}, 27 fitted \texttt{Mass*}, 3 semi-detached, 3 contact-like).
+\item \textit{Disjoint SB9 ($N=68$ of 76):} Proper-motion-propagated (J2017.5 to J2000.0, $<5''$, $|\Delta P/P|<0.5\%$) matches between DR4 \texttt{EclipsingBinary} and SB9 \citep{Pourbaix2004} via Hipparcos--Gaia, retaining 68 binaries strictly disjoint from EB100 (24 detached: 6 unfitted \texttt{S1S2*}, 18 fitted \texttt{Mass*}; 15 semi-detached; 29 contact-like) joined to \texttt{vari\_eclipsing\_binary} depths, plus 40 joint \texttt{EclipsingSpectroSB2} matches to SB9.
+\end{enumerate}
+
+\section{Morphology-Stratified Failure Rates and Out-of-Sample Calibration}
+
+Figure~\ref{fig:ebcal} shows the calibration across all regimes. Overall, $35/100$ EB100 rows ($8/100>10\times$; $27/82$ ordinary SB2) and $16/68$ ($23.5\%$; $18/76$ total, $5/68>10\times$) disjoint SB9 rows fail by $>2\times$, separating cleanly into three regimes:
+
+\textit{1. Unfitted \texttt{S1S2*} seeds:} These fail $>2\times$ in $20/67$ ($29.9\%$) of EB100 ($5/67>10\times$; $7/10$ of the worst $9.3\text{--}30.1\times$ errors) and $1/6$ ($16.7\%$, max $3.01\times$) of disjoint SB9. Rows with null \texttt{mass\_ratio\_error} must be excluded.
+
+\textit{2. Fitted detached \texttt{Mass*} solutions:} Requiring finite \texttt{mass\_ratio\_error} does not rescue detached binaries. Fitted detached \texttt{Mass*} rows fail $>2\times$ in $12/27$ ($44.4\%$; all detached EB100: $32/94=34.0\%$) and $7/18$ ($38.9\%$, max $24.69\times$; all detached disjoint SB9: $8/24=33.3\%$), while fitted semi-detached rows fail in $3/15$ ($20.0\%$, max $29.48\times$) of disjoint SB9. Internal Levenberg--Marquardt uncertainties (Section~11.7.7.1) exhibit severe undercoverage against spectroscopic truth (measured in formal photometric-error multiples $|q_{\rm RV,fold}-q_{\rm phot,fold}|/\sigma_{q,{\rm phot}}$, omitting spectroscopic errors and non-Gaussian misspecification): across the 12 failing fitted detached EB100 systems, the median multiple is $5.24\times$ (range $1.62\text{--}76.07\times$, reaching $76.1\times$ on Gaia DR4~2152084760564885376 even at $1.79\,$mag depth); across all 15 failing fitted EB100 rows, the median is $14.63\times$, reaching $814\times$ on semi-detached Gaia DR4~1852995989841683456 ($25.7\times$ ratio error) and $115{,}514\times$ on contact-like 5267846696433877504. In the benchmark BG~Ind ($\kappa^1$~Ind, HIP~108478, Gaia DR4~6410494364389396992, \texttt{MassS1S2T1}), $q_{\rm phot}=0.04970\pm0.01361$ disagrees by $17.82\times$ ($61.4\times\sigma_{q,{\rm phot}}$) with Gaia SB2 ($0.8855$) and $17.99\times$ with SB9 Seq~3603 \citep[$0.8941$;][]{Bakis2010}. BG~Ind is the nearest compact $2+2$ quadruple \citep[$P_A=1.464\,$d, $P_B=0.528\,$d, $P_{\rm out}=721\,$d;][]{Borkovits2021}, with its outer orbit recovered in DR4 \texttt{Orbital} ($723.6\,$d); high $\mathrm{GOF}=9.73$, shallow depth ($0.250\,$mag), single-band $G$-only temperature handling (\texttt{MassS1S2T1} fits $T_1=21{,}634\,$K while holding $T_2=19{,}498\,$K fixed; Section~11.7.4.2), and quadruple third light all plausibly contribute.
+
+\textit{3. Contact-like binaries and \texttt{EclipsingSpectroSB2}:} Using $f_1,f_2\ge0.99$ as a morphological contact-like proxy on disjoint SB9 ($N=29$), an exploratory depth cut at $0.35\,$mag separates $0/18$ ($0.0\%$, Wilson 95\% CI $[0.0,17.6]\%$, max $1.69\times$) failures at $\ge0.35\,$mag from $5/11$ ($45.5\%$, $[21.3,72.0]\%$) at $<0.35\,$mag (Fisher $p=0.0039$). Restricting to the $24/29$ systems solved by single-surface \texttt{MassS[12]T} models gives $0/17$ versus $3/7$ ($p=0.0173$). Although eclipse depth alone does not establish totality or a universal safe cut, this exploratory split is consistent with expected total-eclipse degeneracy breaking \citep{Terrell2005}. Joint \texttt{EclipsingSpectroSB2} yields $0/40$ ($0.0\%$, max $1.65\times$) failures vs.\ SB9 (noting ESA Known Issues flagging 24 excluded and 104 component-swapped \texttt{EclipsingSpectroSB2} rows).
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.98\textwidth]{fig1_eb_mass_ratio_calibration.pdf}
+\caption{Morphology-stratified calibration of Gaia DR4 photometric mass ratios. (a)~Photometric vs.\ spectroscopic $q_{\rm fold}$ across all 100 EB100, 68 disjoint SB9, and 40 \texttt{EclipsingSpectroSB2} binaries, highlighting BG~Ind. (b)~$>2\times$ failure rates with Wilson 95\% CIs across architecture and morphology strata. (c)~Out-of-sample ROC curves (EB100 $\rightarrow$ disjoint SB9, $N=68$): $\log_{10}q_{\rm phot,fold}$ ranks well ($\mathrm{AUC}=0.81$), whereas $f_2>f_1$ collapses ($\mathrm{AUC}=0.48$). (d)~Primary eclipse depth vs.\ discrepancy showing the exploratory deep contact-like split ($0/18$ fail at $\ge0.35\,$mag, 95\% upper bound $17.6\%$, $p=0.0039$) versus persistent fitted detached \texttt{Mass*} failures.}
+\label{fig:ebcal}
+\end{figure}
+
+Fitting three nested logistic models on EB100 ($N=100$) and testing strictly out-of-sample on disjoint SB9 ($N=68$; Figure~\ref{fig:ebcal}c): Model~1 ($\log_{10}q_{\rm phot,fold}$ alone) ranks failures usefully ($\mathrm{ROC\ AUC}=0.809$, 95\% CI $[0.631,0.959]$; average precision $0.748$; non-contact SB9 $\mathrm{AUC}=0.831$), but overpredicts absolute failure probability (mean predicted $49.4\%$ vs.\ observed $23.5\%$; Brier score $0.244$ vs.\ $0.193$ for a constant EB100-prevalence baseline). Adding architecture, inclination, and $\ln(1+\mathrm{GOF}_+)$ (Model~2: $\mathrm{AUC}=0.809$) or depth and $f_{\rm light}>f_{\rm heavy}$ (Model~3: $0.825$; raw $f_2>f_1$ drops AUC to $0.800$) yields tiny external AUC shifts compatible with zero under paired resampling. Alone, $f_2>f_1$ collapses from training $\mathrm{AUC}=0.805$ to external $\mathrm{AUC}=0.476$ (Fisher $p=0.77$; in-sample training likelihood-ratio $p=0.21$ beyond $\log_{10}q_{\rm phot,fold}$). Five-fold cross-validation within disjoint SB9 (including morphology) gives $\mathrm{AUC}=0.799$ (M1), $0.820$ (M2), and $0.826$ (M3).
+
+\section{Recommendations}
+
+Users of Gaia DR4 \texttt{nss\_two\_body\_orbit} should: (1)~reject \texttt{mass\_ratio\_error IS NULL} (103,099 unfitted \texttt{S1S2*} seeds); (2)~avoid photometric \texttt{mass\_ratio} and formal uncertainties for detached binaries (fitted detached \texttt{Mass*} fail $39\text{--}44\%$ $>2\times$), requiring \texttt{EclipsingSpectroSB2} (applying ESA exclusions) or spectroscopy; (3)~treat deep-eclipse ($\ge0.35\,$mag) contact-like reliability as exploratory pending broader spectroscopic calibration (0/18 SB9 failures, 95\% upper bound $17.6\%$); and (4)~flag $q_{\rm phot,fold}<0.35$ as high risk ($46\%$ disjoint SB9 failure vs.\ $7.5\%$ above $0.35$, $p=3.2\times10^{-4}$). Code and catalogs are archived on Zenodo \citep{Baig2026}.
+
+\begin{acknowledgments}
+Supervised multi-agent workflows powered by Google Antigravity assisted with archive queries, statistical testing, plotting, and manuscript drafting; I conceived and directed the study, independently verified all results, and accept sole responsibility for all content.
+\end{acknowledgments}
+
+\begin{thebibliography}{}
+\bibitem[Baig(2026)]{Baig2026} Baig, R. 2026, Gaia DR4 Archive Audit \& Binary Reliability Suite, v1.4.0, Zenodo, Concept doi:10.5281/zenodo.25403307
+\bibitem[Baki\c{s} et al.(2010)]{Bakis2010} Baki\c{s}, V., Baki\c{s}, H., Bilir, S., et al. 2010, NewA, 15, 1
+\bibitem[Borkovits et al.(2021)]{Borkovits2021} Borkovits, T., Rappaport, S.~A., Maxted, P.~F.~L., et al. 2021, \mnras, 503, 3759
+\bibitem[Gaia Collaboration et al.(2026)]{GaiaDR42026} Gaia Collaboration, Brown, A.~G.~A., Vallenari, A., et al. 2026, arXiv:2612.06191
+\bibitem[Pourbaix et al.(2004)]{Pourbaix2004} Pourbaix, D., Tokovinin, A.~A., Batten, A.~H., et al. 2004, \aap, 424, 727
+\bibitem[Terrell \& Wilson(2005)]{Terrell2005} Terrell, D., \& Wilson, R.~E. 2005, \apss, 296, 221
+\end{thebibliography}
+
+\end{document}

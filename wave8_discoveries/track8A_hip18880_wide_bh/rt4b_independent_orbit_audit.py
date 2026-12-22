@@ -15,13 +15,17 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from astropy.timeseries import LombScargle
 from scipy.optimize import minimize
 from scipy.stats import f as f_dist
+try:
+    from astropy.timeseries import LombScargle
+except ImportError:
+    LombScargle = None
 
-REPO = Path(__file__).resolve().parents[2]
-OUT = REPO / "code/wave8/redteam_8A"
+OUT = Path(__file__).resolve().parent
 RAW = OUT / "raw_epochs"
+_CAND_REPO = OUT.parents[2] if len(OUT.parents) >= 3 else OUT
+REPO = _CAND_REPO if (_CAND_REPO / "code/wave8/track8A/cache").is_dir() else OUT
 W8A = REPO / "code/wave8/track8A/cache"
 
 SID = 470429112263179520
