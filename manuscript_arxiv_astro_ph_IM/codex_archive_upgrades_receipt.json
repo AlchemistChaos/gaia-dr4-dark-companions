@@ -1,0 +1,654 @@
+{
+  "orbital_upgrades": {
+    "NssMultipleOrbitsSupp": {
+      "vs_rvs2_dp0p2pct_e0p3": {
+        "n": 70,
+        "n_favor_j2017_5": 70,
+        "frac_favor_j2017_5": 1.0,
+        "median_abs_dphi_j2017_5": 0.004008305686227176,
+        "median_abs_dphi_j2010_0": 0.24484046547705374,
+        "p90_abs_dphi_j2017_5": 0.01648019127281203
+      },
+      "vs_rvs2_dp0p5pct_e0p3": {
+        "n": 96,
+        "n_favor_j2017_5": 96,
+        "frac_favor_j2017_5": 1.0,
+        "median_abs_dphi_j2017_5": 0.004842743201972366,
+        "median_abs_dphi_j2010_0": 0.2519411120303552,
+        "p90_abs_dphi_j2017_5": 0.01942952804247952
+      },
+      "vs_tbo_dp0p1pct_e0p3": {
+        "n": 106,
+        "n_favor_j2017_5": 103,
+        "frac_favor_j2017_5": 0.9716981132075472,
+        "median_abs_dphi_j2017_5": 0.0038809140122897934,
+        "median_abs_dphi_j2010_0": 0.23786844288445863,
+        "p90_abs_dphi_j2017_5": 0.03520563905859925
+      }
+    },
+    "RvCombinedOrbitalSolutions": {
+      "vs_rcs_t0rv_dp0p2pct_e0p3": {
+        "n": 10,
+        "n_favor_j2017_5": 10,
+        "frac_favor_j2017_5": 1.0,
+        "median_abs_dphi_j2017_5": 0.005138027589500993,
+        "median_abs_dphi_j2010_0": 0.29805065162734146,
+        "max_abs_dphi_j2017_5": 0.02097316440317698,
+        "systems": [
+          "GJ 2126",
+          "HD 22781",
+          "HD 94771",
+          "HD 96167",
+          "70 Vir",
+          "GJ 3021",
+          "HD 20782",
+          "HD 224538",
+          "HD 23127",
+          "HD 39091"
+        ]
+      },
+      "vs_rcs_t0rv_dp0p5pct_e0p3": {
+        "n": 15,
+        "n_favor_j2017_5": 15,
+        "frac_favor_j2017_5": 1.0,
+        "median_abs_dphi_j2017_5": 0.0050363694949204785,
+        "median_abs_dphi_j2010_0": 0.3105646821281671,
+        "max_abs_dphi_j2017_5": 0.3176697069939447,
+        "systems": [
+          "GJ 2126",
+          "HD 148156",
+          "HD 217786",
+          "HD 221287",
+          "HD 22781",
+          "HD 94771",
+          "HD 96167",
+          "70 Vir",
+          "GJ 3021",
+          "HD 190228",
+          "HD 20782",
+          "HD 224538",
+          "HD 23127",
+          "HD 38529",
+          "HD 39091"
+        ]
+      }
+    }
+  },
+  "result_E1_microlensing_exact_identity": {
+    "n_total": 1360,
+    "n_finite_level0": 1360,
+    "level0_diff_min_d": 5197.499999999767,
+    "level0_diff_median_d": 5197.499999999996,
+    "level0_diff_max_d": 5197.500000000233,
+    "level0_max_abs_residual_d": 2.3283064365386963e-10,
+    "level0_max_abs_residual_us": 20.116567611694336,
+    "level0_exact_ulp_ratio_to_2m32": 1.0,
+    "level1_median_d": 5197.4999969482615,
+    "level1_frac_within_1e3_d": 0.44926470588235295,
+    "level2_median_d": 5197.499999999912,
+    "level2_frac_within_1e3_d": 0.15
+  },
+  "result_E2_xml_semantic_ucd_scan": {
+    "n_xml_files": 142,
+    "total_fields": 6076,
+    "timesys_tables": 35,
+    "timesys_bound_fields": 66,
+    "stale_coosys": 0,
+    "aphot_phys_magField": [
+      {
+        "table": "Astrophysical_parameters__ApHot",
+        "column": "av_esphs",
+        "unit": "mag",
+        "ucd": "phys.magField",
+        "description": "Broadband interstellar extinction in the Johnson V band from ESP-HS"
+      },
+      {
+        "table": "Astrophysical_parameters__ApHot",
+        "column": "av_esphs_uncertainty",
+        "unit": "mag",
+        "ucd": "phys.magField",
+        "description": "Uncertainty on the interstellar extinction in the Johnson V band provided by ESP-HS"
+      },
+      {
+        "table": "Astrophysical_parameters__ApHot",
+        "column": "ebminv_esphs",
+        "unit": "mag",
+        "ucd": "phys.magField",
+        "description": "Colour excess in Johnson B and V bands due to interstellar reddening from ESP-HS"
+      },
+      {
+        "table": "Astrophysical_parameters__ApHot",
+        "column": "ebminv_esphs_uncertainty",
+        "unit": "mag",
+        "ucd": "phys.magField",
+        "description": "Uncertainty on the colour excess B minus V due to interstellar reddening measured by ESP-HS"
+      }
+    ],
+    "aphot_xml_lines_199_230_verified": true,
+    "apxpsupp_mass_phys_size_radius": [
+      {
+        "table": "Astrophysical_parameters__ApXpSupp",
+        "column": "mass_gspphot_marcs",
+        "unit": "solMass",
+        "ucd": "phys.size.radius",
+        "description": "Mass from GSP-Phot Aeneas for MARCS library using BP/RP spectra"
+      },
+      {
+        "table": "Astrophysical_parameters__ApXpSupp",
+        "column": "mass_gspphot_marcs_lower",
+        "unit": "solMass",
+        "ucd": "stat.value;phys.size.radius",
+        "description": "Lower confidence level (16%) of mass from GSP-Phot Aeneas for MARCS library using BP/RP spectra"
+      },
+      {
+        "table": "Astrophysical_parameters__ApXpSupp",
+        "column": "mass_gspphot_marcs_upper",
+        "unit": "solMass",
+        "ucd": "stat.value;phys.size.radius",
+        "description": "Upper confidence level (84%) of mass from GSP-Phot Aeneas for MARCS library using BP/RP spectra"
+      },
+      {
+        "table": "Astrophysical_parameters__ApXpSupp",
+        "column": "mass_gspphot_ob",
+        "unit": "solMass",
+        "ucd": "phys.size.radius",
+        "description": "Mass from GSP-Phot Aeneas for OB library using BP/RP spectra"
+      },
+      {
+        "table": "Astrophysical_parameters__ApXpSupp",
+        "column": "mass_gspphot_ob_lower",
+        "unit": "solMass",
+        "ucd": "stat.value;phys.size.radius",
+        "description": "Lower confidence level (16%) of mass from GSP-Phot Aeneas for OB library using BP/RP spectra"
+      },
+      {
+        "table": "Astrophysical_parameters__ApXpSupp",
+        "column": "mass_gspphot_ob_upper",
+        "unit": "solMass",
+        "ucd": "stat.value;phys.size.radius",
+        "description": "Upper confidence level (84%) of mass from GSP-Phot Aeneas for OB library using BP/RP spectra"
+      },
+      {
+        "table": "Astrophysical_parameters__ApXpSupp",
+        "column": "mass_gspphot_a",
+        "unit": "solMass",
+        "ucd": "phys.size.radius",
+        "description": "Mass from GSP-Phot Aeneas for A library using BP/RP spectra"
+      },
+      {
+        "table": "Astrophysical_parameters__ApXpSupp",
+        "column": "mass_gspphot_a_lower",
+        "unit": "solMass",
+        "ucd": "stat.value;phys.size.radius",
+        "description": "Lower confidence level (16%) of mass from GSP-Phot Aeneas for A library using BP/RP spectra"
+      },
+      {
+        "table": "Astrophysical_parameters__ApXpSupp",
+        "column": "mass_gspphot_a_upper",
+        "unit": "solMass",
+        "ucd": "stat.value;phys.size.radius",
+        "description": "Upper confidence level (84%) of mass from GSP-Phot Aeneas for A library using BP/RP spectra"
+      }
+    ],
+    "apxp_teff_redshift": [
+      {
+        "table": "Astrophysical_parameters__ApXp",
+        "column": "teff_flame_model",
+        "unit": "K",
+        "ucd": "phys.temperature.effective;src.redshift",
+        "description": "Model effective temperature from FLAME"
+      }
+    ],
+    "apxp_aprvs_lum_fun": [
+      {
+        "table": "Astrophysical_parameters__ApRvs",
+        "column": "lum_flame_model_spec",
+        "unit": "solLum",
+        "ucd": "phys.luminosity.fun",
+        "description": "Model luminosity from FLAME"
+      },
+      {
+        "table": "Astrophysical_parameters__ApRvs",
+        "column": "lum_flame_model_spec_lower",
+        "unit": "solLum",
+        "ucd": "phys.luminosity.fun;stat.value",
+        "description": "Lower confidence level (16%) of the model luminosity from FLAME"
+      },
+      {
+        "table": "Astrophysical_parameters__ApRvs",
+        "column": "lum_flame_model_spec_upper",
+        "unit": "solLum",
+        "ucd": "phys.luminosity.fun;stat.value",
+        "description": "Upper confidence level (84%) of the model luminosity from FLAME"
+      },
+      {
+        "table": "Astrophysical_parameters__ApXp",
+        "column": "lum_flame_model",
+        "unit": "solLum",
+        "ucd": "phys.luminosity.fun",
+        "description": "Model luminosity from FLAME"
+      },
+      {
+        "table": "Astrophysical_parameters__ApXp",
+        "column": "lum_flame_model_lower",
+        "unit": "solLum",
+        "ucd": "phys.luminosity.fun;stat.value",
+        "description": "Lower confidence level (16%) of the model luminosity from FLAME"
+      },
+      {
+        "table": "Astrophysical_parameters__ApXp",
+        "column": "lum_flame_model_upper",
+        "unit": "solLum",
+        "ucd": "phys.luminosity.fun;stat.value",
+        "description": "Upper confidence level (84%) of the model luminosity from FLAME"
+      }
+    ],
+    "other_semantic_contradictions": [
+      {
+        "table": "All-source__AllSourcePhotometry",
+        "column": "phot_g_harmonic_phase",
+        "unit": "deg",
+        "ucd": "stat.value;phot.flux;em.opt",
+        "description": "Phase of the G photometric residual versus position angle of scan"
+      },
+      {
+        "table": "All-source__AllSourcePhotometry",
+        "column": "phot_bp_harmonic_phase",
+        "unit": "deg",
+        "ucd": "stat.value;phot.flux;em.opt.B",
+        "description": "Phase of BP photometric residual versus position angle of scan"
+      },
+      {
+        "table": "All-source__AllSourcePhotometry",
+        "column": "phot_rp_harmonic_phase",
+        "unit": "deg",
+        "ucd": "stat.value;phot.flux;em.opt.R",
+        "description": "Phase of RP photometric residual versus position angle of scan"
+      },
+      {
+        "table": "All-source__AllSourceRvs",
+        "column": "scan_angle_signal_significance",
+        "unit": "km.s**-1",
+        "ucd": "stat.snr",
+        "description": "Scan angle signal significance"
+      },
+      {
+        "table": "All-source__AllSourceRvs",
+        "column": "scan_angle_signal_amplitude",
+        "unit": "km.s**-1",
+        "ucd": "pos.posAng",
+        "description": "Scan angle signal amplitude"
+      },
+      {
+        "table": "All-source__AllSourceRvs",
+        "column": "grvs_mag_amplitude_robust",
+        "unit": "mag",
+        "ucd": "stat.error;spect.dopplerVeloc.opt;em.opt.I",
+        "description": "Amplitude of the Grvs time series after outlier removal"
+      },
+      {
+        "table": "Non-single_stars__NssMultipleOrbits",
+        "column": "arg_periastron2",
+        "unit": "km.s**-1",
+        "ucd": "src.orbital.periastron",
+        "description": "Argument of periastron of the outer system"
+      },
+      {
+        "table": "Non-single_stars__NssMultipleOrbits",
+        "column": "arg_periastron2_error",
+        "unit": "km.s**-1",
+        "ucd": "stat.error;src.orbital.periastron",
+        "description": "Standard error of Argument of periastron of the outer system"
+      },
+      {
+        "table": "Non-single_stars__NssMultipleOrbitsSupp",
+        "column": "arg_periastron2",
+        "unit": "km.s**-1",
+        "ucd": "src.orbital.periastron",
+        "description": "Argument of periastron of the outer system"
+      },
+      {
+        "table": "Non-single_stars__NssMultipleOrbitsSupp",
+        "column": "arg_periastron2_error",
+        "unit": "km.s**-1",
+        "ucd": "stat.error;src.orbital.periastron",
+        "description": "Standard error of Argument of periastron of the outer system"
+      },
+      {
+        "table": "Performance_verification__AsteroidFamilyProperElements",
+        "column": "ap",
+        "unit": "AU",
+        "ucd": "phys.angSize.smajAxis",
+        "description": "Proper semi-major axis"
+      },
+      {
+        "table": "Performance_verification__Gbms",
+        "column": "vra_lo_kinegeo",
+        "unit": "km.s**-1",
+        "ucd": "pos.pm;pos.eq.ra;stat.param",
+        "description": "Percentile 16 of the kinegeometric RA velocity posterior distribution"
+      },
+      {
+        "table": "Performance_verification__Gbms",
+        "column": "vra_med_kinegeo",
+        "unit": "km.s**-1",
+        "ucd": "pos.pm;pos.eq.ra;stat.param",
+        "description": "Percentile 50 of the kinegeometric RA velocity posterior distribution"
+      },
+      {
+        "table": "Performance_verification__Gbms",
+        "column": "vra_hi_kinegeo",
+        "unit": "km.s**-1",
+        "ucd": "pos.pm;pos.eq.ra;stat.param",
+        "description": "Percentile 84 of the kinegeometric RA velocity posterior distribution"
+      },
+      {
+        "table": "Performance_verification__Gbms",
+        "column": "vdec_lo_kinegeo",
+        "unit": "km.s**-1",
+        "ucd": "pos.pm;pos.eq.dec;stat.param",
+        "description": "Percentile 16 of the kinegeometric Dec velocity posterior distribution"
+      },
+      {
+        "table": "Performance_verification__Gbms",
+        "column": "vdec_med_kinegeo",
+        "unit": "km.s**-1",
+        "ucd": "pos.pm;pos.eq.dec;stat.param",
+        "description": "Percentile 50 of the kinegeometric Dec velocity posterior distribution"
+      },
+      {
+        "table": "Performance_verification__Gbms",
+        "column": "vdec_hi_kinegeo",
+        "unit": "km.s**-1",
+        "ucd": "pos.pm;pos.eq.dec;stat.param",
+        "description": "Percentile 84 of the kinegeometric Dec velocity posterior distribution"
+      },
+      {
+        "table": "Solar_system__SsoObservation",
+        "column": "g_flux",
+        "unit": "'electron'.s**-1",
+        "ucd": "phot.mag;stat.mean",
+        "description": "Average calibrated G flux for the transit"
+      },
+      {
+        "table": "Variability__VariClassifierFeature",
+        "column": "ls_frequency",
+        "unit": "d**-1",
+        "ucd": "src.var;time.period",
+        "description": "Top frequency from least squares period search in cycles per day."
+      },
+      {
+        "table": "Variability__VariClassifierFeature",
+        "column": "hybrid_frequency",
+        "unit": "d**-1",
+        "ucd": "src.var;time.period",
+        "description": "Top frequency from hybrid period search in cycles per day."
+      },
+      {
+        "table": "Variability__VariClassifierFeature",
+        "column": "model_frequency",
+        "unit": "d**-1",
+        "ucd": "src.var;time.period",
+        "description": "Frequency used for modelling at dominant frequency, in cycles per day."
+      },
+      {
+        "table": "Variability__VariClassifierFeature",
+        "column": "model_half_frequency",
+        "unit": "d**-1",
+        "ucd": "src.var;time.period",
+        "description": "Frequency used for modelling at half the dominant frequency, in cycles per day."
+      }
+    ],
+    "esa_known_issues_20261221_hits": {
+      "magField": 0,
+      "av_esphs": 0,
+      "ebminv_esphs": 0,
+      "mass_gspphot": 0,
+      "ap_xp_supp": 0,
+      "phys.size.radius": 0,
+      "teff_flame_model": 0,
+      "lum_flame_model": 0,
+      "t0_parallax": 0,
+      "t_periastron": 0
+    },
+    "esa_tap_upstream_confirmed": {
+      "gaiadr4.ap_hot": {
+        "row_count": 13045699,
+        "columns_phys_magField_in_tap": [
+          "av_esphs",
+          "av_esphs_uncertainty",
+          "ebminv_esphs",
+          "ebminv_esphs_uncertainty"
+        ]
+      },
+      "gaiadr4.ap_xp_supp": {
+        "row_count": 998978501,
+        "columns_phys_size_radius_on_solMass_in_tap": [
+          "mass_gspphot_marcs",
+          "mass_gspphot_marcs_lower",
+          "mass_gspphot_marcs_upper",
+          "mass_gspphot_ob",
+          "mass_gspphot_ob_lower",
+          "mass_gspphot_ob_upper",
+          "mass_gspphot_a",
+          "mass_gspphot_a_lower",
+          "mass_gspphot_a_upper"
+        ]
+      },
+      "gaiadr4.ap_xp": {
+        "row_count": 999939280,
+        "columns_bad_ucd_in_tap": {
+          "teff_flame_model": "phys.temperature.effective;src.redshift",
+          "lum_flame_model": "phys.luminosity.fun"
+        }
+      },
+      "gaiadr4.ap_rvs": {
+        "row_count": 35825564,
+        "columns_bad_ucd_in_tap": {
+          "lum_flame_model_spec": "phys.luminosity.fun",
+          "lum_flame_model_spec_lower": "phys.luminosity.fun;stat.value",
+          "lum_flame_model_spec_upper": "phys.luminosity.fun;stat.value"
+        }
+      }
+    }
+  },
+  "result_E3_ipw_and_ecliptic_latitude": {
+    "thumbnail_sampling": {
+      "n_clean_total": 16373,
+      "n_rv_pop": 686,
+      "n_rv_sampled": 686,
+      "n_non_rv_pop": 15687,
+      "n_non_rv_sampled": 3814,
+      "weight_rv": 1.0,
+      "weight_non_rv": 4.113004719454641
+    },
+    "reweighted_gspphot_shifts": {
+      "delta_mh_dex": {
+        "n_total": 1506,
+        "n_rv": 573,
+        "n_non_rv": 933,
+        "unweighted_median": 0.654999989414215,
+        "ipw_median_interp": 0.9762838078094891,
+        "ipw_median_step": 0.975399997496605
+      },
+      "delta_ag_mag": {
+        "n_total": 1506,
+        "n_rv": 573,
+        "n_non_rv": 933,
+        "unweighted_median": 0.21245001726150514,
+        "ipw_median_interp": 0.3363820015293614,
+        "ipw_median_step": 0.33650001406669616
+      },
+      "ag_ratio": {
+        "n_total": 1492,
+        "n_rv": 572,
+        "n_non_rv": 920,
+        "unweighted_median": 1.9502814465394436,
+        "ipw_median_interp": 3.1696593879400723,
+        "ipw_median_step": 3.1697437690793935
+      },
+      "ebpminrp_ratio": {
+        "n_total": 1492,
+        "n_rv": 572,
+        "n_non_rv": 920,
+        "unweighted_median": 1.8119940542241935,
+        "ipw_median_interp": 2.958076037992755,
+        "ipw_median_step": 2.9582665399027865
+      },
+      "distance_gspphot_ratio": {
+        "n_total": 1506,
+        "n_rv": 573,
+        "n_non_rv": 933,
+        "unweighted_median": 1.6681556580310173,
+        "ipw_median_interp": 2.0354604028628187,
+        "ipw_median_step": 2.036498819978048
+      },
+      "ipd_gof_harmonic_amplitude_ratio": {
+        "n_total": 3664,
+        "n_rv": 660,
+        "n_non_rv": 3004,
+        "unweighted_median": 2.6569619665061226,
+        "ipw_median_interp": 2.512965488723977,
+        "ipw_median_step": 2.5128685524702123
+      }
+    },
+    "ipd_ecliptic_latitude": {
+      "bright_7_13": {
+        "n_total": 1282,
+        "abs_beta_lt_45": {
+          "k": 560,
+          "n": 896,
+          "pct": 62.5,
+          "ci95": [
+            59.28303001775275,
+            65.61024399226763
+          ],
+          "med_ipd": 0.205756245
+        },
+        "abs_beta_ge_45": {
+          "k": 33,
+          "n": 386,
+          "pct": 8.549222797927461,
+          "ci95": [
+            6.152155431269408,
+            11.763193806333671
+          ],
+          "med_ipd": 0.057126178
+        },
+        "rate_ratio_lo_over_hi": 7.3106060606060606
+      },
+      "transition_13_14": {
+        "n_total": 745,
+        "abs_beta_lt_45": {
+          "k": 96,
+          "n": 507,
+          "pct": 18.93491124260355,
+          "ci95": [
+            15.763040719891775,
+            22.57399231435037
+          ],
+          "med_ipd": 0.072547264
+        },
+        "abs_beta_ge_45": {
+          "k": 17,
+          "n": 238,
+          "pct": 7.142857142857142,
+          "ci95": [
+            4.5071552571243085,
+            11.140062141092894
+          ],
+          "med_ipd": 0.053289985
+        },
+        "rate_ratio_lo_over_hi": 2.6508875739644973
+      },
+      "disjoint_hgca_clean_7_13": {
+        "n_total": 66689,
+        "abs_beta_lt_45": {
+          "k": 21293,
+          "n": 44971,
+          "pct": 47.34829112094461,
+          "ci95": [
+            46.8870707336021,
+            47.80996449178334
+          ],
+          "med_ipd": 0.14265224
+        },
+        "abs_beta_ge_45": {
+          "k": 2526,
+          "n": 21718,
+          "pct": 11.630905239893176,
+          "ci95": [
+            11.211296093505696,
+            12.064085362552412
+          ],
+          "med_ipd": 0.07207380499999999
+        },
+        "rate_ratio_lo_over_hi": 4.070903351404097
+      },
+      "disjoint_hgca_non_nss_7_13": {
+        "n_total": 63188,
+        "abs_beta_lt_45": {
+          "k": 20211,
+          "n": 42710,
+          "pct": 47.32147038164364,
+          "ci95": [
+            46.848222410829706,
+            47.795200138261784
+          ],
+          "med_ipd": 0.14253886500000001
+        },
+        "abs_beta_ge_45": {
+          "k": 2390,
+          "n": 20478,
+          "pct": 11.671061627112023,
+          "ci95": [
+            11.238477643380538,
+            12.118023130432883
+          ],
+          "med_ipd": 0.072035955
+        },
+        "rate_ratio_lo_over_hi": 4.0545986212355585
+      }
+    }
+  },
+  "parser_behavior": {
+    "hard_xml_crashes": [
+      {
+        "file": "Non-single_stars__NssAccelerationAstro.xml",
+        "crashed": true,
+        "exc_type": "ValueError",
+        "msg": "353:10: mismatched tag"
+      },
+      {
+        "file": "Non-single_stars__NssAccelerationAstroSupp.xml",
+        "crashed": true,
+        "exc_type": "ValueError",
+        "msg": "353:10: mismatched tag"
+      },
+      {
+        "file": "Extra-galactic__GravLensInputList.xml",
+        "crashed": true,
+        "exc_type": "ValueError",
+        "msg": "82:78: not well-formed (invalid token)"
+      }
+    ],
+    "astropy_timesys_parsed": {
+      "field": "t_periastron",
+      "ref": "ref_JD_BARYCENTRIC",
+      "timeorigin": 2455197.5,
+      "timescale": "TCB",
+      "refposition": "BARYCENTER",
+      "note": "astropy.io.votable parses and exposes timeorigin=2455197.5 on t_periastron; numerical corruption occurs in downstream code/clients that apply timeorigin directly to convert to JD/Time."
+    },
+    "astropy_aphot_ucd_parsed": {
+      "field": "av_esphs",
+      "unit": "mag",
+      "ucd": "phys.magField"
+    },
+    "astropy_apxpsupp_ucd_parsed": {
+      "field": "mass_gspphot_marcs",
+      "unit": "solMass",
+      "ucd": "phys.size.radius"
+    }
+  }
+}

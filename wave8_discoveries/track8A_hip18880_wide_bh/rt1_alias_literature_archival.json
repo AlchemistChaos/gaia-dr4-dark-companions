@@ -1,0 +1,477 @@
+{
+  "target": {
+    "HIP": 18880,
+    "HD": 25140,
+    "DR4_source_id": 470429112263179520,
+    "RA": 60.7202099,
+    "DEC": 58.9244786
+  },
+  "sesame": {
+    "HD 25140": {
+      "http": -1,
+      "text": "HTTPSConnectionPool(host='vizier.cfa.harvard.edu', port=443): Read timed out. (read timeout=30)"
+    },
+    "HIP 18880": {
+      "http": -1,
+      "text": "HTTPSConnectionPool(host='vizier.cfa.harvard.edu', port=443): Read timed out. (read timeout=30)"
+    },
+    "Gaia DR3 470429112263179520": {
+      "http": 200,
+      "text": "# Gaia DR3 470429112263179520\t#Q257587\n#=Sca=Simbad (CfA, via client/server):    1  4780ms\n%@ @256804\n%C.0 *  \n%J 60.72019215 +58.92447327 = 04 02 52.846  +58 55 28.10 \n%J.E [0.0151 0.0119 90] A 2020yCat.1350....0G\n%P 1.846 1.058 [0.021 0.018 90] A 2020yCat.1350....0G\n%V v -32.28 A [0.19] 2018yCat.1345....0G\n%X 0.9308 [0.0198] A 2020yCat.1350....0G\n%S K0 E 1993yCat.3135....0C =0.0001F400.0000.0000000000000000\n%M.B 9.41 [~]  E ~                  \n%M.V 8.20 [~]  E ~                  \n%M.G 7.637576 [0.002765]  C 2020yCat.1350....0G\n%M.J 5.571 [0.024]  C 2003yCat.2246....0C\n%M.H 5.058 [0.031]  C 2003yCat.2246....0C\n%M.K 4.905 [0.024]  C 2003yCat.2246....0C\n%I.0 HD  25140\n%I HD 25140\n%I AG+58 391\n%I BD+58 687\n%I GEN# +1.00025140\n%I GSC 03730-00975\n%I HIC 18880\n%I HIP 18880\n%I IRAS 03587+5847\n%I LF 6 +58 144\n%I 2MASS J04025284+5855281\n%I NSV 1435\n%I PPM 28866\n%I SAO 24363\n%I TIC 356034417\n%I TYC 3730-975-1\n%I YZ 58 3326\n%I Gaia DR2 470429112263179520\n%I Gaia DR3 470429112263179520\n%I Gaia DR1 470429107962299136\n#B 15\n\n#====Done (2026-Dec-20,23:38:17z)====\n"
+    }
+  },
+  "simbad_basic": [
+    {
+      "_http": 404,
+      "_raw": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"robots\" content=\"noindex, nofollow\">\n  <meta name=\"theme-color\" content=\"#f8fafc\">\n  <title>Page unavailable \u00e2\u0080\u0094 CDS</title>\n  <style>\n    :root {\n   "
+    }
+  ],
+  "vizier_hits": {
+    "Skiff_MK": {
+      "cat": "B/mk/mktypes",
+      "n": 1,
+      "rows": [
+        {
+          "_r": "0.96",
+          "recno": "164785",
+          "Name": "LF 6 +58 144",
+          "Mag": "9.10",
+          "n_Mag": "B",
+          "SpType": "G0II",
+          "Bibcode": "1956ApJS....2..298M",
+          "RAJ2000": "04 02 52.80",
+          "DEJ2000": "+58 55 29.0",
+          "rc": "G",
+          "Simbad": "Simbad"
+        }
+      ]
+    },
+    "HIP1_main": {
+      "cat": "I/239/hip_main",
+      "n": 1,
+      "rows": [
+        {
+          "_r": "0.018",
+          "recno": "18864",
+          "HIP": "18880",
+          "RAhms": "04 02 52.85",
+          "DEdms": "+58 55 28.1",
+          "Vmag": "8.14",
+          "r_Vmag": "G",
+          "RAICRS": "060.72020048",
+          "DEICRS": "+58.92447889",
+          "Plx": "0.12",
+          "pmRA": "-1.11",
+          "pmDE": "-2.45",
+          "e_RAICRS": "0.72",
+          "e_DEICRS": "0.70",
+          "e_Plx": "0.97",
+          "e_pmRA": "0.80",
+          "e_pmDE": "0.83",
+          "DE:RA": "-0.14",
+          "Plx:RA": "0.04",
+          "Plx:DE": "-0.02",
+          "pmRA:RA": "0.54",
+          "pmRA:DE": "-0.35",
+          "pmRA:Plx": "0.08",
+          "pmDE:RA": "-0.37",
+          "pmDE:DE": "0.55",
+          "pmDE:Plx": "-0.10",
+          "pmDE:pmRA": "-0.11",
+          "F1": "0",
+          "F2": "-0.22",
+          "BTmag": "9.756",
+          "e_BTmag": "0.020",
+          "VTmag": "8.329",
+          "e_VTmag": "0.011",
+          "B-V": "1.360",
+          "e_B-V": "0.015",
+          "r_B-V": "G",
+          "V-I": "1.33",
+          "e_V-I": "0.02",
+          "r_V-I": "H",
+          "Hpmag": "8.2892",
+          "e_Hpmag": "0.0009",
+          "Hpscat": "0.015",
+          "o_Hpmag": "142",
+          "Hpmax": "8.27",
+          "HPmin": "8.32",
+          "Ncomp": "1",
+          "HD": "25140",
+          "BD": "B+58  687",
+          "(V-I)red": "1.33",
+          "SpType": "G0II",
+          "r_SpType": "X",
+          "HIPep": "HIPep",
+          "Erratum": "Erratum",
+          "_RA.icrs": "060.72019525",
+          "_DE.icrs": "+58.92447294"
+        }
+      ]
+    },
+    "HIP2": {
+      "cat": "I/311/hip2",
+      "n": 1,
+      "rows": [
+        {
+          "_r": "0.018",
+          "recno": "18832",
+          "HIP": "18880",
+          "Sn": "5",
+          "So": "0",
+          "Nc": "1",
+          "RArad": "060.72020056",
+          "e_RArad": "0.59",
+          "DErad": "+58.92447908",
+          "e_DErad": "0.55",
+          "Plx": "-0.32",
+          "e_Plx": "0.78",
+          "pmRA": "-2.03",
+          "e_pmRA": "0.64",
+          "pmDE": "-1.49",
+          "e_pmDE": "0.65",
+          "Ntr": "156",
+          "F2": "-0.91",
+          "F1": "0",
+          "var": "0.0",
+          "Hpmag": "8.2892",
+          "e_Hpmag": "0.0009",
+          "sHp": "0.015",
+          "VA": "0",
+          "B-V": "1.360",
+          "e_B-V": "0.015",
+          "V-I": "1.330",
+          "HIP1": "HIP1",
+          "Phot": "Phot"
+        }
+      ]
+    },
+    "Tycho2": {
+      "cat": "I/259/tyc2",
+      "n": 1,
+      "rows": [
+        {
+          "_r": "0.020",
+          "recno": "972289",
+          "TYC1": "3730",
+          "TYC2": "975",
+          "TYC3": "1",
+          "RAmdeg": "60.72021028",
+          "DEmdeg": "58.92447797",
+          "pmRA": "1.6",
+          "pmDE": "-1.9",
+          "e_RAmdeg": "7",
+          "e_DEmdeg": "7",
+          "e_pmRA": "1.3",
+          "e_pmDE": "1.4",
+          "EpRAm": "1990.63",
+          "EpDEm": "1990.75",
+          "Num": "12",
+          "q_RAmdeg": "1.3",
+          "q_DEmdeg": "0.9",
+          "q_pmRA": "1.3",
+          "q_pmDE": "0.9",
+          "BTmag": "9.739",
+          "e_BTmag": "0.022",
+          "VTmag": "8.313",
+          "e_VTmag": "0.012",
+          "prox": "999",
+          "TYC": "T",
+          "HIP": "18880",
+          "RA(ICRS)": "60.72020250",
+          "DE(ICRS)": "58.92448306",
+          "EpRA-1990": "1.42",
+          "EpDE-1990": "1.40",
+          "e_RAdeg": "7.0",
+          "e_DEdeg": "7.3",
+          "corr": "-0.3"
+        }
+      ]
+    },
+    "Kervella22": {
+      "cat": "J/A+A/657/A7/tablea1",
+      "n": 1,
+      "rows": [
+        {
+          "_r": "0.04",
+          "recno": "18596",
+          "HIP": "18880",
+          "GaiaDR2": "470429112263179520",
+          "GaiaEDR3": "470429112263179520",
+          "Name": "HD 25140",
+          "RAdeg": "60.72020804703",
+          "DEdeg": "58.92447797532",
+          "DMS": "0",
+          "W": "0",
+          "Vmag": "8.184",
+          "Hpmag": "8.2892",
+          "e_Hpmag": "0.0009",
+          "Gmag": "7.6526",
+          "e_Gmag": "0.0004",
+          "Kmag": "4.905",
+          "e_Kmag": "0.024",
+          "E(B-V)": "0.460",
+          "r_E(B-V)": "S",
+          "SpType": "K0",
+          "PlxH2": "-0.32",
+          "e_PlxH2": "0.78",
+          "PlxG3": "0.962",
+          "e_PlxG3": "0.022",
+          "epsi": "0.113",
+          "RUWE": "0.990",
+          "RV": "-31.15",
+          "e_RV": "0.19",
+          "r_RV": "DR2",
+          "snrPMaHG1": "14.19",
+          "BinHG1": "1",
+          "pmRAH2G2": "0.541",
+          "e_pmRAH2G2": "0.024",
+          "pmDEH2G2": "-0.188",
+          "e_pmDEH2G2": "0.023",
+          "PMaRAH2G2": "1.281",
+          "e_PMaRAH2G2": "0.078",
+          "PMaDEH2G2": "1.153",
+          "e_PMaDEH2G2": "0.073",
+          "snrPMaH2G2": "16.11",
+          "BinH2G2": "1",
+          "pmRAH2EG3a": "0.562",
+          "e_pmRAH2EG3a": "0.024",
+          "pmDEH2EG3a": "-0.161",
+          "e_pmDEH2EG3a": "0.022",
+          "PMaRAH2EG3a": "-2.592",
+          "e_PMaRAH2EG3a": "0.640",
+          "PMaDEH2EG3a": "-1.329",
+          "e_PMaDEH2EG3a": "0.650",
+          "snrPMaH2EG3a": "3.19",
+          "BinH2EG3a": "1",
+          "pmRAH2EG3b": "0.562",
+          "e_pmRAH2EG3b": "0.024",
+          "pmDEH2EG3b": "-0.161",
+          "e_pmDEH2EG3b": "0.022",
+          "PMaRAH2EG3b": "1.323",
+          "e_PMaRAH2EG3b": "0.032",
+          "PMaDEH2EG3b": "1.219",
+          "e_PMaDEH2EG3b": "0.029",
+          "snrPMaH2EG3b": "42.08",
+          "BinH2EG3b": "1",
+          "dVt": "8864.49",
+          "e_dVt": "210.68",
+          "dVtPA": "47.33",
+          "e_dVtPA": "0.96",
+          "OrbG3Dt": "3.65",
+          "R1": "57.34",
+          "e_R1": "4.18",
+          "r_R1": "K04",
+          "LDang": "0.5130",
+          "e_LDang": "0.0374",
+          "M1": "6.02",
+          "e_M1": "0.30",
+          "r_M1": "G00",
+          "M23au": "7303.20",
+          "M25au": "4123.82",
+          "E_M25au": "1320.94",
+          "e_M25au": "498.36",
+          "M210au": "2920.66",
+          "M230au": "4749.42",
+          "L": "0",
+          "B": "0",
+          "Simbad": "Simbad",
+          "_RA": "060.72019",
+          "_DE": "+58.92447"
+        }
+      ]
+    },
+    "Brandt_HGCA": {
+      "cat": "J/ApJS/254/42/catalog",
+      "n": 1,
+      "rows": [
+        {
+          "_r": "0.005",
+          "recno": "18408",
+          "HIP": "18880",
+          "Gaia": "470429112263179520",
+          "RA_ICRS": "060.72020792686",
+          "DE_ICRS": "+58.92447792498",
+          "RV": "-32.276",
+          "e_RV": "0.188",
+          "r_RV": "Gaia_DR2",
+          "plx": "0.9308",
+          "e_plx": "0.0198",
+          "pmRA": "1.846",
+          "pmDE": "1.058",
+          "e_pmRA": "0.029",
+          "e_pmDE": "0.024",
+          "pmRApmDEcor": "0.0968",
+          "pmRAhg": "0.531",
+          "pmDEhg": "-0.189",
+          "e_pmRAhg": "0.022",
+          "e_pmDEhg": "0.021",
+          "pmRApmDEhg": "0.3026",
+          "pmRAhip": "-1.517",
+          "pmDEhip": "-1.787",
+          "e_pmRAhip": "0.733",
+          "e_pmDEhip": "0.752",
+          "pmRApmDEhip": "-0.1645",
+          "EpochRAgaia": "2015.9",
+          "EpochDEgaia": "2015.8",
+          "EpochRAhip": "1990.8",
+          "EpochDEhip": "1990.8",
+          "pmRAhipcross": "0.0971",
+          "pmDEhipcross": "0.1579",
+          "pmRAhgcross": "0.0143",
+          "pmDEhgcross": "0.0007",
+          "dpmRA": "0.0000",
+          "dpmDE": "0.0000",
+          "chi2": "2.421e+03",
+          "Simbad": "Simbad"
+        }
+      ]
+    },
+    "Pulkovo_III252": {
+      "cat": "III/252",
+      "n": 1,
+      "rows": [
+        {
+          "_r": "0.03",
+          "recno": "5641",
+          "HIP": "18880",
+          "HD": "25140",
+          "RV": "-46.6",
+          "e_RV": "2.4",
+          "o_RV": "1",
+          "Vmag": "8.14",
+          "HIPdata": "HIPdata",
+          "Simbad": "Simbad",
+          "_RA": "060.72020",
+          "_DE": "+58.92447"
+        }
+      ]
+    },
+    "CRVAD2_III254": {
+      "cat": "III/254",
+      "n": 1,
+      "rows": [
+        {
+          "_r": "0.02",
+          "recno": "8918",
+          "RAdeg": "060.72020",
+          "e_RAdeg": "0.6",
+          "DEJ2000": "+58.92448",
+          "e_DEJ2000": "0.1",
+          "Plx": "0.04",
+          "e_Plx": "0.97",
+          "pmRA": "-0.76",
+          "e_pmRA": "1.29",
+          "pmDE": "-2.71",
+          "e_pmDE": "1.30",
+          "Bmag": "9.468",
+          "e_Bmag": "0.013",
+          "Vmag": "8.167",
+          "e_Vmag": "0.010",
+          "Scat": "0.014",
+          "v2": "W",
+          "d4": "Y",
+          "SpType": "G0II",
+          "SpType2": "G0II",
+          "HIP": "18880",
+          "HD": "25140",
+          "ASCC": "175357",
+          "IRVC": "2",
+          "RV": "-46.60",
+          "e_RV": "2.40",
+          "o_RV": "1",
+          "nRV": "1",
+          "Simbad": "Simbad"
+        }
+      ]
+    }
+  },
+  "lamost_live": {
+    "DR10_v2": {
+      "http": -1,
+      "len": 324,
+      "snippet": "HTTPSConnectionPool(host='www.lamost.org', port=443): Max retries exceeded with url: /dr10/v2.0/conesearch/lrs?ra=60.7202099&dec=58.9244786&sr=0.01 (Caused by NameResolutionError(\"HTTPSConnection(host='www.lamost.org', port=443): Failed to resolve 'www.lamost.org' ([Errno 8] nodename nor servname pr"
+    },
+    "DR10_mrs": {
+      "http": -1,
+      "len": 324,
+      "snippet": "HTTPSConnectionPool(host='www.lamost.org', port=443): Max retries exceeded with url: /dr10/v2.0/conesearch/mrs?ra=60.7202099&dec=58.9244786&sr=0.01 (Caused by NameResolutionError(\"HTTPSConnection(host='www.lamost.org', port=443): Failed to resolve 'www.lamost.org' ([Errno 8] nodename nor servname pr"
+    },
+    "DR11_lrs": {
+      "http": -1,
+      "len": 324,
+      "snippet": "HTTPSConnectionPool(host='www.lamost.org', port=443): Max retries exceeded with url: /dr11/v1.1/conesearch/lrs?ra=60.7202099&dec=58.9244786&sr=0.01 (Caused by NameResolutionError(\"HTTPSConnection(host='www.lamost.org', port=443): Failed to resolve 'www.lamost.org' ([Errno 8] nodename nor servname pr"
+    },
+    "DR12_lrs": {
+      "http": -1,
+      "len": 324,
+      "snippet": "HTTPSConnectionPool(host='www.lamost.org', port=443): Max retries exceeded with url: /dr12/v1.0/conesearch/lrs?ra=60.7202099&dec=58.9244786&sr=0.01 (Caused by NameResolutionError(\"HTTPSConnection(host='www.lamost.org', port=443): Failed to resolve 'www.lamost.org' ([Errno 8] nodename nor servname pr"
+    },
+    "DR9_lrs": {
+      "http": -1,
+      "len": 323,
+      "snippet": "HTTPSConnectionPool(host='www.lamost.org', port=443): Max retries exceeded with url: /dr9/v2.0/conesearch/lrs?ra=60.7202099&dec=58.9244786&sr=0.01 (Caused by NameResolutionError(\"HTTPSConnection(host='www.lamost.org', port=443): Failed to resolve 'www.lamost.org' ([Errno 8] nodename nor servname pro"
+    },
+    "DR7_lrs": {
+      "http": -1,
+      "len": 323,
+      "snippet": "HTTPSConnectionPool(host='www.lamost.org', port=443): Max retries exceeded with url: /dr7/v2.0/conesearch/lrs?ra=60.7202099&dec=58.9244786&sr=0.01 (Caused by NameResolutionError(\"HTTPSConnection(host='www.lamost.org', port=443): Failed to resolve 'www.lamost.org' ([Errno 8] nodename nor servname pro"
+    }
+  },
+  "cadc_tap": {
+    "http": -1,
+    "text": "HTTPSConnectionPool(host='ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca', port=443): Max retries exceeded with url: /argus/sync (Caused by NameResolutionError(\"HTTPSConnection(host='ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca', port=443): Failed to resolve 'ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca' ([Errno 8] nodename nor servname provided, or not known)\"))"
+  },
+  "eso_tap": {
+    "http": -1,
+    "text": "HTTPSConnectionPool(host='archive.eso.org', port=443): Max retries exceeded with url: /tap_obs/sync (Caused by NameResolutionError(\"HTTPSConnection(host='archive.eso.org', port=443): Failed to resolve 'archive.eso.org' ([Errno 8] nodename nor servname provided, or not known)\"))"
+  },
+  "ohp_elodie": {
+    "http": -1,
+    "len": 290,
+    "hit": true,
+    "snippet": "HTTPConnectionPool(host='atlas.obs-hp.fr', port=80): Max retries exceeded with url: /elodie/fE.cgi?c=o&o=HD+25140 (Caused by NameResolutionError(\"HTTPConnection(host='atlas.obs-hp.fr', port=80): Failed to resolve 'atlas.obs-hp.fr' ([Errno 8] nodename nor servname provided, or not known)\"))"
+  },
+  "ohp_sophie": {
+    "http": -1,
+    "len": 303,
+    "hit": true,
+    "snippet": "HTTPConnectionPool(host='atlas.obs-hp.fr', port=80): Max retries exceeded with url: /sophie/sophie.cgi?n=sophie&c=o&o=HD+25140 (Caused by NameResolutionError(\"HTTPConnection(host='atlas.obs-hp.fr', port=80): Failed to resolve 'atlas.obs-hp.fr' ([Errno 8] nodename nor servname provided, or not known)\"))"
+  },
+  "heasarc": {
+    "swiftmastr": {
+      "http": -1,
+      "rows": 0,
+      "text": "HTTPSConnectionPool(host='heasarc.gsfc.nasa.gov', port=443): Max retries exceeded with url: /TAP/sync (Caused by NameResolutionError(\"HTTPSConnection(host='heasarc.gsfc.nasa.gov', port=443): Failed to resolve 'heasarc.gsfc.nasa.gov' ([Errno 8] nodename nor servname provided, or not known)\"))"
+    },
+    "rosmaster": {
+      "http": -1,
+      "rows": 0,
+      "text": "HTTPSConnectionPool(host='heasarc.gsfc.nasa.gov', port=443): Max retries exceeded with url: /TAP/sync (Caused by NameResolutionError(\"HTTPSConnection(host='heasarc.gsfc.nasa.gov', port=443): Failed to resolve 'heasarc.gsfc.nasa.gov' ([Errno 8] nodename nor servname provided, or not known)\"))"
+    },
+    "xmmmaster": {
+      "http": -1,
+      "rows": 0,
+      "text": "HTTPSConnectionPool(host='heasarc.gsfc.nasa.gov', port=443): Max retries exceeded with url: /TAP/sync (Caused by NameResolutionError(\"HTTPSConnection(host='heasarc.gsfc.nasa.gov', port=443): Failed to resolve 'heasarc.gsfc.nasa.gov' ([Errno 8] nodename nor servname provided, or not known)\"))"
+    },
+    "chanmaster": {
+      "http": -1,
+      "rows": 0,
+      "text": "HTTPSConnectionPool(host='heasarc.gsfc.nasa.gov', port=443): Max retries exceeded with url: /TAP/sync (Caused by NameResolutionError(\"HTTPSConnection(host='heasarc.gsfc.nasa.gov', port=443): Failed to resolve 'heasarc.gsfc.nasa.gov' ([Errno 8] nodename nor servname provided, or not known)\"))"
+    },
+    "iuemaster": {
+      "http": -1,
+      "rows": 0,
+      "text": "HTTPSConnectionPool(host='heasarc.gsfc.nasa.gov', port=443): Max retries exceeded with url: /TAP/sync (Caused by NameResolutionError(\"HTTPSConnection(host='heasarc.gsfc.nasa.gov', port=443): Failed to resolve 'heasarc.gsfc.nasa.gov' ([Errno 8] nodename nor servname provided, or not known)\"))"
+    },
+    "euvemaster": {
+      "http": -1,
+      "rows": 0,
+      "text": "HTTPSConnectionPool(host='heasarc.gsfc.nasa.gov', port=443): Max retries exceeded with url: /TAP/sync (Caused by NameResolutionError(\"HTTPSConnection(host='heasarc.gsfc.nasa.gov', port=443): Failed to resolve 'heasarc.gsfc.nasa.gov' ([Errno 8] nodename nor servname provided, or not known)\"))"
+    }
+  },
+  "tng_tap": {
+    "http": -1,
+    "text": "HTTPSConnectionPool(host='archives.ia2.inaf.it', port=443): Max retries exceeded with url: /tng/tap/sync (Caused by NameResolutionError(\"HTTPSConnection(host='archives.ia2.inaf.it', port=443): Failed to resolve 'archives.ia2.inaf.it' ([Errno 8] nodename nor servname provided, or not known)\"))"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "brandt_col_defs": [
+    "#Column\tGaia\t(I19)\tGaia EDR3 identifier (gaia_source_id)\t[ucd=meta.id.cross]",
+    "#Column\tRA_ICRS\t(F15.11)\tGaia EDR3 Barycentric right ascension of the source (ICRS) at Ep=EpochRAgaia (gaia_ra)\t[ucd=pos.eq.ra;meta.main]",
+    "#Column\tDE_ICRS\t(F15.11)\tGaia EDR3 Barycentric declination of the source (ICRS) at Ep=EpochDEgaia (gaia_dec)\t[ucd=pos.eq.dec;meta.main]",
+    "#Column\tpmRA\t(F9.3)\t[-4407/6766] Gaia EDR3 proper motion in right ascension direction (pmRA*cosDE) (pmra_gaia)\t[ucd=pos.pm;pos.eq.ra]",
+    "#Column\tpmDE\t(F9.3)\t[-5818/10363] Gaia EDR3 proper motion in declination direction (pmdec_gaia)\t[ucd=pos.pm;pos.eq.dec]",
+    "#Column\te_pmRA\t(F6.3)\t[0.007/2.1] Calibrated uncertainty in pmRA (pmra_gaia_error)\t[ucd=stat.error;pos.pm;pos.eq.ra]",
+    "#Column\te_pmDE\t(F6.3)\t[0.009/2] Calibrated uncertainty in pmDE (pmdec_gaia_error)\t[ucd=stat.error;pos.pm;pos.eq.dec]",
+    "#Column\tpmRApmDEcor\t(F7.4)\t[-0.98/0.9] Correlation between pmRA and pmDE (pmra_pmdec_gaia)\t[ucd=pos.pm;pos.eq.ra]",
+    "#Column\tpmRAhg\t(F9.3)\t[-4407/6766] Calibrated proper motion in RA from the Hipparcos-Gaia positional difference (pmra_hg)\t[ucd=pos.pm;pos.eq.ra]",
+    "#Column\tpmDEhg\t(F9.3)\t[-5818/10363] Calibrated proper motion in DEC from the Hipparcos-Gaia positional difference (pmdec_hg)\t[ucd=pos.pm;pos.eq.dec]",
+    "#Column\te_pmRAhg\t(F7.3)\t[0.008/583] Calibrated uncertainty in pmRAhg (pmra_hg_error)\t[ucd=stat.error;pos.pm;pos.eq.ra]",
+    "#Column\te_pmDEhg\t(F6.3)\t[0.008/57] Calibrated uncertainty in pmDEhg (pmdec_hg_error)\t[ucd=stat.error;pos.pm;pos.eq.dec]",
+    "#Column\tpmRApmDEhg\t(F7.4)\t[-0.99/1] Correlation between pmRAhg and pmDEhg (pmra_pmdec_hg)\t[ucd=pos.pm;pos.eq.ra]",
+    "#Column\tpmRAhip\t(F9.3)\t[-4408/6767] Calibrated proper motion in RA from the composite Hipparcos catalog (pmra_hip)\t[ucd=pos.pm;pos.eq.ra]",
+    "#Column\tpmDEhip\t(F9.3)\t[-5819/10360] Calibrated proper motion in DEC from the composite Hipparcos catalog (pmdec_hip)\t[ucd=pos.pm;pos.eq.dec]",
+    "#Column\te_pmRAhip\t(F8.3)\t[0.2/2270] Calibrated uncertainty in pmRAhip (pmra_hip_error)\t[ucd=stat.error;pos.pm;pos.eq.ra]",
+    "#Column\te_pmDEhip\t(F7.3)\t[0.2/114] Calibrated uncertainty in pmDEhip (pmdec_hip_error)\t[ucd=stat.error;pos.pm;pos.eq.dec]",
+    "#Column\tpmRApmDEhip\t(F7.4)\t[-0.95/0.99] Correlation between pmRAhip and pmDEhip (pmra_pmdec_hip)\t[ucd=pos.pm;pos.eq.ra]",
+    "#Column\tEpochRAgaia\t(F6.1)\t[2015.1/2017.1] Central epoch of Gaia EDR3 RA measurement (epoch_ra_gaia)\t[ucd=time.epoch;pos.eq.ra]",
+    "#Column\tEpochDEgaia\t(F6.1)\t[2015/2017.2] Central epoch of Gaia EDR3 DEC measurement (epoch_dec_gaia)\t[ucd=time.epoch;pos.eq.dec]",
+    "#Column\tEpochRAhip\t(F6.1)\t[1990.4/1992.4] Central epoch of Hipparcos RA measurement (epoch_ra_hip)\t[ucd=time.epoch;pos.eq.ra]",
+    "#Column\tEpochDEhip\t(F6.1)\t[1990.3/1992.4] Central epoch of Hipparcos DEC measurement (epoch_dec_hip)\t[ucd=time.epoch;pos.eq.dec]",
+    "#Column\tpmRAhipcross\t(F7.4)\t[-1.37/1.51] Difference in pmRAhip from the catalog-computed value: {xi}_{alpha}_^*^,H (crosscal_pmra_hip)\t[ucd=pos.pm;pos.eq.ra]",
+    "#Column\tpmDEhipcross\t(F7.4)\t[-1.16/1.6] Difference in pmDEhip from the catalog-computed value: {xi}_{delta}_,H (crosscal_pmdec_hip)\t[ucd=pos.pm;pos.eq.dec]",
+    "#Column\tpmRAhgcross\t(F7.4)\t[-0.052/0.062] Difference in pmRAhg from the catalog-computed value: {xi}_{alpha}_^*^,HG (crosscal_pmra_hg)\t[ucd=pos.pm;pos.eq.ra]",
+    "#Column\tpmDEhgcross\t(F7.4)\t[-0.06/0.06] Difference in pmDEhg from the catalog-computed value: {xi}_{delta}_,HG (crosscal_pmdec_hg)\t[ucd=pos.pm;pos.eq.dec]",
+    "#Column\tdpmRA\t(F7.4)\t[-8/2.7] Correction to pmRAhg from projecting linear motion onto the celestial sphere: {gamma}_{alpha}_^*^ from Table 2 (nonlinear_dpmra)\t[ucd=arith.factor]",
+    "#Column\tdpmDE\t(F7.4)\t[-4.2/16.1] Correction to pmDEhg from projecting linear motion onto the celestial sphere: {gamma}_{delta}_ from Table 2 (nonlinear_dpmdec)\t[ucd=arith.factor]"
+  ],
+  "zenodo_25122768_exact": {
+    "n_lines": 1310,
+    "exact_source_id_hits": [],
+    "exact_hip_hd_hits": [],
+    "substring_18880_sample": [
+      "s1_50to100pc,3093985214728869760,121.18305199300865,2.686133556603806,10.58287024509394,0.06445426,16.853182,3.3717413,11.976199356714638,1.2438434,66,606.737143794034,9.7113477529",
+      "s1_50to100pc,2384166994896271232,345.6104982889188,-24.13867836603383,12.730851954139249,0.02909924,9.535555,0.93200874,5.059842339007079,2.1519015,49,183.05434399200715,0.84128046",
+      "s2_ext,548019272712590592,51.25585217830413,75.69829620694664,1.5135042243943944,,12.158496,0.8095093,3.0584141873437467,4.911915,91,1247.6657610817408,7.179647758238624,0.61849527",
+      "s1_50pc,4252163656254800128,283.6778288196727,-7.148886093519902,80.26975845020077,6.4981904,18.749723,,18.27248278044368,70.194954,23,18.706521197355563,0.0018880444368176,0.78658",
+      "s1_50to100pc,5525166502194977408,129.50389327034543,-41.76134139330871,15.186760877595749,0.11700862,14.113883,2.9513416,10.021208774187569,7.5496163,56,81.7162037126345,0.20353408"
+    ]
+  },
+  "XP_SAMPLED_err": "HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read timeout=15)",
+  "XP_CONTINUOUS_err": "HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read timeout=15)"
+}

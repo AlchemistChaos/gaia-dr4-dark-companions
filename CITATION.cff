@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this dataset, verification code, or ESA Gaia DR4 schema disclosure, please cite this release."
-title: "Gaia DR4 Multi-Survey Dark Compact-Object Search & Upstream ESA VOParquet/TAP Metadata Disclosure (v1.0.1)"
+title: "Gaia DR4 Dark Compact-Object Search, HIP 18880 Candidate, 38/38 Low-Mass Null, EB Reliability & 142-Table ESA Audit (v1.3.1)"
 type: dataset
-version: "1.3.0"
+version: "1.3.1"
 doi: "10.5281/zenodo.25403307"
-date-released: "2026-12-21"
+date-released: "2026-12-22"
 license: CC-BY-4.0
 authors:
   - family-names: "Baig"
@@ -14,23 +14,32 @@ authors:
     alias: "AlchemistChaos"
 keywords:
   - "Gaia DR4"
+  - "Hipparcos"
+  - "HIP 18880"
   - "astrometry"
   - "compact objects"
+  - "black holes"
   - "neutron stars"
   - "white dwarfs"
+  - "eclipsing binaries"
   - "VOParquet"
   - "IVOA"
   - "binary stars"
 abstract: >-
-  Frozen, 100% offline-reproducible verification archive from a multi-survey
-  Gaia DR4 compact-object search and metadata audit. Includes (1) triple-blind
-  proof and standalone reproducer of three unreported ESA Gaia DR4 orbital
-  metadata defects (6,595,803-row t_periastron* +2,739.375-day VOParquet XML
-  <TIMESYS> offset, 1,188,430-row eclipse_time_* missing ref=, and 2,623-row
-  upstream TAP/VOParquet arg_periastron2 km/s unit defect), (2) observer
-  follow-up packets and ephemerides for two unpublished compact-object
-  candidates (Gaia DR4 472003196296355712 edge-on heavy neutron-star candidate
-  and Gaia DR4 5788346533133183744 451-ly ultra-eccentric compact-remnant
-  binary), (3) an OrbitalPoorlyConstrained pipeline-rescue benchmark
-  (1398283438516900096), (4) a 23,930-row known-compact-object novelty
-  firewall, and (5) an offline interactive HTML proof explorer.
+  Frozen, 100% offline-reproducible verification archive (v1.3.1) from a
+  multi-survey ESA Gaia DR4 compact-object search, eclipsing-binary mass-ratio
+  reliability study, and 142-table archive metadata audit (ESA Ticket
+  GAIASD-1345). Includes: (1) complete item-by-item v1.3.0 -> v1.3.1
+  correction history and verbatim adversarial referee / Codex 6.3 Max reviews;
+  (2) zero-cross-block 26.7-yr Hipparcos-Gaia DR4 joint orbit, raw epochs,
+  AAS RNAAS submission bundle, and NASA Swift Cycle 23 package for the massive
+  unseen-companion candidate HIP 18880 (HD 25140, Gaia DR4 470429112263179520,
+  P = 35.90 yr, M2 = 5.76-6.11 Msun, coeval near-ZAMS twin caveat calibrated on
+  blind control HIP 97446); (3) repaired Class-III giant regex rescue, blind
+  4U 1700+24 positive-control recovery, and complete 38/38 orbit-modeled
+  low-mass wide-BH null; (4) N = 100 Gaia DR4 EclipsingBinary vs SB2/SB9
+  photometric mass-ratio conditional reliability study (35/100 > 2x failures,
+  Roche fill-factor inversion diagnostic); (5) upgraded arXiv (astro-ph.IM)
+  142-table ESA DR4 VOParquet/TAP audit (exact 1,360-row 5,197.500000 d
+  microlensing identity, ApHot phys.magField UCD defect, and 7.3x ecliptic
+  IPD step); and (6) strict 23,495-ID int64 offline verification suite.

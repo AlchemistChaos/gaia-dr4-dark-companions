@@ -1,0 +1,89 @@
+{
+  "arxiv_status": 200,
+  "has_anc_link": false,
+  "abs_mentions_zenodo": false,
+  "abs_mentions_github": false,
+  "abs_mentions_table_s1": false,
+  "abs_mentions_doi.org": true,
+  "abs_mentions_figshare": false,
+  "abs_mentions_vizier": false,
+  "anc_url_status": 404,
+  "zenodo_2612.21716": [],
+  "zenodo_table_s1_tier1_tier2_catalog": [],
+  "zenodo_Junxing Zhou Gaia DR4": [
+    {
+      "id": 25122768,
+      "title": "Companion candidates without official orbits in Gaia DR4 epoch astrometry: vetted candidate table, follow-up targets and code",
+      "files": [
+        "followup_targets.csv",
+        "candidates_columns.csv",
+        "CITATION.cff",
+        "candidates.csv",
+        "README.md",
+        "code_docs_data.zip",
+        "figures.zip"
+      ]
+    },
+    {
+      "id": 262930,
+      "title": "An integrative approach to reappraising species validity in Pseudexostoma (Teleostei: Sisoridae)",
+      "files": []
+    },
+    {
+      "id": 24825014,
+      "title": "Gaia DR4 3557553645007308800: data and code for an astrometry-only candidate dark companion of about 1.3 solar masses (submitted to RNAAS)",
+      "files": [
+        "README.md",
+        "LICENSE.txt",
+        "gaia_dr4_3557553645007308800_v1.0.zip"
+      ]
+    },
+    {
+      "id": 24822471,
+      "title": "Gaia DR4 catalogue, cell measurements, N-body mock tables and code for vertical breathing in the Milky Way bar region",
+      "files": [
+        "mock_w88.csv",
+        "data_splits.csv",
+        "mock_w96.csv",
+        "data_regions.csv",
+        "code.zip",
+        "dr4_swap.json",
+        "dr4_verdict.json",
+        "mock_w104.csv",
+        "MANIFEST.tsv",
+        "mock_tg21.csv",
+        "data_cells.csv",
+        "mock_w16.csv",
+        "mock_w112_hp.csv",
+        "mock_w112_angles.csv",
+        "mock_w112_split.csv",
+        "mock_w112.csv",
+        "mock_w112_zp.csv",
+        "preregistration.json",
+        "mock_w120.csv",
+        "mock_w136.csv",
+        "mock_w128.csv",
+        "table1.csv",
+        "pm_cell_cov.npz",
+        "visibility_fixed_regions.csv",
+        "mock_w232.csv",
+        "mock_w144.csv",
+        "mock_w152.csv",
+        "README.txt",
+        "mock_w176.csv",
+        "visibility_fixed_cells.csv",
+        "same_stars.npz",
+        "catalog.npz"
+      ]
+    },
+    {
+      "id": 24881199,
+      "title": "Replication Data and Code for: Orbital Pulsation-Modulated Variability-Induced Motion in Gaia DR4 and a Geometric Orbital-Cepheid Cross-Check of the Bright-Star Parallax Bias",
+      "files": [
+        "paper2_orbital_cepheids_zenodo_24881199.zip"
+      ]
+    }
+  ],
+  "vizier_status": 200,
+  "vizier_hit": true
+}

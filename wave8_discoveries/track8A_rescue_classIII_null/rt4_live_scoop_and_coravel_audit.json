@@ -1,0 +1,170 @@
+{
+  "hip26152_skydex": {
+    "llms_status": 200,
+    "llms_bytes": 620487,
+    "llms_hits": [
+      "- [The 16-year orbit of HD 37044, unsolved since 2006](https://skydex.org/hd-37044-16-year-orbit-hierarchical-triple) ([.md](https://skydex.org/hd-37044-16-year-orbit-hierarchical-triple.md)) (Varun Mathur \u00b7 2026-12-13): A K giant's 16-year orbit, open since 2006, gives a ~2 Msun companion too faint for one star; likely a triple"
+    ],
+    "article_status": 200,
+    "article_bytes": 4897,
+    "has_sid_2909176963869265536": true,
+    "has_HIP26152": true,
+    "has_HD37044": true,
+    "excerpt": "# The 16-year orbit of HD 37044, unsolved since 2006\n\n> A K giant's 16-year orbit, open since 2006, gives a ~2 Msun companion too faint for one star; likely a triple\n\n## Metadata\n\n- **id:** `hd-37044-16-year-orbit-hierarchical-triple`\n- **web:** https://skydex.org/hd-37044-16-year-orbit-hierarchical-triple\n- **markdown:** https://skydex.org/hd-37044-16-year-orbit-hierarchical-triple.md\n- **json:** https://skydex.org/hd-37044-16-year-orbit-hierarchical-triple.json\n- **github_source:** https://github.com/macrogrants/skydex/blob/main/findings/hd-37044-16-year-orbit-hierarchical-triple.md\n- **status:** finding\n- **claim:** HD 37044, a ninth-magnitude K giant, has a companion of 2.05-2.29 Msun, about its own mass, that supplies only about 5% of the G-band light. Its photocentre orbit rules out a dark companion and its light is far below that of one main-sequence star of its mass, so the companion is most likely an unresolved stellar subsystem and the system a hierarchical triple. Griffin (2"
+  },
+  "hip18880_coravel": {
+    "dM99_row_text": [
+      "recno\tLink\tName\tSpType\tB-V\tRV\te_RV\tDisp\tE/T\tPr(cst)\tNobs\tDeltaT\tl_Vsini\tVsini\te_Vsini\tRem",
+      " \t \t \t \tmag\tkm/s\tkm/s\tkm/s\t \t \t \td\t \tkm/s\tkm/s\t",
+      "--------\t------\t--------------\t--------------\t-----\t-------\t-----\t-----\t------\t------\t---\t----\t-\t----\t----\t---",
+      "       1\tSimbad\tBD+02 2583    \tK2II          \t 1.24\t -12.72\t 0.27\t 0.39\t  1.17\t 0.243\t  2\t 366\t<\t 3.4\t    \t",
+      "       2\tSimbad\tBD-08 4652    \tG0II          \t 1.09\t  16.50\t 2.55\t 5.11\t  5.36\t 0.000\t  4\t1079\t \t20.4\t 2.0\tSB?",
+      "       3\tSimbad\tBD-14 1364    \tK2II          \t 1.67\t  56.04\t 1.61\t 2.28\t  5.87\t 0.000\t  2\t 599\t<\t 1.0\t    \tSB",
+      "       4\tSimbad\tBD+14 2619    \tG8II          \t 0.96\t   4.80\t 0.31\t 0.29\t  0.66\t 0.508\t  2\t 344\t<\t 1.0\t    \t",
+      "       5\tSimbad\tBD+14 2620    \tK2II          \t 1.11\t -13.05\t 0.26\t 0.14\t  0.38\t 0.704\t  2\t 308\t \t 2.8\t 1.0\t"
+    ],
+    "dM99_readme_mentions": [],
+    "simbad_mesVelocities": "HTTP 404",
+    "vizier_all_phys_veloc_tables": [
+      "I_196_main:",
+      "I_196_annex1:",
+      "I_345_gaia2:",
+      "I_345_rvstdcat:",
+      "I_345_cepheid:",
+      "I_345_rrlyrae:",
+      "I_345_lpv:",
+      "I_345_varres:",
+      "I_345_ssoobs:",
+      "I_348_catalog:",
+      "I_353_gsc242:",
+      "I_357_tboasb1c:",
+      "I_357_tboeb:",
+      "I_357_tboes:",
+      "I_357_tbooc:",
+      "I_357_tbooac:",
+      "I_357_tbooavc:",
+      "I_357_tbootsc:",
+      "I_357_tbootsvc:",
+      "I_357_tbosb1:",
+      "I_357_tbosb1c:",
+      "I_357_tbosb2:",
+      "I_357_tbosb2c:",
+      "I_357_acc7:",
+      "I_357_acc9:",
+      "I_357_linspec1:",
+      "I_357_linspec2:",
+      "I_357_vimfl:",
+      "I_363_gaia_rv_dr3:",
+      "II_366_catv2021:",
+      "V_15_catalog:",
+      "V_137D_XHIP:",
+      "V_137D_groups:",
+      "V_156_dr7lrs:",
+      "V_156_dr7slrs:",
+      "V_156_dr7aslrs:",
+      "V_156_dr7mslrs:",
+      "V_156_dr7melrs:",
+      "V_156_dr7plrs:",
+      "V_156_dr7mrs:",
+      "V_156_dr7smrs:",
+      "V_156_dr7pmrs:",
+      "V_160_shboost:",
+      "V_162_dr11l:",
+      "V_162_dr11sl:",
+      "V_162_dr11al:",
+      "V_162_dr11ml:",
+      "V_162_dr11cvl:",
+      "V_162_dr11wdl:",
+      "V_162_dr11qsol:",
+      "V_162_dr11mel:",
+      "V_162_dr11pl:",
+      "V_162_dr11il:",
+      "V_162_dr11m:",
+      "V_162_dr11sm:",
+      "V_162_dr11mem:",
+      "V_162_dr11pm:",
+      "V_162_dr11im:",
+      "J_ApJ_891_23_catalog:",
+      "J_ApJS_254_42_catalog:",
+      "J_ApJS_256_14_table6:",
+      "J_ApJS_256_14_table4:",
+      "J_ApJS_258_26_table4:",
+      "J_ApJS_266_40_catalog:",
+      "J_A_A_623_A72_hipgpma:",
+      "J_A_A_657_A7_tablea1:",
+      "J_A_A_657_A7_tablea2:",
+      "J_A_A_657_A7_tablea3:",
+      "J_A_A_659_A95_sos:",
+      "J_A_A_659_A95_apogee:",
+      "J_A_A_659_A95_galah:",
+      "J_A_A_659_A95_ges:",
+      "J_A_A_659_A95_rave:",
+      "J_A_A_659_A95_lamost:",
+      "J_A_A_659_A95_clusters:",
+      "J_A_A_669_A104_catalog:",
+      "J_A_A_678_A111_astars:",
+      "J_MNRAS_486_251_tablea1:",
+      "J_MNRAS_521_2087_rpmgaia3:",
+      "J_MNRAS_521_2087_gd-1:",
+      "J_MNRAS_521_2087_gd-1-rv:",
+      "J_MNRAS_521_2087_jhelum:",
+      "J_MNRAS_521_2087_sgr:",
+      "J_MNRAS_521_2087_sgr-rv:",
+      "J_AZh_83_821_osaca:"
+    ],
+    "vizier_all_coravel_tables": []
+  },
+  "hip40348_sb9_vizier": {
+    "B_sb9_main:": [
+      "_r\trecno\tSeq\tN\tRAJ2000\tDEJ2000\tComp\tmag1\tn_mag1\tmag2\tn_mag2\tSp1\tSp2\tName\tSimbad",
+      "arcsec\t \t \t \t\"h:m:s\"\t\"d:m:s\"\t \tmag\t \tmag\t \t \t \t \t",
+      "-----\t--------\t----\t-\t-----------\t-----------\t-------\t------\t-\t------\t-\t--------------------------------\t----------\t-----------------------------\t------",
+      " 0.04\t    2910\t2910\t \t08 14 17.03\t-05 54 00.6\t       \t 8.190\tV\t      \t \tG8III                           \t          \tHIP 40348                    \tSimbad"
+    ],
+    "J_A_A_473_829_catalog:": [
+      "_r\trecno\tCluster\tStar\tm_Star\tRAJ2000\tDEJ2000\tPer\te_Per\tTo\te_To\tecc\te_ecc\tVo\te_Vo\tomega\te_omega\tK\te_K\tf(m)\te_f(m)\tasini\te_asini\tsigO-C\tNobs\tn_Nobs\tNotes\tPlot",
+      "arcsec\t \t \t \t \t\"h:m:s\"\t\"d:m:s\"\td\td\td\td\t \t \tkm/s\tkm/s\tdeg\tdeg\tkm/s\tkm/s\t \t \tGm\tGm\tkm/s\t \t \t \t",
+      "------\t--------\t--------\t-----\t-\t------------\t------------\t-----------\t---------\t---------\t-------\t-------\t------\t------\t-----\t------\t------\t-----\t-----\t---------\t---------\t--------\t-------\t-----\t---\t-\t----------\t----",
+      " 0.009\t      96\tNGC 2548\t 1560\t \t08 14 17.033\t-05 54 00.62\t14624.00000\t147.00000\t43178.000\t 75.000\t 0.4130\t 0.017\t  8.25\t     \t235.70\t  3.40\t 7.82\t 0.23\t 0.547000\t 0.066000\t1431.000\t 68.000\t 0.37\t 55\tO\tVo fixed  \tPlot"
+    ],
+    "J_A_A_473_829_cfapos:": [
+      "_r\trecno\tCluster\tStar\tRAJ2000\tDEJ2000\tVmag\tO\tPlot\tSimbad",
+      "arcsec\t \t \t \t\"h:m:s\"\t\"d:m:s\"\tmag\t \t \t",
+      "------\t--------\t--------\t-----\t------------\t------------\t-----\t-\t----\t------",
+      " 0.009\t      21\tNGC 2548\t 1560\t08 14 17.033\t-05 54 00.62\t 8.19\tO\tPlot\tSimbad"
+    ],
+    "J_A_A_485_303_table3:": [
+      "_r\trecno\tOCl\tNo\tRAJ2000\tDEJ2000\tHD\tDM\tVmag\tB-V\tAll",
+      "arcsec\t \t \t \t\"h:m:s\"\t\"d:m:s\"\t \t \tmag\tmag\t",
+      "------\t--------\t-------------------\t-----\t------------\t------------\t------\t---------\t------\t------\t---",
+      " 0.009\t     743\tNGC 2548           \t 1560\t08 14 17.033\t-05 54 00.62\t 68879\t -5.02447\t 8.215\t 1.140\tall"
+    ]
+  },
+  "unaudited_bright_giants_spot": {
+    "50576": {
+      "main_id": "HD 89756",
+      "otype": "",
+      "sp_type": ""
+    },
+    "74305": {
+      "main_id": "HD 134270",
+      "otype": "",
+      "sp_type": ""
+    },
+    "25920": {
+      "main_id": "HD 36067",
+      "otype": "",
+      "sp_type": ""
+    },
+    "54499": {
+      "main_id": "HIP 54499",
+      "otype": "",
+      "sp_type": ""
+    },
+    "85383": {
+      "main_id": "HIP 85383",
+      "otype": "",
+      "sp_type": ""
+    }
+  }
+}

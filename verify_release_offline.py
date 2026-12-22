@@ -117,16 +117,27 @@ def main():
     print(f"[3/5] Offline 14-Orbit Zero-Free-Param RV Proof ({n_rv_tot} RVs): chi2_XML={chi2_a_tot:,.2f} -> chi2_J2017.5={chi2_b_tot:,.2f} (Delta_chi2=+{dchi2:,.2f}, {n_win}/{len(cat)} unanimous)")
     ok = ok and (n_win == len(cat)) and (dchi2 > 3_000_000)
 
-    # 4. Unified Exclusion Firewall check
-    fw = pd.read_csv(BASE / "firewall" / "known_compact_objects.csv", low_memory=False)
-    ids = set(pd.to_numeric(fw["dr4_source_id"], errors="coerce").dropna().astype("int64")) | \
-          set(pd.to_numeric(fw["dr3_source_id"], errors="coerce").dropna().astype("int64"))
+    # 4. Unified Exclusion Firewall check (STRICT dtype=str -> exact int64, ZERO float64 truncation!)
+    fw = pd.read_csv(BASE / "firewall" / "known_compact_objects.csv", dtype=str, keep_default_na=False)
+    ids: set[int] = set()
+    for col in ("dr4_source_id", "dr3_source_id"):
+        if col in fw.columns:
+            for val in fw[col]:
+                v = val.strip()
+                if v.isdigit():
+                    ids.add(int(v))
     pos_ctrl = 2077614911039516928 in ids
+    pos_ctrl_hip83714 = 4571810378118789760 in ids  # V934 Her / 4U 1700+24 (exact 19-digit int64 check!)
     c1 = 472003196296355712 not in ids
     c2 = 5788346533133183744 not in ids
     c3 = 1398283438516900096 not in ids
-    print(f"[4/5] Firewall ({len(fw):,d} rows): KIC 6448982 pos_ctrl={pos_ctrl} | 472003_clear={c1} | 578834_clear={c2} | 139828_clear={c3}")
-    ok = ok and pos_ctrl and c1 and c2 and c3
+    exact_id_count_ok = (len(ids) == 23495)
+    print(
+        f"[4/5] Firewall ({len(fw):,d} rows, {len(ids):,d} exact int64 IDs): "
+        f"KIC 6448982 pos_ctrl={pos_ctrl} | HIP 83714 (4U 1700+24) pos_ctrl={pos_ctrl_hip83714} | "
+        f"472003_clear={c1} | 578834_clear={c2} | 139828_clear={c3}"
+    )
+    ok = ok and exact_id_count_ok and pos_ctrl and pos_ctrl_hip83714 and c1 and c2 and c3
 
     # 5. Wave 4 Patched Posteriors check
     refit_p = BASE / "posteriors_and_chains" / "clean_refit_summary_v2.json"
