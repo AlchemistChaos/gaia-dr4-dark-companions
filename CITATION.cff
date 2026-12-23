@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this dataset, verification code, client sanitizer, or ESA Gaia DR4 schema disclosure, please cite this release."
-title: "Gaia DR4 Archive Audit, Hierarchical Precessing Triples (TIC 134100174 & TIC 34040424), HIP 11526, HIP 18880 & Compact-Object Search (v1.5.0)"
+message: "If you use this dataset, verification code, JSON schema, client sanitizer, or ESA Gaia DR4 archive audit, please cite this release."
+title: "Gaia DR4 Archive Audit (Pass-7 Final, 142 XML Headers, Draft 2020-12 Schema & Sanitizer), Hierarchical Precessing Triples (TIC 134100174 & TIC 34040424), HIP 11526, HIP 18880 & Compact-Object Search (v1.5.1)"
 type: dataset
-version: "1.5.0"
+version: "1.5.1"
 doi: "10.5281/zenodo.25403307"
-date-released: "2026-12-22"
+date-released: "2026-12-23"
 license: CC-BY-4.0
 authors:
   - family-names: "Baig"
@@ -30,20 +30,15 @@ keywords:
   - "IVOA"
   - "TESS"
 abstract: >-
-  Frozen, 100% offline-verifiable, unanimously Codex-6.3-Max-signed-off
-  archive (v1.5.0) from an ESA Gaia DR4 archive metadata audit,
-  hierarchical-triple photodynamical survey, and compact-object
-  search. Adds to v1.4.0: (1) Pass-4 arXiv (astro-ph.IM) 22-page, 5-figure
-  Gaia DR4 archive audit bundle, ALL 142 raw Gaia DR4 VOParquet XML headers
-  (6,076 column declarations), machine-readable dr4_metadata_rules.json,
-  standalone fail-closed typed client sanitizer dr4_client_sanitize.py, and
-  all 16 figure inputs for 100% offline figure regeneration; (2) Wave 10A simultaneous 3-body photodynamical analysis of
-  TIC 34040424 (Gaia DR4 2334050846881528576: 8-yr TESS eclipse turnaround,
-  +1.217 d separation shift, 65.7-min ETVs, pixel-level SPOC TPF localization)
-  and finalized ApJL Revision-1 referee defense for TIC 134100174 (AAS85651);
-  (3) Wave 10B all-sky short-period NSS x HGCA search identifying HIP 11526
-  (Gaia DR4 131473694870545152: nearby 135 pc F1-F2V gamma Dor-like pulsator
-  with a dynamically massive 3-sigma >= 1.868 Msun, optically faint outer
-  companion system, N=48 VIM limit, and 2027 observing brief) plus 8 new
-  sub-Chandrasekhar hierarchical triples; and (4) strictly fail-closed [7/7]
+  Frozen, 100% offline-verifiable, unconditionally Codex-6.3-Max-signed-off
+  publication archive (v1.5.1) from an ESA Gaia DR4 archive metadata audit,
+  hierarchical-triple photodynamical survey, and compact-object search.
+  Upgrades v1.5.0 with the Pass-7 ("Option A", 27-page, 5-figure, 11-table)
+  arXiv (astro-ph.IM) Gaia DR4 archive audit manuscript and preview PDF,
+  Draft 2020-12 JSON Schema dr4_metadata_rules.schema.json, hardened 3-state
+  schema-validated dr4_client_sanitize.py and updated dr4_metadata_rules.json,
+  all 17/17 offline figure inputs (including pass5_phase_cdf.json,
+  pass5_ipd_percentiles.json, pass5_receipts.json, and all 142 raw Gaia DR4
+  VOParquet XML headers), plus all Wave 10A (TIC 34040424 & AAS85651) and
+  Wave 10B (HIP 11526) packages verified by a strictly fail-closed [7/7]
   offline verification suite.

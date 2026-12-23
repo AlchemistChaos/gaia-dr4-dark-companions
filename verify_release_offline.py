@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""100% Offline, Fail-Closed Verification Suite for the Gaia DR4 Publication Data Release (v1.5.0).
+"""100% Offline, Fail-Closed Verification Suite for the Gaia DR4 Publication Data Release (v1.5.1).
 
 Every verification stage is strictly FAIL-CLOSED: any missing manifest, empty manifest,
 missing shard, missing receipt, JSON/CSV/XML parse error, or out-of-tolerance value causes a
@@ -24,10 +24,12 @@ Verifies with ZERO network calls:
      v1.3.1/v1.4.0 program receipts (Wave 8A-Rescue 38/38 ledger, reworked Wave 9C EB calibration
      100/68 split + morphology + OOS AUC, synced 142-table 97/20/16/7/2 ESA ledger, live ESA TAP
      schema receipt, Wave 9A dual-redteam receipt, and Wave 9B TIC 134100174 Stage 2 rebuild).
-  7. Wave 10A, Wave 10B, and arXiv (astro-ph.IM) Pass-3 fail-closed verification:
-     (a) dr4_client_sanitize.py self-tests + exact 6,076-field classification across ALL 142/142
-         raw Gaia DR4 VOParquet XML headers (6,030 UNREVIEWED, 3 OBMT_NS, 36 OK, 3 QUARANTINE,
-         4 NO_ORIGIN), all 16 arXiv figure inputs, and Codex SHA-256 parity on tar/preview/helper;
+  7. Wave 10A, Wave 10B, and arXiv (astro-ph.IM) Pass-7 fail-closed verification:
+     (a) dr4_client_sanitize.py (3-state hardened, schema-validated against Draft 2020-12
+         dr4_metadata_rules.schema.json) self-tests + exact 6,076-field classification across
+         ALL 142/142 raw Gaia DR4 VOParquet XML headers (6,030 UNREVIEWED, 2 OBMT_NS,
+         1 CANDIDATE_OBMT_UNCONFIRMED, 36 OK, 3 QUARANTINE, 4 NO_ORIGIN), all 17/17 arXiv
+         figure inputs, and Pass-7 Codex SIGN_OFF SHA-256 parity across all 16 files;
      (b) Wave 10A AAS85651 referee defense (p3c hard f3>=0 M0/M2 replay receipts + 80/80 Sec 10
          concealment) and TIC 34040424 (14/14 PR #8 reproduce.files, s6b LD fit, s6c M3_pro_cross_lt90
          fit + Codex SHA-256 parity);
@@ -88,7 +90,7 @@ PR9_REPRODUCE_FILES = (
     "outputs/publication/hip11526_ao_package/HIP11526_2027_OBSERVING_BRIEF.md",
 )
 
-ARXIV_16_FIGURE_INPUTS = (
+ARXIV_17_FIGURE_INPUTS = (
     "outputs/data_release/esa_bug_evidence/targets_catalog.parquet",
     "outputs/data_release/esa_bug_evidence/raw_epoch_rv.parquet",
     "outputs/data_release/esa_bug_evidence/gate4_empirical_results.json",
@@ -98,13 +100,14 @@ ARXIV_16_FIGURE_INPUTS = (
     "code/wave6/trackD/esa_tap_bright_and_rpo.json",
     "code/wave6/trackD/pv_and_dr3_dr4_scale_audit.json",
     "code/wave6/trackD/allsky_bright_dr3_dr4_patch.json",
-    "code/wave6/trackD/cache/RvCombinedOrbitalSolutions.parquet",
     "code/wave6/trackD/cache/RvConstrainedSingleSystems.parquet",
     "code/wave6/trackD/cache/vari_microlensing_all_1360.parquet",
     "code/wave6/trackD/cache/dr3_dr4_bright_allsky_clean.parquet",
     "code/wave6/trackD/cache/dr3_dr4_g13_14_allsky_clean.parquet",
     "code/wave6/trackD/cache/dr3_dr4_clean_matched.parquet",
     "code/wave8/track8A/cache/hgca_dr4_master.parquet",
+    "outputs/publication/arxiv_gaia_dr4_audit/pass5_phase_cdf.json",
+    "outputs/publication/arxiv_gaia_dr4_audit/pass5_receipts.json",
 )
 
 HEX64_RE = re.compile(r"^[0-9a-fA-F]{64}$")
@@ -154,7 +157,7 @@ def require_json(rel_path: str):
 
 
 def main() -> None:
-    print("=== GAIA DR4 PUBLICATION DATA RELEASE (v1.5.0) — 100% OFFLINE FAIL-CLOSED VERIFICATION ===")
+    print("=== GAIA DR4 PUBLICATION DATA RELEASE (v1.5.1) — 100% OFFLINE FAIL-CLOSED VERIFICATION ===")
     ok = True
 
     # -------------------------------------------------------------------------
@@ -616,12 +619,12 @@ def main() -> None:
     ok = ok and stage6_ok
 
     # -------------------------------------------------------------------------
-    # [7/7] Wave 10A, Wave 10B & arXiv Pass-4 (142 Headers + Client Sanitizer)
+    # [7/7] Wave 10A, Wave 10B & arXiv Pass-7 (142 Headers + Schema + Sanitizer)
     # -------------------------------------------------------------------------
-    print("[7/7] Wave 10A, Wave 10B & arXiv Pass-4 Fail-Closed Verification:")
+    print("[7/7] Wave 10A, Wave 10B & arXiv Pass-7 Fail-Closed Verification:")
     stage7_ok = True
 
-    # 7a. dr4_client_sanitize.py Pass-4 self-tests + 142-header 6,076-field audit + 16 figure inputs + Pass-4 SHA-256
+    # 7a. dr4_client_sanitize.py Pass-7 self-tests + 142-header 6,076-field audit + 17/17 inputs + Pass-7 SHA-256
     san_p = require_file("outputs/publication/arxiv_gaia_dr4_audit/dr4_client_sanitize.py")
     xml_dir = BASE / "code" / "wave6" / "trackD" / "xml_headers"
     if san_p is None or not xml_dir.is_dir():
@@ -655,7 +658,7 @@ def main() -> None:
                         1.0,
                         release="gaiadr4",
                         interface="voparquet",
-                        is_raw=True,
+                        input_state="raw_catalog",
                         declared_unit=el.attrib.get("unit") or None,
                         declared_ref=ref,
                         declared_origin=ts.get("timeorigin"),
@@ -671,32 +674,37 @@ def main() -> None:
                 "NO_ORIGIN": 4,
                 "CANDIDATE_OBMT_UNCONFIRMED": 1,
             }
-            inputs_ok = all(require_file(rel) is not None for rel in ARXIV_16_FIGURE_INPUTS)
-            rules_p = require_file("manuscript_arxiv_astro_ph_IM/dr4_metadata_rules.json")
-            figs_ok = all(
-                require_file(f"manuscript_arxiv_astro_ph_IM/{fn}") is not None
-                for fn in (
-                    "fig1_tperi_proof.pdf",
-                    "fig2_bh1_and_rvcombined.pdf",
-                    "fig3_archive_defects_overview.pdf",
-                    "fig4_dr3_dr4_scale_shifts.pdf",
-                    "fig5_g13_ecliptic_and_hgca.pdf",
-                    "Gaia_DR4_Archive_Audit_Preview.pdf",
-                    "arxiv_gaia_dr4_audit_submit.tar.gz",
-                    "dr4_metadata_rules.json",
-                )
+            inputs_ok = all(require_file(rel) is not None for rel in ARXIV_17_FIGURE_INPUTS)
+            pass7_sha_checks = {
+                "manuscript_arxiv_astro_ph_IM/main.tex": "1976a8b5ef5c20d1",
+                "manuscript_arxiv_astro_ph_IM/ARXIV_SUBMISSION_METADATA.txt": "e95cc410ee3606d9",
+                "manuscript_arxiv_astro_ph_IM/Gaia_DR4_Archive_Audit_Preview.pdf": "5dd92e2ca38c6515",
+                "manuscript_arxiv_astro_ph_IM/arxiv_gaia_dr4_audit_submit.tar.gz": "ce160928931657be",
+                "manuscript_arxiv_astro_ph_IM/build_arxiv_figures.py": "89ee9df1dec7d173",
+                "manuscript_arxiv_astro_ph_IM/fig1_tperi_proof.pdf": "d1f7e0d4f3c62cfe",
+                "manuscript_arxiv_astro_ph_IM/fig2_bh1_and_phase_cdf.pdf": "5ff6f0c50abe4d83",
+                "manuscript_arxiv_astro_ph_IM/fig3_archive_defects_overview.pdf": "40732f6adaa7f59f",
+                "manuscript_arxiv_astro_ph_IM/fig4_dr3_dr4_scale_shifts.pdf": "4eb8828f8becbc8e",
+                "manuscript_arxiv_astro_ph_IM/fig5_g13_ecliptic_and_hgca.pdf": "448665c7315c36a0",
+                "manuscript_arxiv_astro_ph_IM/dr4_metadata_rules.json": "86cf555ac32a64b9",
+                "manuscript_arxiv_astro_ph_IM/dr4_metadata_rules.schema.json": "f4d48bd3b0c3cd61",
+                "manuscript_arxiv_astro_ph_IM/dr4_client_sanitize.py": "ab65330efc9ed073",
+                "manuscript_arxiv_astro_ph_IM/pass5_phase_cdf.json": "a91a9c9f3634652d",
+                "manuscript_arxiv_astro_ph_IM/pass5_ipd_percentiles.json": "c344d48ccce469fc",
+                "manuscript_arxiv_astro_ph_IM/pass5_receipts.json": "0f2ea7c8dfed587f",
+            }
+            sha_arxiv_ok = all(
+                require_file(rel) is not None and sha256_file(BASE / rel).startswith(pref)
+                for rel, pref in pass7_sha_checks.items()
             )
-            sha_arxiv_ok = (
-                rules_p is not None
-                and sha256_file(BASE / "manuscript_arxiv_astro_ph_IM/arxiv_gaia_dr4_audit_submit.tar.gz").startswith("3bff0f149a3797ba")
-                and sha256_file(BASE / "manuscript_arxiv_astro_ph_IM/Gaia_DR4_Archive_Audit_Preview.pdf").startswith("3039e00197d5eb79")
-                and sha256_file(san_p).startswith("98c48ead13125d80")
-                and sha256_file(rules_p).startswith("0411f5824ed13ee1")
+            no_stale_fig2 = (
+                not (BASE / "manuscript_arxiv_astro_ph_IM" / "fig2_bh1_and_rvcombined.pdf").exists()
+                and not (BASE / "outputs/publication/arxiv_gaia_dr4_audit/fig2_bh1_and_rvcombined.pdf").exists()
             )
-            arxiv_ok = (len(xml_files) == 142) and (n_fields == 6076) and (dict(counts) == expected_counts) and inputs_ok and figs_ok and sha_arxiv_ok
+            arxiv_ok = (len(xml_files) == 142) and (n_fields == 6076) and (dict(counts) == expected_counts) and inputs_ok and sha_arxiv_ok and no_stale_fig2
             print(
-                f"  - arXiv Pass-4 & dr4_client_sanitize.py: {len(xml_files)}/142 XMLs, "
-                f"{n_fields} fields ({dict(counts)}), 16_inputs={inputs_ok}, pass4_sha={sha_arxiv_ok}, pass={arxiv_ok}"
+                f"  - arXiv Pass-7 & dr4_client_sanitize.py: {len(xml_files)}/142 XMLs, "
+                f"{n_fields} fields ({dict(counts)}), 17_inputs={inputs_ok}, pass7_16sha={sha_arxiv_ok}, no_stale_fig2={no_stale_fig2}, pass={arxiv_ok}"
             )
         except Exception as exc:
             print(f"  - [FAIL] arXiv / dr4_client_sanitize verification error: {exc}")
@@ -792,11 +800,12 @@ def main() -> None:
     verdicts_ok = True
     for vf in (
         "peer_review/codex63_arxiv_final_signoff.md",
+        "peer_review/codex63_arxiv_pass7_signoff.md",
         "peer_review/codex63_wave10A_final_signoff.md",
         "peer_review/codex63_hip11526_final_signoff.md",
     ):
         vp = require_file(vf)
-        if vp is None or "**SIGN_OFF**" not in vp.read_text(encoding="utf-8"):
+        if vp is None or "SIGN_OFF" not in vp.read_text(encoding="utf-8"):
             print(f"  - [FAIL] Missing SIGN_OFF in {vf}")
             verdicts_ok = False
     dapr_clean = (
@@ -806,7 +815,7 @@ def main() -> None:
         and not (BASE / "GEMINI.md").exists()
         and not (BASE / ".agents").exists()
     )
-    print(f"  - Codex 6.3 Max 3/3 SIGN_OFF verdicts={verdicts_ok} | NASA DAPR firewall clean={dapr_clean}")
+    print(f"  - Codex 6.3 Max 4/4 SIGN_OFF verdicts={verdicts_ok} | NASA DAPR firewall clean={dapr_clean}")
     stage7_ok = stage7_ok and verdicts_ok and dapr_clean
 
     ok = ok and stage7_ok

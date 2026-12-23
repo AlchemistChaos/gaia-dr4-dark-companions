@@ -236,7 +236,7 @@ def build_fig1_tperi(evid: Path, out_dir: Path) -> None:
 
 
 # =============================================================================
-# FIGURE 2 (Printed Fig 2, Sec 3): Gaia BH1 1D AL Astrometry + RvCombined
+# FIGURE 2 (Printed Fig 2, Sec 3): Gaia BH1 1D AL Astrometry + 6.6M Phase CDF
 # =============================================================================
 def collapse_al_transits(df_ast: pd.DataFrame) -> pd.DataFrame:
     rows = []
@@ -277,7 +277,7 @@ def collapse_al_transits(df_ast: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values("t_bjd").reset_index(drop=True)
 
 
-def build_fig2_bh1_and_rvcombined(evid: Path, cache: Path, out_dir: Path) -> None:
+def build_fig2_bh1_and_phase_cdf(evid: Path, out_dir: Path) -> None:
     ast_raw = pd.read_parquet(evid / "raw_epoch_astrometry.parquet")
     ast_cat = pd.read_parquet(evid / "astrom_targets_catalog.parquet")
     bh1_sid = 4373465352415301632
@@ -354,57 +354,53 @@ def build_fig2_bh1_and_rvcombined(evid: Path, cache: Path, out_dir: Path) -> Non
         bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#94a3b8", lw=0.6, alpha=0.96), zorder=6,
     )
 
-    # Panel (b): RvCombinedOrbitalSolutions t_periastron1 / P1 unwrapped distribution
-    rvc = pd.read_parquet(cache / "RvCombinedOrbitalSolutions.parquet").dropna(subset=["source_id", "period1", "t_periastron1"]).copy()
-    rvc["ratio"] = rvc["t_periastron1"] / rvc["period1"]
-    n_tot = int(len(rvc))
-    in_mask = rvc["ratio"].abs() <= 0.5
-    n_in = int(in_mask.sum())
-    n_out = int((~in_mask).sum())
-    assert n_in + n_out == n_tot == 163
-    idx_max = rvc["ratio"].idxmax()
-    max_ratio = float(rvc.loc[idx_max, "ratio"])
-    min_ratio = float(rvc["ratio"].min())
-    max_sid = int(rvc.loc[idx_max, "source_id"])
-    pct_in = 100.0 * n_in / n_tot
-    pct_out = 100.0 * n_out / n_tot
-    print(f"Fig 2b RvCombined: N={n_tot}, in={n_in} ({pct_in:.1f}%), out={n_out} ({pct_out:.1f}%), max={max_ratio:.2f} ({max_sid})")
+    # Panel (b): 6.60M-orbit cumulative wrapped phase-displacement survival curve
+    cdf = json.loads((out_dir / "pass5_phase_cdf.json").read_text())
+    x_cyc = np.asarray(cdf["x_cycles"], dtype=float)
+    s_all = 100.0 * np.asarray(cdf["survival_all_solutions"], dtype=float)
+    s_src = 100.0 * np.asarray(cdf["survival_unique_sources_max"], dtype=float)
+    s_uni = 100.0 * np.asarray(cdf["uniform_reference"], dtype=float)
+    n_sol = int(cdf["n_primary_solutions"])
+    n_src = int(cdf["n_unique_sources"])
+    assert n_sol == 6596994 and n_src == 5732880
+    m10 = cdf["milestones"]["0.10"]
+    m25 = cdf["milestones"]["0.25"]
+    p10_all, p10_src = 100.0 * m10["all_frac"], 100.0 * m10["src_max_frac"]
+    p25_all, p25_src = 100.0 * m25["all_frac"], 100.0 * m25["src_max_frac"]
+    print(f"Fig 2b Phase CDF: N_sol={n_sol:,}, N_src={n_src:,}; >0.10: {p10_all:.2f}%/{p10_src:.2f}%; >0.25: {p25_all:.2f}%/{p25_src:.2f}%")
 
-    # Build inclusive central bar directly at [-0.5, +0.5], and outside integer bins cleanly from extrema
-    k_min = int(math.floor(min_ratio + 0.5))
-    k_max = int(math.floor(max_ratio + 0.5))
-    out_vals = rvc.loc[~in_mask, "ratio"].to_numpy()
-    out_bins_neg = np.arange(k_min - 0.5, -0.5 + 1e-9, 1.0)
-    out_bins_pos = np.arange(0.5, k_max + 0.5 + 1e-9, 1.0)
-    neg_counts, _ = np.histogram(out_vals[out_vals < -0.5], bins=out_bins_neg)
-    pos_counts, _ = np.histogram(out_vals[out_vals > 0.5], bins=out_bins_pos)
-    assert int(neg_counts.sum() + pos_counts.sum()) == n_out
+    ax2.axvline(0.10, color=OI_VERM, ls=":", lw=0.95, zorder=2)
+    ax2.axvline(0.25, color=OI_VERM, ls=":", lw=0.95, zorder=2)
+    ax2.plot(x_cyc, s_uni, ":", color=OI_SLATE, lw=1.2, zorder=2, label=r"Uniform phase ref. ($1 - 2x$)")
+    ax2.plot(x_cyc, s_all, "-", color=OI_BLUE, lw=1.75, zorder=4, label=f"All primary sol. (N = {n_sol:,})")
+    ax2.plot(x_cyc, s_src, "--", color=OI_GREEN, lw=1.5, zorder=5, label=f"Unique IDs, max (N = {n_src:,})")
+    ax2.scatter([0.10, 0.25], [p10_all, p25_all], color=OI_VERM, edgecolor=OI_DARK, s=26, lw=0.6, zorder=6)
 
-    ax2.axvspan(-0.5, 0.5, color=OI_SKY, alpha=0.18, zorder=1, label=r"Doc. spec $[-0.5, +0.5]$")
-    ax2.bar([0.0], [n_in], width=1.0, color=OI_BLUE, alpha=0.88, edgecolor=OI_DARK, lw=0.55,
-            label=f"Within ({n_in}/{n_tot}, {pct_in:.1f}%)", zorder=3)
-    out_centers = np.concatenate([out_bins_neg[:-1] + 0.5, out_bins_pos[:-1] + 0.5])
-    out_counts = np.concatenate([neg_counts, pos_counts])
-    nz = out_counts > 0
-    ax2.bar(out_centers[nz], out_counts[nz], width=1.0, color=OI_VERM, alpha=0.85, edgecolor=OI_DARK, lw=0.55, hatch="///",
-            label=f"Outside ({n_out}/{n_tot}, {pct_out:.1f}%)", zorder=4)
-
-    ax2.set_yscale("log")
-    ax2.set_xlim(min(k_min - 1.2, -3.2), max(k_max + 1.8, 26.5))
-    ax2.set_ylim(0.7, 520)
-    ax2.set_xlabel(r"Normalized Epoch $t_{\mathrm{periastron1}} / P_1$ (cycles)")
-    ax2.set_ylabel("Primary Solutions (log scale)")
-    ax2.set_title("(b) RvCombinedOrbitalSolutions Epoch Wrapping", fontsize=7.8, pad=4)
-    ax2.legend(loc="upper right", fontsize=6.8, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.96)
     ax2.annotate(
-        rf"Max: $+{max_ratio:.2f}\,P_1$" + f"\n(ID {max_sid})",
-        xy=(max_ratio, 1.1), xytext=(9.5, 8.0),
-        arrowprops=dict(arrowstyle="->", color=OI_DARK, lw=0.85),
-        fontsize=6.8, bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#94a3b8", lw=0.6),
+        f"$>0.10$ cyc:\n{p10_all:.1f}% sol. ({p10_src:.1f}% IDs)",
+        xy=(0.10, p10_all), xytext=(0.025, 42.0),
+        arrowprops=dict(arrowstyle="->", color=OI_DARK, lw=0.8),
+        fontsize=6.6, color=OI_DARK,
+        bbox=dict(boxstyle="round,pad=0.20", fc="white", ec="#94a3b8", lw=0.6, alpha=0.96), zorder=7,
+    )
+    ax2.annotate(
+        f"$>0.25$ cyc:\n{p25_all:.1f}% sol. ({p25_src:.1f}% IDs)",
+        xy=(0.25, p25_all), xytext=(0.025, 9.0),
+        arrowprops=dict(arrowstyle="->", color=OI_DARK, lw=0.8),
+        fontsize=6.6, color=OI_DARK,
+        bbox=dict(boxstyle="round,pad=0.20", fc="white", ec="#94a3b8", lw=0.6, alpha=0.96), zorder=7,
     )
 
+    ax2.set_xlim(0.0, 0.50)
+    ax2.set_xticks([0.0, 0.1, 0.2, 0.3, 0.4, 0.5])
+    ax2.set_ylim(-2, 105)
+    ax2.set_xlabel(r"Wrapped Phase Displacement Threshold $x$ (cycles)")
+    ax2.set_ylabel(r"Fraction with $|\Delta\phi_{\mathrm{XML}}| > x$ (%)")
+    ax2.set_title("(b) 6.60M-Orbit XML Phase-Shift Survival", fontsize=7.8, pad=4)
+    ax2.legend(loc="upper right", fontsize=6.4, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.97)
+
     fig.tight_layout(w_pad=1.6)
-    save_both(fig, out_dir, "fig2_bh1_and_rvcombined")
+    save_both(fig, out_dir, "fig2_bh1_and_phase_cdf")
 
 
 # =============================================================================
@@ -557,9 +553,17 @@ def build_fig3_defects(trackd: Path, cache: Path, out_dir: Path) -> None:
     axins.tick_params(labelsize=6.3, length=2.2, pad=1.2)
     axins.minorticks_off()
     axins.grid(True, alpha=0.25)
-    axins.set_xlabel(r"Resid. ($\mu$s; $\pm 2^{-32}\,$d)", fontsize=6.2, labelpad=1.0)
-    axins.set_ylabel("Rows", fontsize=6.2, labelpad=1.2)
-    axins.set_title(r"$q - u - 5197.5\,$d", fontsize=6.3, pad=1.6)
+    axins.set_xlabel(
+        r"Resid. ($\mu$s; $\pm 2^{-32}\,$d)",
+        fontsize=6.4, labelpad=1.2,
+        bbox=dict(facecolor="white", edgecolor="none", pad=0.5),
+    )
+    axins.set_ylabel("Rows", fontsize=6.3, labelpad=1.2)
+    axins.set_title(
+        r"$q - u - 5197.5\,$d",
+        fontsize=6.4, pad=2.6,
+        bbox=dict(facecolor="white", edgecolor="none", pad=0.2),
+    )
     for sp in axins.spines.values():
         sp.set_edgecolor("#475569")
         sp.set_linewidth(0.7)
@@ -594,48 +598,51 @@ def build_fig4_scales(trackd: Path, cache: Path, out_dir: Path) -> None:
     aen_npos = int(br_map["astrometric_excess_noise"]["n_pos"])
     aen_ntot = int(br_map["astrometric_excess_noise"]["n"])
 
-    # Explicitly tag Bright (B) vs Thumbnail (T) and label preferred APs accurately
+    # Explicitly tag Bright (B) vs Thumbnail (Thumb.) and label preferred APs accurately
     show_cols = [
         ("ipd_gof_harmonic_amp (B)", br_map["ipd_gof_harmonic_amplitude"]["pw_med_ratio"], br_map["ipd_gof_harmonic_amplitude"]["pw_iqr"], OI_VERM, "D"),
-        ("ipd_gof_harmonic_amp (T)", all_map["ipd_gof_harmonic_amplitude"]["pw_med_ratio_dr4_over_dr3"], all_map["ipd_gof_harmonic_amplitude"]["pw_iqr_ratio"], OI_VERM, "D"),
-        ("ag (T, pref. AP, n=1492)", all_map["ag"]["pw_med_ratio_dr4_over_dr3"], all_map["ag"]["pw_iqr_ratio"], OI_ORANGE, "s"),
-        ("astrometric_n_obs_al (T)", all_map["astrometric_n_obs_al"]["pw_med_ratio_dr4_over_dr3"], all_map["astrometric_n_obs_al"]["pw_iqr_ratio"], OI_BLUE, "o"),
-        ("ebpminrp (T, pref. AP)", all_map["ebpminrp"]["pw_med_ratio_dr4_over_dr3"], all_map["ebpminrp"]["pw_iqr_ratio"], OI_ORANGE, "s"),
-        ("distance_gspphot (T)", all_map["distance_gspphot"]["pw_med_ratio_dr4_over_dr3"], all_map["distance_gspphot"]["pw_iqr_ratio"], OI_ORANGE, "s"),
-        ("phot_g_mean_flux_over_err (T)", all_map["phot_g_mean_flux_over_error"]["pw_med_ratio_dr4_over_dr3"], all_map["phot_g_mean_flux_over_error"]["pw_iqr_ratio"], OI_BLUE, "o"),
+        ("ipd_gof_harmonic_amp (Thumb.)", all_map["ipd_gof_harmonic_amplitude"]["pw_med_ratio_dr4_over_dr3"], all_map["ipd_gof_harmonic_amplitude"]["pw_iqr_ratio"], OI_VERM, "D"),
+        ("ag (Thumb., pref. AP, n=1492)", all_map["ag"]["pw_med_ratio_dr4_over_dr3"], all_map["ag"]["pw_iqr_ratio"], OI_ORANGE, "s"),
+        ("astrometric_n_obs_al (Thumb.)", all_map["astrometric_n_obs_al"]["pw_med_ratio_dr4_over_dr3"], all_map["astrometric_n_obs_al"]["pw_iqr_ratio"], OI_BLUE, "o"),
+        ("ebpminrp (Thumb., pref. AP)", all_map["ebpminrp"]["pw_med_ratio_dr4_over_dr3"], all_map["ebpminrp"]["pw_iqr_ratio"], OI_ORANGE, "s"),
+        ("distance_gspphot (Thumb.)", all_map["distance_gspphot"]["pw_med_ratio_dr4_over_dr3"], all_map["distance_gspphot"]["pw_iqr_ratio"], OI_ORANGE, "s"),
+        ("phot_g_mean_flux_over_err (Thumb.)", all_map["phot_g_mean_flux_over_error"]["pw_med_ratio_dr4_over_dr3"], all_map["phot_g_mean_flux_over_error"]["pw_iqr_ratio"], OI_BLUE, "o"),
         ("rv_amplitude_robust (B)", br_map["rv_amplitude_robust"]["pw_med_ratio"], br_map["rv_amplitude_robust"]["pw_iqr"], OI_GREEN, "^"),
         ("rv_chisq_pvalue (B)", br_map["rv_chisq_pvalue"]["pw_med_ratio"], br_map["rv_chisq_pvalue"]["pw_iqr"], OI_GREEN, "^"),
-        ("ruwe (T)", all_map["ruwe"]["pw_med_ratio_dr4_over_dr3"], all_map["ruwe"]["pw_iqr_ratio"], OI_GREEN, "^"),
+        ("ruwe (Thumb.)", all_map["ruwe"]["pw_med_ratio_dr4_over_dr3"], all_map["ruwe"]["pw_iqr_ratio"], OI_GREEN, "^"),
         ("vbroad (B, n=355)", br_map["vbroad"]["pw_med_ratio"], br_map["vbroad"]["pw_iqr"], OI_GREEN, "^"),
         ("mass_flame (B)", br_map["mass_flame"]["pw_med_ratio"], br_map["mass_flame"]["pw_iqr"], OI_GREEN, "^"),
         ("radius_flame (B)", br_map["radius_flame"]["pw_med_ratio"], br_map["radius_flame"]["pw_iqr"], OI_GREEN, "^"),
-        ("parallax_error (T)", all_map["parallax_error"]["pw_med_ratio_dr4_over_dr3"], all_map["parallax_error"]["pw_iqr_ratio"], OI_BLUE, "o"),
-        ("radial_velocity_error (T)", all_map["radial_velocity_error"]["pw_med_ratio_dr4_over_dr3"], all_map["radial_velocity_error"]["pw_iqr_ratio"], OI_BLUE, "o"),
-        ("pmra_error (T)", all_map["pmra_error"]["pw_med_ratio_dr4_over_dr3"], all_map["pmra_error"]["pw_iqr_ratio"], OI_BLUE, "o"),
+        ("parallax_error (Thumb.)", all_map["parallax_error"]["pw_med_ratio_dr4_over_dr3"], all_map["parallax_error"]["pw_iqr_ratio"], OI_BLUE, "o"),
+        ("radial_velocity_error (Thumb.)", all_map["radial_velocity_error"]["pw_med_ratio_dr4_over_dr3"], all_map["radial_velocity_error"]["pw_iqr_ratio"], OI_BLUE, "o"),
+        ("pmra_error (Thumb.)", all_map["pmra_error"]["pw_med_ratio_dr4_over_dr3"], all_map["pmra_error"]["pw_iqr_ratio"], OI_BLUE, "o"),
         ("vbroad_error (B)", br_map["vbroad_error"]["pw_med_ratio"], br_map["vbroad_error"]["pw_iqr"], OI_PURPLE, "v"),
         (f"astrom_excess_noise (B, n={aen_npos})", br_map["astrometric_excess_noise"]["pw_med_ratio"], br_map["astrometric_excess_noise"]["pw_iqr"], OI_PURPLE, "v"),
     ]
 
-    fig = plt.figure(figsize=(7.0, 4.65))
-    gs = fig.add_gridspec(2, 2, width_ratios=[1.26, 1.06], height_ratios=[1.0, 1.0], wspace=0.28, hspace=0.14)
-    ax1 = fig.add_subplot(gs[:, 0])
-    ax2_top = fig.add_subplot(gs[0, 1])
-    ax2_bot = fig.add_subplot(gs[1, 1], sharex=ax2_top)
+    fig = plt.figure(figsize=(7.0, 5.40))
+    gs_outer = fig.add_gridspec(1, 2, width_ratios=[1.22, 1.08], wspace=0.46)
+    ax1 = fig.add_subplot(gs_outer[0, 0])
+    gs_right = gs_outer[0, 1].subgridspec(2, 1, height_ratios=[2.15, 0.90], hspace=0.42)
+    gs_b = gs_right[0, 0].subgridspec(2, 1, height_ratios=[1.05, 0.95], hspace=0.12)
+    ax2_top = fig.add_subplot(gs_b[0, 0])
+    ax2_bot = fig.add_subplot(gs_b[1, 0], sharex=ax2_top)
+    ax2_rr = fig.add_subplot(gs_right[1, 0])
 
     y = np.arange(len(show_cols))[::-1]
     ax1.axvline(1.0, color=OI_DARK, lw=0.85, ls="-", zorder=1)
     ax1.axvline(66.0 / 34.0, color=OI_BLUE, lw=0.85, ls=":", zorder=1)
     ax1.axvline((66.0 / 34.0) ** -1.5, color=OI_BLUE, lw=0.85, ls="-.", zorder=1)
-    ax1.text(66.0 / 34.0 * 0.84, 1.2, "1.94×", fontsize=6.5, color=OI_BLUE, rotation=90, va="center", ha="right")
+    ax1.text(66.0 / 34.0 * 0.85, 3.15, "1.94×", fontsize=6.5, color=OI_BLUE, rotation=90, va="center", ha="right")
     ax1.text((66.0 / 34.0) ** -1.5 * 0.78, 12.6, "0.37×", fontsize=6.5, color=OI_BLUE, rotation=90, va="center", ha="right")
 
     for yi, (lbl, rat, iqr, col, mk) in zip(y, show_cols):
         ax1.plot([iqr[0], iqr[1]], [yi, yi], color=col, lw=1.6, alpha=0.55, zorder=3)
         ax1.scatter([rat], [yi], color=col, marker=mk, s=26, zorder=4, edgecolor=OI_DARK, lw=0.45)
-        if lbl in ("radial_velocity_error (T)", "pmra_error (T)", "vbroad_error (B)", f"astrom_excess_noise (B, n={aen_npos})"):
+        if lbl in ("radial_velocity_error (Thumb.)", "pmra_error (Thumb.)", "vbroad_error (B)", f"astrom_excess_noise (B, n={aen_npos})"):
             x_txt = min(iqr[0], rat) * 0.78
             ha_txt = "right"
-        elif lbl in ("parallax_error (T)",):
+        elif lbl in ("parallax_error (Thumb.)",):
             x_txt = max(1.18, max(iqr[1], rat) * 1.25)
             ha_txt = "left"
         else:
@@ -646,9 +653,9 @@ def build_fig4_scales(trackd: Path, cache: Path, out_dir: Path) -> None:
             bbox=dict(boxstyle="round,pad=0.05", fc="white", ec="none", alpha=0.92), zorder=5,
         )
     ax1.set_xscale("log")
-    ax1.set_xlim(0.017, 520.0)
+    ax1.set_xlim(0.011, 145.0)
     ax1.set_yticks(y)
-    ax1.set_yticklabels([c[0] for c in show_cols], fontsize=6.8)
+    ax1.set_yticklabels([c[0] for c in show_cols], fontsize=6.5)
     ax1.tick_params(axis="y", which="minor", left=False, right=False)
     ax1.set_xlabel("Pairwise Median Ratio (DR4 / DR3) & IQR")
     ax1.set_title("(a) Selected Paired Ratios ($n$ varies)", fontsize=7.8, pad=4)
@@ -700,8 +707,8 @@ def build_fig4_scales(trackd: Path, cache: Path, out_dir: Path) -> None:
         fontsize=6.6, color=OI_DARK,
         bbox=dict(boxstyle="round,pad=0.20", fc="white", ec="#94a3b8", lw=0.65),
     )
-    ax2_top.set_ylim(-4, 68)
-    ax2_top.set_ylabel("RUWE-Selected Stars > 0.15 (%)")
+    ax2_top.set_ylim(-4, 76)
+    ax2_top.set_ylabel("RUWE-Sel. > 0.15 (%)")
     ax2_top.set_title("(b) $G$-Mag Profile (IPD Harmonic)", fontsize=7.8, pad=4)
     ax2_top.legend(loc="upper right", fontsize=6.5, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.96)
     plt.setp(ax2_top.get_xticklabels(), visible=False)
@@ -719,7 +726,47 @@ def build_fig4_scales(trackd: Path, cache: Path, out_dir: Path) -> None:
     ax2_bot.set_ylabel("DR4 / DR3 Ratio")
     ax2_bot.legend(loc="upper right", fontsize=6.5, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.96)
 
-    fig.subplots_adjust(left=0.285, right=0.985, top=0.92, bottom=0.11)
+    # Panel (c): Disjoint |G - 13.0| distance-band Risk Ratios (computed directly from b & t and asserted against pass5_receipts.json)
+    p5 = json.loads((out_dir / "pass5_receipts.json").read_text())
+    rr_specs = [(0.0, 0.10, "0–0.10"), (0.10, 0.25, "0.10–0.25"), (0.25, 0.50, "0.25–0.50")]
+    y_rr = np.arange(len(rr_specs))
+    ax2_rr.axvline(1.0, color=OI_SLATE, ls="--", lw=0.9, zorder=1)
+    for yi, (lo, hi, lbl), ref_row in zip(y_rr, rr_specs, p5["g13_disjoint_risk_ratios"]):
+        d_b = 13.0 - b["g4_mag"]
+        d_t = t["g4_mag"] - 13.0
+        sb_d = b[(d_b >= lo) & (d_b < hi)]
+        st_d = t[(d_t >= lo) & (d_t < hi)]
+        kb, nb = int((sb_d["ipd_ha_4"] > 0.15).sum()), len(sb_d)
+        kt, nt = int((st_d["ipd_ha_4"] > 0.15).sum()), len(st_d)
+        pb, pt = kb / nb, kt / nt
+        rr = pb / pt
+        se_ln = math.sqrt((1.0 - pb) / kb + (1.0 - pt) / kt)
+        ci_lo = math.exp(math.log(rr) - 1.95996398454 * se_ln)
+        ci_hi = math.exp(math.log(rr) + 1.95996398454 * se_ln)
+        assert abs(rr - ref_row["rr"]) < 1e-9
+        ax2_rr.errorbar(
+            [rr], [yi], xerr=[[rr - ci_lo], [ci_hi - rr]],
+            fmt="D", color=OI_BLUE, markeredgecolor=OI_DARK, markeredgewidth=0.55,
+            ms=4.5, ecolor=OI_BLUE, elinewidth=1.3, capsize=2.8, zorder=4,
+        )
+        ax2_rr.text(
+            ci_hi * 1.10, yi, f"{rr:.2f}× [{ci_lo:.2f}, {ci_hi:.2f}]",
+            va="center", ha="left", fontsize=6.2, color=OI_DARK,
+        )
+    ax2_rr.set_xscale("log")
+    ax2_rr.set_xlim(0.58, 68.0)
+    ax2_rr.set_xticks([1, 2, 5, 10, 20])
+    ax2_rr.set_xticklabels(["1×", "2×", "5×", "10×", "20×"])
+    ax2_rr.set_ylim(-0.55, 2.55)
+    ax2_rr.set_yticks(y_rr)
+    ax2_rr.set_yticklabels([s[2] for s in rr_specs], fontsize=6.5)
+    ax2_rr.tick_params(axis="y", which="minor", left=False, right=False)
+    ax2_rr.tick_params(axis="y", which="major", right=False)
+    ax2_rr.set_xlabel(r"Bright / Faint Risk Ratio (DR4 $>0.15$; 95% CI)")
+    ax2_rr.set_ylabel(r"$|G-13|$ (mag)", fontsize=7.2, labelpad=2)
+    ax2_rr.set_title("(c) Disjoint Bands Around $G = 13.0$", fontsize=7.6, pad=3)
+
+    fig.subplots_adjust(left=0.305, right=0.985, top=0.935, bottom=0.095)
     save_both(fig, out_dir, "fig4_dr3_dr4_scale_shifts")
 
 
@@ -773,16 +820,16 @@ def build_fig5_ecliptic_and_hgca(cache: Path, hgca_path: Path, out_dir: Path) ->
 
     ax1.axvline(45.0, color=OI_DARK, ls="-.", lw=0.95, zorder=2)
     ax1.errorbar(beta_centers, yb, yerr=[lob, hib], fmt="-o", color=OI_BLUE, ms=4.0, lw=1.35, capsize=2.0,
-                 label=f"Bright 2D, G∈[7,13) (N={len(b):,})", zorder=4)
+                 label=f"Bright nom. 2D, G∈[7,13) (N={len(b):,})", zorder=4)
     ax1.errorbar(beta_centers, yh, yerr=[loh, hih], fmt="--s", color=OI_VERM, ms=3.8, lw=1.25, capsize=1.8,
                  label=f"HGCA DR4-RUWE (N={len(hsub):,})", zorder=3)
     ax1.errorbar(beta_centers, yt, yerr=[lot, hit], fmt=":^", color=OI_GREEN, ms=3.8, lw=1.15, capsize=1.8,
-                 label=f"Trans. 1D, G∈[13,14) (N={len(t):,})", zorder=3)
+                 label=f"Trans. nom. 1D, G∈[13,14) (N={len(t):,})", zorder=3)
 
     ax1.text(
-        46.5, 44.0,
-        f"|β|=45° split (95% CI)\nBright: {b_lo_p:.1f}%→{b_hi_p:.1f}% ({b_lo_p/b_hi_p:.2f}×)\nHGCA: {h_lo_p:.1f}%→{h_hi_p:.1f}% ({h_lo_p/h_hi_p:.2f}×)",
-        fontsize=6.2, color=OI_DARK,
+        46.5, 43.0,
+        f"|β|=45° reporting split\n(bins: 95% Wilson CIs)\nBright: {b_lo_p:.1f}%→{b_hi_p:.1f}% ({b_lo_p/b_hi_p:.2f}×)\nHGCA: {h_lo_p:.1f}%→{h_hi_p:.1f}% ({h_lo_p/h_hi_p:.2f}×)",
+        fontsize=6.1, color=OI_DARK,
         bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="#94a3b8", lw=0.65),
     )
     ax1.set_xlim(0, 90)
@@ -812,7 +859,20 @@ def build_fig5_ecliptic_and_hgca(cache: Path, hgca_path: Path, out_dir: Path) ->
     y_bh, lo_bh, hi_bh, n_bh = g_profile(b_hi, "g4_mag", "ipd_ha_4")
     y_hh, lo_hh, hi_hh, n_hh = g_profile(h_hi, "gmag_dr4", "ipd_gof_harmonic_amplitude")
     max_low_pp = float(np.max(np.abs(y_bl - y_hl)))
-    print(f"Fig 5b max low-|beta| diff = {max_low_pp:.2f} pp (counts B_lo={n_bl}, H_lo={n_hl}, B_hi={n_bh}, H_hi={n_hh})")
+    w_bl = np.asarray(n_bl, dtype=float) / float(sum(n_bl))
+    p_bl_frac = y_bl / 100.0
+    p_hl_frac = y_hl / 100.0
+    n_bl_arr = np.asarray(n_bl, dtype=float)
+    n_hl_arr = np.asarray(n_hl, dtype=float)
+    std_diff_pp = float(np.sum(w_bl * (y_hl - y_bl)))
+    var_diff = float(
+        np.sum((w_bl ** 2) * (p_hl_frac * (1.0 - p_hl_frac) / n_hl_arr + p_bl_frac * (1.0 - p_bl_frac) / n_bl_arr))
+    )
+    std_se_pp = 100.0 * math.sqrt(var_diff)
+    print(
+        f"Fig 5b max low-|beta| diff = {max_low_pp:.2f} pp; std diff = {std_diff_pp:+.3f} ± {std_se_pp:.3f} pp "
+        f"(counts B_lo={n_bl}, H_lo={n_hl}, B_hi={n_bh}, H_hi={n_hh})"
+    )
 
     idx = np.arange(len(g_bins), dtype=float)
     ax2.errorbar(idx - 0.18, y_bl, yerr=[lo_bl, hi_bl], fmt="-o", color=OI_BLUE, ms=4.0, lw=1.35, capsize=2.0,
@@ -834,9 +894,9 @@ def build_fig5_ecliptic_and_hgca(cache: Path, hgca_path: Path, out_dir: Path) ->
     ax2.set_title(f"(b) $G$-Matched Bright vs. HGCA (N = {len(hsub):,})", fontsize=7.8, pad=4)
     ax2.legend(loc="upper left", ncol=1, fontsize=6.4, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.97)
     ax2.text(
-        0.96, 0.34,
-        f"Low |β| (<45°): |Δ| ≤ {max_low_pp:.1f} pp\n(std. diff +1.1 ± 3.4 pp)",
-        transform=ax2.transAxes, ha="right", va="center", fontsize=6.3, color=OI_DARK,
+        0.975, 0.365,
+        f"Low |β| (<45°):\n|Δ| ≤ {max_low_pp:.1f} pp (5 bins)\nHGCA−Bright (std.):\n{std_diff_pp:+.1f} ± {std_se_pp:.1f} pp (±1 SE)",
+        transform=ax2.transAxes, ha="right", va="center", fontsize=6.0, color=OI_DARK,
         bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="#94a3b8", lw=0.6),
     )
 
@@ -861,11 +921,11 @@ def main() -> None:
     hgca_path = root / "code/wave8/track8A/cache/hgca_dr4_master.parquet"
 
     build_fig1_tperi(evid, out_dir)
-    build_fig2_bh1_and_rvcombined(evid, cache, out_dir)
+    build_fig2_bh1_and_phase_cdf(evid, out_dir)
     build_fig3_defects(trackd, cache, out_dir)
     build_fig4_scales(trackd, cache, out_dir)
     build_fig5_ecliptic_and_hgca(cache, hgca_path, out_dir)
-    print("ALL 5 PASS-3 ApJS VECTOR PDF FIGURES GENERATED!")
+    print("ALL 5 ApJS VECTOR PDF FIGURES GENERATED!")
 
 
 if __name__ == "__main__":

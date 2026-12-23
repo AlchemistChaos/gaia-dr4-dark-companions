@@ -1,13 +1,13 @@
 {
-  "schema_version": "1.0.0",
-  "rule_version": "dr4-audit-2026.12.22",
+  "schema_version": "1.1.0",
+  "rule_version": "dr4-audit-2026.12.23",
   "release": "gaiadr4",
   "audit_date_utc": "2026-12-22",
   "counts": {
     "epoch_rules": 46,
     "unit_ucd_rules": 8,
     "xml_sanitizers": 4,
-    "field_anomaly_rules": 3
+    "field_anomaly_rules": 6
   },
   "xml_sanitizers": [
     {
@@ -528,9 +528,9 @@
       "output_unit": "d",
       "output_timescale": "TCB",
       "output_refposition": "BARYCENTER",
-      "evidence_grade": "direct_anchor",
+      "evidence_grade": "relative_tie",
       "mask_zero": false,
-      "notes": "Verified J2010.0 TCB mission RV epochs; AF clock tie +58.24 s"
+      "notes": "J2010.0 TCB per Data Model and XML header; relative AF-to-RVS transit-clock check gives +58.24 s (not an independent absolute origin proof)"
     },
     {
       "release": "gaiadr4",
@@ -550,9 +550,9 @@
       "output_unit": "d",
       "output_timescale": "TCB",
       "output_refposition": "BARYCENTER",
-      "evidence_grade": "direct_anchor",
+      "evidence_grade": "range_and_model",
       "mask_zero": false,
-      "notes": "Clean J2010.0 control (27/19,339 populated, [967.15, 2147.68] d)"
+      "notes": "Range/Data Model J2010.0 control (27/19,339 populated, [967.15, 2147.68] d; not individually telemetry-anchored)"
     },
     {
       "release": "gaiadr4",
@@ -572,9 +572,9 @@
       "output_unit": "d",
       "output_timescale": "TCB",
       "output_refposition": "BARYCENTER",
-      "evidence_grade": "direct_anchor",
+      "evidence_grade": "range_and_model",
       "mask_zero": false,
-      "notes": "Clean J2010.0 control (6,224 rows, [2159.34, 3181.02] d)"
+      "notes": "Range/Data Model J2010.0 control (6,224 rows, [2159.34, 3181.02] d; not individually telemetry-anchored)"
     },
     {
       "release": "gaiadr4",
@@ -594,9 +594,9 @@
       "output_unit": "d",
       "output_timescale": "TCB",
       "output_refposition": "BARYCENTER",
-      "evidence_grade": "direct_anchor",
+      "evidence_grade": "range_and_model",
       "mask_zero": false,
-      "notes": "Clean J2010.0 control"
+      "notes": "Range/Data Model J2010.0 control (not individually telemetry-anchored)"
     },
     {
       "release": "gaiadr4",
@@ -616,9 +616,9 @@
       "output_unit": "d",
       "output_timescale": "TCB",
       "output_refposition": "BARYCENTER",
-      "evidence_grade": "direct_anchor",
+      "evidence_grade": "range_and_model",
       "mask_zero": false,
-      "notes": "Clean J2010.0 control"
+      "notes": "Range/Data Model J2010.0 control (not individually telemetry-anchored)"
     },
     {
       "release": "gaiadr4",
@@ -638,9 +638,9 @@
       "output_unit": "d",
       "output_timescale": "TCB",
       "output_refposition": "BARYCENTER",
-      "evidence_grade": "direct_anchor",
+      "evidence_grade": "range_and_model",
       "mask_zero": false,
-      "notes": "Omitted XML ref; J2010.0 per Data Model \u00a725.19.11 ([1631.77, 3619.09] d)"
+      "notes": "Omitted XML ref; J2010.0 supported by Data Model \u00a725.19.11 and range ([1631.77, 3619.09] d)"
     },
     {
       "release": "gaiadr4",
@@ -660,9 +660,9 @@
       "output_unit": "d",
       "output_timescale": "TCB",
       "output_refposition": "BARYCENTER",
-      "evidence_grade": "direct_anchor",
+      "evidence_grade": "range_and_model",
       "mask_zero": false,
-      "notes": "Omitted XML ref; J2010.0 per Data Model \u00a725.19.11"
+      "notes": "Omitted XML ref; J2010.0 supported by Data Model \u00a725.19.11 and range"
     },
     {
       "release": "gaiadr4",
@@ -682,9 +682,9 @@
       "output_unit": "d",
       "output_timescale": "TCB",
       "output_refposition": "BARYCENTER",
-      "evidence_grade": "direct_anchor",
+      "evidence_grade": "range_and_model",
       "mask_zero": false,
-      "notes": "Omitted XML ref; J2010.0 per Data Model \u00a725.19.11"
+      "notes": "Omitted XML ref; J2010.0 supported by Data Model \u00a725.19.11 and range"
     },
     {
       "release": "gaiadr4",
@@ -728,7 +728,7 @@
       "output_refposition": "PRESERVE_SITE",
       "evidence_grade": "direct_anchor",
       "mask_zero": false,
-      "notes": "Full JD verified within 0.36 ms against obs_time_iso; never add 2455197.5; do not zero-mask"
+      "notes": "6,226/6,226 non-null full-JD rows in CDN77 GbotObservation_001.parquet (5 cached early pairs agree with obs_time_iso within 0.36 ms; 6,725 total with 388+111 RV dates); never add 2455197.5; do not zero-mask"
     },
     {
       "release": "gaiadr4",
@@ -793,7 +793,7 @@
       "output_timescale": null,
       "output_refposition": null,
       "evidence_grade": "schema_extension",
-      "mask_zero": true,
+      "mask_zero": false,
       "notes": "0 observed nonzero entries in DR4 (2 rows equal 0.0); quarantine"
     },
     {
@@ -815,7 +815,7 @@
       "output_timescale": null,
       "output_refposition": null,
       "evidence_grade": "schema_extension",
-      "mask_zero": true,
+      "mask_zero": false,
       "notes": "All null in DR4; quarantine"
     },
     {
@@ -837,7 +837,7 @@
       "output_timescale": null,
       "output_refposition": null,
       "evidence_grade": "schema_extension",
-      "mask_zero": true,
+      "mask_zero": false,
       "notes": "All null in DR4; quarantine"
     },
     {
@@ -1196,7 +1196,7 @@
       "source_id_str": "5300239064919282816",
       "value_predicate": "abs(value) > 1e6",
       "flag": "EXTREME_EPOCH_OUTLIER",
-      "notes": "Two solutions exist for 5300239064919282816: valid sibling (-49.20 d) MUST pass; only +1,055,335,040.0 d flags. Preserve exact int64/decimal string source_id."
+      "notes": "Three solutions exist for 5300239064919282816: both valid negative siblings (-98.673462 d and -49.198647 d) MUST pass; only +1,055,335,040.0 d flags. Preserve exact int64/decimal string source_id."
     },
     {
       "product": "RvConstrainedSingleSystems",
@@ -1212,9 +1212,36 @@
       "tap_table": "gaiadr4.nss_multiple_orbits",
       "field": "arg_periastron2_error",
       "key_type": "field_value_predicate",
-      "value_predicate": "value >= 360.0",
-      "flag": "PLACEHOLDER_OR_UNCONSTRAINED_ANGLE_ERROR",
-      "notes": "98 rows >= 360 deg (91 equal float32(1e10*180/pi)=572957786112.0); never wrap mod 360."
+      "value_predicate": "value == 572957786112.0",
+      "flag": "CANDIDATE_SENTINEL_ANGLE_ERROR",
+      "notes": "Exact equality isolates the repeated float32(1e10*180/pi)=572957786112.0 candidate sentinel (86 rows in NssMultipleOrbits; 91 across main + supp); preserve numeric values and never wrap mod 360."
+    },
+    {
+      "product": "NssMultipleOrbitsSupp",
+      "tap_table": "gaiadr4.nss_multiple_orbits_supp",
+      "field": "arg_periastron2_error",
+      "key_type": "field_value_predicate",
+      "value_predicate": "value == 572957786112.0",
+      "flag": "CANDIDATE_SENTINEL_ANGLE_ERROR",
+      "notes": "Exact equality isolates the repeated float32(1e10*180/pi)=572957786112.0 candidate sentinel (5 rows in NssMultipleOrbitsSupp; 91 across main + supp); preserve numeric values and never wrap mod 360."
+    },
+    {
+      "product": "NssMultipleOrbits",
+      "tap_table": "gaiadr4.nss_multiple_orbits",
+      "field": "arg_periastron2_error",
+      "key_type": "field_value_predicate",
+      "value_predicate": "value >= 360.0 and value != 572957786112.0",
+      "flag": "LARGE_ANGLE_ERROR_REVIEW",
+      "notes": "Complementary predicate flags other large uncertainties (>= 360 deg, != 572957786112.0; 7 rows in NssMultipleOrbits, 98 total >= 360 deg across main + supp) for review without classifying them as placeholders or wrapping mod 360."
+    },
+    {
+      "product": "NssMultipleOrbitsSupp",
+      "tap_table": "gaiadr4.nss_multiple_orbits_supp",
+      "field": "arg_periastron2_error",
+      "key_type": "field_value_predicate",
+      "value_predicate": "value >= 360.0 and value != 572957786112.0",
+      "flag": "LARGE_ANGLE_ERROR_REVIEW",
+      "notes": "Complementary predicate flags other large uncertainties (>= 360 deg, != 572957786112.0; 0 non-sentinel rows in NssMultipleOrbitsSupp, 5 sentinel rows) for review without wrapping mod 360."
     }
   ]
 }
