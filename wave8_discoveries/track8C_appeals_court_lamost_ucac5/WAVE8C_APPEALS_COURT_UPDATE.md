@@ -10,7 +10,7 @@ uat:
   - Astrometric binary stars
   - Spectroscopic binary stars
 moving: false
-discoverer: "River Baig (@AlchemistChaos)"
+discoverer: "River Tamoor Baig (@AlchemistChaos)"
 discovered_date: "2026-12-21"
 viewer: figure
 images:
@@ -41,7 +41,7 @@ summary_rows:
     dim: "Scan-detrended 13.355 d Gaia phot signal (FAP=2.0e-6), conflicting 3.99 d DR4 SB1, live GAMS (no_m1), 3.52 arcsec G=13.65 neighbor"
   - label: 1349343072157497984 held
     value: "Tycho-2+UCAC5+2013 LAMOST give M2 = 1.94-2.17, but i = 33.6 deg"
-    dim: "l = +6% beats dark (Delta chi2 = -0.29) and MIST 1.10+1.10 twin matches exact -0.24 mag SDSS u excess; requires 1 blue spectrum + UVOT"
+    dim: "l = +6% beats dark (Delta chi2 = -0.29) and MIST 1.10+1.10 twin matches exact -0.24 mag SDSS u excess; requires 1 blue spectrum + HST/WFC3 UVIS space-UV photometry (Swift re-entered 2026-11-04)"
 reproduce:
   command: null
   files: []
@@ -49,8 +49,8 @@ reproduce:
   data_inputs: "Public ESA Gaia DR4 (EpochAstrometryGoldenSample, RvsEpochParametersSingle, EpochPhotometry, nss_two_body_orbit, nss_acceleration_astro), LAMOST DR7/DR10/DR12 raw 1D FITS, Tycho-2, UCAC5, Gaia DR1/DR2/DR3, TESS QLP S12/S39/S65, MIST v2.5 / v1.2."
 credit:
   observed_by: "ESA Gaia (DPAC); LAMOST; Tycho-2; UCAC5; TESS"
-  measured_by: "River Baig (with Google Antigravity)"
-  found_by: "Multi-decade LAMOST DR12 raw-spectrum cross-correlation, locally bias-calibrated Tycho-2/UCAC5 orbital anchoring, MIST v2.5 twin audit, and Gaia DR4 EpochPhotometry forensics by River Baig."
+  measured_by: "River Tamoor Baig (with Google Antigravity)"
+  found_by: "Multi-decade LAMOST DR12 raw-spectrum cross-correlation, locally bias-calibrated Tycho-2/UCAC5 orbital anchoring, MIST v2.5 twin audit, and Gaia DR4 EpochPhotometry forensics by River Tamoor Baig."
 data:
   survey: "Gaia DR4 + LAMOST DR12 + Tycho-2 + UCAC5 + TESS"
   release: "Gaia DR4 (Dec 2026)"
@@ -61,6 +61,8 @@ known_check:
     - "Follow-up multi-decade refinement of our own Wave 1/6/7 Gaia DR4 candidate shortlist (Zenodo Concept DOI 10.5281/zenodo.25403307)"
     - "Live LAMOST DR12 raw 1D spectra, live tap.gams-triage.org (confirming 472003196296355712 status='m1_outside_limits' and 5835855674761586304 status='no_m1'), CfA Sesame, VizieR"
 ---
+
+> **Historical Record Notice (`v1.5.2`):** The Neil Gehrels *Swift* Observatory ended science operations on 2026-10-23 and re-entered Earth's atmosphere on 2026-11-04. Future space-UV follow-up notes refer to *HST*/WFC3 UVIS rather than *Swift*/UVOT.
 
 ## Plain-language summary
 

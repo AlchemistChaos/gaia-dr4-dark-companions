@@ -1,0 +1,44 @@
+================================================================================
+ARXIV + OPEN JOURNAL OF ASTROPHYSICS (OJAp) SUBMISSION METADATA
+================================================================================
+
+UPLOAD FILE (arXiv source bundle -- POSIX USTAR, zero macOS ._* files):
+  outputs/publication/paper_tic34040424_submit.tar.gz
+  (Contains ONLY: main.tex, fig1_tess_eclipses_and_tpf.pdf,
+   fig2_photodyn_solution.pdf, fig3_survey_context.pdf)
+
+PREVIEW PDF (13 pages, aastex631 twocolumn):
+  outputs/publication/paper_tic34040424/TIC34040424_OJAp_Preview.pdf
+
+PRIMARY ARXIV CATEGORY:
+  astro-ph.SR (Solar and Stellar Astrophysics)
+
+CROSS-LIST CATEGORIES:
+  None (single clean primary category astro-ph.SR)
+
+TARGET PEER-REVIEWED JOURNAL ($0 APC arXiv overlay journal):
+  The Open Journal of Astrophysics (OJAp; https://astro.theoj.org/)
+  Workflow: Post paper_tic34040424_submit.tar.gz to arXiv astro-ph.SR,
+  then submit the live arXiv identifier to OJAp for peer review (native
+  aastex631 support, NASA ADS and SIMBAD indexing, $0 APC).
+
+TITLE (Plain LaTeX for arXiv / OJAp forms):
+Eight-Year Eclipse Turnaround, Changing Eclipse Separation, and Simultaneous Three-Body Photodynamics of the Gaia DR4 Hierarchical Triple TIC 34040424
+
+AUTHORS (paste ONLY the name string into the arXiv Authors box):
+River Tamoor Baig
+
+AUTHOR METADATA (for separate journal / ORCID profile fields only):
+  ORCID: 0009-0007-9272-9577
+  Affiliation: Independent Researcher
+  Email: hi@rtk.dev
+
+COMMENTS:
+13 pages, 3 figures, 6 tables. Prepared for peer review in The Open Journal of Astrophysics following arXiv posting. Historical code and earlier rtol=1e-10 receipts are frozen in Zenodo v1.5.1 (https://doi.org/10.5281/zenodo.25586153; Concept DOI https://doi.org/10.5281/zenodo.25403307; earlier TIC 134100174 triple at v1.4.0, https://doi.org/10.5281/zenodo.25517120). Updated rtol=1e-12 convergence driver, receipt, curves NPZ, and figure builder are staged for companion release v1.5.2 (deposition pending publication of v1.5.2 under Concept DOI 10.5281/zenodo.25403307 and https://github.com/AlchemistChaos/gaia-dr4-dark-companions). Uses public ESA Gaia DR4/DR3 data and MAST TESS SPOC 2-minute light curves (DOI: 10.17909/t9-nmc8-f686) and Target Pixel Files (DOI: 10.17909/t9-yk4w-zc73).
+
+ABSTRACT (MathJax-safe ASCII plain LaTeX, zero custom macros, under arXiv's 1,920-char cap):
+I report an eight-year primary eclipse turnaround, a +1.217 d (+29.2 h) separation drift, and 65.74 min primary (43.62 min secondary) eclipse timing variations in the bright, isolated Gaia DR4 triple TIC 34040424 (TYC 6988-542-1, Gaia DR4 2334050846881528576, $G = 10.698$; $d = 185.5$ pc raw, $183.5$ pc bias-corrected, $183.6$ pc fitted). Five 2-minute TESS SPOC sectors (2018-2026; $\mathrm{CROWDSAP} \ge 0.994$) show primary impact parameters turning around ($b/R_1 = 0.859 \to 0.204 \to 0.532$; model-free 40 ppt widths $3.37 \to 6.73 \to 5.75$ h), while periastron secondaries hold steady at $7.053 \pm 0.064$ ppt ($\chi^2 = 3.07/4$ dof). Target Pixel File difference imaging pins primaries within 0.025"-0.065" and disfavors both tested neighbors ($\Delta\chi^2 \ge +147$). A multi-start DOP853 ($\mathrm{rtol} = 10^{-12}$) fit to 68 Gaia AL transits ($33.7\,\mu\mathrm{as}$ RMS), 36 RVs (0.932 km/s; five held-out 1.50 km/s), and 19 TESS summaries under adopted caps ($f_2, f_3 \le 0.15$) reaches $\chi^2_{\mathrm{data}} = 86.59/99$ nominal dof (0.057/1.150 min timing RMS). Anchored by the weak nss_masses prior, the fit gives $m_1 = 1.058 \pm 0.077$, $m_2 = 0.343 \pm 0.016$, and $m_3 = 0.160 \pm 0.011\,M_\odot$, $R_1 = 1.131 \pm 0.027$ and $R_2 = 0.337 \pm 0.008\,R_\odot$, and $i_{\mathrm{mut}} = 16.07^\circ \pm 0.30^\circ$ (consistent with Gaia K2A0 row 719, 98.07% prograde, sharing Gaia data). Conditional on the preferred fit and nonlinear $m_1 \in [0.85, 1.25]\,M_\odot$ profile, trajectories infer three $i_{\mathrm{in}} = 90^\circ$ crossings in 2024 August-October, primary turn-off in late 2028 ($\ge 5$ ppt ending 2028 November 19; geometric graze December 10), and secondary loss dropping below 1 ppt after 2031 February 2 (2030 December-2031 April across the profile) while sub-0.1 ppt geometric grazes linger into mid-to-late 2031.
+
+LICENSE RECOMMENDATION:
+  CC BY 4.0 (Creative Commons Attribution 4.0 International -- requested by OJAp)
+================================================================================

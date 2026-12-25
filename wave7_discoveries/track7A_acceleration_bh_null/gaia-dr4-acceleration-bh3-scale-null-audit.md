@@ -10,7 +10,7 @@ uat:
   - Astrometric binary stars
   - Catalogs
 moving: false
-discoverer: "River Baig (@AlchemistChaos)"
+discoverer: "River Tamoor Baig (@AlchemistChaos)"
 discovered_date: "2026-12-20"
 viewer: figure
 images:
@@ -47,8 +47,8 @@ reproduce:
   data_inputs: "Public ESA Gaia DR4 (nss_acceleration_astro, nss_acceleration_astro_supp, nss_non_linear_spectro, EpochAstrometryGoldenSample, RvsEpochParametersSingle, ap_rvs, ap_xp, nss_multiplicity), GALEX MIS, SDSS DR16, SkyMapper DR4, LAMOST DR7, IRSA ZTF, TESS."
 credit:
   observed_by: "ESA Gaia (DPAC); GALEX; SDSS; SkyMapper; LAMOST; ZTF; TESS"
-  measured_by: "River Baig (with Google Antigravity)"
-  found_by: "All-sky 3.45M-row acceleration BH null audit, raw-epoch prior-free profile-likelihood analysis, and hostile Red-Team verification by River Baig."
+  measured_by: "River Tamoor Baig (with Google Antigravity)"
+  found_by: "All-sky 3.45M-row acceleration BH null audit, raw-epoch prior-free profile-likelihood analysis, and hostile Red-Team verification by River Tamoor Baig."
 data:
   survey: "Gaia DR4 + GALEX + SDSS + SkyMapper + ZTF + TESS"
   release: "Gaia DR4 (Dec 2026)"

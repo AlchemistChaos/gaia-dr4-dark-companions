@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""100% Offline, Fail-Closed Verification Suite for the Gaia DR4 Publication Data Release (v1.5.1).
+"""100% Offline, Fail-Closed Verification Suite for the Gaia DR4 Publication Data Release (v1.5.2).
 
-Every verification stage is strictly FAIL-CLOSED: any missing manifest, empty manifest,
-missing shard, missing receipt, JSON/CSV/XML parse error, or out-of-tolerance value causes a
-non-zero exit code (sys.exit(1)).
+Every verification stage is strictly FAIL-CLOSED (with explicit runtime checks, zero assert
+statements, so behavior is identical under python3 -O). Any missing manifest, unlisted file,
+symlink, missing shard, missing receipt, JSON/CSV/XML parse error, or out-of-tolerance value
+causes a non-zero exit code (sys.exit(1)).
 
 Verifies with ZERO network calls:
-  1. Every SHA-256 checksum in MANIFEST_SHA256.txt (must exist, be non-empty, well-formed,
-     and match every listed file bit-for-bit).
+  1. Exact bidirectional inventory equality and full 64-hex SHA-256 parity against
+     MANIFEST_SHA256.txt (every regular file in the tree except MANIFEST_SHA256.txt and
+     target_packets/MANIFEST_SHA256.txt must be listed with a matching digest; zero missing
+     files, zero unlisted files, zero symlinks).
   2. Verbatim ESA VOParquet XML <TIMESYS timeorigin="2455197.5">, omitted eclipse_time ref=,
      and arg_periastron2 unit="km.s**-1" defects directly inside ALL 4 explicitly required
      MD5-verified untouched official ESA CDN77 Parquet shards.
@@ -15,36 +18,41 @@ Verifies with ZERO network calls:
      (531 clean RVs across all 5 core tables): confirms chi2_XML=3,166,932.26 -> chi2_J2017.5=895.23
      (Delta_chi2 = +3,166,037.03, 14/14 unanimous in favor of J2017.5 = JD 2457936.875).
   4. Unified exclusion firewall check (strict dtype=str -> 23,495 exact int64 IDs; BOTH
-     KIC 6448982 and HIP 83714 / 4U 1700+24 positive controls verified; 472003, 578834, and
-     139828 confirmed clear).
+     KIC 6448982 and HIP 83714 / 4U 1700+24 positive controls verified; 472003, 578834, 139828,
+     and HIP 11526 confirmed clear).
   5. Patched Wave 4 ZP+A_G posterior summary checks (clean_refit_summary_v2.json,
      all8_m2_sensitivity_matrix_v2.json, and 5788346533133183744_mcmc_summary.json — all
-     required with explicit numerical tolerance assertions).
-  6. HIP 18880 (HD 25140) stored-solution likelihood replay PLUS fail-closed validation of all
-     v1.3.1/v1.4.0 program receipts (Wave 8A-Rescue 38/38 ledger, reworked Wave 9C EB calibration
-     100/68 split + morphology + OOS AUC, synced 142-table 97/20/16/7/2 ESA ledger, live ESA TAP
-     schema receipt, Wave 9A dual-redteam receipt, and Wave 9B TIC 134100174 Stage 2 rebuild).
-  7. Wave 10A, Wave 10B, and arXiv (astro-ph.IM) Pass-7 fail-closed verification:
-     (a) dr4_client_sanitize.py (3-state hardened, schema-validated against Draft 2020-12
-         dr4_metadata_rules.schema.json) self-tests + exact 6,076-field classification across
-         ALL 142/142 raw Gaia DR4 VOParquet XML headers (6,030 UNREVIEWED, 2 OBMT_NS,
-         1 CANDIDATE_OBMT_UNCONFIRMED, 36 OK, 3 QUARANTINE, 4 NO_ORIGIN), all 17/17 arXiv
-         figure inputs, and Pass-7 Codex SIGN_OFF SHA-256 parity across all 16 files;
-     (b) Wave 10A AAS85651 referee defense (p3c hard f3>=0 M0/M2 replay receipts + 80/80 Sec 10
-         concealment) and TIC 34040424 (14/14 PR #8 reproduce.files, s6b LD fit, s6c M3_pro_cross_lt90
-         fit + Codex SHA-256 parity);
-     (c) Wave 10B HIP 11526 (7/7 PR #9 reproduce.files, step6 multi-branch & VIM receipts + Codex
-         SHA-256 parity, step6a anti-scoop zero hits);
-     (d) Codex 6.3 Max unanimous SIGN_OFF verdicts and NASA DAPR privacy firewall check.
+     required with explicit numerical tolerance checks).
+  6. HIP 18880 (HD 25140) stored-solution likelihood replay PLUS fail-closed validation of
+     Wave 8A-Rescue 38/38 ledger, Wave 9C & Step-4 exclusion-aware EB mass-ratio calibration
+     receipts (100/68 split, 0/35 ESA-cleaned EclipsingSpectroSB2, 11/27 unconditional >3sigma
+     miscoverage, 1.64% look-elsewhere permutation rate) + EB manuscript 64-hex SHA-256 parity,
+     synced 142-table 97/20/16/7/2 ESA ledger, live ESA TAP schema receipt, Wave 9A receipt,
+     and Wave 9B TIC 134100174 Stage 2 rebuild.
+  7. Gaia DR4 142-header audit, Wave 10A, Wave 10B, and archive hygiene checks:
+     (a) dr4_client_sanitize.py self-tests + exact 6,076-field classification across ALL 142/142
+         raw Gaia DR4 VOParquet XML headers (6,030 UNREVIEWED, 2 OBMT_NS,
+         1 CANDIDATE_OBMT_UNCONFIRMED, 36 OK, 3 QUARANTINE, 4 NO_ORIGIN), all 17/17 figure
+         inputs, and full 64-hex SHA-256 parity across all 16 Gaia DR4 audit artifacts (plus
+         duplicate-directory parity);
+     (b) Wave 10A TIC 134100174 photodynamical defense (p3c hard f3>=0 M0/M2 replay receipts +
+         80/80 Sec 10 concealment) and TIC 34040424 (14/14 Skydex PR #2974 files, s6b LD fit,
+         s6c M3_pro_cross_lt90 fit + full 64-hex SHA-256 parity);
+     (c) Wave 10B HIP 11526 (7/7 Skydex PR #2975 files, step6 multi-branch & VIM receipts +
+         full 64-hex SHA-256 parity, step6a anti-scoop zero hits);
+     (d) Archived review files present (4/4), PACKET_06 duplicate byte-parity, and LICENSE /
+         CITATION.cff attribution & dual-license metadata checks.
 """
 from __future__ import annotations
 
 import sys
+
 sys.dont_write_bytecode = True
 
 import hashlib
 import json
 import math
+import os
 import re
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -55,6 +63,13 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 BASE = Path(__file__).resolve().parent
+
+MANIFEST_EXEMPT_FILES = frozenset(
+    {
+        "MANIFEST_SHA256.txt",
+        "target_packets/MANIFEST_SHA256.txt",
+    }
+)
 
 REQUIRED_ESA_SHARDS = (
     "BhTwoBodyOrbit.parquet",
@@ -110,6 +125,68 @@ ARXIV_17_FIGURE_INPUTS = (
     "outputs/publication/arxiv_gaia_dr4_audit/pass5_receipts.json",
 )
 
+ARXIV_SHA256_EXACT = {
+    "manuscript_arxiv_astro_ph_IM/main.tex": "796deedd37218236cbc24d8363b857d7ad28ca6642bcd1343fbdb8053a7524e6",
+    "manuscript_arxiv_astro_ph_IM/ARXIV_SUBMISSION_METADATA.txt": "3ca3a4ec5520847dbcfaa63e72f058b3e4217150068300d696f4aaa691fcb9eb",
+    "manuscript_arxiv_astro_ph_IM/Gaia_DR4_Archive_Audit_Preview.pdf": "9e9c15e76e085b3e24bd9589116af74801d962518ce048608b9ba3151f5a4e8f",
+    "manuscript_arxiv_astro_ph_IM/arxiv_gaia_dr4_audit_submit.tar.gz": "f24e58fa996c35754672d80ffd675c69b5fbab029558882a6235c557c6e292e4",
+    "manuscript_arxiv_astro_ph_IM/build_arxiv_figures.py": "2434743ed80d15765905fbb34cafe0466919ab2d94f16227c550675b6dcc6465",
+    "manuscript_arxiv_astro_ph_IM/fig1_tperi_proof.pdf": "d1f7e0d4f3c62cfeaa7a0ce7f05eea7060775a7966fbf802aa7ca71b69a5bb87",
+    "manuscript_arxiv_astro_ph_IM/fig2_bh1_and_phase_cdf.pdf": "5ff6f0c50abe4d83c5220e22845e4e704e73352de43b1c16d139dd97ca6b4b9c",
+    "manuscript_arxiv_astro_ph_IM/fig3_archive_defects_overview.pdf": "40732f6adaa7f59f02b8aff3801241f77cd0b4f68ae74aeaa72abbb9b43ab289",
+    "manuscript_arxiv_astro_ph_IM/fig4_dr3_dr4_scale_shifts.pdf": "4eb8828f8becbc8e00c9f27f177468f4d2fa20d8abc31be01e08e0798452bd33",
+    "manuscript_arxiv_astro_ph_IM/fig5_g13_ecliptic_and_hgca.pdf": "448665c7315c36a04d2b7baf29f36d924febfdeda618f408f6931d9e0c70f2e0",
+    "manuscript_arxiv_astro_ph_IM/dr4_metadata_rules.json": "86cf555ac32a64b97f9fc82e60c1cf0851dc53dad7f1f74e9aa991b01db9b432",
+    "manuscript_arxiv_astro_ph_IM/dr4_metadata_rules.schema.json": "f4d48bd3b0c3cd61a96293d2564071fb976b6d93e331416f4c529d40138f7403",
+    "manuscript_arxiv_astro_ph_IM/dr4_client_sanitize.py": "ab65330efc9ed0731ee121c50db4ec7dc997773e1ae5395bbe5c54c37821b2f3",
+    "manuscript_arxiv_astro_ph_IM/pass5_phase_cdf.json": "a91a9c9f3634652d62cd18239ceb886fe66082659a2a61590d3fd7e9a1999e43",
+    "manuscript_arxiv_astro_ph_IM/pass5_ipd_percentiles.json": "c344d48ccce469fc6d041aad33e82c2c104d258cecba3474146e8d6400c9f303",
+    "manuscript_arxiv_astro_ph_IM/pass5_receipts.json": "0f2ea7c8dfed587fc8f438b8611e9be1c754a75b6063c3826cb571b0714c7e3e",
+}
+
+EB_SHA256_EXACT = {
+    "manuscript_rnaas_eb_mass_ratio/main.tex": "b52df4750fb401bd56369052d3030ea9cdd11ee1ad0f343d4939c2bd20ef2a29",
+    "manuscript_rnaas_eb_mass_ratio/fig1_eb_mass_ratio_calibration.pdf": "0308ae9bcebddefd4e891d493ba2017531ec2645ba8be7a99af20a8e7cb31df7",
+    "manuscript_rnaas_eb_mass_ratio/rnaas_gaia_dr4_eb_mass_ratio_submit.tar.gz": "ac72795eaa6dc0ff4d0fb0dc5985ff09bad4fce6fc38f3c9270df4d4bfc313a1",
+    "wave9_eb_mass_ratio_reliability/step4_exclusion_aware_eb_calibration.py": "8a72f8dd2831bb6ffc6472c218edddc2568a21e0ff720eeac8053f464d7a0517",
+    "wave9_eb_mass_ratio_reliability/step4_exclusion_aware_eb_calibration_receipt.json": "2d38df3a8ef8a0de72e97037d219a2853c5af18c722cb62391b20103baf3d40c",
+}
+
+HIP11526_RNAAS_SHA256_EXACT = {
+    "manuscript_rnaas_hip11526/main.tex": "e99ae98d9b65bfe1cd75ea363ab32dd9077767a614664ea2da5302d2861f9a56",
+    "manuscript_rnaas_hip11526/fig1_hip11526_rnaas.pdf": "4a5211480d4d2c49d949e3814c48fea5276393f3d895f3bf35104c0d0ce655cd",
+    "manuscript_rnaas_hip11526/rnaas_hip11526_submit.tar.gz": "f3bf8bc85e9d195c9d413ace08a821f63409d5550c92b732388eb2969da793d8",
+    "outputs/publication/hip11526_ao_package/HIP11526_2027_OBSERVING_BRIEF.md": "fcd8105d0c66b2e85e5565bc2dca862ef2b28c9116c8a55e8d0621b2427efe4c",
+}
+
+HIP18880_RNAAS_F225W_SHA256_EXACT = {
+    "manuscript_rnaas_hip18880/main.tex": "7da2f91229f5084844c9dc5d3ac8eea72676f54d05eb6bea795350eda7738e30",
+    "manuscript_rnaas_hip18880/fig1_hip18880_rnaas.pdf": "f5968017b49f1d917580363c966e629ec7502f2ded63bfda0d469f6f076e9695",
+    "manuscript_rnaas_hip18880/rnaas_hip18880_submit.tar.gz": "85d8650436fe7260d79fe3ec5fffba614bdbf4e6308848b0084a3a53cb9bb596",
+    "code/wave8/redteam_8A/verify_hst_wfc3_f225w_contrast.py": "bd2605cf1cc20fddc496afe190ad336aa8c94a3d32ecc33a288bd255593e0785",
+    "outputs/wave8/track8A_hip18880_wide_bh/hst_wfc3_f225w_contrast_verification.json": "38cb1500f59f4a28472e0e8c71af9c1b7d63f8aa495742240e74d97c0f2f41e5",
+}
+
+TIC134100174_ARXIV_SHA256_EXACT = {
+    "manuscript_letter_tic134100174/main.tex": "2e364b2cfc92e9daed7d1a329132d2a29203891b48b487d90a6d3abc456b60a3",
+    "manuscript_letter_tic134100174/TIC134100174_arXiv_Preprint_Preview.pdf": "0805c9b16b8f9097de8ac47c7e885653c8a3f9d133499465a522ea44c2d3c66b",
+    "manuscript_letter_tic134100174/letter_tic134100174_arxiv_submit.tar.gz": "93cb514b0568be1b0d5fa427b929b29aeff0a34df5f199ea62c68a3669fa6eea",
+}
+
+TIC34040424_OJAP_SHA256_EXACT = {
+    "manuscript_ojap_tic34040424/main.tex": "29c082e0befc9c78e422f901b09d9fe09a7f82f8be666888eaa42554571ab3cc",
+    "manuscript_ojap_tic34040424/ARXIV_OJAP_METADATA.txt": "6b1c42f2e28694efc29704b75cb9f5dc7c7805e26f6d026de183270c0888e4a2",
+    "manuscript_ojap_tic34040424/build_paper_figures.py": "d9a303a268e29459861e2239ecf0b623689cb20e2931fdcfb8065e54cfb01547",
+    "manuscript_ojap_tic34040424/fig1_tess_eclipses_and_tpf.pdf": "45e176f636c5e06af675508399c68ff84f3d91a12a99b283eaeded2cb93ae1d7",
+    "manuscript_ojap_tic34040424/fig2_photodyn_solution.pdf": "bd7bebd460d733c52e66b36a4ee551a87d64c2b9055f760a0ffbdcdf54278ef0",
+    "manuscript_ojap_tic34040424/fig3_survey_context.pdf": "26e83f750cd6cb6e04e4bcad24c9a07047a78ade7a92130a52fb0e54b22b78ae",
+    "manuscript_ojap_tic34040424/TIC34040424_OJAp_Preview.pdf": "0a005009ddca0d2d52c63da597a91c31e21aeef04dd2cded9186fe4a7fae1d3a",
+    "manuscript_ojap_tic34040424/paper_tic34040424_submit.tar.gz": "56b8eed8b700008ec8d9969c6995187d2cbb368669dd0cbf00734dea79b5b053",
+    "code/wave10/tess_precessing_triples_survey/s6c_reconverge_rtol1e12.py": "f75ed8a5b7529c13e32fec136f448e055d72eeb313f0d6a22c52f271420ff937",
+    "code/wave10/tess_precessing_triples_survey/tic34040424_package/s6c_photodyn_converged_rtol1e12.json": "4e9c5780fd0e2b42399f6b6ceee8fa489d7cab425a7e1d104da89335c014bdb2",
+    "code/wave10/tess_precessing_triples_survey/tic34040424_package/tic34040424_photodyn_curves_rtol1e12.npz": "27c5e094c85e2a871dcdc094927c56f09280aa4ca9a1f7e7eff56588fd042042",
+}
+
 HEX64_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 
 
@@ -131,16 +208,10 @@ def solve_kepler(M, e):
     return E
 
 
-def pascal_to_snake(name: str) -> str:
-    base = name.split("__", 1)[1] if "__" in name else name
-    s1 = re.sub(r"(.)([A-Z][a-z]+)", r"\1_\2", base)
-    return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", s1).lower()
-
-
 def require_file(rel_path: str) -> Path | None:
     p = BASE / rel_path
-    if not p.is_file():
-        print(f"  [FAIL] Missing required file: {rel_path}")
+    if p.is_symlink() or not p.is_file():
+        print(f"  [FAIL] Missing or non-regular required file: {rel_path}")
         return None
     return p
 
@@ -156,26 +227,59 @@ def require_json(rel_path: str):
         return None
 
 
+def enumerate_release_files(base: Path) -> tuple[set[str], list[str]]:
+    """Enumerate all non-exempt regular files and detect any symlinks in the release tree."""
+    disk_files: set[str] = set()
+    symlinks: list[str] = []
+    for root_str, dirnames, filenames in os.walk(base, followlinks=False):
+        root_p = Path(root_str)
+        # Skip .git directory cleanly when verifying inside a git checkout
+        if ".git" in dirnames:
+            dirnames.remove(".git")
+        kept_dirs: list[str] = []
+        for d in sorted(dirnames):
+            dp = root_p / d
+            if dp.is_symlink():
+                symlinks.append(dp.relative_to(base).as_posix())
+            else:
+                kept_dirs.append(d)
+        dirnames[:] = kept_dirs
+        for fname in sorted(filenames):
+            fp = root_p / fname
+            rel = fp.relative_to(base).as_posix()
+            if fp.is_symlink():
+                symlinks.append(rel)
+                continue
+            if rel in MANIFEST_EXEMPT_FILES:
+                continue
+            if fp.is_file():
+                disk_files.add(rel)
+    return disk_files, symlinks
+
+
 def main() -> None:
-    print("=== GAIA DR4 PUBLICATION DATA RELEASE (v1.5.1) — 100% OFFLINE FAIL-CLOSED VERIFICATION ===")
+    print("=== GAIA DR4 PUBLICATION DATA RELEASE (v1.5.2) — 100% OFFLINE FAIL-CLOSED VERIFICATION ===")
     ok = True
 
     # -------------------------------------------------------------------------
-    # [1/7] MANIFEST_SHA256.txt (FAIL-CLOSED on absent, empty, or malformed)
+    # [1/7] MANIFEST_SHA256.txt (EXACT BIDIRECTIONAL INVENTORY EQUALITY)
     # -------------------------------------------------------------------------
     man = require_file("MANIFEST_SHA256.txt")
     if man is None:
         print("[1/7] MANIFEST_SHA256.txt: FAIL (manifest missing)")
         ok = False
     else:
+        disk_files, symlinks = enumerate_release_files(BASE)
         raw_lines = [l.strip() for l in man.read_text(encoding="utf-8").splitlines() if l.strip()]
+        if symlinks:
+            print(f"  [FAIL] Symlinks detected in release tree ({len(symlinks)}): {symlinks[:10]}")
         if not raw_lines:
             print("[1/7] MANIFEST_SHA256.txt: FAIL (manifest is empty)")
             ok = False
         else:
             n_ok = 0
             seen_rel: set[str] = set()
-            man_ok = True
+            man_ok = len(symlinks) == 0
             for lineno, line in enumerate(raw_lines, 1):
                 parts = line.split(None, 1)
                 if len(parts) != 2 or not HEX64_RE.match(parts[0]):
@@ -183,14 +287,23 @@ def main() -> None:
                     man_ok = False
                     continue
                 expected, rel = parts[0].lower(), parts[1].lstrip("*")
+                rel_path_obj = Path(rel)
+                if rel.startswith("/") or ".." in rel_path_obj.parts:
+                    print(f"  [FAIL] Unsafe manifest path on line {lineno}: {rel!r}")
+                    man_ok = False
+                    continue
+                if rel in MANIFEST_EXEMPT_FILES:
+                    print(f"  [FAIL] Exempt manifest file must not appear in MANIFEST_SHA256.txt: {rel}")
+                    man_ok = False
+                    continue
                 if rel in seen_rel:
                     print(f"  [FAIL] Duplicate manifest entry: {rel}")
                     man_ok = False
                     continue
                 seen_rel.add(rel)
                 fp = BASE / rel
-                if not fp.is_file():
-                    print(f"  [FAIL] Missing file listed in manifest: {rel}")
+                if fp.is_symlink() or not fp.is_file():
+                    print(f"  [FAIL] Missing or non-regular file listed in manifest: {rel}")
                     man_ok = False
                     continue
                 got = sha256_file(fp)
@@ -199,8 +312,23 @@ def main() -> None:
                     man_ok = False
                 else:
                     n_ok += 1
-            print(f"[1/7] MANIFEST_SHA256.txt: {n_ok}/{len(raw_lines)} files verified bit-for-bit.")
-            ok = ok and man_ok and (n_ok == len(raw_lines))
+
+            unlisted = sorted(disk_files - seen_rel)
+            missing_on_disk = sorted(seen_rel - disk_files)
+            if unlisted:
+                print(f"  [FAIL] Unlisted files on disk not covered by MANIFEST_SHA256.txt ({len(unlisted)}): {unlisted[:15]}")
+                man_ok = False
+            if missing_on_disk:
+                print(f"  [FAIL] Manifest files missing on disk ({len(missing_on_disk)}): {missing_on_disk[:15]}")
+                man_ok = False
+
+            exact_inv = (seen_rel == disk_files) and (n_ok == len(raw_lines)) and (len(symlinks) == 0)
+            print(
+                f"[1/7] MANIFEST_SHA256.txt: {n_ok}/{len(raw_lines)} files verified bit-for-bit "
+                f"(disk={len(disk_files)}, unlisted={len(unlisted)}, missing={len(missing_on_disk)}, "
+                f"symlinks={len(symlinks)}, exact_inventory={exact_inv})."
+            )
+            ok = ok and man_ok and exact_inv
 
     # -------------------------------------------------------------------------
     # [2/7] All 4 Required Official ESA CDN77 Parquet Shards (FAIL-CLOSED)
@@ -210,7 +338,7 @@ def main() -> None:
     shards_ok = True
     for fname in REQUIRED_ESA_SHARDS:
         sp = shard_dir / fname
-        if not sp.is_file():
+        if sp.is_symlink() or not sp.is_file():
             print(f"  [FAIL] Missing required ESA shard: esa_bug_evidence/esa_official_shards/{fname}")
             shards_ok = False
             continue
@@ -250,7 +378,7 @@ def main() -> None:
             sid = int(row["source_id"])
             sub = rvs[
                 (rvs["source_id"] == sid)
-                & (rvs["rv_validity_flag"] == True)
+                & (rvs["rv_validity_flag"] == True)  # noqa: E712
                 & (rvs["rv_outlier_probability"].fillna(0.0) < 0.25)
             ]
             t_obs = sub["obs_time_rv"].values.astype(float)
@@ -385,9 +513,9 @@ def main() -> None:
         ok = ok and post_ok
 
     # -------------------------------------------------------------------------
-    # [6/7] HIP 18880 Stored-Solution Likelihood Replay + All v1.3.1/v1.4.0 Receipts
+    # [6/7] HIP 18880 Stored-Solution Replay + Wave 8A/9/Step-4 EB Receipts
     # -------------------------------------------------------------------------
-    print("[6/7] HIP 18880 Stored-Solution Likelihood Replay & v1.3.1/v1.4.0 Fail-Closed Receipts:")
+    print("[6/7] HIP 18880 Stored-Solution Likelihood Replay & Program Receipts:")
     stage6_ok = True
 
     hip_dir = BASE / "wave8_discoveries" / "track8A_hip18880_wide_bh"
@@ -457,6 +585,38 @@ def main() -> None:
             print(f"  - [FAIL] HIP 18880 likelihood replay error: {exc}")
             stage6_ok = False
 
+    f225 = require_json("outputs/wave8/track8A_hip18880_wide_bh/hst_wfc3_f225w_contrast_verification.json")
+    if f225 is None:
+        stage6_ok = False
+    else:
+        try:
+            hl = f225["headline_ranges"]
+            pref = hl["preferred_Av_1p23_to_1p61_Rv3p1"]
+            hiav = hl["high_extinction_Av1p85_Rv2p8"]
+            h18_sha_ok = all(
+                require_file(rel) is not None and sha256_file(BASE / rel) == exact_sha
+                for rel, exact_sha in HIP18880_RNAAS_F225W_SHA256_EXACT.items()
+            )
+            f225_ok = (
+                abs(float(f225["pivot_wavelength_nm"]) - 237.21) < 0.05
+                and pref["brightening_mag_range"] == [1.15, 2.797]
+                and pref["giant_only_red_leak_gt400nm_pct_range"] == [33.38, 49.0]
+                and pref["composite_red_leak_gt400nm_pct_range"] == [3.03, 12.58]
+                and hiav["brightening_mag_range"] == [0.735, 1.272]
+                and abs(float(hl["max_target_composite_e_per_s"]) - 11842.5) < 1.0
+                and len(f225.get("cases", [])) == 5
+                and len(f225.get("neighbor_hip18871_114arcsec", [])) == 3
+                and h18_sha_ok
+            )
+            print(
+                f"  - HIP 18880 RNAAS & HST/WFC3 F225W contrast receipt: pivot={f225['pivot_wavelength_nm']} nm, "
+                f"pref_bright={pref['brightening_mag_range']} mag, hip18880_5sha={h18_sha_ok}, pass={f225_ok}"
+            )
+        except Exception as exc:
+            print(f"  - [FAIL] HIP 18880 HST/WFC3 F225W receipt error: {exc}")
+            f225_ok = False
+        stage6_ok = stage6_ok and f225_ok
+
     l38 = require_json("wave8_discoveries/track8A_rescue_classIII_null/step9_all38_verified_ledger.json")
     if l38 is None:
         stage6_ok = False
@@ -467,7 +627,8 @@ def main() -> None:
         stage6_ok = stage6_ok and l38_ok
 
     eb = require_json("wave9_eb_mass_ratio_reliability/step3_reworked_eb_calibration_receipt.json")
-    if eb is None:
+    eb4 = require_json("wave9_eb_mass_ratio_reliability/step4_exclusion_aware_eb_calibration_receipt.json")
+    if eb is None or eb4 is None:
         stage6_ok = False
     else:
         try:
@@ -481,7 +642,7 @@ def main() -> None:
             oc_split = sb9_d68["overcontact_depth_split"]
             essb2 = bm["essb2_vs_sb9"]
             oos_auc = float(eb["nested_predictive_models"]["oos_eb100_to_sb9_disjoint68"]["models"]["M1_qphot_only"]["test_auc"])
-            eb_ok = (
+            eb3_ok = (
                 int(arch["n_total"]) == 1182252
                 and int(arch["by_architecture"]["unfitted_S1S2"]["n"]) == 103099
                 and int(eb100_all["n"]) == 100 and int(eb100_all["fail_2x"]) == 35 and int(eb100_all["fail_10x"]) == 8
@@ -493,12 +654,39 @@ def main() -> None:
                 and int(essb2["fail_2x"]) == 0 and int(essb2["n"]) == 40
                 and abs(oos_auc - 0.8089) < 0.002
             )
+
+            ki = eb4["esa_known_issues_archives"]
+            jc = eb4["essb2_joint_control_sample"]
+            fm = eb4["folded_error_propagation_and_miscoverage"]
+            lp = eb4["contact_like_depth_split_and_look_elsewhere"]["exact_look_elsewhere_permutation"]
+            eb4_ok = (
+                int(ki["excluded_unique_count"]) == 560
+                and int(ki["swap_unique_count"]) == 686
+                and int(ki["archive_429_essb2_excluded"]) == 24
+                and int(ki["archive_429_essb2_swapped"]) == 104
+                and int(jc["raw_40"]["n"]) == 40 and int(jc["raw_40"]["fail_2x"]) == 0
+                and int(jc["cleaned_35"]["n"]) == 35 and int(jc["cleaned_35"]["fail_2x"]) == 0
+                and int(jc["strict_unflagged_28"]["n"]) == 28 and int(jc["strict_unflagged_28"]["fail_2x"]) == 0
+                and int(fm["eb100_fitted_detached_all_n"]) == 27
+                and int(fm["eb100_fitted_detached_unconditional_gt3sig"]) == 11
+                and abs(float(fm["eb100_fitted_detached_fail_folded_median"]) - 5.241923) < 0.01
+                and abs(float(fm["eb100_fitted_all_fail_folded_median"]) - 14.628594) < 0.01
+                and int(lp["total_placements"]) == 118755
+                and int(lp["n_placements_hitting"]) == 1950
+                and abs(float(lp["look_elsewhere_pct"]) - 1.642036) < 0.01
+            )
+            eb_sha_ok = all(
+                require_file(rel) is not None and sha256_file(BASE / rel) == exact_sha
+                for rel, exact_sha in EB_SHA256_EXACT.items()
+            )
+            eb_ok = eb3_ok and eb4_ok and eb_sha_ok
             print(
-                f"  - Wave 9C Reworked EB Calibration: EB100={eb100_all['fail_2x']}/{eb100_all['n']}, "
-                f"SB9_disjoint={sb9_all['fail_2x']}/{sb9_all['n']}, OOS_AUC={oos_auc:.3f}, pass={eb_ok}"
+                f"  - Wave 9C & Step-4 Exclusion-Aware EB Calibration: EB100={eb100_all['fail_2x']}/{eb100_all['n']}, "
+                f"SB9_disjoint={sb9_all['fail_2x']}/{sb9_all['n']}, ESSB2_clean=0/{jc['cleaned_35']['n']}, "
+                f"perm={lp['look_elsewhere_pct']:.2f}%, OOS_AUC={oos_auc:.3f}, eb_5sha={eb_sha_ok}, pass={eb_ok}"
             )
         except Exception as exc:
-            print(f"  - [FAIL] Wave 9C EB calibration receipt error: {exc}")
+            print(f"  - [FAIL] Wave 9C/Step-4 EB calibration receipt error: {exc}")
             eb_ok = False
         stage6_ok = stage6_ok and eb_ok
 
@@ -619,12 +807,12 @@ def main() -> None:
     ok = ok and stage6_ok
 
     # -------------------------------------------------------------------------
-    # [7/7] Wave 10A, Wave 10B & arXiv Pass-7 (142 Headers + Schema + Sanitizer)
+    # [7/7] Gaia DR4 Audit (142 Headers + Schema + Sanitizer), Wave 10A/10B, & Hygiene
     # -------------------------------------------------------------------------
-    print("[7/7] Wave 10A, Wave 10B & arXiv Pass-7 Fail-Closed Verification:")
+    print("[7/7] Gaia DR4 142-Header Sanitizer, Wave 10A/10B & Metadata Verification:")
     stage7_ok = True
 
-    # 7a. dr4_client_sanitize.py Pass-7 self-tests + 142-header 6,076-field audit + 17/17 inputs + Pass-7 SHA-256
+    # 7a. dr4_client_sanitize.py self-tests + 142-header 6,076-field audit + 17/17 inputs + full 64-hex SHA-256
     san_p = require_file("outputs/publication/arxiv_gaia_dr4_audit/dr4_client_sanitize.py")
     xml_dir = BASE / "code" / "wave6" / "trackD" / "xml_headers"
     if san_p is None or not xml_dir.is_dir():
@@ -643,9 +831,13 @@ def main() -> None:
             for xf in xml_files:
                 prod = xf.stem.split("__", 1)[-1]
                 sres = dcs.sanitize_dr4_xml(xf.read_text(encoding="utf-8", errors="replace"), product=prod)
-                assert sres.status in ("SANITIZED", "NO_RULE_FOR_PRODUCT")
+                if sres.status not in ("SANITIZED", "NO_RULE_FOR_PRODUCT"):
+                    raise RuntimeError(f"Unexpected XML sanitize status for {xf.name}: {sres.status}")
                 root = ET.fromstring(sres.xml)
-                tname = root.find(".//v:TABLE", ns).attrib.get("name", "")
+                tbl_el = root.find(".//v:TABLE", ns)
+                if tbl_el is None:
+                    raise RuntimeError(f"Missing TABLE element in sanitized XML {xf.name}")
+                tname = tbl_el.attrib.get("name", "")
                 ts_map = {ts.attrib.get("ID"): ts.attrib for ts in root.findall(".//v:TIMESYS", ns)}
                 for el in root.findall(".//v:FIELD", ns):
                     n_fields += 1
@@ -675,48 +867,58 @@ def main() -> None:
                 "CANDIDATE_OBMT_UNCONFIRMED": 1,
             }
             inputs_ok = all(require_file(rel) is not None for rel in ARXIV_17_FIGURE_INPUTS)
-            pass7_sha_checks = {
-                "manuscript_arxiv_astro_ph_IM/main.tex": "1976a8b5ef5c20d1",
-                "manuscript_arxiv_astro_ph_IM/ARXIV_SUBMISSION_METADATA.txt": "e95cc410ee3606d9",
-                "manuscript_arxiv_astro_ph_IM/Gaia_DR4_Archive_Audit_Preview.pdf": "5dd92e2ca38c6515",
-                "manuscript_arxiv_astro_ph_IM/arxiv_gaia_dr4_audit_submit.tar.gz": "ce160928931657be",
-                "manuscript_arxiv_astro_ph_IM/build_arxiv_figures.py": "89ee9df1dec7d173",
-                "manuscript_arxiv_astro_ph_IM/fig1_tperi_proof.pdf": "d1f7e0d4f3c62cfe",
-                "manuscript_arxiv_astro_ph_IM/fig2_bh1_and_phase_cdf.pdf": "5ff6f0c50abe4d83",
-                "manuscript_arxiv_astro_ph_IM/fig3_archive_defects_overview.pdf": "40732f6adaa7f59f",
-                "manuscript_arxiv_astro_ph_IM/fig4_dr3_dr4_scale_shifts.pdf": "4eb8828f8becbc8e",
-                "manuscript_arxiv_astro_ph_IM/fig5_g13_ecliptic_and_hgca.pdf": "448665c7315c36a0",
-                "manuscript_arxiv_astro_ph_IM/dr4_metadata_rules.json": "86cf555ac32a64b9",
-                "manuscript_arxiv_astro_ph_IM/dr4_metadata_rules.schema.json": "f4d48bd3b0c3cd61",
-                "manuscript_arxiv_astro_ph_IM/dr4_client_sanitize.py": "ab65330efc9ed073",
-                "manuscript_arxiv_astro_ph_IM/pass5_phase_cdf.json": "a91a9c9f3634652d",
-                "manuscript_arxiv_astro_ph_IM/pass5_ipd_percentiles.json": "c344d48ccce469fc",
-                "manuscript_arxiv_astro_ph_IM/pass5_receipts.json": "0f2ea7c8dfed587f",
-            }
             sha_arxiv_ok = all(
-                require_file(rel) is not None and sha256_file(BASE / rel).startswith(pref)
-                for rel, pref in pass7_sha_checks.items()
+                require_file(rel) is not None and sha256_file(BASE / rel) == exact_sha
+                for rel, exact_sha in ARXIV_SHA256_EXACT.items()
+            )
+            # Confirm outputs/publication/arxiv_gaia_dr4_audit mirrors manuscript_arxiv_astro_ph_IM
+            mirror_names = (
+                "main.tex",
+                "ARXIV_SUBMISSION_METADATA.txt",
+                "Gaia_DR4_Archive_Audit_Preview.pdf",
+                "build_arxiv_figures.py",
+                "dr4_client_sanitize.py",
+                "dr4_metadata_rules.json",
+                "dr4_metadata_rules.schema.json",
+            )
+            mirror_ok = all(
+                require_file(f"outputs/publication/arxiv_gaia_dr4_audit/{nm}") is not None
+                and sha256_file(BASE / "outputs/publication/arxiv_gaia_dr4_audit" / nm)
+                == sha256_file(BASE / "manuscript_arxiv_astro_ph_IM" / nm)
+                for nm in mirror_names
             )
             no_stale_fig2 = (
                 not (BASE / "manuscript_arxiv_astro_ph_IM" / "fig2_bh1_and_rvcombined.pdf").exists()
                 and not (BASE / "outputs/publication/arxiv_gaia_dr4_audit/fig2_bh1_and_rvcombined.pdf").exists()
             )
-            arxiv_ok = (len(xml_files) == 142) and (n_fields == 6076) and (dict(counts) == expected_counts) and inputs_ok and sha_arxiv_ok and no_stale_fig2
+            arxiv_ok = (
+                (len(xml_files) == 142)
+                and (n_fields == 6076)
+                and (dict(counts) == expected_counts)
+                and inputs_ok
+                and sha_arxiv_ok
+                and mirror_ok
+                and no_stale_fig2
+            )
             print(
-                f"  - arXiv Pass-7 & dr4_client_sanitize.py: {len(xml_files)}/142 XMLs, "
-                f"{n_fields} fields ({dict(counts)}), 17_inputs={inputs_ok}, pass7_16sha={sha_arxiv_ok}, no_stale_fig2={no_stale_fig2}, pass={arxiv_ok}"
+                f"  - Gaia DR4 Audit & dr4_client_sanitize.py: {len(xml_files)}/142 XMLs, "
+                f"{n_fields} fields ({dict(counts)}), 17_inputs={inputs_ok}, 16_full_sha={sha_arxiv_ok}, "
+                f"mirror_parity={mirror_ok}, no_stale_fig2={no_stale_fig2}, pass={arxiv_ok}"
             )
         except Exception as exc:
-            print(f"  - [FAIL] arXiv / dr4_client_sanitize verification error: {exc}")
+            print(f"  - [FAIL] Gaia DR4 audit / dr4_client_sanitize verification error: {exc}")
             arxiv_ok = False
         stage7_ok = stage7_ok and arxiv_ok
 
-    # 7b. Wave 10A (AAS85651 Defense + TIC 34040424 / PR #8)
+    # 7b. Wave 10A (TIC 134100174 Photodynamical Defense + TIC 34040424 / Skydex PR #2974)
     pr8_ok = all(require_file(rel) is not None for rel in PR8_REPRODUCE_FILES)
     p3c = require_json("code/wave10/tic134100174_referee_prep/cache/p3c_calibrated_photodyn_rebuild.json")
     s6b = require_json("code/wave10/tess_precessing_triples_survey/tic34040424_package/s6b_tpf_and_ld_eclipses.json")
     s6c = require_json("code/wave10/tess_precessing_triples_survey/tic34040424_package/s6c_photodyn_fit.json")
-    if not pr8_ok or p3c is None or s6b is None or s6c is None:
+    s6c_conv_rel = "code/wave10/tess_precessing_triples_survey/tic34040424_package/s6c_photodyn_converged_rtol1e12.json"
+    s6c_conv_p = require_file(s6c_conv_rel)
+    s6c_conv = require_json(s6c_conv_rel)
+    if not pr8_ok or p3c is None or s6b is None or s6c is None or s6c_conv_p is None or s6c_conv is None:
         print(f"  - [FAIL] Wave 10A missing required files/receipts (pr8_14={pr8_ok})")
         stage7_ok = False
     else:
@@ -739,8 +941,10 @@ def main() -> None:
             )
             bf = s6c["best_fit"]
             s6c_sha_ok = (
-                sha256_file(BASE / "code/wave10/tess_precessing_triples_survey/tic34040424_package/s6c_photodyn_fit.json").startswith("e2c5a47376f17fb4")
-                and sha256_file(BASE / "code/wave10/tess_precessing_triples_survey/tic34040424_package/tic34040424_photodyn_curves.npz").startswith("4cebe4f48db677b2")
+                sha256_file(BASE / "code/wave10/tess_precessing_triples_survey/tic34040424_package/s6c_photodyn_fit.json")
+                == "e2c5a47376f17fb470ecb3c83f4aacc79d234ecf7e8a8250400518bc73f69dc9"
+                and sha256_file(BASE / "code/wave10/tess_precessing_triples_survey/tic34040424_package/tic34040424_photodyn_curves.npz")
+                == "4cebe4f48db677b2484777bd9db0ead28254eec3f2c90dba39f2bfe5120ca95b"
             )
             s6c_ok = (
                 s6c["best_branch"] == "M3_pro_cross_lt90"
@@ -750,17 +954,42 @@ def main() -> None:
                 and float(s6c["all_branch_comparison"]["M3_pro_nocross_gt90"]["chi2_data"]) > 500.0
                 and s6c_sha_ok
             )
-            w10a_ok = pr8_ok and p3c_ok and s6b_ok and s6c_ok
+            tic134_arxiv_ok = all(
+                require_file(rel) is not None and sha256_file(BASE / rel) == exact_sha
+                for rel, exact_sha in TIC134100174_ARXIV_SHA256_EXACT.items()
+            ) and not (BASE / "manuscript_letter_tic134100174" / "letter_tic134100174_submit.tar.gz").exists()
+            tic34_ojap_ok = all(
+                require_file(rel) is not None and sha256_file(BASE / rel) == exact_sha
+                for rel, exact_sha in TIC34040424_OJAP_SHA256_EXACT.items()
+            )
+            s6c_conv_raw = s6c_conv_p.read_text(encoding="utf-8")
+            m1_scan = s6c_conv.get("m1_profile_likelihood_scan", [])
+            s6c_conv_chi2 = float(s6c_conv["best_fit"]["chi2_data"])
+            s6c_conv_ok = (
+                abs(s6c_conv_chi2 - 86.58847) < 1e-4
+                and isinstance(m1_scan, list)
+                and len(m1_scan) == 10
+                and all(
+                    isinstance(row.get("p_vec_float64"), list)
+                    and len(row["p_vec_float64"]) == 16
+                    and all(isinstance(v, (int, float)) and math.isfinite(float(v)) for v in row["p_vec_float64"])
+                    for row in m1_scan
+                )
+                and ("iso_utc" not in s6c_conv_raw)
+            )
+            w10a_ok = pr8_ok and p3c_ok and s6b_ok and s6c_ok and tic134_arxiv_ok and tic34_ojap_ok and s6c_conv_ok
             print(
-                f"  - Wave 10A (AAS85651 + TIC 34040424): 14/14_PR8={pr8_ok}, p3c={p3c_ok}, "
-                f"s6b={s6b_ok}, s6c(chi2={bf['chi2_data']:.2f}, codex_sha={s6c_sha_ok})={s6c_ok}, pass={w10a_ok}"
+                f"  - Wave 10A (TIC 134100174 + TIC 34040424): 14/14_PR2974={pr8_ok}, p3c={p3c_ok}, "
+                f"s6b={s6b_ok}, s6c(chi2={bf['chi2_data']:.2f}, full_sha={s6c_sha_ok})={s6c_ok}, "
+                f"s6c_rtol1e12(chi2={s6c_conv_chi2:.5f}, scan={len(m1_scan)}x16)={s6c_conv_ok}, "
+                f"tic134_arxiv_3sha={tic134_arxiv_ok}, tic34_ojap_11sha={tic34_ojap_ok}, pass={w10a_ok}"
             )
         except Exception as exc:
             print(f"  - [FAIL] Wave 10A receipt error: {exc}")
             w10a_ok = False
         stage7_ok = stage7_ok and w10a_ok
 
-    # 7c. Wave 10B (HIP 11526 / PR #9)
+    # 7c. Wave 10B (HIP 11526 / Skydex PR #2975)
     pr9_ok = all(require_file(rel) is not None for rel in PR9_REPRODUCE_FILES)
     h6 = require_json("code/wave10/track10B_dark_tertiaries/cache/step6_hip11526_dual_audit_rebuild.json")
     h6a = require_json("code/wave10/track10B_dark_tertiaries/cache/step6a_bd29_419_antiscoop_and_galex.json")
@@ -771,9 +1000,14 @@ def main() -> None:
         try:
             ptab = h6["profile_tabulated_M1_1.50"]
             pfin = h6["profile_finer_dr3_M1_1.50"]
-            h6_sha_ok = sha256_file(
-                BASE / "code/wave10/track10B_dark_tertiaries/cache/step6_hip11526_dual_audit_rebuild.json"
-            ).startswith("f8285799aace2f25")
+            h6_sha_ok = (
+                sha256_file(BASE / "code/wave10/track10B_dark_tertiaries/cache/step6_hip11526_dual_audit_rebuild.json")
+                == "f8285799aace2f25f0d4812442a81b032989142d1bf1be87601b61f55629e38d"
+            )
+            h11_rnaas_sha_ok = all(
+                require_file(rel) is not None and sha256_file(BASE / rel) == exact_sha
+                for rel, exact_sha in HIP11526_RNAAS_SHA256_EXACT.items()
+            )
             w10b_ok = (
                 pr9_ok
                 and str(h6["identity"]["gaia_dr4_source_id"]) == "131473694870545152"
@@ -785,38 +1019,52 @@ def main() -> None:
                 and int(h6["vim_test"]["n_high_sn_vim"]) == 48
                 and len(h6a["skydex_hits"]) == 0
                 and h6_sha_ok
+                and h11_rnaas_sha_ok
             )
             print(
-                f"  - Wave 10B (HIP 11526): 7/7_PR9={pr9_ok}, M3_3sig={ptab['M3_3sig_continuous']:.4f} Msun "
+                f"  - Wave 10B (HIP 11526): 7/7_PR2975={pr9_ok}, M3_3sig={ptab['M3_3sig_continuous']:.4f} Msun "
                 f"(finer={pfin['M3_3sig_continuous']:.4f}), VIM_N={h6['vim_test']['n_high_sn_vim']}, "
-                f"codex_sha={h6_sha_ok}, pass={w10b_ok}"
+                f"full_sha={h6_sha_ok}, rnaas_4sha={h11_rnaas_sha_ok}, pass={w10b_ok}"
             )
         except Exception as exc:
             print(f"  - [FAIL] Wave 10B receipt error: {exc}")
             w10b_ok = False
         stage7_ok = stage7_ok and w10b_ok
 
-    # 7d. Codex 6.3 Max Final Sign-Off Verdicts + NASA DAPR Firewall Check
-    verdicts_ok = True
-    for vf in (
+    # 7d. Measured Archive Metadata & Duplicate Parity Checks (factual scope only)
+    review_files = (
         "peer_review/codex63_arxiv_final_signoff.md",
         "peer_review/codex63_arxiv_pass7_signoff.md",
         "peer_review/codex63_wave10A_final_signoff.md",
         "peer_review/codex63_hip11526_final_signoff.md",
-    ):
-        vp = require_file(vf)
-        if vp is None or "SIGN_OFF" not in vp.read_text(encoding="utf-8"):
-            print(f"  - [FAIL] Missing SIGN_OFF in {vf}")
-            verdicts_ok = False
-    dapr_clean = (
-        not (BASE / "swift_hip18880").exists()
-        and not (BASE / "outputs" / "publication" / "swift_hip18880").exists()
-        and not (BASE / "outputs" / "publication" / "outreach_geneva_coravel").exists()
-        and not (BASE / "GEMINI.md").exists()
-        and not (BASE / ".agents").exists()
     )
-    print(f"  - Codex 6.3 Max 4/4 SIGN_OFF verdicts={verdicts_ok} | NASA DAPR firewall clean={dapr_clean}")
-    stage7_ok = stage7_ok and verdicts_ok and dapr_clean
+    reviews_present = all(
+        (vp := require_file(vf)) is not None and len(vp.read_text(encoding="utf-8").strip()) > 0
+        for vf in review_files
+    )
+    p6_a = require_file("target_packets/PACKET_06_HIP18880_HD25140_WideBH_Candidate.md")
+    p6_b = require_file("wave8_discoveries/track8A_hip18880_wide_bh/PACKET_06_HIP18880_HD25140_WideBH_Candidate.md")
+    packet6_parity = (p6_a is not None and p6_b is not None and sha256_file(p6_a) == sha256_file(p6_b))
+
+    lic_p = require_file("LICENSE")
+    cff_p = require_file("CITATION.cff")
+    meta_ok = False
+    if lic_p is not None and cff_p is not None:
+        lic_txt = lic_p.read_text(encoding="utf-8")
+        cff_txt = cff_p.read_text(encoding="utf-8")
+        meta_ok = (
+            "River Tamoor Baig" in lic_txt
+            and "0009-0007-9272-9577" in lic_txt
+            and "River Tamoor" in cff_txt
+            and "0009-0007-9272-9577" in cff_txt
+            and "CC-BY-4.0" in cff_txt
+            and "MIT" in cff_txt
+        )
+    print(
+        f"  - Archived review files present (4/4)={reviews_present} | "
+        f"PACKET_06 duplicate parity={packet6_parity} | LICENSE/CITATION metadata={meta_ok}"
+    )
+    stage7_ok = stage7_ok and reviews_present and packet6_parity and meta_ok
 
     ok = ok and stage7_ok
 

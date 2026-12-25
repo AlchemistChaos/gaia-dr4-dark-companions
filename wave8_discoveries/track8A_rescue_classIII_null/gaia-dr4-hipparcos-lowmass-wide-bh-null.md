@@ -11,7 +11,7 @@ uat:
   - Giant stars
   - Catalogs
 moving: false
-discoverer: "River Baig (@AlchemistChaos)"
+discoverer: "River Tamoor Baig (@AlchemistChaos)"
 discovered_date: "2026-12-21"
 viewer: figure
 images:
@@ -51,8 +51,8 @@ reproduce:
   data_inputs: "Public ESA Gaia DR4 (gaia_source, all_source_astrometry, nss_two_body_orbit, nss_acceleration_astro, ap_rvs, EpochAstrometryGoldenSample, RvsEpochParametersSingle, RvsEpochParametersDouble, EpochPhotometry), Gaia DR3 (synthetic_photometry_gspc), Brandt HGCA-EDR3, Hipparcos-1/2, 2MASS (ph_qual=AAA), SB9 (J/A+A/473/829), SDSS APOGEE DR17, MAST TESS SPOC, eRASS1, MIST v1.2. Archive Concept DOI: 10.5281/zenodo.25403307."
 credit:
   observed_by: "ESA Hipparcos & Gaia (DPAC); 2MASS; TESS; SDSS/APOGEE; OHP/CORAVEL (SB9); eROSITA"
-  measured_by: "River Baig (with Google Antigravity)"
-  found_by: "Complete 115,167-star Hipparcos-Gaia DR4 Class-III giant regex repair, raw-epoch 26.7-yr joint orbital modeling, TRUE AAA 2MASS pure-IR locus audit, TESS Harvey+Gaussian asteroseismology, and independent Red-Team verification by River Baig."
+  measured_by: "River Tamoor Baig (with Google Antigravity)"
+  found_by: "Complete 115,167-star Hipparcos-Gaia DR4 Class-III giant regex repair, raw-epoch 26.7-yr joint orbital modeling, TRUE AAA 2MASS pure-IR locus audit, TESS Harvey+Gaussian asteroseismology, and independent Red-Team verification by River Tamoor Baig."
 data:
   survey: "Hipparcos + Gaia DR4 + Gaia DR3 + 2MASS + TESS + APOGEE DR17 + SB9"
   release: "Gaia DR4 (Dec 2026)"

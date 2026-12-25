@@ -1,3 +1,5 @@
+> **Historical Record Notice (`v1.5.2`):** The Neil Gehrels *Swift* Observatory ended science operations on 2026-10-23 and re-entered Earth's atmosphere on 2026-11-04. Future space-UV follow-up notes below have been updated accordingly; archival *Swift* `2SXPS` upper limits remain valid.
+
 # Wave 7 — Track 7A Hostile Red-Team Murder Board Verdict
 
 **Audit Scope:** Zero-trust adversarial audit of [`wave7_track7A.md`](./research/wave7_track7A.md) and all scripts/outputs in [`code/wave7/track7A/`](./code/wave7/track7A/)  
@@ -184,7 +186,7 @@ Using [`rt2_dr4_tap_and_archival_rvs.py`](./code/wave7/redteam_7A/rt2_dr4_tap_an
    - Upgrade the live Zenodo/arXiv anti-scoop firewall to unpack attached archives (`.zip`, `.tar.gz`, `.parquet`, `.pdf`).
 4. **Decisive 2027–2028 Ground-Based Observations Required to Promote Either Surviving `DOWNGRADE_CANDIDATE`:**
    - **`3263540627968122368` ($G = 11.88$):** `1–2` high-precision optical RVs in 2027–2028 to break the $P \in [7.4, 15.9]\,\mathrm{yr}$ degeneracy (decisively testing whether $M_2$ stays $> 1.4\,M_\odot$ or collapses into the $1.15\text{–}1.35\,M_\odot$ WD / `0.70–0.75` twin regime) + a single blue high-resolution spectrum ($R \ge 30,000$, $390\text{–}450\,\mathrm{nm}$) to search for `4–7%` secondary metal-poor G/K-dwarf lines.
-   - **`1349343072157497984` ($G = 11.65$):** `1` blue high-resolution spectrum + UV imaging (`Swift/UVOT` or `HST`) to test the `1.0–1.2 Msun` twin MS+MS binary that currently beats a dark companion, plus asteroseismic or `[C/N]` spectroscopic mass calibration to resolve `M1 = 1.02` vs `1.66–2.23 Msun`.
+   - **`1349343072157497984` ($G = 11.65$):** `1` blue high-resolution spectrum + space-UV imaging (*HST*/WFC3 UVIS; ~~`Swift/UVOT`~~ superseded after *Swift*'s 2026-11-04 re-entry) to test the `1.0–1.2 Msun` twin MS+MS binary that currently beats a dark companion, plus asteroseismic or `[C/N]` spectroscopic mass calibration to resolve `M1 = 1.02` vs `1.66–2.23 Msun`.
 
 ---
 

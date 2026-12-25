@@ -209,9 +209,11 @@ def main():
         best_alt = min([(k, v) for k, v in regimes[rk].items() if k != "Dark BH (l=0)" and v is not None], key=lambda kv: kv[1]["tot"])
         print(f"  {rk:35s} | Dark={d0:5.2f} | Best Alt: {best_alt[0]:24s} -> dchi2={best_alt[1]['tot']-d0:+6.2f} ({np.sqrt(max(best_alt[1]['tot']-d0,0)):.2f}s) | {best_alt[1]}", flush=True)
 
-    # Compute exact Swift/UVOT UVW2 (203 nm) & UVM2 (225 nm) & UVW1 (260 nm) predictions for Dark vs Twin A0V+A0V / B9.5V+B9.5V!
-    print("\n=== DECISIVE FOLLOW-UP TEST: Predicted Swift/UVOT & Near-UV Excess (Dark Giant vs Twin A0V/B9.5V) ===", flush=True)
-    # Giant Teff=5033 K vs Twin A0V+A0V (9650 K) & B9.5V+B9.5V (10400 K) at 260 nm (UVW1) and 225 nm (UVM2)
+    # Archival reference near-UV flux-contrast calculation at 225 nm and 260 nm
+    # (Historical note: Swift ended science operations 2026-10-23 and re-entered 2026-11-04;
+    #  use HST/WFC3 UVIS1 F225W for future space-UV follow-up.)
+    print("\n=== NEAR-UV REFERENCE CONTRAST MODEL (225 nm / 260 nm; Dark Giant vs Twin A0V/B9.5V; note Swift re-entered 2026-11-04 — use HST/WFC3 UVIS1 F225W) ===", flush=True)
+    # Giant Teff=5033 K vs Twin A0V+A0V (9650 K) & B9.5V+B9.5V (10400 K) at 260 nm and 225 nm
     uv_wl = np.array([225.0, 260.0, 346.0, 360.0, 440.0])
     # Rough giant flux at 260/225 nm (Kurucz G8II has strong metal line blanketing: ~5-10x fainter than BB at 260 nm, ~30x at 225 nm!)
     # Even conservatively using unblanketed Planck for the giant gives an UPPER LIMIT on giant UV flux (LOWER LIMIT on companion contrast!):
@@ -237,7 +239,7 @@ def main():
                 f_c += fc_bb * (F_V0 * 10**(-0.4 * (p["M_V"] + DM)) / fc_550) * 10**(-0.4 * av * al_uv)
             # Magnitude brightening dmag = -2.5 log10((f_g + f_c)/f_g)
             dmag = -2.5 * np.log10((f_g_real + f_c) / f_g_real)
-            # AB mag of companion at 260 nm (UVW1) and 225 nm (UVM2): F_nu = F_lam * lam^2 / c
+            # AB mag of companion at 260 nm and 225 nm: F_nu = F_lam * lam^2 / c
             fnu_tot = (f_g_real + f_c) * (uv_wl * 1e-9)**2 / 2.99792458e8 * 1e9  # W/m^2/Hz
             ab_tot = -2.5 * np.log10(fnu_tot) - 56.10  # AB zeropoint in W/m^2/Hz = -56.10 (since 3631 Jy = 3.631e-23 W/m2/Hz)
             ab_g = -2.5 * np.log10(f_g_real * (uv_wl * 1e-9)**2 / 2.99792458e8 * 1e9) - 56.10
@@ -245,7 +247,7 @@ def main():
                 "UVW1_260_dmag": round(float(dmag[1]), 2), "UVW1_260_AB_tot": round(float(ab_tot[1]), 2), "UVW1_260_AB_giant": round(float(ab_g[1]), 2),
                 "UVM2_225_dmag": round(float(dmag[0]), 2), "UVM2_225_AB_tot": round(float(ab_tot[0]), 2), "UVM2_225_AB_giant": round(float(ab_g[0]), 2),
             }
-            print(f"  Av={av:.2f} {nm:22s}: UVW1(260nm) AB={ab_tot[1]:.1f} vs giant {ab_g[1]:.1f} (dmag={dmag[1]:+.2f} mag!) | UVM2(225nm) AB={ab_tot[0]:.1f} vs giant {ab_g[0]:.1f} (dmag={dmag[0]:+.2f} mag!)", flush=True)
+            print(f"  Av={av:.2f} {nm:22s}: 260nm AB={ab_tot[1]:.1f} vs giant {ab_g[1]:.1f} (dmag={dmag[1]:+.2f} mag) | 225nm AB={ab_tot[0]:.1f} vs giant {ab_g[0]:.1f} (dmag={dmag[0]:+.2f} mag)", flush=True)
 
     (OUT / "rt3c_consistent_coupled_murder_board.json").write_text(json.dumps({"regimes": regimes, "uvot_predictions": uv_pred}, indent=2))
     print("\nDONE rt3c -> rt3c_consistent_coupled_murder_board.json", flush=True)

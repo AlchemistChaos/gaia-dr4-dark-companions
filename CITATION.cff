@@ -1,11 +1,19 @@
 cff-version: 1.2.0
-message: "If you use this dataset, verification code, JSON schema, client sanitizer, or ESA Gaia DR4 archive audit, please cite this release."
-title: "Gaia DR4 Archive Audit (Pass-7 Final, 142 XML Headers, Draft 2020-12 Schema & Sanitizer), Hierarchical Precessing Triples (TIC 134100174 & TIC 34040424), HIP 11526, HIP 18880 & Compact-Object Search (v1.5.1)"
+message: "If you use this dataset, verification code, JSON schema, client sanitizer, or Gaia DR4 archive audit, please cite this versioned release."
+title: "Gaia DR4 VOParquet/TAP Metadata Audit, Reference Sanitizer, Precessing Triples, and Dark Compact-Object Search"
 type: dataset
-version: "1.5.1"
-doi: "10.5281/zenodo.25403307"
-date-released: "2026-12-23"
-license: CC-BY-4.0
+version: "1.5.2"
+doi: "10.5281/zenodo.25633718"
+date-released: "2026-12-25"
+license:
+  - CC-BY-4.0
+  - MIT
+repository-code: "https://github.com/AlchemistChaos/gaia-dr4-dark-companions"
+url: "https://github.com/AlchemistChaos/gaia-dr4-dark-companions/releases/tag/v1.5.2"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25403307"
+    description: "Zenodo Concept DOI (resolves to latest version)"
 authors:
   - family-names: "Baig"
     given-names: "River Tamoor"
@@ -14,31 +22,33 @@ authors:
     alias: "AlchemistChaos"
 keywords:
   - "Gaia DR4"
-  - "Hipparcos"
-  - "TIC 34040424"
-  - "TIC 134100174"
-  - "HIP 11526"
-  - "HIP 18880"
-  - "black holes"
-  - "astrometry"
-  - "compact objects"
-  - "neutron stars"
-  - "white dwarfs"
-  - "eclipsing binaries"
-  - "trinary stars"
   - "VOParquet"
-  - "IVOA"
+  - "VOTable"
+  - "Table Access Protocol"
+  - "astronomical catalogs"
+  - "metadata quality"
+  - "time reference systems"
+  - "astrometry"
+  - "radial velocities"
+  - "binary stars"
+  - "eclipsing binary stars"
+  - "hierarchical triples"
   - "TESS"
+  - "Hipparcos"
+  - "compact object candidates"
 abstract: >-
-  Frozen, 100% offline-verifiable, unconditionally Codex-6.3-Max-signed-off
-  publication archive (v1.5.1) from an ESA Gaia DR4 archive metadata audit,
-  hierarchical-triple photodynamical survey, and compact-object search.
-  Upgrades v1.5.0 with the Pass-7 ("Option A", 27-page, 5-figure, 11-table)
-  arXiv (astro-ph.IM) Gaia DR4 archive audit manuscript and preview PDF,
-  Draft 2020-12 JSON Schema dr4_metadata_rules.schema.json, hardened 3-state
-  schema-validated dr4_client_sanitize.py and updated dr4_metadata_rules.json,
-  all 17/17 offline figure inputs (including pass5_phase_cdf.json,
-  pass5_ipd_percentiles.json, pass5_receipts.json, and all 142 raw Gaia DR4
-  VOParquet XML headers), plus all Wave 10A (TIC 34040424 & AAS85651) and
-  Wave 10B (HIP 11526) packages verified by a strictly fail-closed [7/7]
-  offline verification suite.
+  This versioned archive (v1.5.2) contains data tables, JSON schemas, reference
+  code, and draft manuscripts from an independent metadata audit of ESA Gaia
+  Data Release 4 (DR4) VOParquet and TAP catalogs. It bundles representative
+  XML headers for all 142 public DR4 bulk products (6,076 column declarations),
+  four official MD5-verified orbital Parquet shards, empirical radial-velocity
+  and astrometric time-origin tests, bright-star DR3-to-DR4 IPD harmonic
+  amplitude migration tables, the Draft 2020-12 JSON Schema
+  (dr4_metadata_rules.schema.json), machine-readable rules
+  (dr4_metadata_rules.json), and the schema-validated Python sanitizer
+  (dr4_client_sanitize.py). It also archives supporting studies of Gaia DR4
+  EclipsingBinary photometric mass ratios, precessing hierarchical triple stars
+  (TIC 134100174 and TIC 34040424), and joint Hipparcos and Gaia DR4
+  dark-companion candidates (HIP 11526 and HIP 18880), together with derived
+  figure inputs and a fail-closed offline verification suite
+  (verify_release_offline.py).

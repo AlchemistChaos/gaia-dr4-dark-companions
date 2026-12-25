@@ -10,7 +10,7 @@ uat:
   - Eclipsing binary stars
   - Stellar mass black holes
 moving: false
-discoverer: "River Baig (@AlchemistChaos)"
+discoverer: "River Tamoor Baig (@AlchemistChaos)"
 discovered_date: "2026-12-21"
 viewer: figure
 images:
@@ -51,8 +51,8 @@ reproduce:
   data_inputs: "Public ESA Gaia DR4 (rvs_two_body_orbit, nss_two_body_orbit, nss_two_body_orbit_supp, nss_masses, nss_masses_supp, nss_multiple_orbits, EpochAstrometryGoldenSample, RvsEpochParametersSingle, RvsEpochParametersDouble, EpochPhotometry, ap_rvs, ap_xp, spurious_signal), APOGEE DR17, TESS, ZTF, 2MASS, AllWISE."
 credit:
   observed_by: "ESA Gaia (DPAC); APOGEE; TESS; ZTF"
-  measured_by: "River Baig (with Google Antigravity)"
-  found_by: "Full 1.29M-row spectroscopic BH sweep, RvsTwoBodyOrbit triple-aliasing diagnosis, raw EpochAstrometry photocenter kills, and raw EpochPhotometry conjunction-eclipse discoveries by River Baig."
+  measured_by: "River Tamoor Baig (with Google Antigravity)"
+  found_by: "Full 1.29M-row spectroscopic BH sweep, RvsTwoBodyOrbit triple-aliasing diagnosis, raw EpochAstrometry photocenter kills, and raw EpochPhotometry conjunction-eclipse discoveries by River Tamoor Baig."
 data:
   survey: "Gaia DR4 + APOGEE + TESS + ZTF"
   release: "Gaia DR4 (Dec 2026)"

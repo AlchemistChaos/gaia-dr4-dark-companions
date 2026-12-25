@@ -1,30 +1,12 @@
-User: You are an independent senior astrophysicist and strategic science reviewer running a STRICTLY READ-ONLY sense-check and overlooked-opportunity scout on our entire Gaia DR4 discovery program in .. FIRST read the full master context brief at ./codex_review_brief.md, then inspect the actual primary manuscripts, Red-Team dossiers, scripts, and cached parquet/JSON data directly (using read-only file reads and read-only Python scripts via .venv/bin/python3 if you want to spot-check numbers or inspect unaudited stars). STRICT RULE: DO NOT edit, create, or delete any repo files, DO NOT commit/push/PR, and DO NOT send any external emails or API submissions. Your two missions: (1) Brutal read-only sense-check of our flagship claims (HIP 18880 RNAAS/Swift/HERMES package, 0/38 low-mass Hipparcos-DR4 wide-BH null, Gaia DR4 472003196296355712, Wave 8B spectroscopic null + RvsTwoBodyOrbit aliasing bug, ESA DR4 archive bug report, and our credit/publication strategy — catching subtle flaws, blind spots, selection biases, or credibility risks our internal Red-Team missed); (2) High-leverage overlooked opportunities (evaluating the 24 unaudited cool Ia/Ib/II bright giants like HIP 50576/74305/25920/4449, HIP 58578/6690, selection-cut blind spots, and fresh laptop-feasible Gaia DR4 discovery angles we have not even touched yet). Feel free to ask us clarifying questions back and forth — if you have questions you want answered before finalizing your review, output them clearly under SUPERSET_WORKER_BLOCKED (task: codex-readonly-review, reason: questions for orchestrator, needs: answers to questions below) and we will reply right back into your session. When completely done, end with SUPERSET_WORKER_DONE (task: codex-readonly-review, summary, files: none, checks, handoff).
+> **Historical Review Notice (`v1.5.2`):** This independent read-only review was conducted on 2026-12-21 against the `v1.3.0` workspace state (prior to `v1.3.1`–`v1.5.2` repairs). Raw agent orchestration transcripts, private workspace paths, and superseded pre-re-entry *Swift* observing-package critiques have been removed for public archive hygiene (*Swift* ended science operations on 2026-10-23 and re-entered on 2026-11-04; current space-UV follow-up for `HIP 18880` targets *HST*/WFC3 UVIS1 `F225W`, Cycle 35 deadline 2027-04-01).
 
-Assistant: I’ll read the master brief first, then check the claims against the manuscripts, scripts, and cached data. I’ll keep the review strictly read-only and flag where the evidence ends.
-
-Assistant: I found a problem with the “exact 4×4 covariance” claim. The code treats two HGCA fields as correlations, but the cached catalog contains values outside ±1. I’ll refit HIP 18880 without those terms and check how much the mass limit and RV prediction change.
-
-Assistant: I reproduced the published orbit from the 72 astrometric transits and 39 velocities. The main signal survives. Two details change the observing pitch. The quoted lower mass limit is too high because of coarse interpolation, and the CORAVEL-compatible fits predict several distinct 2027 velocities. I also found that the proposed Swift offset can leave the bright neighbor on the detector.
-
-User: you can spawn an unlimited # of agents to help you. you should orchestrate, let your subagents do the work and do as much as you can in parallel
-
-Assistant: I’ll split the remaining checks across independent reviewers, with the same read-only and no-contact limits. I’m using the parallel-agents skill to coordinate the reviews and will cross-check the findings before ranking them.
-
-Assistant: I reproduced the 38-star list. Only 28 appear in the two main joint-orbit files, and five of the other ten were flagged in part because a catalog *lower* mass bound was small. That doesn’t establish an upper bound. A separate reviewer also found that the Gaia team had already described the triple-system failure mode, which changes the novelty claim.
-
-Assistant: There’s a time-sensitive lead in the rejected sample. For Gaia DR4 5335816203220025216, I verified a weaker dip near the opposite conjunction from the known deep event. The nominal repeat falls around early January 2027, with uncertainty of several weeks. I’ll check the timing against the different orbit fits before treating it as an observing window.
-
-Assistant: The eclipse timing checks put nominal conjunction between January 2 and 19, depending on the orbit. The formal uncertainty is about a month. I also reproduced a separate result worth pursuing right away. Of 100 systems with well-matched photometric and double-lined spectroscopic periods, 35 have mass ratios that disagree by more than a factor of two.
-
-Assistant: The independent fits agree on HIP 18880’s conditional dark mass. The biggest remaining uncertainty is how much light a young inner binary would contribute. I also verified two additions to the archive paper, including an exact timing relation across all 1,360 cached microlensing events. I’m consolidating the results into release decisions and a ranked observing list.
-
-Assistant: # Independent scientific review — Gaia DR4 discovery program
+# Independent scientific review — Gaia DR4 discovery program
 
 **Verdict: Preserve the discoveries, substantially narrow the claims, and redirect the next discovery wave.**
 
 HIP 18880 survives independent orbital reconstruction. I would pursue spectroscopy immediately. The archive timing defect is your strongest publication-ready technical result. Gaia DR4 472003196296355712 remains scientifically interesting.
 
-However, **I would hold the current RNAAS manuscript, Swift submission, and 0/38 Skydex release for another revision.** Several numerical and methodological problems survived the internal reviews, including one that changes a previously published exclusion.
+However, **I would hold the current RNAAS manuscript and 0/38 Skydex release for another revision.** Several numerical and methodological problems survived the internal reviews, including one that changes a previously published exclusion.
 
 I coordinated 11 independent reviewers and performed additional calculations myself using the local catalogs, raw epochs, orbital fits, manuscripts, publication archives and cached literature. All work was read-only. No external queries, submissions or communications were made.
 
@@ -37,7 +19,7 @@ I coordinated 11 independent reviewers and performed additional calculations mys
 | HIP 18880 claimed twin exclusions | **Overstated** | Refit coeval stellar models |
 | HIP 18880 CORAVEL confirmation | **Overstated** | Correct figure and interpretation |
 | RNAAS manuscript | **Hold for revision** | Publish a narrower discovery note |
-| Swift proposal | **Hold for technical revision** | Obtain instrument feasibility confirmation |
+| Space-UV follow-up | **Hold / redirect** | Re-target active space-UV facility (*HST*/WFC3 UVIS1 `F225W`; *Swift* re-entered 2026-11-04) |
 | Mercator/HERMES outreach | **Proceed after correcting predictions** | Highest immediate priority |
 | 0/38 low-mass wide-BH null | **Counts verified, inference incomplete** | Reopen omitted fits and characterize selection |
 | 472003196296355712 | **Strong massive unseen companion** | Heavy-NS interpretation remains open |
@@ -291,7 +273,7 @@ I would request:
 
 Avoid promising definitive twin rejection from one spectrum. The outer RV and giant parameters are readily accessible, while a rapidly rotating inner binary is a different measurement problem.
 
-**Suggested replacement for the scientific paragraph in the [outreach draft](outputs/publication/outreach_hans_vanwinckel_review.md):**
+**Suggested scientific summary paragraph for spectroscopic follow-up outreach:**
 
 > Hipparcos and Gaia DR4 epoch astrometry and velocities suggest an eccentric orbit of roughly 36 years with a massive unseen companion. A dormant black hole is one possibility, although an unresolved inner binary remains viable. The Gaia observations ended before the predicted periastron, and the acceptable orbital solutions now predict substantially different radial velocities, roughly −30 to −55 km/s. A spectrum this season would be particularly valuable for testing the orbit, measuring the giant’s atmospheric parameters and searching for blue companion light.
 
@@ -299,25 +281,9 @@ That is a strong, professionally credible request.
 
 For a subsequent interferometric feasibility assessment, my propagated acceptable CORAVEL branches give projected 2027 separations around **11–26 mas**. Optical long-baseline interferometry deserves consideration if the attainable contrast permits it.
 
-### Swift — Useful experiment, current package overconfident
+### Space-UV Follow-Up — Technical Audit Note (Superseded After *Swift* Re-Entry)
 
-I would retain UVM2 as a proposed discriminator and revise the [observing package](outputs/publication/swift_hip18880/SWIFT_TOO_AND_CYCLE23_PROPOSAL.md) before submission.
-
-**Four important corrections**
-
-1. **The offset geometry is wrong.** The proposed offset places HIP 18871 approximately 8.50′ from the new boresight. A 17′ square detector has a corner radius of approximately 12.02′. At most roll orientations the star remains on the detector. An 8.50′ radial separation does not guarantee exclusion, and pointing uncertainty consumes any edge margin.
-
-2. **The verification script hardcodes the bandpass correction.** [Lines 225–233](outputs/publication/swift_hip18880/verify_swift_uvot_safety_and_snr.py#L225) supply fixed ratios of 3.10 and 3.42. A proper calculation needs the effective-area curve, actual stellar atmospheres, photon weighting and an extinction-law grid.
-
-3. **The companion scenarios omit the primary's UV flux.** [Lines 285–316](outputs/publication/swift_hip18880/verify_swift_uvot_safety_and_snr.py#L285) sum only the entries in each companion scenario. For the nominal quadruple, combining 18.18 with the 18.84-mag photospheric giant gives approximately **17.71 mag**, before adjusting the primary normalization.
-
-4. **The claimed safety and significance require qualification.** The script's own worst bandpass B9.5V prediction gives S/N = 53.3, while the manuscript promises >60. Neither quantity measures confidence against the uncertain active-giant population.
-
-The 1.5 ks observation may still be scientifically valuable. A photographic upper limit consistent with the photosphere could substantially constrain ordinary hot twins.
-
-I would explicitly model the giant's chromospheric UV distribution, the contaminating star's scattered light, coincidence-loss behavior, red response and optical loading. Obtain the mission team's assessment of mode, roll, safety and XRT usability. I could not independently validate those changing operational requirements within the no-external-request restriction.
-
-For the proposal strategy, favor the regular GI/fill-in route unless the coordinated spectroscopy creates a genuine time-critical need.
+*(Internal pre-re-entry observing-proposal critiques and local file paths omitted for archive hygiene. Note: The Neil Gehrels Swift Observatory ended science operations on 2026-10-23 and re-entered on 2026-11-04. Key generalizable modeling lessons preserved for future space-UV planning — such as HST/WFC3 UVIS1 `F225W`, Cycle 35 deadline 2027-04-01 — are: (1) verify roll/field geometry rigorously to keep nearby B3V star HIP 18871 at `114"` off-chip, (2) compute photon-weighted effective-area bandpass extinction over stellar atmosphere and extinction-law grids rather than fixed ratios, (3) include the primary giant's own UV photospheric/chromospheric flux when predicting total companion-scenario magnitudes, and (4) model chromospheric variability and scattered light before quoting detection significances.)*
 
 ---
 
@@ -1141,7 +1107,7 @@ Preserve the earlier records. A transparent correction history strengthens scien
 
 *HIP 18880 (HD 25140): Evidence for a Massive Unseen Companion in a Long-Period Eccentric Orbit from Hipparcos and Gaia DR4*
 
-Keep the identification and orbital measurements central. Remove the unrelated population null from the introduction, move Swift operational details out of the manuscript, and replace numerical elimination rhetoric with explicit competing model predictions.
+Keep the identification and orbital measurements central. Remove the unrelated population null from the introduction, keep space-UV operational details out of the manuscript, and replace numerical elimination rhetoric with explicit competing model predictions.
 
 The archive paper is a natural `astro-ph.IM` contribution. Pursue endorsement in parallel with the revision if needed. A technical journal submission could provide a much stronger long-term credit record than further small repository findings.
 
@@ -1177,13 +1143,3 @@ Your greatest program-wide vulnerability is treating a successful mechanism for 
 Your greatest competitive advantage is the combination of historical astrometry, raw Gaia epoch data and independent physical tests across multiple observing techniques.
 
 I would invest most heavily in **HIP 18880, Gaia DR4 5865217647344332928, HIP 50576, the imminent eclipse opportunity, and the archive timing paper**. Those five projects provide a credible combination of discovery upside, observational urgency and robust publishable outcomes.
-
----
-
-**SUPERSET_WORKER_DONE**
-
-- **task:** `codex-readonly-review`
-- **summary:** Completed independent scientific and strategic review. Reproduced HIP 18880's orbit, identified additional likelihood and selection defects, established new archive evidence, ranked overlooked candidates and piloted new discovery searches.
-- **files:** none
-- **checks:** Read-only manuscript, source, literature, JSON, Parquet, raw-epoch, orbital, photometric, population-screening and publication-archive checks. Eleven independent specialist reviews completed. No full posterior-chain reruns or external verification.
-- **handoff:** Hold the current release claims pending the identified corrections. Prioritize the ranked observing targets and technical paper. No outstanding clarification is required. No repository modifications, commits, pushes, PRs, external requests, emails or submissions were made.

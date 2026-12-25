@@ -1,3 +1,5 @@
+> **Historical Record Notice (`v1.5.2`):** The Neil Gehrels *Swift* Observatory ended science operations on 2026-10-23 and re-entered Earth's atmosphere on 2026-11-04. Pre-re-entry *Swift*/UVOT follow-up notes below have been replaced with *HST*/WFC3 UVIS.
+
 # Wave 8C — Independent "Appeals Court" 26-Year Astrometry, Archival RV & Metal-Poor Isochrone Re-Analysis
 
 **Audit Date:** 2026-12-20 *(v1.3.1 Exact Linear Parallax & Both-LAMOST-Epoch Repair Applied 2026-12-22)* | **Track:** Wave 8C (Independent Appeals Court) | **Scope:** Five highest-upside compact-remnant / lower-mass-gap candidates from Waves 5–7  
@@ -147,7 +149,7 @@ On official α-enhanced MIST v2.5 (`[Fe/H] = -0.55, [α/Fe] = +0.2` AND `[-0.69,
 - **Official MIST v1.2 (`[Fe/H] = +0.13`, 3 Gyr) SDSS `u` Forensic Smoking Gun (`step4g_verify_all5_sed_ma.json`):**
   - `1349343072157497984` has observed SDSS `u = 14.369, g = 12.237` → dereddened `(u - g)_0 = 2.097` vs a single MIST v1.2 `[+0.13]` red giant (`logg = 2.75`) `(u - g)_0 = 2.290` (**a `-0.193 mag` blue `(u - g)` excess / `-0.24 mag` `u` excess**, with **zero GALEX coverage**!).
   - An official MIST v1.2 **`1.10+1.10 M☉` (`M_in = 2.20 M☉` — literally at the orbital MAP!)** inner twin produces **`l_G = 8.07%`**, **`Δu = -0.238 mag`**, **`Δ(u - g) = -0.142 mag`**, **BEATS dark dynamically (`Δχ² ≈ -0.18`)**, and is dynamically stable up to **`P_in,max = 543.9 d` (`a_in,max = 1.696 AU`, `<P_ecl> = 15.7%`, `4.4%` at `30 d`)** — explaining its flat 4,389-epoch ZTF light curve effortlessly!
-- **Ruling:** Strictly **`HOLD_FOLLOWUP_ONLY`** until **one blue (`3900–4500 Å`) `R ≥ 40,000` spectrum** (plus Swift UVOT or blue SED) checks for a `5–8%` F9V/G0V twin continuum (`ΔRV_inner ~ 30–100 km/s`) and resolves `M1 ∈ [1.02, 2.23] M☉`.
+- **Ruling:** Strictly **`HOLD_FOLLOWUP_ONLY`** until **one blue (`3900–4500 Å`) `R ≥ 40,000` spectrum** (plus *HST*/WFC3 UVIS space-UV or blue SED; ~~Swift UVOT~~ superseded after *Swift*'s 2026-11-04 re-entry) checks for a `5–8%` F9V/G0V twin continuum (`ΔRV_inner ~ 30–100 km/s`) and resolves `M1 ∈ [1.02, 2.23] M☉`.
 
 ---
 
@@ -219,7 +221,7 @@ Because Gaia DR4 (`5.5 yr`) covered only ~65% of the `~8.4 yr` edge-on orbit, DR
 ## 4. Recommended Follow-Up Priority Ladder (Post-Appeals-Court)
 
 1. **Priority #1 (`CONFIRM_STRONG_CANDIDATE`):** **`472003196296355712`** (`RA = 66.379889°, Dec = +60.601716°`, `G = 12.64`) — **NOW in Dec 2026–Jan 2027 opposition!** Obtain **one high-SNR (`≥ 80`), `R ≥ 40,000` optical spectrum** (`Keck/HIRES`, `HET/HRS`, `Lick/APF`, `NOT/FIES`, or `TNG/HARPS-N`) to (a) solve `v_micro / Teff / logg / [Fe/H]` free of APOGEE's `0.3035` grid wall and lock `M1 = 1.5` (heavy `1.89 M☉` NS) vs `2.4` (`2.35 M☉` mass-gap BH), and (b) place `< 0.5%` upper limits on faint K-dwarf secondary lines (`0.85+0.85` / `WD+K1V`).
-2. **Priority #2 (`HOLD_FOLLOWUP_ONLY` — High-Upside Binary/Triple Triage):** **`1349343072157497984`** (`RA = 265.645079°, Dec = +44.171028°`, `G = 11.65`) — **One blue (`3800–4600 Å`) `R ≥ 40,000` spectrum + 1 Swift UVOT snapshot** will immediately test whether its `-0.24 mag` SDSS `u` excess comes from a `1.10+1.10 M☉` twin (`l_G = 8.1%`) or whether it is truly a `~2.2 M☉` dark mass-gap BH!
+2. **Priority #2 (`HOLD_FOLLOWUP_ONLY` — High-Upside Binary/Triple Triage):** **`1349343072157497984`** (`RA = 265.645079°, Dec = +44.171028°`, `G = 11.65`) — **One blue (`3800–4600 Å`) `R ≥ 40,000` spectrum + *HST*/WFC3 UVIS space-UV photometry** (replacing the superseded pre-re-entry *Swift* observing note after *Swift*'s 2026-11-04 re-entry) will immediately test whether its `-0.24 mag` SDSS `u` excess comes from a `1.10+1.10 M☉` twin (`l_G = 8.1%`) or whether it is truly a `~2.2 M☉` dark mass-gap BH!
 3. **Priority #3 (`HOLD_FOLLOWUP_ONLY` — Triple Falsification):** **`5835855674761586304`** (`RA = 238.254382°, Dec = -57.446029°`, `G = 12.81`) — Two high-res southern spectra spaced by `2 nights` (`Magellan/MIKE`, `VLT/UVES`, `ESO/FEROS`) will instantly break the `3.9945 d SB1` vs `656.4 d` alias and test for the suspected `3.4%`-light `1.0+1.0 M☉` twin!
 4. **Deprioritized for Mass-Gap/NS (`CONFIRM_KILL`):** **`3263540627968122368`** (`M2 = 1.33–1.43 M☉`, mass-gap BH killed `> 3σ`; pursue only if interested in halo O-Ne WD / canonical NS / metal-poor triple science) and **`6043787441022451840`** (`M2 = 1.12 M☉`, NS killed `> 3σ`; WD/M0V-twin only).
 

@@ -3,7 +3,7 @@ parent: gaia-dr4-472003196296355712-heavy-ns-candidate
 id: raw-apogee-lamost-tess-forensics
 title: Raw APOGEE DR17, LAMOST MRS, Gaia RVS & Crowding-Corrected TESS PSD Forensics
 kind: follow-up
-author: River Baig (@AlchemistChaos)
+author: River Tamoor Baig (@AlchemistChaos)
 date: 2026-12-19
 summary: Raw APOGEE pixels prove FERRE Mg I/Ti II/V I/[Ce/Fe]/[C/N] anomalies are VMICRO_WARN artifacts (14.1x Mg I drop); LAMOST MRS is H-alpha quiet/Li-poor; crowding-corrected TESS rejects normal oscillations 3.9-5.3 sigma; real-dwarf H-band injections confirm blue optical is required.
 repo: https://github.com/AlchemistChaos/gaia-dr4-dark-companions/tree/v1.0.1

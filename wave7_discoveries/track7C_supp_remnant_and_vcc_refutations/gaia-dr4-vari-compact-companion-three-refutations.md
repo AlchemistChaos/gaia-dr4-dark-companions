@@ -10,7 +10,7 @@ uat:
   - RS Canum Venaticorum variable stars
   - Compact objects
 moving: false
-discoverer: "River Baig (@AlchemistChaos)"
+discoverer: "River Tamoor Baig (@AlchemistChaos)"
 discovered_date: "2026-12-20"
 viewer: figure
 images:
@@ -47,8 +47,8 @@ reproduce:
   data_inputs: "Public ESA Gaia DR4 (vari_compact_companion, nss_two_body_orbit, EpochPhotometry, RvsEpochParametersSingle, all_source_rvs), MAST TESS (S39, S78, S91, S92), IRSA ZTF, 4XMM-DR14, Swift 2SXPS, VSX."
 credit:
   observed_by: "ESA Gaia (DPAC); TESS; ZTF; XMM-Newton; Swift"
-  measured_by: "River Baig (with Google Antigravity)"
-  found_by: "Full 6,224-row VariCompactCompanion Bessel flux audit, multi-archive RV/TESS/X-ray refutations, and ZTF false-refutation control check by River Baig."
+  measured_by: "River Tamoor Baig (with Google Antigravity)"
+  found_by: "Full 6,224-row VariCompactCompanion Bessel flux audit, multi-archive RV/TESS/X-ray refutations, and ZTF false-refutation control check by River Tamoor Baig."
 data:
   survey: "Gaia DR4 + TESS + ZTF + XMM/Swift"
   release: "Gaia DR4 (Dec 2026)"

@@ -10,7 +10,7 @@ uat:
   - Astrometric binary stars
   - Compact objects
 moving: false
-discoverer: "River Baig (@AlchemistChaos)"
+discoverer: "River Tamoor Baig (@AlchemistChaos)"
 discovered_date: "2026-12-19"
 viewer: figure
 images:
@@ -50,8 +50,8 @@ reproduce:
   data_inputs: "Public ESA Gaia DR4 (nss_two_body_orbit_supp, nss_masses_supp, EpochAstrometryGoldenSample, RvsEpochParametersSingle, EpochPhotometry, SpuriousSignal), LAMOST DR12 LRS (ObsIDs 125307081 & 125407081), NASA TESS-SPOC S08, GALEX, Pan-STARRS1, 2MASS, AllWISE, eRASS1/2RXS."
 credit:
   observed_by: "ESA Gaia (DPAC); LAMOST; NASA TESS; GALEX; 2MASS; AllWISE"
-  measured_by: "River Baig (with Google Antigravity / Gemini 4 Neon)"
-  found_by: "Supplemental Gaia DR4 orbit catalogued in nss_two_body_orbit_supp by ESA DPAC; raw-epoch continuous period-profile verification, K35 clearance, 2D metallicity-matched MS+MS dilution kill, and compact-remnant characterization by River Baig."
+  measured_by: "River Tamoor Baig (with Google Antigravity / Gemini 4 Neon)"
+  found_by: "Supplemental Gaia DR4 orbit catalogued in nss_two_body_orbit_supp by ESA DPAC; raw-epoch continuous period-profile verification, K35 clearance, 2D metallicity-matched MS+MS dilution kill, and compact-remnant characterization by River Tamoor Baig."
 data:
   survey: "Gaia DR4"
   release: "Gaia DR4 (Dec 2026)"

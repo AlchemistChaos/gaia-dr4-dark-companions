@@ -11,7 +11,7 @@ uat:
   - Trinary stars
   - Astrometric binary stars
 moving: false
-discoverer: "River Baig (@AlchemistChaos)"
+discoverer: "River Tamoor Baig (@AlchemistChaos)"
 discovered_date: "2026-12-19"
 viewer: figure
 images:
@@ -48,8 +48,8 @@ reproduce:
   data_inputs: "Public ESA Gaia DR4 (nss_two_body_orbit, rvs_two_body_orbit, nss_masses), live Shahaf et al. (2026) GAMS DR4 TAP (gams_dr4.catalog_best), NASA TESS HLSP QLP Sector 44 (MAST), VizieR Gaia DR3 60\" cone, AAVSO VSX."
 credit:
   observed_by: "ESA Gaia (DPAC); NASA TESS (MIT QLP)"
-  measured_by: "River Baig (with Google Antigravity / Gemini 4 Neon)"
-  found_by: "Gaia DR4 Orbital and rvs_two_body_orbit solutions by ESA DPAC and dark-companion listing in GAMS DR4 (Shahaf et al. 2026); J2017.5 conjunction eclipse detection, crowding exclusion, and rvs_two_body_orbit transit-geometry refutation by River Baig."
+  measured_by: "River Tamoor Baig (with Google Antigravity / Gemini 4 Neon)"
+  found_by: "Gaia DR4 Orbital and rvs_two_body_orbit solutions by ESA DPAC and dark-companion listing in GAMS DR4 (Shahaf et al. 2026); J2017.5 conjunction eclipse detection, crowding exclusion, and rvs_two_body_orbit transit-geometry refutation by River Tamoor Baig."
 data:
   survey: "Gaia DR4 + NASA TESS"
   release: "Gaia DR4 (Dec 2026) & TESS Sector 44 QLP"

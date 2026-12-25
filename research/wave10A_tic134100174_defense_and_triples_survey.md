@@ -1,8 +1,8 @@
-# Wave 10A Research Dossier — Dual-Audit Finalized *ApJL* Referee Defense for `TIC 134100174` (`AAS85651`) & Simultaneous 3-Body Photodynamical Analysis of `TIC 34040424`
+# Wave 10A Research Dossier — Dual-Audit Finalized *ApJL* Referee Defense for `TIC 134100174` (ApJL Letter submission) & Simultaneous 3-Body Photodynamical Analysis of `TIC 34040424`
 
 **Date:** 2026-12-22 (Final Sign-Off Pass — All Codex `R10-01`–`R10-07`, Figure, Portability & Hygiene Items Cleared)  
 **Author / Execution:** Track 3 (Wave 10A Autonomous Mission + Codex 6.3 Max & AGY Red-Team 10A Audits + Final Sign-Off Polish)  
-**Budget & Hygiene:** `$0.00` paid API spend; `~144.5 MB` public MAST SPOC TPF downloads for `TIC 34040424` + `~220 KB` raw ESA Gaia DR4 epochs (`< 200 MB` Wave 10A-fix cap); zero emails, zero PRs opened, zero git commits/pushes; submitted `outputs/publication/letter_tic134100174/` (`AAS85651`) preserved byte-for-byte untouched; strict `dtype=str`/`int64` Gaia `source_id` handling and 100% portable repo-relative paths across ALL scripts, receipts, and documents.
+**Budget & Hygiene:** `$0.00` paid API spend; `~144.5 MB` public MAST SPOC TPF downloads for `TIC 34040424` + `~220 KB` raw ESA Gaia DR4 epochs (`< 200 MB` Wave 10A-fix cap); zero emails, zero PRs opened, zero git commits/pushes; submitted `outputs/publication/letter_tic134100174/` (ApJL Letter submission) preserved byte-for-byte untouched; strict `dtype=str`/`int64` Gaia `source_id` handling and 100% portable repo-relative paths across ALL scripts, receipts, and documents.
 
 ---
 
@@ -10,7 +10,7 @@
 
 All Codex 6.3 Max final sign-off items (`peer_review/codex63_wave10A_final_signoff.md`) and prior dual-audit catches (`peer_review/codex63_wave10_final_signoff.md`, `peer_review/codex63_wave10_blockbuster_audit.md`, `peer_review/redteam_wave10A_triples.md`) have been resolved, re-executed, and visually verified across **two self-contained packages**:
 
-1. **Part 1 — Finalized *ApJL* Revision-1 Referee Defense Package for `AAS85651` (`TIC 134100174` / `Gaia DR4 5407740790666066816`, in `code/wave10/tic134100174_referee_prep/`):**
+1. **Part 1 — Finalized *ApJL* Revision-1 Referee Defense Package for the ApJL Letter submission (`TIC 134100174` / `Gaia DR4 5407740790666066816`, in `code/wave10/tic134100174_referee_prep/`):**
    - **`R10-03` (Separated Bryson-Style Empirical Shifted-Template Localization & Absolute `3×3` Core WCS — `p2_difference_image_prf_wcs.py`):** Cleanly separates differential empirical shifted-template offsets (`diff − clean_OOT`) from absolute `3×3` Gaussian core WCS (`diff − Gaia DR4`), distinguishes formal internal precision from absolute accuracy, explicitly labels **catalog vs propagated separations** for the **two tested primary Gaia DR3 neighbors** (`8.34"` catalog / `8.58"` S9 / `8.88"` S63 propagated `G = 18.672` star `Gaia DR3 5407740893733361664` [`TIC 867486274`] and `53.66"` catalog / `53.78"` S9 / `54.05"` S63 propagated `G = 14.894` star `Gaia DR3 5407740893742361344`), and synchronizes the retracted Dec 2014 Gaia transit note (`-11.51 hr`, `4.44 R☉`, min sampled sep `3.64 R☉`):
      - **Sec 9 Primary (`45.1%`, `J2019.205`, ap-sum SNR `1,536`):** Empirical shifted-template **`r = 0.347"` (`Δα* = +0.306 ± 0.232"`, `Δδ = -0.164 ± 0.285"`, internal `3σ < 1.20"`, free-shift `rχ² = 245.2`)**; `+50%` neighbor-sub check **`r = 1.583"`**; separate `3×3` core absolute WCS `r = 1.576"` (`clean_OOT − Gaia = 0.436"`); forced `5×5` template `χ²`: target **`11,931` (`rχ² = 518.8`)** vs `8.58"` prop (`8.34"` cat) star **`1,550,074`** vs `53.78"` prop (`53.66"` cat) star **`3,115,765`**.
      - **Sec 63 Secondary (`0.92%`, `J2023.250`, ap-sum SNR `43.0`):** Empirical shifted-template **`r = 0.786"` (`Δα* = -0.600 ± 0.948"`, `Δδ = -0.509 ± 0.626"`, internal `3σ < 3.63"`, free-shift `rχ² = 0.787`)**; `+50%` neighbor-sub check `r = 0.609"`; separate `3×3` core absolute WCS `r = 0.529"` (`clean_OOT − Gaia = 1.990"`); forced `5×5` template `χ²`: target **`21.13` (forced `rχ² = 0.919`, reported separately from free-shift `0.787`)** vs `8.88"` prop (`8.34"` cat) star **`427.52` (`Δχ² = +406.4`)** vs `54.05"` prop (`53.66"` cat) star **`1,491.02` (`Δχ² = +1,469.9`)**. *(Caveat retained: unresolved sub-arcsecond blends remain possible and require AO/spectroscopy.)*
@@ -30,7 +30,7 @@ All Codex 6.3 Max final sign-off items (`peer_review/codex63_wave10A_final_signo
 
 ---
 
-## Part 1 — Finalized *ApJL* Revision-1 Defense for `TIC 134100174` (`AAS85651`)
+## Part 1 — Finalized *ApJL* Revision-1 Defense for `TIC 134100174` (ApJL Letter submission)
 
 *(Submitted archive `outputs/publication/letter_tic134100174/` preserved byte-for-byte untouched; all Revision-1 rebuild scripts, receipts, and figures live inside `code/wave10/tic134100174_referee_prep/`.)*
 
@@ -163,7 +163,7 @@ Treating Gaia's catalog elements as starting guesses, enforcing **exact fitted-p
 
 ## Reproducible File & Receipt Inventory (100% Portable Repo-Relative Paths)
 
-### Part 1 — `AAS85651` (`TIC 134100174`) Revision-1 Defense (`code/wave10/tic134100174_referee_prep/`)
+### Part 1 — `TIC 134100174` (ApJL Letter submission) Revision-1 Defense (`code/wave10/tic134100174_referee_prep/`)
 - `code/wave10/tic134100174_referee_prep/p2_difference_image_prf_wcs.py` → `code/wave10/tic134100174_referee_prep/cache/p2_diff_img_prf_and_asas.json`
 - `code/wave10/tic134100174_referee_prep/p3c_calibrated_photodyn_rebuild.py` → `code/wave10/tic134100174_referee_prep/cache/p3c_calibrated_photodyn_rebuild.json` + `code/wave10/tic134100174_referee_prep/cache/photodyn_calibrated_1e10_80draws.npz`
 - `code/wave10/tic134100174_referee_prep/p4_make_defense_figures.py` → visually verified `code/wave10/tic134100174_referee_prep/fig_defense_1_prf_wcs.png` & `code/wave10/tic134100174_referee_prep/fig_defense_2_photodyn_reemergence.png`

@@ -1,0 +1,289 @@
+{
+  "audit_wave": "Wave 12 Track 2 (P0/P1 Scientific Fix Verification)",
+  "esa_known_issues_archives": {
+    "excluded_zip": "gaia-dr4-known-issue-NSSEclipsingSpectroSBxExcludedSrcs.zip",
+    "excluded_zip_sha256": "d4e2ed4f684a913a68e8c5452df22e8e940cc010d72658933cfb2a9695b8d79a",
+    "excluded_unique_count": 560,
+    "swap_zip": "gaia-dr4-known-issue-NSSEclipsingSpectroSBxComponentSwap.zip",
+    "swap_zip_sha256": "3c800b08fa51ea36aed8f3700fbf0cc76fad381eb42790f5a7250aeb57e767ff",
+    "swap_unique_count": 686,
+    "archive_429_essb2_excluded": 24,
+    "archive_429_essb2_swapped": 104,
+    "archive_429_essb2_both": 0
+  },
+  "archive_1p18M_morphology_verification": {
+    "n_total": 1182252,
+    "by_morphology": {
+      "detached": {
+        "n": 388622,
+        "pct_exact": 32.87133369197092,
+        "pct_1dp": 32.9,
+        "n_unfitted_S1S2": 102588,
+        "n_fitted_Mass": 286034
+      },
+      "overcontact": {
+        "n": 689041,
+        "pct_exact": 58.282075225924764,
+        "pct_1dp": 58.3,
+        "n_unfitted_S1S2": 4,
+        "n_fitted_Mass": 689037
+      },
+      "semi_detached": {
+        "n": 104589,
+        "pct_exact": 8.846591082104323,
+        "pct_1dp": 8.8,
+        "n_unfitted_S1S2": 507,
+        "n_fitted_Mass": 104082
+      }
+    },
+    "s1s2_unfitted_count": 103099,
+    "s1s2_unique_q": 43084,
+    "s1s2_max_repeat": 394,
+    "s1s2_most_repeated_q": 0.04518419639019735
+  },
+  "essb2_joint_control_sample": {
+    "raw_40": {
+      "n": 40,
+      "fail_2x": 0,
+      "fail_10x": 0,
+      "rate_2x_pct": 0.0,
+      "ci95_pct": [
+        0.0,
+        8.762160119728664
+      ],
+      "med_discrep": 1.0369357480392707,
+      "max_discrep": 1.6504613236341108,
+      "med_q_phot": 0.8002171477164108,
+      "med_q_ref": 0.7970081272865666
+    },
+    "excluded_5_source_ids": [
+      457464770661735296,
+      1855066129714099840,
+      3249135719973670528,
+      4516549576568929408,
+      5633777360297734016
+    ],
+    "excluded_5_rows": [
+      {
+        "source_id": 457464770661735296,
+        "HIP": 11346,
+        "Name": "HIP 11346",
+        "q_phot_fold": 0.2680341303348541,
+        "q_ref_fold": 0.31515422440768887,
+        "discrep_factor": 1.1757988582049896
+      },
+      {
+        "source_id": 1855066129714099840,
+        "HIP": 105739,
+        "Name": "HIP 105739",
+        "q_phot_fold": 0.3412836492061615,
+        "q_ref_fold": 0.30330001369300286,
+        "discrep_factor": 1.1252345328002697
+      },
+      {
+        "source_id": 3249135719973670528,
+        "HIP": 16496,
+        "Name": "HIP 16496",
+        "q_phot_fold": 0.11219234019517899,
+        "q_ref_fold": 0.10769230769230768,
+        "discrep_factor": 1.0417860160980907
+      },
+      {
+        "source_id": 4516549576568929408,
+        "HIP": 94910,
+        "Name": "HIP 94910",
+        "q_phot_fold": 0.5504170060157776,
+        "q_ref_fold": 0.3334928229665072,
+        "discrep_factor": 1.6504613236341108
+      },
+      {
+        "source_id": 5633777360297734016,
+        "HIP": 46810,
+        "Name": "HIP 46810",
+        "q_phot_fold": 0.421256959438324,
+        "q_ref_fold": 0.3325074754378471,
+        "discrep_factor": 1.2669097405512801
+      }
+    ],
+    "swapped_7_source_ids": [
+      2272285368875512576,
+      3436234803310568448,
+      4394903320895780608,
+      4500441112720667904,
+      5152756553745197952,
+      5198334162577657984,
+      5209024611054646272
+    ],
+    "swap_invariance_verified_min_q_1_over_q": true,
+    "cleaned_35": {
+      "n": 35,
+      "fail_2x": 0,
+      "fail_10x": 0,
+      "rate_2x_pct": 0.0,
+      "ci95_pct": [
+        6.938893903907228e-16,
+        9.890099232440402
+      ],
+      "med_discrep": 1.0267258681876497,
+      "max_discrep": 1.6081449389457703,
+      "med_q_phot": 0.895580530166626,
+      "med_q_ref": 0.8466257668711656
+    },
+    "strict_unflagged_28": {
+      "n": 28,
+      "fail_2x": 0,
+      "fail_10x": 0,
+      "rate_2x_pct": 0.0,
+      "ci95_pct": [
+        1.3877787807814457e-15,
+        12.064330476584564
+      ],
+      "med_discrep": 1.0303801877768102,
+      "max_discrep": 1.6081449389457703,
+      "med_q_phot": 0.7302376627922058,
+      "med_q_ref": 0.72699734948883
+    }
+  },
+  "folded_error_propagation_and_miscoverage": {
+    "formula": "sigma(q_fold) = sigma(q) for q <= 1; sigma(q)/q^2 for q > 1",
+    "eb100_fitted_detached_all_n": 27,
+    "eb100_fitted_detached_unconditional_gt3sig": 11,
+    "eb100_fitted_detached_unconditional_gt3sig_pct": 40.74074074074074,
+    "eb100_fitted_detached_endpoint_gt3sig": 12,
+    "eb100_fitted_detached_fail_n": 12,
+    "eb100_fitted_detached_fail_folded_median": 5.2419233105111775,
+    "eb100_fitted_detached_fail_folded_range": [
+      1.620054581493684,
+      76.07170433882737
+    ],
+    "eb100_fitted_detached_fail_raw_err_median": 4.738553366575327,
+    "eb100_fitted_all_n": 33,
+    "eb100_fitted_all_unconditional_gt3sig": 15,
+    "eb100_fitted_all_fail_n": 15,
+    "eb100_fitted_all_fail_folded_median": 14.628593874901759,
+    "eb100_fitted_all_fail_folded_max": 115513.95720398167,
+    "eb100_fitted_all_fail_raw_err_median": 5.429562881574446,
+    "sb9_disjoint_fitted_detached_all_n": 18,
+    "sb9_disjoint_fitted_detached_unconditional_gt3sig": 10
+  },
+  "contact_like_depth_split_and_look_elsewhere": {
+    "n_contact_sb9": 29,
+    "depth_gap_mag": [
+      0.32884654,
+      0.37049118
+    ],
+    "deep_ge_0p35": {
+      "n": 18,
+      "fail_2x": 0,
+      "fail_10x": 0,
+      "rate_2x_pct": 0.0,
+      "ci95_pct": [
+        0.0,
+        17.587922364665765
+      ],
+      "med_discrep": 1.1473110868247582,
+      "max_discrep": 1.689860064609202,
+      "med_q_phot": 0.3727899733976505,
+      "med_q_ref": 0.4117469865529313
+    },
+    "shallow_lt_0p35": {
+      "n": 11,
+      "fail_2x": 5,
+      "fail_10x": 1,
+      "rate_2x_pct": 45.45454545454545,
+      "ci95_pct": [
+        21.271271622459764,
+        71.9908462590678
+      ],
+      "med_discrep": 1.9375116095722413,
+      "max_discrep": 13.559729444268795,
+      "med_q_phot": 0.1233723308764264,
+      "med_q_ref": 0.19877509884487168
+    },
+    "two_sided_fisher_p": 0.003890362511052167,
+    "single_surface_MassS12T_n": 24,
+    "single_surface_deep": {
+      "n": 17,
+      "fail_2x": 0,
+      "fail_10x": 0,
+      "rate_2x_pct": 0.0,
+      "ci95_pct": [
+        0.0,
+        18.43181350088518
+      ],
+      "med_discrep": 1.1366468854627743,
+      "max_discrep": 1.689860064609202,
+      "med_q_phot": 0.36879120877903826,
+      "med_q_ref": 0.40063226247436773
+    },
+    "single_surface_shallow": {
+      "n": 7,
+      "fail_2x": 3,
+      "fail_10x": 1,
+      "rate_2x_pct": 42.857142857142854,
+      "ci95_pct": [
+        15.821985525146975,
+        74.95416354723427
+      ],
+      "med_discrep": 1.2601309894984776,
+      "max_discrep": 13.559729444268795,
+      "med_q_phot": 0.10761422222662063,
+      "med_q_ref": 0.15918367346938775
+    },
+    "single_surface_fisher_p": 0.017292490118577076,
+    "exact_look_elsewhere_permutation": {
+      "n_total": 29,
+      "n_fail": 5,
+      "n_thresholds": 28,
+      "total_placements": 118755,
+      "p_obs_threshold": 0.003890362511052167,
+      "n_placements_hitting": 1950,
+      "look_elsewhere_p": 0.016420361247947456,
+      "look_elsewhere_pct": 1.6420361247947455
+    }
+  },
+  "q_lt_0p35_triage_screen": {
+    "below_0p35": {
+      "n": 28,
+      "fail_2x": 13,
+      "fail_10x": 5,
+      "rate_2x_pct": 46.42857142857143,
+      "ci95_pct": [
+        29.531569982795375,
+        64.1873107655321
+      ],
+      "med_discrep": 1.815377832599553,
+      "max_discrep": 29.484350941223262,
+      "med_q_phot": 0.12484772356033415,
+      "med_q_ref": 0.31365365111561866
+    },
+    "ge_0p35": {
+      "n": 40,
+      "fail_2x": 3,
+      "fail_10x": 0,
+      "rate_2x_pct": 7.5,
+      "ci95_pct": [
+        2.58360257745882,
+        19.864233524310542
+      ],
+      "med_discrep": 1.2085161696422198,
+      "max_discrep": 3.633875596637242,
+      "med_q_phot": 0.6015802077925676,
+      "med_q_ref": 0.523042099830421
+    },
+    "two_sided_fisher_p": 0.00031682742785913245,
+    "oos_m1_roc_auc": 0.8088942307692307,
+    "oos_m1_roc_auc_ci95": [
+      0.6309478021978023,
+      0.9591948544123531
+    ],
+    "oos_m1_brier": 0.24421384264356316,
+    "const_baseline_brier": 0.19308823529411767,
+    "recommendation": "triage_only_pending_low_q_sb2_validation"
+  },
+  "figure_outputs": {
+    "pdf": "outputs/publication/rnaas_gaia_dr4_eb_mass_ratio/fig1_eb_mass_ratio_calibration.pdf",
+    "pdf_sha256_16": "0308ae9bcebddefd",
+    "preview_png": "outputs/publication/rnaas_gaia_dr4_eb_mass_ratio/_preview_fig1_eb.png"
+  }
+}

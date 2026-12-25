@@ -1,3 +1,5 @@
+> **Historical Release Note (`v1.0.1`, 2026-12-19):** This document is preserved verbatim as the original `v1.0.1` archive overview and is **superseded by [`README.md`](README.md)** for the current `v1.5.2` release (which includes 7 offline verification stages, updated manifests, and all subsequent Wave 6–10 analyses).
+
 # Gaia DR4 Multi-Survey Dark Compact-Object Search & Upstream ESA Metadata Disclosure — Frozen Publication Data Release
 
 - **Release Version:** `v1.0.1` (`2026-12-19 UTC`; Zenodo DOI: `doi:10.5281/zenodo.25403308`)

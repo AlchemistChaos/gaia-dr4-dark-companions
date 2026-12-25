@@ -1,0 +1,324 @@
+{
+  "target": "HIP 18880 (HD 25140; Gaia DR4 470429112263179520)",
+  "filter": "HST/WFC3 UVIS1 F225W",
+  "pivot_wavelength_nm": 237.21,
+  "grid": {
+    "wl_min_A": 1150.0,
+    "wl_max_A": 11000.0,
+    "wl_step_A": 1.0,
+    "red_leak_cutoff_nm": 400.0,
+    "collecting_area_cm2": 45239.0,
+    "combined_V_mag": 8.14,
+    "DM_mag": 10.181,
+    "vega_V_mag": 0.03
+  },
+  "headline_ranges": {
+    "preferred_Av_1p23_to_1p61_Rv3p1": {
+      "brightening_mag_range": [
+        1.15,
+        2.797
+      ],
+      "giant_only_red_leak_gt400nm_pct_range": [
+        33.38,
+        49.0
+      ],
+      "composite_red_leak_gt400nm_pct_range": [
+        3.03,
+        12.58
+      ]
+    },
+    "high_extinction_Av1p85_Rv2p8": {
+      "brightening_mag_range": [
+        0.735,
+        1.272
+      ],
+      "giant_only_red_leak_gt400nm_pct": 51.64,
+      "composite_red_leak_gt400nm_pct_range": [
+        15.8,
+        26.05
+      ]
+    },
+    "max_target_composite_e_per_s": 11842.5,
+    "max_target_electrons_in_0p5s": 5921.2
+  },
+  "cases": [
+    {
+      "label": "T5000_Av1p23_Rv3p1",
+      "giant_teff_K": 5000,
+      "A_V": 1.23,
+      "R_V": 3.1,
+      "in_preferred_Av_range": true,
+      "giant_only_e_per_s": 900.66,
+      "giant_only_red_leak_gt400nm_pct": 40.68,
+      "twins": [
+        {
+          "twin_mass_msun": 2.5,
+          "twin_ck04_teff_K": 10750,
+          "twin_M_V": 1.08,
+          "pair_V_flux_fraction": 0.035765,
+          "composite_e_per_s": 5639.41,
+          "composite_red_leak_gt400nm_pct": 6.42,
+          "brightening_mag": 1.9917
+        },
+        {
+          "twin_mass_msun": 2.75,
+          "twin_ck04_teff_K": 11250,
+          "twin_M_V": 0.82,
+          "pair_V_flux_fraction": 0.045433,
+          "composite_e_per_s": 7920.72,
+          "composite_red_leak_gt400nm_pct": 4.55,
+          "brightening_mag": 2.3605
+        },
+        {
+          "twin_mass_msun": 3.0,
+          "twin_ck04_teff_K": 12000,
+          "twin_M_V": 0.56,
+          "pair_V_flux_fraction": 0.057712,
+          "composite_e_per_s": 11842.49,
+          "composite_red_leak_gt400nm_pct": 3.03,
+          "brightening_mag": 2.7972
+        }
+      ]
+    },
+    {
+      "label": "T5000_Av1p50_Rv3p1",
+      "giant_teff_K": 5000,
+      "A_V": 1.5,
+      "R_V": 3.1,
+      "in_preferred_Av_range": true,
+      "giant_only_e_per_s": 805.42,
+      "giant_only_red_leak_gt400nm_pct": 49.0,
+      "twins": [
+        {
+          "twin_mass_msun": 2.5,
+          "twin_ck04_teff_K": 10750,
+          "twin_M_V": 1.08,
+          "pair_V_flux_fraction": 0.027815,
+          "composite_e_per_s": 3360.38,
+          "composite_red_leak_gt400nm_pct": 11.63,
+          "brightening_mag": 1.5509
+        },
+        {
+          "twin_mass_msun": 2.75,
+          "twin_ck04_teff_K": 11250,
+          "twin_M_V": 0.82,
+          "pair_V_flux_fraction": 0.035332,
+          "composite_e_per_s": 4588.19,
+          "composite_red_leak_gt400nm_pct": 8.49,
+          "brightening_mag": 1.889
+        },
+        {
+          "twin_mass_msun": 3.0,
+          "twin_ck04_teff_K": 12000,
+          "twin_M_V": 0.56,
+          "pair_V_flux_fraction": 0.044879,
+          "composite_e_per_s": 6697.65,
+          "composite_red_leak_gt400nm_pct": 5.79,
+          "brightening_mag": 2.2997
+        }
+      ]
+    },
+    {
+      "label": "T5250_Av1p50_Rv3p1",
+      "giant_teff_K": 5250,
+      "A_V": 1.5,
+      "R_V": 3.1,
+      "in_preferred_Av_range": true,
+      "giant_only_e_per_s": 1120.36,
+      "giant_only_red_leak_gt400nm_pct": 33.38,
+      "twins": [
+        {
+          "twin_mass_msun": 2.5,
+          "twin_ck04_teff_K": 10750,
+          "twin_M_V": 1.08,
+          "pair_V_flux_fraction": 0.027815,
+          "composite_e_per_s": 3666.55,
+          "composite_red_leak_gt400nm_pct": 10.11,
+          "brightening_mag": 1.2873
+        },
+        {
+          "twin_mass_msun": 2.75,
+          "twin_ck04_teff_K": 11250,
+          "twin_M_V": 0.82,
+          "pair_V_flux_fraction": 0.035332,
+          "composite_e_per_s": 4892.0,
+          "composite_red_leak_gt400nm_pct": 7.56,
+          "brightening_mag": 1.6003
+        },
+        {
+          "twin_mass_msun": 3.0,
+          "twin_ck04_teff_K": 12000,
+          "twin_M_V": 0.56,
+          "pair_V_flux_fraction": 0.044879,
+          "composite_e_per_s": 6998.46,
+          "composite_red_leak_gt400nm_pct": 5.26,
+          "brightening_mag": 1.9891
+        }
+      ]
+    },
+    {
+      "label": "T5250_Av1p61_Rv3p1",
+      "giant_teff_K": 5250,
+      "A_V": 1.61,
+      "R_V": 3.1,
+      "in_preferred_Av_range": true,
+      "giant_only_e_per_s": 1053.19,
+      "giant_only_red_leak_gt400nm_pct": 36.6,
+      "twins": [
+        {
+          "twin_mass_msun": 2.5,
+          "twin_ck04_teff_K": 10750,
+          "twin_M_V": 1.08,
+          "pair_V_flux_fraction": 0.025109,
+          "composite_e_per_s": 3037.38,
+          "composite_red_leak_gt400nm_pct": 12.58,
+          "brightening_mag": 1.15
+        },
+        {
+          "twin_mass_msun": 2.75,
+          "twin_ck04_teff_K": 11250,
+          "twin_M_V": 0.82,
+          "pair_V_flux_fraction": 0.031895,
+          "composite_e_per_s": 3991.73,
+          "composite_red_leak_gt400nm_pct": 9.55,
+          "brightening_mag": 1.4466
+        },
+        {
+          "twin_mass_msun": 3.0,
+          "twin_ck04_teff_K": 12000,
+          "twin_M_V": 0.56,
+          "pair_V_flux_fraction": 0.040512,
+          "composite_e_per_s": 5631.84,
+          "composite_red_leak_gt400nm_pct": 6.75,
+          "brightening_mag": 1.8204
+        }
+      ]
+    },
+    {
+      "label": "T5250_Av1p85_Rv2p8",
+      "giant_teff_K": 5250,
+      "A_V": 1.85,
+      "R_V": 2.8,
+      "in_preferred_Av_range": false,
+      "giant_only_e_per_s": 816.87,
+      "giant_only_red_leak_gt400nm_pct": 51.64,
+      "twins": [
+        {
+          "twin_mass_msun": 2.5,
+          "twin_ck04_teff_K": 10750,
+          "twin_M_V": 1.08,
+          "pair_V_flux_fraction": 0.020041,
+          "composite_e_per_s": 1607.17,
+          "composite_red_leak_gt400nm_pct": 26.05,
+          "brightening_mag": 0.7348
+        },
+        {
+          "twin_mass_msun": 2.75,
+          "twin_ck04_teff_K": 11250,
+          "twin_M_V": 0.82,
+          "pair_V_flux_fraction": 0.025455,
+          "composite_e_per_s": 1986.27,
+          "composite_red_leak_gt400nm_pct": 21.03,
+          "brightening_mag": 0.9647
+        },
+        {
+          "twin_mass_msun": 3.0,
+          "twin_ck04_teff_K": 12000,
+          "twin_M_V": 0.56,
+          "pair_V_flux_fraction": 0.032331,
+          "composite_e_per_s": 2637.24,
+          "composite_red_leak_gt400nm_pct": 15.8,
+          "brightening_mag": 1.2725
+        }
+      ]
+    }
+  ],
+  "neighbor_hip18871_114arcsec": [
+    {
+      "case": "14500K_EBV0p224",
+      "V_mag": 7.55,
+      "E_BV": 0.224,
+      "whole_psf_e_per_s": 1180084.4,
+      "electrons_in_0p5s": 590042.2,
+      "peak_pixel_frac_exceeding_56700e_pct": 9.61
+    },
+    {
+      "case": "19000K_EBV0p224",
+      "V_mag": 7.55,
+      "E_BV": 0.224,
+      "whole_psf_e_per_s": 2124048.9,
+      "electrons_in_0p5s": 1062024.4,
+      "peak_pixel_frac_exceeding_56700e_pct": 5.34
+    },
+    {
+      "case": "19000K_EBV0p050",
+      "V_mag": 7.55,
+      "E_BV": 0.05,
+      "whole_psf_e_per_s": 4731146.2,
+      "electrons_in_0p5s": 2365573.1,
+      "peak_pixel_frac_exceeding_56700e_pct": 2.4
+    }
+  ],
+  "input_provenance": {
+    "UVIS.zip": {
+      "url": "https://www.stsci.edu/files/live/sites/www/files/home/hst/instrumentation/wfc3/performance/throughputs/_documents/UVIS.zip",
+      "bytes": 20364873,
+      "sha256_16": "573fa11667da5501"
+    },
+    "johnson_v_004_syn.fits": {
+      "url": "https://ssb.stsci.edu/trds/comp/nonhst/johnson_v_004_syn.fits",
+      "bytes": 8640,
+      "sha256_16": "98748a8f56bc2ff2"
+    },
+    "alpha_lyr_stis_011.fits": {
+      "url": "https://ssb.stsci.edu/trds/calspec/alpha_lyr_stis_011.fits",
+      "bytes": 288000,
+      "sha256_16": "60aebf5c193223f6"
+    },
+    "ckp00_5000.fits": {
+      "url": "https://ssb.stsci.edu/trds/grid/ck04models/ckp00/ckp00_5000.fits",
+      "bytes": 69120,
+      "sha256_16": "c89b206bb254360f"
+    },
+    "ckp00_5250.fits": {
+      "url": "https://ssb.stsci.edu/trds/grid/ck04models/ckp00/ckp00_5250.fits",
+      "bytes": 69120,
+      "sha256_16": "a64cb9e01d34527c"
+    },
+    "ckp00_10750.fits": {
+      "url": "https://ssb.stsci.edu/trds/grid/ck04models/ckp00/ckp00_10750.fits",
+      "bytes": 69120,
+      "sha256_16": "3a208255235df5fa"
+    },
+    "ckp00_11250.fits": {
+      "url": "https://ssb.stsci.edu/trds/grid/ck04models/ckp00/ckp00_11250.fits",
+      "bytes": 69120,
+      "sha256_16": "a013fdf89044b30b"
+    },
+    "ckp00_12000.fits": {
+      "url": "https://ssb.stsci.edu/trds/grid/ck04models/ckp00/ckp00_12000.fits",
+      "bytes": 69120,
+      "sha256_16": "26bd62252067b007"
+    },
+    "ckp00_14000.fits": {
+      "url": "https://ssb.stsci.edu/trds/grid/ck04models/ckp00/ckp00_14000.fits",
+      "bytes": 69120,
+      "sha256_16": "769aba1ef7b66285"
+    },
+    "ckp00_15000.fits": {
+      "url": "https://ssb.stsci.edu/trds/grid/ck04models/ckp00/ckp00_15000.fits",
+      "bytes": 69120,
+      "sha256_16": "2f5dba78b257e484"
+    },
+    "ckp00_19000.fits": {
+      "url": "https://ssb.stsci.edu/trds/grid/ck04models/ckp00/ckp00_19000.fits",
+      "bytes": 69120,
+      "sha256_16": "f680a5cbeb8331d5"
+    },
+    "wfc3_uvis1_f225w.txt": {
+      "extracted_from": "UVIS.zip",
+      "bytes": 289423,
+      "sha256_16": "03c4d375370cd985"
+    }
+  }
+}

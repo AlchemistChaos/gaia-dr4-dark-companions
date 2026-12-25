@@ -1,0 +1,76 @@
+\pdfoutput=1
+\ifx\XeTeXrevision\undefined\else\let\pdfoutput\undefined\fi
+\documentclass[RNAAS]{aastex631}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\addtolength{\headheight}{4pt}
+
+\shorttitle{HIP 11526: Dynamically Massive Faint Companion}
+\shortauthors{Baig}
+
+\begin{document}
+
+\title{HIP~11526 (HD~15305): A Nearby F-Type Pulsator with a Dynamically Massive, Optically Faint Outer Companion System from Hipparcos and Gaia DR4}
+
+\author[0009-0007-9272-9577]{River Tamoor Baig}
+\affiliation{Independent Researcher}
+\email{hi@rtk.dev}
+
+\begin{abstract}
+I report dynamical and photometric evidence for a massive, optically faint outer companion orbiting the F1--F2V pulsator HIP~11526 (Gaia DR4~131473694870545152; $G=8.463$, $133.7\text{--}135.1\,$pc). Fitting 52 DR4 along-scan transits, 23 radial velocities, and Hipparcos--Gaia proper motions ($1.50\,M_\odot$ primary) yields $2.184\,M_\odot$ at $52.05\,$yr ($\chi^2=68.44$), conditional profile $\Delta\chi^2(1.45\,M_\odot)=+64.25$, a $\Delta\chi^2=9$ floor $\ge1.868\,M_\odot$, and a tail to $4.2\,M_\odot$ ($520\,$yr ceiling), weakening to $(\Delta\chi^2)^{1/2}=2.73\text{--}3.28$ without Hipparcos proper motion. Branch-specific variability-induced motion limits constant light to $<0.0119$ ($\Delta G\gtrsim4.80$, $3\sigma$) at $52\,$yr ($<0.0075$/$<0.0059$ at $138$/$292\,$yr), leaving a remnant, cool double white dwarf, or faint multiple viable.
+\end{abstract}
+
+\keywords{Astrometric binary stars (79) --- Neutron stars (1108) --- Stellar mass black holes (1611) --- White dwarf stars (1799) --- Gamma Doradus variable stars (2101)}
+
+\section{Introduction}
+
+Screening short-period ($P_{\rm in}<365\,$d) Gaia Data Release~4 \citep[DR4;][]{Prusti2016,GaiaDR42026} non-single-star catalogs crossed with the Hipparcos--Gaia Catalog of Accelerations \citep[HGCA;][]{Brandt2021} isolated the nearby F1--F2V star HIP~11526 (HD~15305, BD+29~419, TYC~1778-529-1, TIC~118417718, NSV~15517; Gaia DR4~131473694870545152; J2017.5 $\alpha=37.1508256^\circ$, $\delta=+29.7368699^\circ$, $G=8.463$, $V=8.534$, $K_s=7.714\pm0.018$). Catalog zero-point-corrected parallax is $\varpi_{\rm corr}=7.482\,$mas ($133.7\,$pc, used in SED checks), while the orbital fit profiles $\varpi=7.403\,$mas ($135.1\,$pc, used in orbit and white-dwarf estimates). Prior proper-motion-anomaly detections appear in HGCA ($\chi^2=73{,}030$) and \citet{Kervella2022} ($180.3\sigma$, $\Delta v_{\rm tan}=7.20\,\mathrm{km\,s}^{-1}$); the cached Skiff record (\texttt{1979RA......9..479C}, A8/F0IV/V) carries an unverified ``composite?''\ remark. DR4 \texttt{nss\_two\_body\_orbit} lists a folded $1995\,$d \texttt{OrbitalPoorlyConstrained} entry (blank \texttt{m2}; bounds $0.039\text{--}0.066\,M_\odot$) and a $2.888\,$d \texttt{SB1}. Checking six aliases across \texttt{bh\_two\_body\_orbit}, \texttt{published\_exclusions}, WDS, INT4, ORB6, SB9, Tokovinin MSC, Hipparcos DMSA, Skydex, arXiv, and Zenodo through 2026 December~22 found no prior compact-object or massive-faint-companion claim. Pending follow-up confirmation of a single dark remnant, I use the informal working name \textit{Tian Xin} (``Celestial Heart,'' in Triangulum adjacent to the traditional asterism \textit{Ti\={a}n D\`{a} Ji\={a}ngj\={u}n}).
+
+\section{Multi-Branch Astrometric Orbit and Conditional Stress Tests}
+
+I jointly fit 52 AGIS-clean \texttt{EpochAstrometryGoldenSample} along-scan (AL) transits ($53.3\sigma$ acceleration; AL RMS $52.9\,\mu\mathrm{as}$), 23 valid \texttt{RvsEpochParametersSingle} velocities, and $2\times2$ block-diagonal HGCA covariances. Hipparcos astrometry uses its coordinate-specific fit epochs (R.A.\ $1991.3$, decl.\ $1991.6$; reference $1991.25$) and HGCA spin ratios, linear parallax profiling at DR4 \texttt{tentative\_parallax\_bias} ($-60.67\,\mu\mathrm{as}$), empirical rescaling ($s_{\rm AL}=1.388$, $s_{\rm RV}=4.936$), and HG--DR4 proper motion $(11.484,27.297)\,\mathrm{mas\,yr}^{-1}$ ($26.2/25.9\,$yr baselines). Searching short ($15\text{--}95\,$yr) and long ($95\text{--}520\,$yr) branches over $M_3=0.8\text{--}6.0\,M_\odot$ at $M_1=1.50\,M_\odot$ (calibrated $T_{\rm eff}=6712\text{--}6958\,$K) yields best-found $\chi^2=68.44$ ($M_3=2.184\,M_\odot$, $P=52.05\,$yr, $e=0.371$, $i=133.9^\circ$; Figure~\ref{fig:hip11526}b), conditional profile $\Delta\chi^2(1.45\,M_\odot)=+64.25$ ($(\Delta\chi^2)^{1/2}=8.02$), and a continuous $\Delta\chi^2=9$ floor $M_3\ge1.868\,M_\odot$ ($1.858\,M_\odot$ using finer DR3 epochs $2016.0702/2015.8467$; $1.684\text{--}1.948\,M_\odot$ over $M_1=1.20\text{--}1.64\,M_\odot$). Dropping all RVs yields $\Delta\chi^2(1.45\,M_\odot)=+64.98$ ($(\Delta\chi^2)^{1/2}=8.06$, $\ge1.874\,M_\odot$; best $2.177\,M_\odot$), confirming insensitivity to pulsational RV scatter.
+
+Upper-mass solutions span illustrative orbital families rather than a global posterior. On the long branch, $M_3=3.00\,M_\odot$ ($P=292.3\,$yr, $e=0.765$, $i=150.5^\circ$, $\Delta\chi^2=+3.29$) predicts $\rho=412.6/415.6\,$mas, $\mathrm{PA}=239.7^\circ/239.3^\circ$ at $2027.5/2027.8$, extending within $\Delta\chi^2<9$ to $3.50\,M_\odot$ ($+3.61$, $454.1\,$mas) and $4.20\,M_\odot$ ($+7.94$, $489.7\,$mas) on the $520\,$yr ceiling. On the short branch, the $3.00\,M_\odot$ solution ($P=37.00\,$yr, $e=0.603$, $i=117.0^\circ$, $\Delta\chi^2=+5.63$ before Tycho-2) reaches $\rho=84.8/82.6\,$mas, $\mathrm{PA}=173.5^\circ/170.7^\circ$ at $2027.5/2027.8$, while the $52.05\,$yr minimum sits at $162.8/163.4\,$mas, $208.6^\circ/207.3^\circ$. An approximate $1905\text{--}1991$ Tycho-2 chord favors $P=138.26\,$yr, $M_3=2.260\,M_\odot$ ($\chi^2_{\rm tyc}=73.56$, $\rho=314.1/316.2\,$mas, $\mathrm{PA}=230.4^\circ/229.8^\circ$; Figure~\ref{fig:hip11526}a), pending plate reconstruction; early DR4 windows match DR2/DR3 as correlated checks.
+
+Key caveats qualify $(\Delta\chi^2)^{1/2}$ as a conditional profile scale rather than an $8\sigma$ remnant detection, given noise rescaling, multi-branch search, shared HIP1/2 astrometry, and model dependence. Omitting $\mu_{\rm HIP}$ leaves $\Delta\chi^2(1.45\,M_\odot)=+10.73$ ($(\Delta\chi^2)^{1/2}=3.28$, floor $1.482\,M_\odot$) at $M_1=1.50\,M_\odot$, falling to $+7.43$ ($2.73$, $1.417\,M_\odot$) at $M_1=1.39\,M_\odot$ (finer epochs) and $+8.40$ ($2.90$, $1.438\,M_\odot$) with $\rho_{\rm AL}=0.25$ (Figure~\ref{fig:hip11526}b). A two-Keplerian counterexample ($M_1=1.35\,M_\odot$, outer $1.45\,M_\odot$ at $43.7\,$yr plus inner $0.049\,M_\odot$ at $6.18\,$yr) reaches $\chi^2\approx73.3$ before Tycho-2 ($\sim120$ with Tycho-2). The excess thus relies on consistent HIP1/2 proper motion ($+4.54/+4.67$, $+15.39/+15.37\,\mathrm{mas\,yr}^{-1}$) and one outer orbit.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.98\textwidth]{fig1_hip11526_rnaas.pdf}
+\caption{Verification of HIP~11526. (a)~100-yr proper-motion arc: Hipparcos (ref.\ 1991.25; fit 1991.3/1991.6), HG--DR4 mean ($26.2/25.9\,$yr), DR4 ($53\sigma$ accel.), correlated DR2/DR3, approximate Tycho-2 chord, and $138\,$yr ($2.26\,M_\odot$) orbit. (b)~$0.8\text{--}6.0\,M_\odot$ conditional profile ($M_1=1.50\,M_\odot$, $\chi^2=68.44$): short/long branches, zero-RV ($+65.0$, $\ge1.87\,M_\odot$), $\Delta\chi^2=9$ floor ($1.868\,M_\odot$), and zero-$\mu_{\rm HIP}$ curves ($(\Delta\chi^2)^{1/2}=2.7\text{--}3.3$). (c)~$3\,$Gyr MIST $\Delta K_s$ vs.\ $\Delta G$, branch-specific $N=48$ VIM $3\sigma$ limits ($52/138/292\,$yr: $\Delta G\gtrsim4.80/5.3/5.6$), and AO reach. (d)~TESS S18 $\gamma$~Dor periodogram ($f_1=0.5011\,\mathrm{c\,d}^{-1}$, unresolved $0.3463$ vs.\ $0.3504\,\mathrm{c\,d}^{-1}$) and Gaia $G$--RV inset ($\rho=-0.916$, $N=21$).}
+\label{fig:hip11526}
+\end{figure}
+
+\section{VIM Faintness, MIST Contrast, and Pulsation Audit}
+
+Fitting cubic sky motion plus \citet{Wielen1996} variability-induced photocenter motion (VIM) across $N=48$ high-S/N Gaia $G$/AL transits ($0.137\,$mag, $G=8.373\text{--}8.510$) yields branch-specific constant-light limits: $f_{\rm const}=+0.00252\pm0.00311$ ($3\sigma<0.0119$, $\Delta G\gtrsim4.80$) on the best $52\,$yr branch, $+0.00383\pm0.00504$ ($<0.0189$, $\Delta G\gtrsim4.3$) at $37\,$yr ($3\,M_\odot$), $+0.00161\pm0.00196$ ($<0.0075$, $\Delta G\gtrsim5.3$) at $138\,$yr, and $+0.00128\pm0.00153$ ($<0.0059$, $\Delta G\gtrsim5.6$) at $292\,$yr, within Gaia's AL window and awaiting color-centroid and partial-window injection tests.
+
+A $3.0\,$Gyr solar-metallicity MIST v1.2 isochrone \citep{Dotter2016,Choi2016} across mixed-$\alpha$ dynamics (dark $\chi^2=68.451$; Tycho $73.562$) and 2MASS/optical photometry at $133.7\,$pc \citep[$V-K_s=+0.820$ vs.\ $N=163$ HGCA controls, median $0.840$; $N=714$ singles have faintest $M_G=3.173$, disfavoring an F+F primary at $3.586$;][]{Skrutskie2006} disfavors single MS stars and bright pairs ($2\times0.85$ to $2\times1.10\,M_\odot$; $3\times0.75\,M_\odot$ violates the SED; Figure~\ref{fig:hip11526}c). DR4 XP ($\chi^2_{\nu,\mathrm{BP}}=44.5$, $\chi^2_{\nu,\mathrm{RP}}=23.5$) and GALEX NUV ($12.756\,$AB, \texttt{Nafl}$=8$) show bright-star artifacts and are excluded from tight limits; however, \texttt{GALEX J022836.1+294411} records a separate FUV detection ($15.676\pm0.029\,$AB, \texttt{Fafl}$=0$, \texttt{Fexf}$=0$, $1.52''$ from NUV), a catalog association requiring image and nonlinearity checks that probes broad FUV rather than the $130\,$nm continuum. Three classes stay viable: (1)~a $2.2\text{--}4.2\,M_\odot$ neutron star or mass-gap black hole; (2)~a cool double WD ($\sim1.1+1.1\,M_\odot$; two unreddened $10{,}000\,$K WDs at $135.1\,$pc emit $\sim4.06\times10^{-17}\,\mathrm{erg\,s}^{-1}\,\mathrm{cm}^{-2}\,\text{\AA}^{-1}$ at $130\,$nm); or (3)~a hybrid $1.30\,M_\odot\ \mathrm{WD}+2\times0.45\,M_\odot$ ($l_G=0.0054$, $\Delta G=5.67$, $\Delta K_s=3.14$, $\chi^2_{\rm tyc}=74.01$) or faint multiples ($6\times0.37\,M_\odot$, $l_G=0.0090$, $\Delta K_s=2.39$; $4\times0.55\,M_\odot$ has $l_G=0.0241$, exceeding all full-capture VIM limits $0.0059\text{--}0.0189$, surviving only under partial capture or wider separation).
+
+Two-minute TESS \citep{Ricker2015} Sector~18 photometry ($N=14{,}762$, $23.76\,$d; Figure~\ref{fig:hip11526}d) supports $\gamma$~Dor pulsation ($f_1=0.5011\,\mathrm{c\,d}^{-1}$, $P_1=1.9956\,$d, $14.75\,$mmag; max power $>5\,\mathrm{c\,d}^{-1}$ is $1.8\times10^{-4}$). Simultaneous Gaia $G$--RV pairs ($\Delta t<1\,$min) correlate tightly ($\rho=-0.916$ over 21 high-S/N epochs, $p=5.9\times10^{-9}$; $-0.908$ all 23), yet $f_{\rm SB1}=0.3463$ and TESS $0.3504\,\mathrm{c\,d}^{-1}$ are unresolved ($\Delta f=0.0041<0.0421\,\mathrm{c\,d}^{-1}$, needing $\gtrsim244\,$d) and a linear+$G$+SB1 fit leaves $K=2.18\pm0.45\,\mathrm{km\,s}^{-1}$, keeping the $2.888\,$d SB1 open.
+
+\section{Decisive 2027 Northern Follow-Up}
+
+During 2027 August--2028 January ($V=8.53$, $\delta=+29.7^\circ$), four northern observations can test these hypotheses. First, all-PA ($0^\circ\text{--}360^\circ$) sub-$0.10''$ optical speckle (Gemini-N/'Alopeke, WIYN/NESSI) targets the short $3.0\,M_\odot$ branch ($84.8/82.6\,$mas, $\mathrm{PA}=173.5^\circ/170.7^\circ$ at $2027.5/2027.8$). Second, all-PA $0.08''\text{--}0.60''$ NIR AO ($K_s,H$; Keck/NIRC2, Palomar/PHARO) with measured contrast curves tests the hybrid ($\Delta K_s=3.14$) and faint multiples ($0.15\,M_\odot$ M~dwarf at $\Delta K_s=6.34\,$mag). Third, time-series spectroscopy and photometry (TNG/HARPS-N, NOT/FIES; $\gtrsim244\,$d baseline to resolve $\Delta f=0.0041\,\mathrm{c\,d}^{-1}$) check \texttt{1979RA......9..479C} ``composite?''\ and measure $2027.8$ RV ($+12.82$, $+5.53$, $+3.09$, or $+1.90\,\mathrm{km\,s}^{-1}$). Fourth, conditional \textit{HST}/COS FUV (\texttt{G140L/1105}, $115\text{--}160\,$nm; Cycle~35 deadline 2027 April~1) can test $10{,}000\,$K double WDs against a dormant remnant. Because a $V=8.53$ F1V star trips bright-object protection under \texttt{PSA MIRRORA/B} and \texttt{BOA MIRRORA}, COS requires attenuated \texttt{BOA/MIRRORB} NUV acquisition plus full STScI ETC screening of the UV spectrum (including GALEX FUV), reddening, and primary-wing subtraction. Code and data are archived on Zenodo \citep[v1.5.1;][]{Baig2026}.
+
+{\let\internallinenumbers\relax
+\begin{acknowledgments}
+This work uses ESA Gaia data processed by DPAC, funded by national institutions participating in the Gaia Multilateral Agreement, and TESS data from MAST at STScI (operated by AURA under NASA contract NAS~5-26555), with TESS funded by the NASA Explorer Program. Google Antigravity workflows and independent read-only Codex audits assisted with queries, modeling, verification, deterministic Matplotlib plotting, and editing; I conceived and directed the study, verified all results, and accept sole responsibility.
+\end{acknowledgments}}
+
+\begin{thebibliography}{}
+\bibitem[Baig(2026)]{Baig2026} Baig, R.~T. 2026, Gaia DR4 VOParquet/TAP Metadata Audit, Reference Sanitizer, Precessing Triples, and Dark Compact-Object Search, v1.5.1, Zenodo, doi:10.5281/zenodo.25586153 (Concept 25403307)
+\bibitem[Brandt(2021)]{Brandt2021} Brandt, T.~D. 2021, \apjs, 254, 42
+\bibitem[Choi et al.(2016)]{Choi2016} Choi, J., Dotter, A., Conroy, C., et al. 2016, \apj, 823, 102
+\bibitem[Dotter(2016)]{Dotter2016} Dotter, A. 2016, \apjs, 222, 8
+\bibitem[Gaia Collaboration et al.(2016)]{Prusti2016} Gaia Collaboration, Prusti, T., de Bruijne, J.~H.~J., et al. 2016, \aap, 595, A1
+\bibitem[Gaia Collaboration et al.(2026)]{GaiaDR42026} Gaia Collaboration, Brown, A.~G.~A., Vallenari, A., et al. 2026, arXiv:2612.06191
+\bibitem[Kervella et al.(2022)]{Kervella2022} Kervella, P., Arenou, F., \& Th\'evenin, F. 2022, \aap, 657, A7
+\bibitem[Ricker et al.(2015)]{Ricker2015} Ricker, G.~R., Winn, J.~N., Vanderspek, R., et al. 2015, JATIS, 1, 014003
+\bibitem[Skrutskie et al.(2006)]{Skrutskie2006} Skrutskie, M.~F., Cutri, R.~M., Stiening, R., et al. 2006, \aj, 131, 1163
+\bibitem[Wielen(1996)]{Wielen1996} Wielen, R. 1996, \aap, 314, 679
+\end{thebibliography}
+
+\end{document}

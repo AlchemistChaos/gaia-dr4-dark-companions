@@ -10,7 +10,7 @@ uat:
   - Astrometry
   - Catalogs
 moving: false
-discoverer: "River Baig (@AlchemistChaos)"
+discoverer: "River Tamoor Baig (@AlchemistChaos)"
 discovered_date: "2026-12-19"
 viewer: figure
 images:
@@ -51,8 +51,8 @@ reproduce:
   data_inputs: "142/142 official ESA Gaia DR4 CDN77 VOParquet headers (cdn.gea.esac.esa.int/Gaia/gdr4/), live ESA Gaia Archive TAP (gea.esac.esa.int/tap-server/tap), ARI Heidelberg TAP, and live ESA Gaia DR4 Known Issues (cosmos.esa.int/web/gaia/dr4-known-issues, checked 2026-12-19 UTC)."
 credit:
   observed_by: "ESA Gaia (DPAC)"
-  measured_by: "River Baig (with Google Antigravity / Gemini 4 Neon)"
-  found_by: "Archive-wide 142-table VOParquet/TAP forensic scan, live ESA Known Issues deduplication, empirical verification, and N=5,691 all-sky DR3->DR4 scale-shift audit by River Baig."
+  measured_by: "River Tamoor Baig (with Google Antigravity / Gemini 4 Neon)"
+  found_by: "Archive-wide 142-table VOParquet/TAP forensic scan, live ESA Known Issues deduplication, empirical verification, and N=5,691 all-sky DR3->DR4 scale-shift audit by River Tamoor Baig."
 data:
   survey: "Gaia DR4"
   release: "Gaia DR4 (Dec 2026)"
@@ -64,7 +64,7 @@ known_check:
     - "Live ESA Gaia TAP tap_schema.columns & ARI Heidelberg TAP"
     - "Prior Wave 4 orbital schema audit (gaia-dr4-voparquet-tperiastron-schema-audit), Skydex, Zenodo, arXiv"
   result: "All 7 defect groups (NEW-01 through NEW-07, 14 tables) confirmed absent from ESA DR4 Known Issues and prior Skydex/arXiv/Zenodo records; 2 ESA Known Issues (ApRvsEpoch/ApXpEpoch) explicitly credited as non-new."
-reported_to: "Submitted as Wave 6 addendum to ESA Gaia Helpdesk ticket GAIASD-1345 (2026-12-19)"
+reported_to: "Reported to ESA Gaia Helpdesk (2026-12-19)"
 ---
 
 ## Plain-language summary

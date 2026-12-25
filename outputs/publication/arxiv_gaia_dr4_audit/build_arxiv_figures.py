@@ -277,7 +277,7 @@ def collapse_al_transits(df_ast: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values("t_bjd").reset_index(drop=True)
 
 
-def build_fig2_bh1_and_phase_cdf(evid: Path, out_dir: Path) -> None:
+def build_fig2_bh1_and_phase_cdf(evid: Path, out_dir: Path, audit_dir: Path | None = None) -> None:
     ast_raw = pd.read_parquet(evid / "raw_epoch_astrometry.parquet")
     ast_cat = pd.read_parquet(evid / "astrom_targets_catalog.parquet")
     bh1_sid = 4373465352415301632
@@ -355,7 +355,8 @@ def build_fig2_bh1_and_phase_cdf(evid: Path, out_dir: Path) -> None:
     )
 
     # Panel (b): 6.60M-orbit cumulative wrapped phase-displacement survival curve
-    cdf = json.loads((out_dir / "pass5_phase_cdf.json").read_text())
+    read_dir = audit_dir if audit_dir is not None else out_dir
+    cdf = json.loads((read_dir / "pass5_phase_cdf.json").read_text())
     x_cyc = np.asarray(cdf["x_cycles"], dtype=float)
     s_all = 100.0 * np.asarray(cdf["survival_all_solutions"], dtype=float)
     s_src = 100.0 * np.asarray(cdf["survival_unique_sources_max"], dtype=float)
@@ -580,7 +581,7 @@ def build_fig3_defects(trackd: Path, cache: Path, out_dir: Path) -> None:
 # =============================================================================
 # FIGURE 4 (Printed Fig 4, Sec 7): DR3-to-DR4 scale shifts + G-mag profile
 # =============================================================================
-def build_fig4_scales(trackd: Path, cache: Path, out_dir: Path) -> None:
+def build_fig4_scales(trackd: Path, cache: Path, out_dir: Path, audit_dir: Path | None = None) -> None:
     pv = json.loads((trackd / "pv_and_dr3_dr4_scale_audit.json").read_text())
     br = json.loads((trackd / "allsky_bright_dr3_dr4_patch.json").read_text())
     b = pd.read_parquet(cache / "dr3_dr4_bright_allsky_clean.parquet")
@@ -727,7 +728,8 @@ def build_fig4_scales(trackd: Path, cache: Path, out_dir: Path) -> None:
     ax2_bot.legend(loc="upper right", fontsize=6.5, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.96)
 
     # Panel (c): Disjoint |G - 13.0| distance-band Risk Ratios (computed directly from b & t and asserted against pass5_receipts.json)
-    p5 = json.loads((out_dir / "pass5_receipts.json").read_text())
+    read_dir = audit_dir if audit_dir is not None else out_dir
+    p5 = json.loads((read_dir / "pass5_receipts.json").read_text())
     rr_specs = [(0.0, 0.10, "0–0.10"), (0.10, 0.25, "0.10–0.25"), (0.25, 0.50, "0.25–0.50")]
     y_rr = np.arange(len(rr_specs))
     ax2_rr.axvline(1.0, color=OI_SLATE, ls="--", lw=0.9, zorder=1)
@@ -912,18 +914,26 @@ def main() -> None:
         default=Path(__file__).resolve().parents[3],
         help="Workspace repository root containing code/ and outputs/ (default: auto-detected from script location).",
     )
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=None,
+        help="Output directory for generated PDF figures and preview PNGs (default: <root>/outputs/publication/arxiv_gaia_dr4_audit).",
+    )
     args = parser.parse_args()
     root = args.root.resolve()
-    out_dir = root / "outputs/publication/arxiv_gaia_dr4_audit"
+    audit_dir = root / "outputs/publication/arxiv_gaia_dr4_audit"
+    out_dir = args.out_dir.resolve() if args.out_dir is not None else audit_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
     trackd = root / "code/wave6/trackD"
     cache = trackd / "cache"
     evid = root / "outputs/data_release/esa_bug_evidence"
     hgca_path = root / "code/wave8/track8A/cache/hgca_dr4_master.parquet"
 
     build_fig1_tperi(evid, out_dir)
-    build_fig2_bh1_and_phase_cdf(evid, out_dir)
+    build_fig2_bh1_and_phase_cdf(evid, out_dir, audit_dir=audit_dir)
     build_fig3_defects(trackd, cache, out_dir)
-    build_fig4_scales(trackd, cache, out_dir)
+    build_fig4_scales(trackd, cache, out_dir, audit_dir=audit_dir)
     build_fig5_ecliptic_and_hgca(cache, hgca_path, out_dir)
     print("ALL 5 ApJS VECTOR PDF FIGURES GENERATED!")
 

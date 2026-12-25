@@ -1,4 +1,4 @@
-\pdfoutput=1
+\ifx\XeTeXrevision\undefined\pdfoutput=1\fi
 \documentclass[twocolumn]{aastex631}
 
 \usepackage[T1]{fontenc}
@@ -13,7 +13,7 @@
 
 \title{Rapid Eclipse-Depth Evolution in the \textit{Gaia} DR4 Hierarchical Triple TIC~134100174 and a Candidate Wide Fourth Companion}
 
-\author[0009-0007-9272-9577]{River Baig}
+\author[0009-0007-9272-9577]{River Tamoor Baig}
 \affiliation{Independent Researcher}
 \email{hi@rtk.dev}
 
@@ -104,14 +104,15 @@ The fit achieves $\chi^2=772.4$ over $N=860$ points (Sector~9 RMS $0.233\,\mathr
 A descriptive linear fit across 2019--2023 gives $d|90^\circ-i_{\rm in}|/dt=+0.442^\circ\,\mathrm{yr}^{-1}$ if $i_{\rm in}$ crossed $90^\circ$ before 2019 March (or $+0.468^\circ\,\mathrm{yr}^{-1}$ if just after; independent smooth-quadrature fits place $b_9\approx0$ and shift the descriptive slope to $\sim0.456^\circ\,\mathrm{yr}^{-1}$, showing that systematic estimator and orbital-scale uncertainties of $\sim0.02^\circ\,\mathrm{yr}^{-1}$ dominate over formal fixed-model scatter). Discarding Sector~36 completely and fitting only \textit{TESS}-SPOC Sectors~9 and 63 yields identical slopes ($+0.442^\circ$ and $+0.468^\circ\,\mathrm{yr}^{-1}$).
 
 \begin{deluxetable*}{lcccccc}
+\tabletypesize{\scriptsize}
 \tablecaption{Nine-Sector \textit{TESS} Eclipse Measurements and Conditional Post-Detrending Sensitivities for TIC~134100174 \label{tab:tess_epochs}}
 \tablehead{
-\colhead{Sector (Author, Cadence)} & \colhead{UTC Date} & \colhead{Event ($\mathrm{BTJD}$)} & \colhead{Depth (ppt)} & \colhead{$T_{14}$ (h)} & \colhead{Fitted $b$ ($R_\odot$) / $|90^\circ-i|$} & \colhead{Cond.\ 95\% Sens.\ ($3.5 / 7.0\,\mathrm{h}$)}
+\colhead{Sector (Src, Cad.)} & \colhead{UTC Date} & \colhead{Event ($\mathrm{BTJD}$)} & \colhead{Depth (ppt)} & \colhead{$T_{14}$ (h)} & \colhead{$b$ ($R_\odot$) / $|90^\circ{-}i|$} & \colhead{95\% Sens.\ ($3.5 / 7.0\,\mathrm{h}$)}
 }
 \startdata
 Sec~9 (SPOC, 1800\,s) & 2019 Mar 17 & Pri ($1559.51227$) & $451.1$ & $10.78$ & $0.063$ / $0.052^\circ$ & \nodata \\
 Sec~10 (SPOC, 1800\,s) & 2019 Apr 08 & Sec (gap $[1581.76,1584.74]$) & \nodata & \nodata & (see Sec.~\ref{sec:sec10}) & pre-gap flat \\
-Sec~36 (TESSCut, 600\,s) & 2021 Mar 13 & Pri ($2287.28720$) & $140.2$\tablenotemark{a} & $8.88$ & $1.018$ / $0.845^\circ$ & ($\Delta\chi^2=+1{,}491$ vs.\ $b_{36}=b_9$) \\
+Sec~36 (TESSCut, 600\,s) & 2021 Mar 13 & Pri ($2287.28720$) & $140.2$\tablenotemark{a} & $8.88$ & $1.018$ / $0.845^\circ$ & ($\Delta\chi^2=+1{,}491$) \\
 Sec~63 (SPOC, 200\,s) & 2023 Mar 11 & Pri ($3014.91$) & Nondet. & \nodata & model $b=2.22$ & $2.84 / 2.95\,\mathrm{ppt}$ ($41/41$) \\
 Sec~63 (SPOC, 200\,s) & 2023 Apr 02 & Sec ($3037.06027$) & $9.2$ & $3.38$ & $1.622$ / $1.840^\circ$ & \nodata \\
 \hline
@@ -177,7 +178,7 @@ Half an inner cycle after the Sector~9 primary, Sector~10 shows flat pre-gap pho
 \begin{itemize}
     \item \textit{Conditioned, 2023-anchored} (with empirical Sector~9$\to$36 period correction): $\mathrm{BTJD}\,1581.976$ (ingress $1581.811$), concealed inside the downlink gap.
     \item \textit{Conditioned, direct \textit{N}-body timing} (unshifted J2017.5 \textit{Gaia} ephemeris): $\mathrm{BTJD}\,1581.551$, falling $5.1\,\mathrm{h}$ before gap onset.
-    \item \textit{Conditioned, 2019-primary-anchored}: $\mathrm{BTJD}\,1581.253$ (with $\pm0.52\,\mathrm{d}$ uncertainty propagated from \textit{Gaia}'s $\pm14.7^\circ$ $\omega_{\rm in}$ error).
+    \item \textit{Conditioned, 2019-primary anchored}: $\mathrm{BTJD}\,1581.253$ (with $\pm0.52\,\mathrm{d}$ uncertainty propagated from \textit{Gaia}'s $\pm14.7^\circ$ $\omega_{\rm in}$ error).
 \end{itemize}
 Because the anchor choice shifts the predicted midpoint by $0.723\,\mathrm{d}$, the 2023-anchored solution demonstrates that gap concealment is dynamically feasible, but the alternative constructions prevent claiming a unique gap explanation or excluding the retrograde geometry from Sector~10 alone.
 
@@ -186,14 +187,14 @@ Because the anchor choice shifts the predicted midpoint by $0.723\,\mathrm{d}$, 
 
 TIC~134100174 is a rare bright ($G=9.685$, $123.7\,\mathrm{pc}$) hierarchical triple---and candidate $(2+1)+1$ quadruple---in which \textit{Gaia} DR4 directly delivers the 3D astrometric+spectroscopic compact triple ($40.4\,\mathrm{d}\subset847\,\mathrm{d}$, J2017.5 $i_{\rm mut}=44.42^\circ$) while \textit{TESS} captures the inner binary evolving from near-central ($45.1\%$) eclipses to nondetection within five years. Its candidate wide M4.5V--M5V companion at $7{,}210\,\mathrm{AU}$ echoes the high outer multiplicity of close spectroscopic binaries \citep{Tokovinin2018}.
 
-Four focused follow-up steps will resolve all remaining caveats: (1)~\textit{registered difference-image PRF modeling} of the \textit{TESS} pixel files to establish absolute localization and exclude unresolved blends; (2)~\textit{unified photodynamical MCMC} jointly inverting the $119$ \textit{Gaia} AL transits, $24$ RVS epochs, and three \textit{TESS} eclipses to collapse $\sigma(\omega_{\rm in})$ below $1^\circ$, lock the Sector~10 timing, and predict eclipse re-emergence; (3)~2--4 high-resolution southern spectra ($R\gtrsim40{,}000$, e.g., CHIRON/FEROS/HARPS) across the $847\,\mathrm{d}$ cycle to resolve \textit{Gaia}'s \texttt{is\_reordered} blending scatter and measure $[\mathrm{Fe/H}]$; and (4)~a red spectrum of the candidate fourth star ($G=17.54$, expected $\gamma\approx-8.3\,\mathrm{km\,s}^{-1}$) to test physical binding, alongside archival southern survey checks (ASAS-3/KELT) for pre-2019 eclipse turn-on. Analysis code and receipts are archived with my \textit{Gaia} DR4 repository \citep[v1.3.1,][with TIC~134100174 scripts and tables staged for v1.4.0]{Baig2026}.
+Four focused follow-up steps will resolve all remaining caveats: (1)~\textit{registered difference-image PRF modeling} of the \textit{TESS} pixel files to establish absolute localization and exclude unresolved blends; (2)~\textit{unified photodynamical MCMC} jointly inverting the $119$ \textit{Gaia} AL transits, $24$ RVS epochs, and three \textit{TESS} eclipses to collapse $\sigma(\omega_{\rm in})$ below $1^\circ$, lock the Sector~10 timing, and predict eclipse re-emergence; (3)~2--4 high-resolution southern spectra ($R\gtrsim40{,}000$, e.g., CHIRON/FEROS/HARPS) across the $847\,\mathrm{d}$ cycle to resolve \textit{Gaia}'s \texttt{is\_reordered} blending scatter and measure $[\mathrm{Fe/H}]$; and (4)~a red spectrum of the candidate fourth star ($G=17.54$, expected $\gamma\approx-8.3\,\mathrm{km\,s}^{-1}$) to test physical binding, alongside archival southern survey checks (ASAS-3/KELT) for pre-2019 eclipse turn-on. Analysis code and receipts are archived with my \textit{Gaia} DR4 repository \citep[v1.4.0,][]{Baig2026}.
 
 \begin{acknowledgments}
 Supervised multi-agent workflows powered by Google Antigravity, an independent Codex review, and AI-assisted drafting supported data retrieval, orbital and \textit{N}-body analysis, independent red-team verification, and text editing; all scientific decisions and accountability are solely my own. This work uses public data from ESA \textit{Gaia}, NASA \textit{TESS} via MAST, and VizieR (CDS/CfA).
 \end{acknowledgments}
 
 \begin{thebibliography}{}
-\bibitem[Baig(2026)]{Baig2026} Baig, R. 2026, Gaia DR4 Dark Compact-Object Search, v1.3.1, Zenodo, doi:10.5281/zenodo.25511023 (Concept DOI:10.5281/zenodo.25403307; TIC~134100174 release staged for v1.4.0)
+\bibitem[Baig(2026)]{Baig2026} Baig, R.~T. 2026, Gaia DR4 Dark Compact-Object Search, Precessing Triple TIC 134100174, HIP 18880 \& G1970, EB Mass-Ratio Calibration \& 142-Table ESA Audit, v1.4.0, Zenodo, doi:10.5281/zenodo.25517120 (Concept DOI:10.5281/zenodo.25403307)
 \bibitem[Borkovits et al.(2015)]{Borkovits2015} Borkovits, T., Rappaport, S., Hajdu, T., \& Sztakovics, J. 2015, \mnras, 448, 946
 \bibitem[Borkovits et al.(2016)]{Borkovits2016} Borkovits, T., Hajdu, T., Sztakovics, J., et al. 2016, \mnras, 455, 4136
 \bibitem[Borkovits et al.(2022)]{Borkovits2022} Borkovits, T., Mitnyan, T., Rappaport, S.~A., et al. 2022, \mnras, 517, 2190

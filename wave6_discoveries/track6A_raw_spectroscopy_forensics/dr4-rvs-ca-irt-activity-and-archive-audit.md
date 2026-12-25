@@ -3,7 +3,7 @@ parent: gaia-dr4-5788346533133183744-compact-remnant-binary
 id: dr4-rvs-ca-irt-activity-and-archive-audit
 title: Official Gaia DR4 ap_emission (+56.6 sigma) & RVS Ca II IRT Activity Confirmation + Multi-Archive Audit
 kind: follow-up
-author: River Baig (@AlchemistChaos)
+author: River Tamoor Baig (@AlchemistChaos)
 date: 2026-12-19
 summary: Official ESA gaiadr4.ap_emission (+0.01982 +/- 0.00035 nm, +56.6 sigma) and high-SNR RVS twins (+0.0182 nm) confirm Ca II IRT activity matching P_rot = 3.67 d, while ESO/Gemini/CADC/Keck/MAST/HEASARC/XMM queries confirm zero archival spectra, AO, UV, or X-ray data.
 repo: https://github.com/AlchemistChaos/gaia-dr4-dark-companions/tree/v1.0.1

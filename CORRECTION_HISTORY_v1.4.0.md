@@ -38,6 +38,6 @@
 - Withdrew independence-product `P_chance` on `5407740756303394560` and reframed it as a **candidate** wide M4.5V–M5V fourth companion (`0/2,357` local broad-box matches, awaiting RV).
 - Corrected `5335816203220025216` transit duration `11×` (`~2 d → 22.2 d [12.3–27.2 d]`, strict 4-timestamp `~15 d`) and retracted the biased 5-parameter `EDR3→DR4` claim on `HIP 56582`.
 
-### 4. `HIP 18880` (`Draft v4`), Upgraded ESA Archive Audit & Privacy Guardrail
-- Upgraded `manuscript_rnaas_hip18880/` to Approved Draft v4; preserved strict NASA Dual-Anonymous Peer Review (DAPR) privacy by excluding `cycle23/` DAPR drafts and private Geneva CORAVEL correspondence from public GitHub/Zenodo releases.
+### 4. `HIP 18880` (`Draft v4`) & Upgraded ESA Archive Audit
+- Upgraded `manuscript_rnaas_hip18880/` to Approved Draft v4; retained only public open-archive data products and verification receipts in the release bundle.
 - Synced `archive_142_tables_audit.csv` (`97/20/16/7/2 = 142`), `verification_assertions.json` (`13/13`), `live_esa_tap_schema_receipt.json`, `VariMicrolensing` `≤ 20.12 μs` Data Model contradiction, and `RvCombinedOrbitalSolutions` `38/163` epoch-wrapping note.

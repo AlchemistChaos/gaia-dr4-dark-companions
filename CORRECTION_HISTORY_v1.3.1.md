@@ -1,7 +1,9 @@
 # Correction History: `v1.3.0` → `v1.3.1`
 
 **Release Date:** 2026-12-22  
-**Purpose:** Transparent, item-by-item scientific, mathematical, and software errata comparing the `v1.3.0` public release against `v1.3.1`. Every bug below was uncovered by internal adversarial audits (**Red-Team 8A-Rescue**, **Adversarial AAS RNAAS & NASA *Swift* SOC Referee**) and an independent read-only review (**Codex 6.3 Max Independent Scientific Review**). Earlier `v1.3.0` archives are preserved verbatim; this log documents what changed, why it changed, and which scientific conclusions survive versus narrow.
+**Purpose:** Transparent, item-by-item scientific, mathematical, and software errata comparing the `v1.3.0` public release against `v1.3.1`. Every bug below was uncovered by internal adversarial audits (**Red-Team 8A-Rescue**, **Adversarial AAS RNAAS Referee**) and an independent read-only review (**Codex 6.3 Max Independent Scientific Review**). Earlier `v1.3.0` archives are preserved verbatim; this log documents what changed, why it changed, and which scientific conclusions survive versus narrow.
+
+> **Historical Record Notice (`v1.5.2`):** The Neil Gehrels *Swift* Observatory ended science operations on 2026-10-23 and re-entered Earth's atmosphere on 2026-11-04. Any pre-re-entry space-UV observing notes from `v1.3.x` are superseded; current 2027 space-UV follow-up for `HIP 18880` targets *HST*/WFC3 UVIS1 `F225W` (Cycle 35 deadline 2027-04-01).
 
 ---
 
@@ -93,14 +95,14 @@
 
 ---
 
-## Part 5 — `HIP 18880` RNAAS Manuscript, *Swift* Package, & ESA Archive Audit Corrections
+## Part 5 — `HIP 18880` RNAAS Manuscript & ESA Archive Audit Corrections
 
-### 5.1 Caught by Adversarial AAS RNAAS & NASA *Swift* SOC Referee (plus Codex Findings A2–A7)
-1. **2MASS Photometry Fix (`K_s = 4.789 → 4.905`, `J = 5.448 → 5.571`):** Fixed hardcoded `K_s = 4.789` across `rt3b`/`rt3c`/`rt3d`/RNAAS/Swift (true official `AAA` 2MASS: `J = 5.571 ± 0.024, H = 5.058 ± 0.031, K_s = 4.905 ± 0.024`), updating `L_bol(K_s)` to `1,977–2,584 L☉` (`M_1 = 5.09–5.71 M☉`).
+### 5.1 Caught by Adversarial AAS RNAAS Referee (plus Codex Findings A2–A7)
+1. **2MASS Photometry Fix (`K_s = 4.789 → 4.905`, `J = 5.448 → 5.571`):** Fixed hardcoded `K_s = 4.789` across `rt3b`/`rt3c`/`rt3d`/RNAAS (true official `AAA` 2MASS: `J = 5.571 ± 0.024, H = 5.058 ± 0.031, K_s = 4.905 ± 0.024`), updating `L_bol(K_s)` to `1,977–2,584 L☉` (`M_1 = 5.09–5.71 M☉`).
 2. **Extinction/BC Disagreement, StarHorse Edge Bias, TESS, XP GSPC, & Twin Loophole (Codex Findings A4–A7):** Documented the `58%` `L_V` vs `L_Ks` disagreement at nominal `(5033 K, A_V = 1.79)`, StarHorse's `23–29'` southwest edge bias, TESS's unconfirmed `ν_max` (window-dependent centroid `2.89–4.85 μHz` vs MIST `4.85–5.31 μHz`), GSPC's `G > 10` catalog cutoff (`39/39` bright comparison giants absent — separating genuine `29/276` negative XP flux samples from unverified GSPC causation), and the `~0.8 mag` fainter young-dwarf twin offset + full luminous-dynamics refits (`Δχ² = 2.19` to `6.53`), withdrawing the `3.4–5.5σ` twin exclusions and adopting negative-control calibration on `HIP 97446` (`G8Ib+B6/9V`, `0%` SB2).
 3. **Continuous `Δχ² = 9` Floors, `K35` Harmonics, & CORAVEL Representation (Codex Findings A2–A3; Referee R4–R5):** Replaced coarse linear interpolation of `3σ` floors (`4.373 → 4.305` orig / `4.325` zero cross-block at `M_1 = 5.10`; `4.469` at `5.43`; `4.710` at `6.00`), fixed `K35` from harmonics `2, 3` (`p = 0.188`) to `3, 5` (`p = 0.704`), fixed stale `AL RMS 50.5 → 52.5 μas`, fixed `1985–1990 → 1985–1989`, removed hypothetical `1986.57 / 1987.43` dates as observed squares in Figure 1, and expanded 2027 RV predictions across CORAVEL branches (`−30` to `−55 km/s`; projected separation `11–26 mas`).
 4. **LaTeX, Citations, & Figure Compliance (Referee R2, R3, R7–R14):** Fixed invalid math-mode `\mathrm{m\AA}` → `\text{m\AA}`, corrected `DR4 DIB 8621 Å` → **`DR3` `gaiadr3.astrophysical_parameters`**, replaced `figure*` with single-column `figure`, added Gaia DR3/DR4 & Dotter (2016) citations, fixed Figure 1 label collisions & undefined `*` footnote.
-5. **NASA *Swift* Technical & Safety Fixes (Referee S1–S9 & Codex Section 4):** Fixed `2–3.5×` underestimate of `HIP 18871` `UVM2` rate (`5,500–11,700 ct/s` nominal; `31,000 ct/s` at `E(B−V)=0.05`), explicitly banned `UVW1`/`UVW2`, fixed XRT PC optical-loading claim for reddened `G8II` (requiring Grade 0 `> 0.5–1.0 keV`), corrected Cycle 23 `472003196296355712` magnitude (`G = 12.1 → 12.64`), corrected the `8.50'` detector-corner offset geometry (`17'` square corner radius = `12.02'`), flagged hardcoded bandpass ratios (`3.10 / 3.42`) and omitted primary UV flux (`18.18 + 18.84 → 17.71 mag`) in `verify_swift_uvot_safety_and_snr.py`, and deferred operational clearance to the mission team.
+5. **Space-UV Bandpass & Geometry Audit Corrections (Superseded in `v1.5.2`):** Verified exact photon-weighted bandpass integration (`SVO` `225 nm` curve), primary-flux summation, and detector-edge geometry for nearby B3V neighbor `HIP 18871` (`114"` separation). Because *Swift* ended science operations on 2026-10-23 and re-entered on 2026-11-04, all future space-UV follow-up guidance was superseded in `v1.5.2` by *HST*/WFC3 UVIS1 `F225W` (Cycle 35 deadline 2027-04-01, roll-selected to keep `HIP 18871` off-chip).
 
 ### 5.2 ESA DR4 Archive Audit Improvements (Codex Findings E1–E3)
 1. **Exact Microlensing Time-Origin Identity (E1):** Verified across all `1,360 / 1,360` rows of `vari_microlensing` that `t_{0,parallax} − t_{max,Paczynski0} = 5197.500000 d` (maximum residual `2.33 × 10⁻¹⁰ d ≈ 20 μs`), replacing the noisier level-1 vs level-2 comparison.
