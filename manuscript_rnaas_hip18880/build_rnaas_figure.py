@@ -19,6 +19,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy.optimize import brentq
 
 ROOT = Path(__file__).resolve().parents[3]
 RT8A = ROOT / "code/wave8/redteam_8A"
@@ -120,20 +121,32 @@ ax.legend(loc="lower center", ncol=2, columnspacing=0.65, handlelength=1.15, han
           borderpad=0.22, labelspacing=0.18, framealpha=0.95, fontsize=6.7)
 
 # =========================================================================
-# (b) Conditional Dark Mass Floors (Zero-Cross)
+# (b) Conditional Dark Mass Floors (Zero-Cross; incl. GSP-Spec 2026 M1=2.48)
 # =========================================================================
 ax = axes[0, 1]
 profs = rt7["A2_continuous_floors_and_k35"]["profile_curves_zero_cross"]
-p_cols = {"2.50": "#94a3b8", "3.50": "#64748b", "4.50": "#3b82f6", "5.10": "#0d9488", "5.43": "#ea580c", "6.00": "#b91c1c"}
-for m1k in ["2.50", "3.50", "4.50", "5.10", "5.43", "6.00"]:
+p51 = profs["5.10"]
+xs51 = np.array(sorted(float(k) for k in p51["grid"].keys()))
+ys51 = np.array([p51["grid"][f"{x:.2f}"]["dchi2"] for x in xs51])
+
+def _scale_m2(m2_old: float, m1_old: float, m1_new: float) -> float:
+    f = m2_old / (m1_old + m2_old) ** (2.0 / 3.0)
+    return float(brentq(lambda m2: m2 / (m1_new + m2) ** (2.0 / 3.0) - f, 0.01, 50.0))
+
+xs_248 = np.array([_scale_m2(x, 5.10, 2.476) for x in xs51])
+fl_248 = _scale_m2(float(p51["floor_3s"]), 5.10, 2.476)
+ax.plot(xs_248, ys51, color="#94a3b8", lw=0.90, ls="--", label=f"M₁=2.48 ({fl_248:.2f})")
+
+p_cols = {"3.50": "#64748b", "4.50": "#3b82f6", "5.10": "#0d9488", "5.43": "#ea580c", "6.00": "#b91c1c"}
+for m1k in ["3.50", "4.50", "5.10", "5.43", "6.00"]:
     prof = profs[m1k]
     xs = np.array(sorted(float(k) for k in prof["grid"].keys()))
     ys = np.array([prof["grid"][f"{x:.2f}"]["dchi2"] for x in xs])
     lw = 1.45 if m1k in ["5.10", "5.43", "6.00"] else 0.85
     ls = "-" if m1k in ["5.10", "5.43", "6.00"] else "--"
-    m1_lbl = {"2.50": "2.5", "3.50": "3.5", "4.50": "4.5", "5.10": "5.1", "5.43": "5.43", "6.00": "6.0"}[m1k]
+    m1_lbl = {"3.50": "3.5", "4.50": "4.5", "5.10": "5.1", "5.43": "5.43", "6.00": "6.0"}[m1k]
     suffix = " [MIST]" if m1k == "5.43" else ""
-    tag = f"M₁={m1_lbl} (≥{prof['floor_3s']:.2f}){suffix}"
+    tag = f"M₁={m1_lbl} ({prof['floor_3s']:.2f}){suffix}"
     ax.plot(xs, ys, color=p_cols[m1k], lw=lw, ls=ls, label=tag)
 ax.axhline(4.0, color="#334155", lw=0.75, ls="--")
 ax.axhline(9.0, color="#b91c1c", lw=0.85, ls="--")
@@ -232,7 +245,8 @@ ax.plot(sc_T, sc_logL, color="#a16207", lw=2.2, zorder=8, label="V/Ks (Av 1.23�
 rect = plt.Rectangle((5033, 3.298), 5372 - 5033, 3.412 - 3.298, facecolor="#facc15", alpha=0.34, edgecolor="#a16207", lw=0.95, zorder=6,
                      label="M₁ ≈ 5.35–5.71")
 ax.add_patch(rect)
-ax.scatter([5033], [np.log10(1988)], s=52, marker="*", color="black", zorder=9, label="5033K (1988 L☉)")
+ax.scatter([5016], [np.log10(2105.7)], s=36, marker="^", color="#06b6d4", edgecolor="black", lw=0.45, zorder=10, label="GSP26 (2106 L☉)")
+ax.scatter([5033], [np.log10(1988)], s=50, marker="*", color="black", zorder=9, label="5033K (1988 L☉)")
 ax.scatter([5372], [np.log10(2582)], s=26, marker="D", color="#1e293b", zorder=9, label="5372K (2582 L☉)")
 ax.scatter([4549], [3.281], s=36, marker="X", color="#dc2626", zorder=9, label="DR4 ap_xp (1.71)")
 ax.scatter([4999], [3.172], s=28, marker="s", color="#f97316", edgecolor="black", lw=0.4, zorder=9, label="DR4 FLAME_SPEC")
@@ -240,7 +254,7 @@ ax.set_xlim(6200, 3600)
 ax.set_ylim(1.25, 4.18)
 ax.set_xlabel("Effective Temperature Teff (K)")
 ax.set_ylabel("log₁₀(L / L☉)")
-ax.set_title("(d) MIST v1.2 HRD & DR4 XP Ringing")
+ax.set_title("(d) MIST v1.2 HRD & GSP-Spec 2026")
 ax.legend(loc="lower left", framealpha=0.95, ncol=2, columnspacing=0.45, handlelength=1.10,
           handletextpad=0.28, borderpad=0.20, labelspacing=0.15, fontsize=6.7)
 
@@ -253,11 +267,18 @@ plt.close(fig)
 # Strict raw PDF /F* Tf audit across every character run
 raw = pdf_p.read_bytes()
 tfs = []
-for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", raw, re.S):
-    try:
-        dec = zlib.decompress(m.group(1)).decode("latin1")
-    except Exception:
-        dec = m.group(1).decode("latin1", errors="ignore")
+for m in re.finditer(rb"stream\r?\n(.*?)endstream", raw, re.S):
+    blob = m.group(1)
+    dec = None
+    for suf in (b"\r\n", b"\n", b""):
+        cand = blob[:-len(suf)] if (suf and blob.endswith(suf)) else blob
+        try:
+            dec = zlib.decompress(cand).decode("latin1")
+            break
+        except Exception:
+            continue
+    if dec is None:
+        dec = blob.decode("latin1", errors="ignore")
     for mm in re.finditer(r"/F\d+\s+([\d.]+)\s+Tf", dec):
         tfs.append(float(mm.group(1)))
 uniq = sorted(set(round(x, 3) for x in tfs))

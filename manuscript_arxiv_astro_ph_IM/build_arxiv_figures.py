@@ -16,6 +16,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.patheffects as pe
 from matplotlib.lines import Line2D
 
 JD_J2010_0 = 2455197.5
@@ -411,7 +412,7 @@ def build_fig3_defects(trackd: Path, cache: Path, out_dir: Path) -> None:
     emp2 = json.loads((trackd / "empirical_verification_part2.json").read_text())
     esa2 = json.loads((trackd / "esa_tap_bright_and_rpo.json").read_text())
 
-    fig, axes = plt.subplots(2, 2, figsize=(7.0, 5.65))
+    fig, axes = plt.subplots(2, 2, figsize=(7.0, 5.15))
 
     # (a) ApEmission — Point-and-whisker on log y-axis (NO fictitious zero baseline!)
     ax = axes[0, 0]
@@ -449,15 +450,16 @@ def build_fig3_defects(trackd: Path, cache: Path, out_dir: Path) -> None:
     ]
     ax.legend(handles=leg_a, loc="lower right", fontsize=6.6, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.96)
 
-    # (b) ResolvedPairOrbit — Okabe-Ito boxplots
+    # (b) ResolvedPairOrbit — Okabe-Ito boxplots with median labels beside median bars
     ax = axes[0, 1]
     rpo_pairs = esa2["resolved_pair_orbit_dr4_proof"]["pairs"]
     assert len(rpo_pairs) == 21
     orig_order = ["J2017.5_2457936.875", "J2016.0_2457388.5", "J2010.0_2455197.5", "J2000.0_2451544.5"]
     orig_labels = ["J2017.5\n2457936.875", "2016 Jan 1.0\n2457388.5", "XML J2010.0\n2455197.5", "2000 Jan 1.0\n2451544.5"]
     box_data = [[float(p["residuals_mas"][k]) for p in rpo_pairs] for k in orig_order]
+    positions = [0.85, 1.85, 2.85, 3.85]
     bp = ax.boxplot(
-        box_data, tick_labels=orig_labels, patch_artist=True, showfliers=True, widths=0.5,
+        box_data, positions=positions, tick_labels=orig_labels, patch_artist=True, showfliers=True, widths=0.30,
         flierprops=dict(markersize=3.2, markeredgecolor=OI_DARK),
         whiskerprops=dict(color=OI_DARK, lw=0.8), capprops=dict(color=OI_DARK, lw=0.8),
     )
@@ -471,18 +473,21 @@ def build_fig3_defects(trackd: Path, cache: Path, out_dir: Path) -> None:
         med.set_color(OI_DARK)
         med.set_linewidth(1.5)
     ax.set_yscale("log")
-    ax.set_ylim(1.0, 8200.0)
-    ax.tick_params(axis="x", labelsize=6.8)
+    ax.set_xlim(0.46, 4.76)
+    ax.set_ylim(1.0, 3200.0)
+    ax.tick_params(axis="x", labelsize=6.6)
     ax.tick_params(axis="x", which="minor", bottom=False, top=False)
     ax.set_ylabel("Sky-Position Residual at J2017.5 (mas)")
     ax.set_title("(b) ResolvedPairOrbit Sky Residuals (21 Pairs)", fontsize=7.8, pad=4)
-    for i, vals in enumerate(box_data, 1):
+    for xpos, vals in zip(positions, box_data):
+        med_val = float(np.median(vals))
         ax.text(
-            i, np.max(vals) * 1.48, f"{np.median(vals):.2f}", ha="center", va="bottom", fontsize=6.9,
-            bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="#94a3b8", lw=0.5, alpha=0.95),
+            xpos + 0.19, med_val, f"med.\n{med_val:.2f}", ha="left", va="center", fontsize=6.1,
+            linespacing=1.05,
+            bbox=dict(boxstyle="round,pad=0.13", fc="white", ec="#94a3b8", lw=0.5, alpha=0.96), zorder=6,
         )
 
-    # (c) RvConstrainedSingleSystems — Clarified orange label!
+    # (c) RvConstrainedSingleSystems — Clarified J2010.0 label
     ax = axes[1, 0]
     rcs = pd.read_parquet(cache / "RvConstrainedSingleSystems.parquet")
     sub = rcs[["period", "t_periastron", "t0_rv"]].dropna()
@@ -497,7 +502,7 @@ def build_fig3_defects(trackd: Path, cache: Path, out_dir: Path) -> None:
                        label=f"J2017.5 periastron (med = {np.median(d_2017):.4f})", zorder=3)
     ax.hist(d_2010, bins=bins_p, histtype="stepfilled", facecolor=OI_VERM, alpha=0.18, edgecolor="none", zorder=4)
     c2, _, _ = ax.hist(d_2010, bins=bins_p, histtype="step", color=OI_VERM, lw=1.45, hatch="///",
-                       label=f"J2010 periastron, full-JD RV ref. ({np.median(d_2010):.4f})", zorder=5)
+                       label=f"J2010.0 periastron, full-JD RV ref. ({np.median(d_2010):.4f})", zorder=5)
     assert int(c1.sum()) == n_rcs and int(c2.sum()) == n_rcs
     ax.set_xlim(0.0, 0.5)
     ax.set_ylim(0, 285)
@@ -506,7 +511,7 @@ def build_fig3_defects(trackd: Path, cache: Path, out_dir: Path) -> None:
     ax.set_title("(c) RvConstrainedSingleSystems Phase Closure", fontsize=7.8, pad=4)
     ax.legend(fontsize=6.6, loc="upper right", frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.96)
 
-    # (d) VariMicrolensing — Accurate parallax-fit legend, line under markers, computed 2^-32 d bound, compact inset
+    # (d) VariMicrolensing — Darkened gray series, enlarged inset, computed 2^-32 d bound
     ax = axes[1, 1]
     df_ml = pd.read_parquet(cache / "vari_microlensing_all_1360.parquet").dropna(
         subset=["paczynski0_tmax", "paczynski2_tmax", "paczynski2_t0_parallax"]
@@ -522,13 +527,13 @@ def build_fig3_defects(trackd: Path, cache: Path, out_dir: Path) -> None:
     # Draw blue reference line UNDER the vermilion markers
     ax.plot(xg, xg + 5197.5, "-", color=OI_BLUE, lw=1.15, zorder=2, label="+5,197.5 d (level-0 offset)")
     ax.scatter(
-        df_ml["paczynski2_tmax"], df_ml["paczynski2_t0_parallax"], s=5.0, color="#94a3b8",
-        alpha=0.35, edgecolors="none", zorder=3, label="vs. paczynski2_tmax (parallax fit)",
+        df_ml["paczynski2_tmax"], df_ml["paczynski2_t0_parallax"], s=7.0, color="#475569",
+        alpha=0.58, edgecolors="none", zorder=3, label="vs. paczynski2_tmax (parallax fit)",
     )
     n_ml_str = f"{n_ml:,}".replace(",", "{,}")
     ax.scatter(
         df_ml["paczynski0_tmax"], df_ml["paczynski2_t0_parallax"], s=7.5, color=OI_VERM,
-        alpha=0.72, edgecolors="none", zorder=4, label=f"vs. paczynski0_tmax ($N = {n_ml_str}$)",
+        alpha=0.78, edgecolors="none", zorder=4, label=f"vs. paczynski0_tmax ($N = {n_ml_str}$)",
     )
     ax.set_xlim(1450, 4080)
     ax.set_ylim(500, 12700)
@@ -536,41 +541,40 @@ def build_fig3_defects(trackd: Path, cache: Path, out_dir: Path) -> None:
     ax.set_ylabel("paczynski2_t0_parallax (d)")
     ax.set_title("(d) VariMicrolensing +5,197.5 d Origin Shift", fontsize=7.8, pad=4)
     ax.legend(
-        fontsize=6.0, loc="upper left", ncol=1, frameon=True,
+        fontsize=6.1, loc="upper left", ncol=1, frameon=True,
         facecolor="white", edgecolor="#cbd5e1", framealpha=0.98,
-        borderpad=0.30, labelspacing=0.22, handlelength=1.6,
+        borderpad=0.30, labelspacing=0.22, handlelength=1.6, markerscale=1.2,
     )
 
-    # Compact zoomed inset with wide white clearance on all four sides
-    axins = ax.inset_axes([0.34, 0.335, 0.40, 0.17])
+    # Enlarged zoomed inset positioned in the central corridor with full clearance from both diagonal and scatter
+    axins = ax.inset_axes([0.45, 0.38, 0.42, 0.172])
+    axins.set_zorder(7)
     axins.set_facecolor("white")
     bins_us = np.linspace(-22.0, 22.0, 23)
-    icounts, _, _ = axins.hist(resid_us, bins=bins_us, color=OI_BLUE, alpha=0.80, edgecolor=OI_DARK, lw=0.45)
+    icounts, _, _ = axins.hist(resid_us, bins=bins_us, color=OI_BLUE, alpha=0.82, edgecolor=OI_DARK, lw=0.45)
     assert int(icounts.sum()) == n_ml
-    axins.axvline(-bound_us, color=OI_VERM, ls="--", lw=0.9)
-    axins.axvline(+bound_us, color=OI_VERM, ls="--", lw=0.9)
+    axins.axvline(-bound_us, color=OI_VERM, ls="--", lw=1.0)
+    axins.axvline(+bound_us, color=OI_VERM, ls="--", lw=1.0)
     axins.set_xlim(-24.5, 24.5)
     axins.set_xticks([-20, 0, 20])
-    axins.tick_params(labelsize=6.3, length=2.2, pad=1.2)
+    axins.tick_params(labelsize=6.7, length=2.2, pad=1.2)
     axins.minorticks_off()
     axins.grid(True, alpha=0.25)
     axins.set_xlabel(
         r"Resid. ($\mu$s; $\pm 2^{-32}\,$d)",
-        fontsize=6.4, labelpad=1.2,
-        bbox=dict(facecolor="white", edgecolor="none", pad=0.5),
+        fontsize=6.7, labelpad=1.2,
     )
-    axins.set_ylabel("Rows", fontsize=6.3, labelpad=1.2)
+    axins.set_ylabel("Rows", fontsize=6.7, labelpad=1.2)
     axins.set_title(
-        r"$q - u - 5197.5\,$d",
-        fontsize=6.4, pad=2.6,
-        bbox=dict(facecolor="white", edgecolor="none", pad=0.2),
+        r"$q - u - 5{,}197.5\,$d",
+        fontsize=6.9, pad=2.2,
     )
     for sp in axins.spines.values():
         sp.set_edgecolor("#475569")
-        sp.set_linewidth(0.7)
+        sp.set_linewidth(0.75)
 
     ax.annotate(
-        "", xy=(3440, 8637.5), xytext=(3390, 6820),
+        "", xy=(3580, 8777.5), xytext=(3660, 7480),
         arrowprops=dict(arrowstyle="->", color=OI_DARK, lw=0.9), zorder=6,
     )
 
@@ -599,30 +603,32 @@ def build_fig4_scales(trackd: Path, cache: Path, out_dir: Path, audit_dir: Path 
     aen_npos = int(br_map["astrometric_excess_noise"]["n_pos"])
     aen_ntot = int(br_map["astrometric_excess_noise"]["n"])
 
-    # Explicitly tag Bright (B) vs Thumbnail (Thumb.) and label preferred APs accurately
+    # Compact cohort tags [B] = Bright, [T] = Thumbnail; darkened text colors for gold & purple contrast
+    OI_ORANGE_TXT = "#9A5B00"
+    OI_PURPLE_TXT = "#8E3A6B"
     show_cols = [
-        ("ipd_gof_harmonic_amp (B)", br_map["ipd_gof_harmonic_amplitude"]["pw_med_ratio"], br_map["ipd_gof_harmonic_amplitude"]["pw_iqr"], OI_VERM, "D"),
-        ("ipd_gof_harmonic_amp (Thumb.)", all_map["ipd_gof_harmonic_amplitude"]["pw_med_ratio_dr4_over_dr3"], all_map["ipd_gof_harmonic_amplitude"]["pw_iqr_ratio"], OI_VERM, "D"),
-        ("ag (Thumb., pref. AP, n=1492)", all_map["ag"]["pw_med_ratio_dr4_over_dr3"], all_map["ag"]["pw_iqr_ratio"], OI_ORANGE, "s"),
-        ("astrometric_n_obs_al (Thumb.)", all_map["astrometric_n_obs_al"]["pw_med_ratio_dr4_over_dr3"], all_map["astrometric_n_obs_al"]["pw_iqr_ratio"], OI_BLUE, "o"),
-        ("ebpminrp (Thumb., pref. AP)", all_map["ebpminrp"]["pw_med_ratio_dr4_over_dr3"], all_map["ebpminrp"]["pw_iqr_ratio"], OI_ORANGE, "s"),
-        ("distance_gspphot (Thumb.)", all_map["distance_gspphot"]["pw_med_ratio_dr4_over_dr3"], all_map["distance_gspphot"]["pw_iqr_ratio"], OI_ORANGE, "s"),
-        ("phot_g_mean_flux_over_err (Thumb.)", all_map["phot_g_mean_flux_over_error"]["pw_med_ratio_dr4_over_dr3"], all_map["phot_g_mean_flux_over_error"]["pw_iqr_ratio"], OI_BLUE, "o"),
-        ("rv_amplitude_robust (B)", br_map["rv_amplitude_robust"]["pw_med_ratio"], br_map["rv_amplitude_robust"]["pw_iqr"], OI_GREEN, "^"),
-        ("rv_chisq_pvalue (B)", br_map["rv_chisq_pvalue"]["pw_med_ratio"], br_map["rv_chisq_pvalue"]["pw_iqr"], OI_GREEN, "^"),
-        ("ruwe (Thumb.)", all_map["ruwe"]["pw_med_ratio_dr4_over_dr3"], all_map["ruwe"]["pw_iqr_ratio"], OI_GREEN, "^"),
-        ("vbroad (B, n=355)", br_map["vbroad"]["pw_med_ratio"], br_map["vbroad"]["pw_iqr"], OI_GREEN, "^"),
-        ("mass_flame (B)", br_map["mass_flame"]["pw_med_ratio"], br_map["mass_flame"]["pw_iqr"], OI_GREEN, "^"),
-        ("radius_flame (B)", br_map["radius_flame"]["pw_med_ratio"], br_map["radius_flame"]["pw_iqr"], OI_GREEN, "^"),
-        ("parallax_error (Thumb.)", all_map["parallax_error"]["pw_med_ratio_dr4_over_dr3"], all_map["parallax_error"]["pw_iqr_ratio"], OI_BLUE, "o"),
-        ("radial_velocity_error (Thumb.)", all_map["radial_velocity_error"]["pw_med_ratio_dr4_over_dr3"], all_map["radial_velocity_error"]["pw_iqr_ratio"], OI_BLUE, "o"),
-        ("pmra_error (Thumb.)", all_map["pmra_error"]["pw_med_ratio_dr4_over_dr3"], all_map["pmra_error"]["pw_iqr_ratio"], OI_BLUE, "o"),
-        ("vbroad_error (B)", br_map["vbroad_error"]["pw_med_ratio"], br_map["vbroad_error"]["pw_iqr"], OI_PURPLE, "v"),
-        (f"astrom_excess_noise (B, n={aen_npos})", br_map["astrometric_excess_noise"]["pw_med_ratio"], br_map["astrometric_excess_noise"]["pw_iqr"], OI_PURPLE, "v"),
+        ("ipd_gof_harmonic_amp [B]", br_map["ipd_gof_harmonic_amplitude"]["pw_med_ratio"], br_map["ipd_gof_harmonic_amplitude"]["pw_iqr"], OI_VERM, OI_VERM, "D"),
+        ("ipd_gof_harmonic_amp [T]", all_map["ipd_gof_harmonic_amplitude"]["pw_med_ratio_dr4_over_dr3"], all_map["ipd_gof_harmonic_amplitude"]["pw_iqr_ratio"], OI_VERM, OI_VERM, "D"),
+        ("ag [T, pref. AP]", all_map["ag"]["pw_med_ratio_dr4_over_dr3"], all_map["ag"]["pw_iqr_ratio"], OI_ORANGE, OI_ORANGE_TXT, "s"),
+        ("astrometric_n_obs_al [T]", all_map["astrometric_n_obs_al"]["pw_med_ratio_dr4_over_dr3"], all_map["astrometric_n_obs_al"]["pw_iqr_ratio"], OI_BLUE, OI_BLUE, "o"),
+        ("ebpminrp [T, pref. AP]", all_map["ebpminrp"]["pw_med_ratio_dr4_over_dr3"], all_map["ebpminrp"]["pw_iqr_ratio"], OI_ORANGE, OI_ORANGE_TXT, "s"),
+        ("distance_gspphot [T]", all_map["distance_gspphot"]["pw_med_ratio_dr4_over_dr3"], all_map["distance_gspphot"]["pw_iqr_ratio"], OI_ORANGE, OI_ORANGE_TXT, "s"),
+        ("phot_g_flux_over_err [T]", all_map["phot_g_mean_flux_over_error"]["pw_med_ratio_dr4_over_dr3"], all_map["phot_g_mean_flux_over_error"]["pw_iqr_ratio"], OI_BLUE, OI_BLUE, "o"),
+        ("rv_amplitude_robust [B]", br_map["rv_amplitude_robust"]["pw_med_ratio"], br_map["rv_amplitude_robust"]["pw_iqr"], OI_GREEN, OI_GREEN, "^"),
+        ("rv_chisq_pvalue [B]", br_map["rv_chisq_pvalue"]["pw_med_ratio"], br_map["rv_chisq_pvalue"]["pw_iqr"], OI_GREEN, OI_GREEN, "^"),
+        ("ruwe [T]", all_map["ruwe"]["pw_med_ratio_dr4_over_dr3"], all_map["ruwe"]["pw_iqr_ratio"], OI_GREEN, OI_GREEN, "^"),
+        ("vbroad [B, n=355]", br_map["vbroad"]["pw_med_ratio"], br_map["vbroad"]["pw_iqr"], OI_GREEN, OI_GREEN, "^"),
+        ("mass_flame [B]", br_map["mass_flame"]["pw_med_ratio"], br_map["mass_flame"]["pw_iqr"], OI_GREEN, OI_GREEN, "^"),
+        ("radius_flame [B]", br_map["radius_flame"]["pw_med_ratio"], br_map["radius_flame"]["pw_iqr"], OI_GREEN, OI_GREEN, "^"),
+        ("parallax_error [T]", all_map["parallax_error"]["pw_med_ratio_dr4_over_dr3"], all_map["parallax_error"]["pw_iqr_ratio"], OI_BLUE, OI_BLUE, "o"),
+        ("radial_velocity_error [T]", all_map["radial_velocity_error"]["pw_med_ratio_dr4_over_dr3"], all_map["radial_velocity_error"]["pw_iqr_ratio"], OI_BLUE, OI_BLUE, "o"),
+        ("pmra_error [T]", all_map["pmra_error"]["pw_med_ratio_dr4_over_dr3"], all_map["pmra_error"]["pw_iqr_ratio"], OI_BLUE, OI_BLUE, "o"),
+        ("vbroad_error [B]", br_map["vbroad_error"]["pw_med_ratio"], br_map["vbroad_error"]["pw_iqr"], OI_PURPLE, OI_PURPLE_TXT, "v"),
+        (f"astrom_excess_noise [B, n={aen_npos}]", br_map["astrometric_excess_noise"]["pw_med_ratio"], br_map["astrometric_excess_noise"]["pw_iqr"], OI_PURPLE, OI_PURPLE_TXT, "v"),
     ]
 
-    fig = plt.figure(figsize=(7.0, 5.40))
-    gs_outer = fig.add_gridspec(1, 2, width_ratios=[1.22, 1.08], wspace=0.46)
+    fig = plt.figure(figsize=(7.0, 5.45))
+    gs_outer = fig.add_gridspec(1, 2, width_ratios=[1.24, 1.06], wspace=0.44)
     ax1 = fig.add_subplot(gs_outer[0, 0])
     gs_right = gs_outer[0, 1].subgridspec(2, 1, height_ratios=[2.15, 0.90], hspace=0.42)
     gs_b = gs_right[0, 0].subgridspec(2, 1, height_ratios=[1.05, 0.95], hspace=0.12)
@@ -634,42 +640,44 @@ def build_fig4_scales(trackd: Path, cache: Path, out_dir: Path, audit_dir: Path 
     ax1.axvline(1.0, color=OI_DARK, lw=0.85, ls="-", zorder=1)
     ax1.axvline(66.0 / 34.0, color=OI_BLUE, lw=0.85, ls=":", zorder=1)
     ax1.axvline((66.0 / 34.0) ** -1.5, color=OI_BLUE, lw=0.85, ls="-.", zorder=1)
-    ax1.text(66.0 / 34.0 * 0.85, 3.15, "1.94×", fontsize=6.5, color=OI_BLUE, rotation=90, va="center", ha="right")
+    ax1.text(66.0 / 34.0 * 0.88, 1.75, "1.94×", fontsize=6.2, color=OI_BLUE, rotation=90, va="center", ha="right")
     ax1.text((66.0 / 34.0) ** -1.5 * 0.78, 12.6, "0.37×", fontsize=6.5, color=OI_BLUE, rotation=90, va="center", ha="right")
 
-    for yi, (lbl, rat, iqr, col, mk) in zip(y, show_cols):
-        ax1.plot([iqr[0], iqr[1]], [yi, yi], color=col, lw=1.6, alpha=0.55, zorder=3)
+    for yi, (lbl, rat, iqr, col, txt_col, mk) in zip(y, show_cols):
+        ax1.plot([iqr[0], iqr[1]], [yi, yi], color=col, lw=1.6, alpha=0.60, zorder=3)
         ax1.scatter([rat], [yi], color=col, marker=mk, s=26, zorder=4, edgecolor=OI_DARK, lw=0.45)
-        if lbl in ("radial_velocity_error (Thumb.)", "pmra_error (Thumb.)", "vbroad_error (B)", f"astrom_excess_noise (B, n={aen_npos})"):
+        if lbl in ("radial_velocity_error [T]", "pmra_error [T]", "vbroad_error [B]", f"astrom_excess_noise [B, n={aen_npos}]"):
             x_txt = min(iqr[0], rat) * 0.78
             ha_txt = "right"
-        elif lbl in ("parallax_error (Thumb.)",):
+        elif lbl in ("parallax_error [T]",):
             x_txt = max(1.18, max(iqr[1], rat) * 1.25)
             ha_txt = "left"
         else:
             x_txt = max(iqr[1], rat) * 1.20
             ha_txt = "left"
         ax1.text(
-            x_txt, yi, f"{rat:.2f}×", va="center", ha=ha_txt, fontsize=6.6, color=col, fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.05", fc="white", ec="none", alpha=0.92), zorder=5,
+            x_txt, yi, f"{rat:.2f}×", va="center", ha=ha_txt, fontsize=6.7, color=txt_col, fontweight="bold",
+            path_effects=[pe.withStroke(linewidth=2.2, foreground="white")],
+            bbox=dict(boxstyle="round,pad=0.05", fc="white", ec="none", alpha=0.98), zorder=5,
         )
     ax1.set_xscale("log")
-    ax1.set_xlim(0.011, 145.0)
+    ax1.set_xlim(0.010, 420.0)
     ax1.set_yticks(y)
-    ax1.set_yticklabels([c[0] for c in show_cols], fontsize=6.5)
+    ax1.set_yticklabels([c[0] for c in show_cols], fontsize=7.0)
     ax1.tick_params(axis="y", which="minor", left=False, right=False)
     ax1.set_xlabel("Pairwise Median Ratio (DR4 / DR3) & IQR")
-    ax1.set_title("(a) Selected Paired Ratios ($n$ varies)", fontsize=7.8, pad=4)
+    ax1.set_title("(a) Paired Ratios ([B] Bright, [T] Thumb.)", fontsize=7.8, pad=4)
 
     handles = [
-        Line2D([0], [0], marker="D", color=OI_VERM, markeredgecolor=OI_DARK, markeredgewidth=0.4, lw=1.4, ms=4.0, label="DR3→DR4 IPD fix"),
-        Line2D([0], [0], marker="s", color=OI_ORANGE, markeredgecolor=OI_DARK, markeredgewidth=0.4, lw=1.4, ms=4.0, label="Preferred APs/dist."),
-        Line2D([0], [0], marker="o", color=OI_BLUE, markeredgecolor=OI_DARK, markeredgewidth=0.4, lw=1.4, ms=4.0, label="66/34-mo scaling"),
-        Line2D([0], [0], marker="^", color=OI_GREEN, markeredgecolor=OI_DARK, markeredgewidth=0.4, lw=1.4, ms=4.2, label="Scale-stable (~1×)"),
-        Line2D([0], [0], marker="v", color=OI_PURPLE, markeredgecolor=OI_DARK, markeredgewidth=0.4, lw=1.4, ms=4.2, label="Bright error drop"),
+        Line2D([0], [0], marker="D", color=OI_VERM, markeredgecolor=OI_DARK, markeredgewidth=0.4, lw=1.3, ms=3.8, label="IPD GoF fix"),
+        Line2D([0], [0], marker="s", color=OI_ORANGE, markeredgecolor=OI_DARK, markeredgewidth=0.4, lw=1.3, ms=3.8, label="Pref. APs/dist."),
+        Line2D([0], [0], marker="o", color=OI_BLUE, markeredgecolor=OI_DARK, markeredgewidth=0.4, lw=1.3, ms=3.8, label="66/34-mo scale"),
+        Line2D([0], [0], marker="^", color=OI_GREEN, markeredgecolor=OI_DARK, markeredgewidth=0.4, lw=1.3, ms=4.0, label="Scale-stable (~1×)"),
+        Line2D([0], [0], marker="v", color=OI_PURPLE, markeredgecolor=OI_DARK, markeredgewidth=0.4, lw=1.3, ms=4.0, label="Bright err. drop"),
     ]
-    ax1.legend(handles=handles, loc="lower right", bbox_to_anchor=(0.99, 0.015), fontsize=6.1,
-               frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.98)
+    ax1.legend(handles=handles, loc="lower right", bbox_to_anchor=(0.99, 0.012), fontsize=5.8,
+               frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.98,
+               borderpad=0.26, labelspacing=0.20, handlelength=1.1, handletextpad=0.4)
 
     # Explicit two-sided bin edges; [19.5, 21.0) centered at 20.25 (max G = 20.990)
     bins_spec = [
@@ -695,23 +703,26 @@ def build_fig4_scales(trackd: Path, cache: Path, out_dir: Path, audit_dir: Path 
         p3s.append(p3); lo3s.append(p3 - l3); hi3s.append(h3 - p3)
         rats.append(float(r.median())); q25s.append(float(r.quantile(0.25))); q75s.append(float(r.quantile(0.75)))
 
-    # Break connecting line cleanly across the G = 14.0 24-patch -> Thumbnail sampling seam!
+    # Break connecting line cleanly across the G = 14.0 24-window -> Thumbnail sampling seam
     ax2_top.axvline(13.0, color=OI_DARK, ls="-.", lw=0.95)
     ax2_top.axvline(14.0, color=OI_SLATE, ls=":", lw=0.95)
-    ax2_top.errorbar(gx[:5], p4s[:5], yerr=[lo4s[:5], hi4s[:5]], fmt="-s", color=OI_BLUE, ms=3.6, lw=1.3, capsize=2.0, label="DR4 > 0.15 (95% CI)")
+    ax2_top.errorbar(gx[:5], p4s[:5], yerr=[lo4s[:5], hi4s[:5]], fmt="-s", color=OI_BLUE, ms=3.6, lw=1.3, capsize=2.0, label="DR4 > 0.15")
     ax2_top.errorbar(gx[5:], p4s[5:], yerr=[lo4s[5:], hi4s[5:]], fmt="-s", color=OI_BLUE, ms=3.6, lw=1.3, capsize=2.0)
     ax2_top.errorbar(gx[:5], p3s[:5], yerr=[lo3s[:5], hi3s[:5]], fmt=":^", color=OI_SLATE, ms=3.2, lw=1.0, capsize=1.5, label="DR3 > 0.15")
     ax2_top.errorbar(gx[5:], p3s[5:], yerr=[lo3s[5:], hi3s[5:]], fmt=":^", color=OI_SLATE, ms=3.2, lw=1.0, capsize=1.5)
+    ax2_top.text(12.75, 73.0, "13", fontsize=6.5, color=OI_DARK, ha="right", va="top")
+    ax2_top.text(14.22, 73.0, "14", fontsize=6.5, color=OI_SLATE, ha="left", va="top")
     ax2_top.text(14.3, 6.5, "Thumbnail (G≥14)", fontsize=6.2, color=OI_SLATE, ha="left", va="bottom")
     ax2_top.text(
-        14.25, 31.0, f"[12.5,13): {p4s[3]:.1f}%\n[13,14): {p4s[4]:.1f}%",
-        fontsize=6.6, color=OI_DARK,
+        14.35, 31.0, f"[12.5,13): {p4s[3]:.1f}%\n[13,14): {p4s[4]:.1f}%",
+        fontsize=6.5, color=OI_DARK,
         bbox=dict(boxstyle="round,pad=0.20", fc="white", ec="#94a3b8", lw=0.65),
     )
-    ax2_top.set_ylim(-4, 76)
-    ax2_top.set_ylabel("RUWE-Sel. > 0.15 (%)")
+    ax2_top.set_ylim(-4, 77)
+    ax2_top.set_ylabel("IPD > 0.15 (%)")
     ax2_top.set_title("(b) $G$-Mag Profile (IPD Harmonic)", fontsize=7.8, pad=4)
-    ax2_top.legend(loc="upper right", fontsize=6.5, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.96)
+    ax2_top.legend(loc="upper right", fontsize=6.1, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.96,
+                   borderpad=0.25, labelspacing=0.20, handlelength=1.4)
     plt.setp(ax2_top.get_xticklabels(), visible=False)
 
     ax2_bot.axvline(13.0, color=OI_DARK, ls="-.", lw=0.95)
@@ -721,11 +732,14 @@ def build_fig4_scales(trackd: Path, cache: Path, out_dir: Path, audit_dir: Path 
     ax2_bot.fill_between(gx[5:], q25s[5:], q75s[5:], color=OI_VERM, alpha=0.18)
     ax2_bot.plot(gx[:5], rats[:5], "-o", color=OI_VERM, ms=3.6, lw=1.35, label="Median ratio")
     ax2_bot.plot(gx[5:], rats[5:], "-o", color=OI_VERM, ms=3.6, lw=1.35)
+    ax2_bot.text(12.75, 21.8, "13", fontsize=6.4, color=OI_DARK, ha="right", va="top")
+    ax2_bot.text(14.22, 12.6, "14", fontsize=6.4, color=OI_SLATE, ha="left", va="center")
     ax2_bot.set_xlim(7.8, 21.1)
     ax2_bot.set_ylim(0, 23.0)
     ax2_bot.set_xlabel(r"Gaia DR4 $G$ Magnitude (mag)")
     ax2_bot.set_ylabel("DR4 / DR3 Ratio")
-    ax2_bot.legend(loc="upper right", fontsize=6.5, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.96)
+    ax2_bot.legend(loc="upper right", fontsize=6.1, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.96,
+                   borderpad=0.25, labelspacing=0.20, handlelength=1.4)
 
     # Panel (c): Disjoint |G - 13.0| distance-band Risk Ratios (computed directly from b & t and asserted against pass5_receipts.json)
     read_dir = audit_dir if audit_dir is not None else out_dir
@@ -768,7 +782,7 @@ def build_fig4_scales(trackd: Path, cache: Path, out_dir: Path, audit_dir: Path 
     ax2_rr.set_ylabel(r"$|G-13|$ (mag)", fontsize=7.2, labelpad=2)
     ax2_rr.set_title("(c) Disjoint Bands Around $G = 13.0$", fontsize=7.6, pad=3)
 
-    fig.subplots_adjust(left=0.305, right=0.985, top=0.935, bottom=0.095)
+    fig.subplots_adjust(left=0.295, right=0.985, top=0.935, bottom=0.095)
     save_both(fig, out_dir, "fig4_dr3_dr4_scale_shifts")
 
 
@@ -822,11 +836,11 @@ def build_fig5_ecliptic_and_hgca(cache: Path, hgca_path: Path, out_dir: Path) ->
 
     ax1.axvline(45.0, color=OI_DARK, ls="-.", lw=0.95, zorder=2)
     ax1.errorbar(beta_centers, yb, yerr=[lob, hib], fmt="-o", color=OI_BLUE, ms=4.0, lw=1.35, capsize=2.0,
-                 label=f"Bright nom. 2D, G∈[7,13) (N={len(b):,})", zorder=4)
+                 label=f"24-window Bright, G∈[7,13) (N={len(b):,})", zorder=4)
     ax1.errorbar(beta_centers, yh, yerr=[loh, hih], fmt="--s", color=OI_VERM, ms=3.8, lw=1.25, capsize=1.8,
                  label=f"HGCA DR4-RUWE (N={len(hsub):,})", zorder=3)
     ax1.errorbar(beta_centers, yt, yerr=[lot, hit], fmt=":^", color=OI_GREEN, ms=3.8, lw=1.15, capsize=1.8,
-                 label=f"Trans. nom. 1D, G∈[13,14) (N={len(t):,})", zorder=3)
+                 label=f"24-window Trans., G∈[13,14) (N={len(t):,})", zorder=3)
 
     ax1.text(
         46.5, 43.0,
@@ -838,9 +852,9 @@ def build_fig5_ecliptic_and_hgca(cache: Path, hgca_path: Path, out_dir: Path) ->
     ax1.set_xticks([0, 15, 30, 45, 60, 75, 90])
     ax1.set_ylim(-3, 102)
     ax1.set_xlabel("Absolute Ecliptic Latitude |β| (deg)")
-    ax1.set_ylabel("RUWE-Selected Stars > 0.15 (%)")
+    ax1.set_ylabel("IPD > 0.15 (%)")
     ax1.set_title("(a) Ecliptic-Latitude Dependence (|β| = 45°)", fontsize=7.8, pad=4)
-    ax1.legend(loc="upper right", fontsize=6.4, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.97)
+    ax1.legend(loc="upper right", fontsize=6.2, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.97)
 
     # Panel (b): 4 DISTINCT horizontal offsets per G bin (ZERO error-bar overlap!), ylim(0, 104)!
     g_bins = [(7.0, 9.0, "[7,9)"), (9.0, 10.0, "[9,10)"), (10.0, 11.0, "[10,11)"), (11.0, 12.0, "[11,12)"), (12.0, 13.0, "[12,13)")]
@@ -878,11 +892,11 @@ def build_fig5_ecliptic_and_hgca(cache: Path, hgca_path: Path, out_dir: Path) ->
 
     idx = np.arange(len(g_bins), dtype=float)
     ax2.errorbar(idx - 0.18, y_bl, yerr=[lo_bl, hi_bl], fmt="-o", color=OI_BLUE, ms=4.0, lw=1.35, capsize=2.0,
-                 label="Bright 24-patch (|β|<45°)", zorder=4)
+                 label="24-window Bright (|β|<45°)", zorder=4)
     ax2.errorbar(idx - 0.06, y_hl, yerr=[lo_hl, hi_hl], fmt="--s", color=OI_VERM, ms=3.8, lw=1.25, capsize=2.0,
                  label="HGCA DR4-RUWE (|β|<45°)", zorder=4)
     ax2.errorbar(idx + 0.06, y_bh, yerr=[lo_bh, hi_bh], fmt="-^", color=OI_SKY, ms=3.8, lw=1.15, capsize=1.8,
-                 label="Bright 24-patch (|β|≥45°)", zorder=3)
+                 label="24-window Bright (|β|≥45°)", zorder=3)
     ax2.errorbar(idx + 0.18, y_hh, yerr=[lo_hh, hi_hh], fmt="--v", color=OI_PURPLE, ms=3.8, lw=1.15, capsize=1.8,
                  label="HGCA DR4-RUWE (|β|≥45°)", zorder=3)
 
@@ -892,8 +906,8 @@ def build_fig5_ecliptic_and_hgca(cache: Path, hgca_path: Path, out_dir: Path) ->
     ax2.tick_params(axis="x", which="minor", bottom=False, top=False)
     ax2.set_ylim(-3, 108)
     ax2.set_xlabel(r"Gaia DR4 $G$-Magnitude Bin (mag)")
-    ax2.set_ylabel("RUWE-Selected Stars > 0.15 (%)")
-    ax2.set_title(f"(b) $G$-Matched Bright vs. HGCA (N = {len(hsub):,})", fontsize=7.8, pad=4)
+    ax2.set_ylabel("IPD > 0.15 (%)")
+    ax2.set_title(rf"(b) Bright and HGCA by $G$ Bin ($N_{{\mathrm{{HGCA}}}}$ = {len(hsub):,})", fontsize=7.8, pad=4)
     ax2.legend(loc="upper left", ncol=1, fontsize=6.4, frameon=True, facecolor="white", edgecolor="#cbd5e1", framealpha=0.97)
     ax2.text(
         0.975, 0.365,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""100% Offline, Fail-Closed Verification Suite for the Gaia DR4 Publication Data Release (v1.5.2).
+"""100% Offline, Fail-Closed Verification Suite for the Gaia DR4 Publication Data Release (v1.6.0).
 
 Every verification stage is strictly FAIL-CLOSED (with explicit runtime checks, zero assert
 statements, so behavior is identical under python3 -O). Any missing manifest, unlisted file,
@@ -126,16 +126,16 @@ ARXIV_17_FIGURE_INPUTS = (
 )
 
 ARXIV_SHA256_EXACT = {
-    "manuscript_arxiv_astro_ph_IM/main.tex": "796deedd37218236cbc24d8363b857d7ad28ca6642bcd1343fbdb8053a7524e6",
-    "manuscript_arxiv_astro_ph_IM/ARXIV_SUBMISSION_METADATA.txt": "3ca3a4ec5520847dbcfaa63e72f058b3e4217150068300d696f4aaa691fcb9eb",
-    "manuscript_arxiv_astro_ph_IM/Gaia_DR4_Archive_Audit_Preview.pdf": "9e9c15e76e085b3e24bd9589116af74801d962518ce048608b9ba3151f5a4e8f",
-    "manuscript_arxiv_astro_ph_IM/arxiv_gaia_dr4_audit_submit.tar.gz": "f24e58fa996c35754672d80ffd675c69b5fbab029558882a6235c557c6e292e4",
-    "manuscript_arxiv_astro_ph_IM/build_arxiv_figures.py": "2434743ed80d15765905fbb34cafe0466919ab2d94f16227c550675b6dcc6465",
-    "manuscript_arxiv_astro_ph_IM/fig1_tperi_proof.pdf": "d1f7e0d4f3c62cfeaa7a0ce7f05eea7060775a7966fbf802aa7ca71b69a5bb87",
-    "manuscript_arxiv_astro_ph_IM/fig2_bh1_and_phase_cdf.pdf": "5ff6f0c50abe4d83c5220e22845e4e704e73352de43b1c16d139dd97ca6b4b9c",
-    "manuscript_arxiv_astro_ph_IM/fig3_archive_defects_overview.pdf": "40732f6adaa7f59f02b8aff3801241f77cd0b4f68ae74aeaa72abbb9b43ab289",
-    "manuscript_arxiv_astro_ph_IM/fig4_dr3_dr4_scale_shifts.pdf": "4eb8828f8becbc8e00c9f27f177468f4d2fa20d8abc31be01e08e0798452bd33",
-    "manuscript_arxiv_astro_ph_IM/fig5_g13_ecliptic_and_hgca.pdf": "448665c7315c36a04d2b7baf29f36d924febfdeda618f408f6931d9e0c70f2e0",
+    "manuscript_arxiv_astro_ph_IM/main.tex": "1a75b4dd064d2b25f0c2754164ce7422a9f3068799e693c004995b592bb5fcac",
+    "manuscript_arxiv_astro_ph_IM/ARXIV_SUBMISSION_METADATA.txt": "b456e211ee6fa8055d09088b5ab69619be1d5ba29b803fcd0f01b75e36ca63e9",
+    "manuscript_arxiv_astro_ph_IM/Gaia_DR4_Archive_Audit_Preview.pdf": "99c849e9f0724034573417e6f7557740ef9b64b8b94d4096f1f009ab1d5794a7",
+    "manuscript_arxiv_astro_ph_IM/arxiv_gaia_dr4_audit_submit.tar.gz": "f5961460643c1dfb85c71fc34a0dae913296a7fa90ad81fd135983ed3b2f67f2",
+    "manuscript_arxiv_astro_ph_IM/build_arxiv_figures.py": "1f432b8c36c3e780bd74fd95e4b5421510b6d14ce0247c26881c2f7abe9ff6f9",
+    "manuscript_arxiv_astro_ph_IM/fig1_tperi_proof.pdf": "a5ead16e639cfc5fb668471f7ca55c2ec492bcd562b7684df004d797bcf146b0",
+    "manuscript_arxiv_astro_ph_IM/fig2_bh1_and_phase_cdf.pdf": "fab7de5611a368a403bbf51fd3b519059f010fea4f1bd1a045b13bae5a1c5d05",
+    "manuscript_arxiv_astro_ph_IM/fig3_archive_defects_overview.pdf": "ec81960a53af6f23bf3b77d349e49cdfbefc23fadc3277b22d0c9e32ba370fd5",
+    "manuscript_arxiv_astro_ph_IM/fig4_dr3_dr4_scale_shifts.pdf": "bd2678865b5966bbb42893ca7d0f97975f3d04228bb6f3735057a94b01e90d11",
+    "manuscript_arxiv_astro_ph_IM/fig5_g13_ecliptic_and_hgca.pdf": "a2d56efa5a38a7ae5d82ccd20b3c86874dc95f7eb4f4d496f6954e525812ea7c",
     "manuscript_arxiv_astro_ph_IM/dr4_metadata_rules.json": "86cf555ac32a64b97f9fc82e60c1cf0851dc53dad7f1f74e9aa991b01db9b432",
     "manuscript_arxiv_astro_ph_IM/dr4_metadata_rules.schema.json": "f4d48bd3b0c3cd61a96293d2564071fb976b6d93e331416f4c529d40138f7403",
     "manuscript_arxiv_astro_ph_IM/dr4_client_sanitize.py": "ab65330efc9ed0731ee121c50db4ec7dc997773e1ae5395bbe5c54c37821b2f3",
@@ -153,16 +153,20 @@ EB_SHA256_EXACT = {
 }
 
 HIP11526_RNAAS_SHA256_EXACT = {
-    "manuscript_rnaas_hip11526/main.tex": "e99ae98d9b65bfe1cd75ea363ab32dd9077767a614664ea2da5302d2861f9a56",
-    "manuscript_rnaas_hip11526/fig1_hip11526_rnaas.pdf": "4a5211480d4d2c49d949e3814c48fea5276393f3d895f3bf35104c0d0ce655cd",
-    "manuscript_rnaas_hip11526/rnaas_hip11526_submit.tar.gz": "f3bf8bc85e9d195c9d413ace08a821f63409d5550c92b732388eb2969da793d8",
+    "manuscript_rnaas_hip11526/main.tex": "061c94b3e8e5b54dd438bb84fd4aeb54212258e97a108c7b2d8268c08b7a3977",
+    "manuscript_rnaas_hip11526/build_rnaas_figure.py": "21387357b7b111211eeb77374bc400b9e08606721d6a3fd21f9bad3f49bbcace",
+    "manuscript_rnaas_hip11526/fig1_hip11526_rnaas.pdf": "3abd27df2abc56c803aa3e62e35cbac0a6e5e9b59446c4c44ef5aa7a07c93757",
+    "manuscript_rnaas_hip11526/HIP11526_TianXin_RNAAS_Preview.pdf": "93d093feb832600fe296b4e18d944dd9c594308d901a6206bf844e616a908397",
+    "manuscript_rnaas_hip11526/rnaas_hip11526_submit.tar.gz": "8d7c76ffa6bf536ee4814edb232ddc351780a191ddd4dbe8ec27e8a0ed09808c",
     "outputs/publication/hip11526_ao_package/HIP11526_2027_OBSERVING_BRIEF.md": "fcd8105d0c66b2e85e5565bc2dca862ef2b28c9116c8a55e8d0621b2427efe4c",
 }
 
 HIP18880_RNAAS_F225W_SHA256_EXACT = {
-    "manuscript_rnaas_hip18880/main.tex": "7da2f91229f5084844c9dc5d3ac8eea72676f54d05eb6bea795350eda7738e30",
-    "manuscript_rnaas_hip18880/fig1_hip18880_rnaas.pdf": "f5968017b49f1d917580363c966e629ec7502f2ded63bfda0d469f6f076e9695",
-    "manuscript_rnaas_hip18880/rnaas_hip18880_submit.tar.gz": "85d8650436fe7260d79fe3ec5fffba614bdbf4e6308848b0084a3a53cb9bb596",
+    "manuscript_rnaas_hip18880/main.tex": "34568653396dd7524f1c380d2012afd8184c54e7c24c1d04d28e647c278d2002",
+    "manuscript_rnaas_hip18880/build_rnaas_figure.py": "59c9f19bed36cba80a2cd99fac06ee04977e32638fef25a5b8ae2aefab80d8d3",
+    "manuscript_rnaas_hip18880/fig1_hip18880_rnaas.pdf": "46ddeac305b5731244edc879e77c28e697a3b810ea9efd298ae6b77cb36a60a8",
+    "manuscript_rnaas_hip18880/HIP18880_RNAAS_Preview.pdf": "757f1705f90344d5ec9324c787401ae382d8e87a2b4d065c24ec8c705ab3a977",
+    "manuscript_rnaas_hip18880/rnaas_hip18880_submit.tar.gz": "a97e90b162b803dd8a8fb13090ad226038c2bf2fc5bd191fb509567200a30dda",
     "code/wave8/redteam_8A/verify_hst_wfc3_f225w_contrast.py": "bd2605cf1cc20fddc496afe190ad336aa8c94a3d32ecc33a288bd255593e0785",
     "outputs/wave8/track8A_hip18880_wide_bh/hst_wfc3_f225w_contrast_verification.json": "38cb1500f59f4a28472e0e8c71af9c1b7d63f8aa495742240e74d97c0f2f41e5",
 }
@@ -174,14 +178,17 @@ TIC134100174_ARXIV_SHA256_EXACT = {
 }
 
 TIC34040424_OJAP_SHA256_EXACT = {
-    "manuscript_ojap_tic34040424/main.tex": "29c082e0befc9c78e422f901b09d9fe09a7f82f8be666888eaa42554571ab3cc",
-    "manuscript_ojap_tic34040424/ARXIV_OJAP_METADATA.txt": "6b1c42f2e28694efc29704b75cb9f5dc7c7805e26f6d026de183270c0888e4a2",
-    "manuscript_ojap_tic34040424/build_paper_figures.py": "d9a303a268e29459861e2239ecf0b623689cb20e2931fdcfb8065e54cfb01547",
-    "manuscript_ojap_tic34040424/fig1_tess_eclipses_and_tpf.pdf": "45e176f636c5e06af675508399c68ff84f3d91a12a99b283eaeded2cb93ae1d7",
-    "manuscript_ojap_tic34040424/fig2_photodyn_solution.pdf": "bd7bebd460d733c52e66b36a4ee551a87d64c2b9055f760a0ffbdcdf54278ef0",
-    "manuscript_ojap_tic34040424/fig3_survey_context.pdf": "26e83f750cd6cb6e04e4bcad24c9a07047a78ade7a92130a52fb0e54b22b78ae",
-    "manuscript_ojap_tic34040424/TIC34040424_OJAp_Preview.pdf": "0a005009ddca0d2d52c63da597a91c31e21aeef04dd2cded9186fe4a7fae1d3a",
-    "manuscript_ojap_tic34040424/paper_tic34040424_submit.tar.gz": "56b8eed8b700008ec8d9969c6995187d2cbb368669dd0cbf00734dea79b5b053",
+    "manuscript_ojap_tic34040424/main.tex": "bd606d6d4a828af94c5c218ffa38bd713c60be8c4d02ed1382159ac6be8eb559",
+    "manuscript_ojap_tic34040424/ARXIV_OJAP_METADATA.txt": "6a523ba8face600256a90a36c7e48edb059b9c99e781b609a13ea38f6d073cf2",
+    "manuscript_ojap_tic34040424/ARXIV_ABSTRACT_ONLY.txt": "fd388abb0331326225a1635650269abb5f13e2f318e21b96e8b39d31cbbd488c",
+    "manuscript_ojap_tic34040424/build_paper_figures.py": "19c1dc48edd826de6e7aba636dceae386088a13303cccc89a216261c0589d0f2",
+    "manuscript_ojap_tic34040424/fig1_tess_eclipses_and_tpf.pdf": "fb11cf2bacda09e058a2b7fcf98c5e812f06d21ec76275f2e9386d690add98c9",
+    "manuscript_ojap_tic34040424/fig2_imaging_cutouts_and_contrast.pdf": "d125ba867283d6bc5aebcc044cc37d4cbf54612dca1c89c72a0991addd7c5cc7",
+    "manuscript_ojap_tic34040424/fig3_harps_nirps_rv_and_spectra.pdf": "210b0948afab36ae5116080ee01a1b34478b9d8d259018b3d89398d83194cca3",
+    "manuscript_ojap_tic34040424/fig4_19yr_photodyn_and_turnoff.pdf": "571bff4fdb53c24e174c886517fa12a00b6bc8e7aa1458d94a6efa2008560546",
+    "manuscript_ojap_tic34040424/fig5_survey_context.pdf": "70fad1dc612f029624f06085d9a5ce2115ac0b5703a1888d04a7310f1954e768",
+    "manuscript_ojap_tic34040424/TIC34040424_OJAp_Preview.pdf": "c40500cd4aa1299e0f6c0b7e77e3f4cdffa0026722dbe7d75f4d89f139f4cac4",
+    "manuscript_ojap_tic34040424/paper_tic34040424_submit.tar.gz": "e452e7d012629738f3103b2b6a11db17d77b6471177281731adb3d027872c5e9",
     "code/wave10/tess_precessing_triples_survey/s6c_reconverge_rtol1e12.py": "f75ed8a5b7529c13e32fec136f448e055d72eeb313f0d6a22c52f271420ff937",
     "code/wave10/tess_precessing_triples_survey/tic34040424_package/s6c_photodyn_converged_rtol1e12.json": "4e9c5780fd0e2b42399f6b6ceee8fa489d7cab425a7e1d104da89335c014bdb2",
     "code/wave10/tess_precessing_triples_survey/tic34040424_package/tic34040424_photodyn_curves_rtol1e12.npz": "27c5e094c85e2a871dcdc094927c56f09280aa4ca9a1f7e7eff56588fd042042",
@@ -258,7 +265,7 @@ def enumerate_release_files(base: Path) -> tuple[set[str], list[str]]:
 
 
 def main() -> None:
-    print("=== GAIA DR4 PUBLICATION DATA RELEASE (v1.5.2) — 100% OFFLINE FAIL-CLOSED VERIFICATION ===")
+    print("=== GAIA DR4 PUBLICATION DATA RELEASE (v1.6.0) — 100% OFFLINE FAIL-CLOSED VERIFICATION ===")
     ok = True
 
     # -------------------------------------------------------------------------

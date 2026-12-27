@@ -5,9 +5,12 @@ ARXIV + OPEN JOURNAL OF ASTROPHYSICS (OJAp) SUBMISSION METADATA
 UPLOAD FILE (arXiv source bundle -- POSIX USTAR, zero macOS ._* files):
   outputs/publication/paper_tic34040424_submit.tar.gz
   (Contains ONLY: main.tex, fig1_tess_eclipses_and_tpf.pdf,
-   fig2_photodyn_solution.pdf, fig3_survey_context.pdf)
+   fig2_imaging_cutouts_and_contrast.pdf,
+   fig3_harps_nirps_rv_and_spectra.pdf,
+   fig4_19yr_photodyn_and_turnoff.pdf,
+   fig5_survey_context.pdf)
 
-PREVIEW PDF (13 pages, aastex631 twocolumn):
+PREVIEW PDF (18 pages, aastex631 twocolumn):
   outputs/publication/paper_tic34040424/TIC34040424_OJAp_Preview.pdf
 
 PRIMARY ARXIV CATEGORY:
@@ -23,7 +26,7 @@ TARGET PEER-REVIEWED JOURNAL ($0 APC arXiv overlay journal):
   aastex631 support, NASA ADS and SIMBAD indexing, $0 APC).
 
 TITLE (Plain LaTeX for arXiv / OJAp forms):
-Eight-Year Eclipse Turnaround, Changing Eclipse Separation, and Simultaneous Three-Body Photodynamics of the Gaia DR4 Hierarchical Triple TIC 34040424
+Eclipse Turnaround, Prior-Free Dynamical Masses, and Predicted Disappearance in the Gaia DR4 Hierarchical Triple TIC 34040424
 
 AUTHORS (paste ONLY the name string into the arXiv Authors box):
 River Tamoor Baig
@@ -34,10 +37,13 @@ AUTHOR METADATA (for separate journal / ORCID profile fields only):
   Email: hi@rtk.dev
 
 COMMENTS:
-13 pages, 3 figures, 6 tables. Prepared for peer review in The Open Journal of Astrophysics following arXiv posting. Historical code and earlier rtol=1e-10 receipts are frozen in Zenodo v1.5.1 (https://doi.org/10.5281/zenodo.25586153; Concept DOI https://doi.org/10.5281/zenodo.25403307; earlier TIC 134100174 triple at v1.4.0, https://doi.org/10.5281/zenodo.25517120). Updated rtol=1e-12 convergence driver, receipt, curves NPZ, and figure builder are staged for companion release v1.5.2 (deposition pending publication of v1.5.2 under Concept DOI 10.5281/zenodo.25403307 and https://github.com/AlchemistChaos/gaia-dr4-dark-companions). Uses public ESA Gaia DR4/DR3 data and MAST TESS SPOC 2-minute light curves (DOI: 10.17909/t9-nmc8-f686) and Target Pixel Files (DOI: 10.17909/t9-yk4w-zc73).
+18 pages, 5 figures, 8 tables. Prepared for peer review in The Open Journal of Astrophysics following arXiv posting. Preceding v2.2 Gaia+TESS driver, localization receipts, and survey tables are archived in Zenodo release v1.5.2 (Version DOI: https://doi.org/10.5281/zenodo.25633718; Concept DOI: https://doi.org/10.5281/zenodo.25403307; prior TIC 134100174 release at v1.4.0, https://doi.org/10.5281/zenodo.25517120); v3.1 HARPS/NIRPS scripts, 19-year dual-solver JSON receipts, imaging forensics tables, and build_paper_figures.py will be archived in the forthcoming v1.6.0 update. Uses public ESA Gaia DR4 archive products, MAST TESS SPOC 2-minute light curves (DOI: 10.17909/t9-nmc8-f686) and Target Pixel Files (DOI: 10.17909/t9-yk4w-zc73), ESO Science Archive spectra (HARPS/NIRPS programs 106.212H, 106.21TJ, 112.25KP) and imaging (KiDS DR5, VISTA VIKING), SuperWASP DR1, ASAS-SN Sky Patrol V3 (release 85548276addd484b), and DESI Legacy Imaging Surveys DR10.
+
+STANDALONE PASTE-READY ABSTRACT FILE (<1,920 chars, pure ASCII):
+  outputs/publication/paper_tic34040424/ARXIV_ABSTRACT_ONLY.txt
 
 ABSTRACT (MathJax-safe ASCII plain LaTeX, zero custom macros, under arXiv's 1,920-char cap):
-I report an eight-year primary eclipse turnaround, a +1.217 d (+29.2 h) separation drift, and 65.74 min primary (43.62 min secondary) eclipse timing variations in the bright, isolated Gaia DR4 triple TIC 34040424 (TYC 6988-542-1, Gaia DR4 2334050846881528576, $G = 10.698$; $d = 185.5$ pc raw, $183.5$ pc bias-corrected, $183.6$ pc fitted). Five 2-minute TESS SPOC sectors (2018-2026; $\mathrm{CROWDSAP} \ge 0.994$) show primary impact parameters turning around ($b/R_1 = 0.859 \to 0.204 \to 0.532$; model-free 40 ppt widths $3.37 \to 6.73 \to 5.75$ h), while periastron secondaries hold steady at $7.053 \pm 0.064$ ppt ($\chi^2 = 3.07/4$ dof). Target Pixel File difference imaging pins primaries within 0.025"-0.065" and disfavors both tested neighbors ($\Delta\chi^2 \ge +147$). A multi-start DOP853 ($\mathrm{rtol} = 10^{-12}$) fit to 68 Gaia AL transits ($33.7\,\mu\mathrm{as}$ RMS), 36 RVs (0.932 km/s; five held-out 1.50 km/s), and 19 TESS summaries under adopted caps ($f_2, f_3 \le 0.15$) reaches $\chi^2_{\mathrm{data}} = 86.59/99$ nominal dof (0.057/1.150 min timing RMS). Anchored by the weak nss_masses prior, the fit gives $m_1 = 1.058 \pm 0.077$, $m_2 = 0.343 \pm 0.016$, and $m_3 = 0.160 \pm 0.011\,M_\odot$, $R_1 = 1.131 \pm 0.027$ and $R_2 = 0.337 \pm 0.008\,R_\odot$, and $i_{\mathrm{mut}} = 16.07^\circ \pm 0.30^\circ$ (consistent with Gaia K2A0 row 719, 98.07% prograde, sharing Gaia data). Conditional on the preferred fit and nonlinear $m_1 \in [0.85, 1.25]\,M_\odot$ profile, trajectories infer three $i_{\mathrm{in}} = 90^\circ$ crossings in 2024 August-October, primary turn-off in late 2028 ($\ge 5$ ppt ending 2028 November 19; geometric graze December 10), and secondary loss dropping below 1 ppt after 2031 February 2 (2030 December-2031 April across the profile) while sub-0.1 ppt geometric grazes linger into mid-to-late 2031.
+Five 2-min TESS seasons (2018-2026) show primary transits of bright ($G=10.698$) triple TIC 34040424 (Gaia DR4 2334050846881528576, $d=183.7$ pc) widening then narrowing ($b/R_1=0.859\to 0.204\to 0.532$; 40 ppt width $3.37\to 6.73\to 5.75$ h) while secondaries hold at $7.053\pm 0.064$ ppt, eclipse spacing grows $+29.2$ h, and ETVs span 65.74 min (primary) and 43.62 min (secondary). TPF difference imaging pins primaries to 0.025"-0.065"; 12 KiDS DR5, VIKING, and LS-DR10 cutouts yield no additional resolved stellar detections in usable area <13.3", favor a likely background galaxy at 13.37" ($G=21.01$), and give aperture-sum/Gaussian neighbor estimates of 190 ppm (<21") and 401-569 ppm (<42"). Uniting 16 ESO HARPS spectra (1,067.96 d = 3.51 outer orbits; 48.47 km/s swing, three rescued 2023 epochs, three NIRPS checks), 19 yr of photometry (2007 Oct 4 SuperWASP graze, 2014-2026 ASAS-SN V3, TESS), and raw Gaia DR4 astrometry/RVS on one $\mathrm{BJD}_{\mathrm{TDB}}$ clock with retarded light-cone delays breaks mass-scale degeneracy with zero stellar-model prior. Reconciling summary ($m_1=1.0654\pm 0.0113$, $m_2=0.34865\pm 0.00221$, $m_3=0.16438\pm 0.00111\,M_\odot$, $R_1=1.1466\pm 0.0079$, $R_2=0.3419\pm 0.0026\,R_\odot$, $i_{\mathrm{mut}}=15.849^\circ\pm 0.098^\circ$, RMS 4.78 m/s) and full-cadence ($m_1=1.07037\pm 0.00563\,M_\odot$, $i_{\mathrm{mut}}=15.802^\circ\pm 0.037^\circ$, RMS 7.29 m/s) fits yields $m_1=1.065\pm 0.013\,M_\odot$ ($h=0.879$ leverage on final HARPS epoch). HARPS confirms a quiet G2V primary ($T_{\mathrm{eff}}=5790\pm 81$ K, Li I EW $\approx 9.3\pm 1.0$ mA, $\log R'_{\mathrm{HK}}\approx -5.13$), non-inflated M3V secondary, and M4.5-M5V tertiary. Primaries end in late 2028 (Nov 19: 5.35-6.46 ppt; Dec 10 graze: 0.66-1.17 ppt; Dec 31 miss); secondaries drop below 1 ppt after 2031 Jan 12 (May 18 summary graze; 0.006 ppt Jun 8 full-fit contact).
 
 LICENSE RECOMMENDATION:
   CC BY 4.0 (Creative Commons Attribution 4.0 International -- requested by OJAp)

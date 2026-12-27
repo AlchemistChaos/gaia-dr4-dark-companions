@@ -2,14 +2,14 @@ cff-version: 1.2.0
 message: "If you use this dataset, verification code, JSON schema, client sanitizer, or Gaia DR4 archive audit, please cite this versioned release."
 title: "Gaia DR4 VOParquet/TAP Metadata Audit, Reference Sanitizer, Precessing Triples, and Dark Compact-Object Search"
 type: dataset
-version: "1.5.2"
-doi: "10.5281/zenodo.25633718"
-date-released: "2026-12-25"
+version: "1.6.0"
+doi: "10.5281/zenodo.25679466"
+date-released: "2026-12-27"
 license:
   - CC-BY-4.0
   - MIT
 repository-code: "https://github.com/AlchemistChaos/gaia-dr4-dark-companions"
-url: "https://github.com/AlchemistChaos/gaia-dr4-dark-companions/releases/tag/v1.5.2"
+url: "https://github.com/AlchemistChaos/gaia-dr4-dark-companions/releases/tag/v1.6.0"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25403307"
@@ -37,7 +37,7 @@ keywords:
   - "Hipparcos"
   - "compact object candidates"
 abstract: >-
-  This versioned archive (v1.5.2) contains data tables, JSON schemas, reference
+  This versioned archive (v1.6.0) contains data tables, JSON schemas, reference
   code, and draft manuscripts from an independent metadata audit of ESA Gaia
   Data Release 4 (DR4) VOParquet and TAP catalogs. It bundles representative
   XML headers for all 142 public DR4 bulk products (6,076 column declarations),
